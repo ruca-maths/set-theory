@@ -1,7 +1,7 @@
 # ハンドオフ台帳 (`review_logs/handoff_ledger.md`)
 
 - **作業ブランチ**: `review/set-theory-batch-20261222`
-- **現在フェーズ**: `Phase 1`
+- **現在フェーズ**: `Phase 2`
 - **開始日時**: 2026-12-22
 - **絶対規約**: 強制半順序 $(\mathbb{P}, \le, 1_{\mathbb{P}})$ は Kunen 流（$p \le q$ は $p$ の方が強い条件、最弱元 $1_{\mathbb{P}}$）。前方参照禁止（将来展望は `outlookbox` に隔離）。超限再帰定義は `transfinitedef`（3要素完備）。
 
@@ -25,11 +25,11 @@
 | `Batch-04` | 第IV部 第11–13章 | `ch11`, `ch12`, `ch13` | 1,313 | `DONE` | 2 | `862ae83` |
 | `Batch-05` | 第V部前半 第14–16章 | `ch14`, `ch15`, `ch16` | 942 | `DONE` | 2 | `557c737` |
 | `Batch-06` | 第V部後半＋第VI部前半 第17–19章 | `ch17`, `ch18`, `ch19` | 769 | `DONE` | 2 | `d413778` |
-| `Batch-07` | 第VI部後半 第20–22章 | `ch20`, `ch21`, `ch22` | 454 | `DONE` | 2 | (current) |
-| `Batch-08` | 第VII・VIII部 第23–26章 | `ch23`, `ch24`, `ch25`, `ch26` | 907 | `IN_PROGRESS` | 0 | - |
+| `Batch-07` | 第VI部後半 第20–22章 | `ch20`, `ch21`, `ch22` | 454 | `DONE` | 2 | `deaaf1b` |
+| `Batch-08` | 第VII・VIII部 第23–26章 | `ch23`, `ch24`, `ch25`, `ch26` | 907 | `DONE` | 2 | (current) |
 
 ## 3. 次回再開ポイント
-- **次の着手対象**: `Batch-08`（第23–26章：`ch23`, `ch24`, `ch25`, `ch26`）の Round 1 修正とビルド検証。
+- **次の着手対象**: `Phase 2`（全26章・全バッチ横断の収束監査：相互参照、前方参照、強制順序規約、`transfinitedef` 3要素＋レジストリ同期、`\cite`/`references.bib`、ラベル一意性、`biber`/`upmendex`/`latexmk` 最終ビルド、Issue 提案要否の最終確認）。
 
 ## 4. 過去の章への差し戻しメモ
 - （現在なし）
