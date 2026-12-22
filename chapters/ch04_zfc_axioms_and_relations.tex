@@ -10,7 +10,7 @@
 \label{sec:ch04_language_classes}
 % ==============================================================================
 
-第1章の\cref{ex:ch01_languages}で導入した通り、集合論の言語 $\LangSet = (\in)$ は定数記号も関数記号も持たず、唯一の 2 項関係記号 $\in$（帰属関係）のみを持つ可算一階言語である。$\ZFC$ の宇宙においては、論議領域のすべての対象が「集合」であり、集合以外の原子（urelement）は存在しない。
+\cref{ch:ch01}の\cref{ex:ch01_languages}で導入した通り、集合論の言語 $\LangSet = (\in)$ は定数記号も関数記号も持たず、唯一の 2 項関係記号 $\in$（帰属関係）のみを持つ可算一階言語である。$\ZFC$ の宇宙においては、論議領域のすべての対象が「集合」であり、集合以外の原子（urelement）は存在しない。
 
 \begin{definition}[基本略記と包含関係]\label{def:ch04_basic_abbrev}
 $\LangSet$-論理式において、次の省略記法を用いる：
@@ -313,7 +313,9 @@ $\{a\} \neq \{a, b\}$ ゆえ左辺は異なる 2 元を持つ。したがって�
 \[
   \prod_{i \in I} A_i \;=\; \Bigl\{f \in {}^I\Bigl(\bigcup_{i \in I} A_i\Bigr) \;\Big|\; \forall i \in I\,(f(i) \in A_i)\Bigr\}
 \]
-と定める（\cref{ax:ch04_replacement}, \cref{ax:ch04_union}, \cref{prop:ch04_func_space_exists}, \cref{ax:ch04_separation}より集合である）。\begin{proposition}[選択公理と選択関数・一般直積の同値性]\label{prop:ch04_ac_choice_fn}
+と定める（\cref{ax:ch04_replacement}, \cref{ax:ch04_union}, \cref{prop:ch04_func_space_exists}, \cref{ax:ch04_separation}より集合である）。
+
+\begin{proposition}[選択公理と選択関数・一般直積の同値性]\label{prop:ch04_ac_choice_fn}
 $\ZF$ のもとで、以下は互いに同値である：
 \begin{enumerate}
   \item \cref{ax:ch04_choice}（選択公理 $\AC$）。
@@ -378,6 +380,10 @@ $\ZF$ のもとで、以下は互いに同値である：
 と定める（\cref{ax:ch04_separation}より集合である）。$\omega$ の元を\textbf{自然数}\index{しぜんすう@自然数（集合論）}\index{おめが@$\omega$（自然数集合）}と呼び、$0 = \emptyset$, $1 = 0^+ = \{0\}$, $2 = 1^+ = \{0, 1\}$, $3 = 2^+ = \{0, 1, 2\}$, \dots と記す。
 \end{definition}
 
+\begin{example}[小さい自然数と推移性・順序対の具体例]\label{ex:ch04_small_examples}
+von Neumann 流の自然数では $0 = \emptyset$, $1 = \{\emptyset\}$, $2 = \{\emptyset, \{\emptyset\}\}$ であり、各自然数 $n$ はちょうど $n$ 個の元（$0, 1, \dots, n-1$）を持つ集合となる。たとえば $0 \in 1 \in 2$ かつ $0 \subsetneq 1 \subsetneq 2$ であり、帰属関係 $\in$ が自然数の大小関係 $<$ と一致する。また Kuratowski 順序対（\cref{def:ch04_ordered_pair}）を用いると、$(0, 1) = \{\{0\}, \{0, 1\}\}$ と $(1, 0) = \{\{1\}, \{0, 1\}\}$ は前者が $\{0\}$ を含むのに対し後者は $\{1\}$ を含むため外延性より明確に区別される。
+\end{example}
+
 \begin{proposition}[$\omega$ の一意性と最小性]\label{prop:ch04_omega_unique}
 \cref{def:ch04_omega}の集合 $\omega$ は最初に選んだ帰納的集合 $I_0$ に依らず一意に定まり、$\omega$ 自身が最小の帰納的集合（すなわち任意の帰納的集合 $I$ に対して $\omega \subseteq I$）である。
 \end{proposition}
@@ -424,7 +430,7 @@ $\ZF$ のもとで、以下は互いに同値である：
 最後に任意の非空部分集合 $X \subseteq \omega$ に対し、\cref{ax:ch04_foundation}よりある $m \in X$ で $m \cap X = \emptyset$ となるものが存在する。任意の $x \in X$ に対し、もし $x \in m$ ならば $x \in m \cap X$ となり矛盾するので $x \notin m$ である。三分律より $m = x$ または $m \in x$ であり、$m$ は $X$ の最小元である。
 \end{proof}
 
-最後に、第5章の一般超限再帰定理のプロトタイプとなる\textbf{$\omega$ 上の再帰定理}を完全に証明する。
+最後に、一般の超限再帰定理のプロトタイプとなる\textbf{$\omega$ 上の再帰定理}を完全に証明する。
 
 \begin{theorem}[$\omega$ 上の再帰定理]\label{thm:ch04_omega_recursion}
 \index{おめがじょうのさいきていり@$\omega$ 上の再帰定理}

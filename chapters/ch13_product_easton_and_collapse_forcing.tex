@@ -174,7 +174,7 @@ $p_0 \in G$ より $M[G]$ において $q^* \in \bigcap_{\xi < \gamma} D_\xi$ �
 \end{proof}
 
 いよいよ、正則基数上の連続体関数を自在に実現する \textbf{Easton 強制法}を定義する。
-第 6 章で確認した通り、連続体関数 $\kappa \mapsto 2^\kappa$ は必ず次の 2 条件を満たす：
+\cref{ch:ch06}で確認した通り、連続体関数 $\kappa \mapsto 2^\kappa$ は必ず次の 2 条件を満たす：
 \begin{enumerate}
   \item \textbf{単調性}：$\kappa \le \lambda \implies 2^\kappa \le 2^\lambda$。
   \item \textbf{König の制約}（\cref{cor:ch06_konig_cor}）：$\cf(2^\kappa) > \kappa$。
@@ -239,7 +239,7 @@ $M$ において $I_{\le \nu} = \bigcup_{\kappa \in R_{\le \nu}} (\{\kappa\} \ti
 \[
   \dom(\tilde{p}) = \{ (\kappa, \alpha, \beta) \mid \kappa \in \supp(p) \land (\alpha, \beta) \in \dom(p(\kappa)) \}, \quad \tilde{p}(\kappa, \alpha, \beta) = p(\kappa)(\alpha, \beta)
 \]
-と対応させる。$\nu$ は正則基数であり、Easton 台条件より $|\supp(p) \cap \nu| < \nu$ であるから、$|\supp(p)| < \nu$（$\nu \in \supp(p)$ でも $+1$ は影響しない）かつ各 $\kappa \in \supp(p)$ に対し $|p(\kappa)| < \kappa \le \nu$ である。
+と対応させる。$\nu$ は正則基数であり、$\supp(p) \subseteq R_{\le \nu} \subseteq \nu + 1$ であり、Easton 台条件より $|\supp(p) \cap \nu| < \nu$ であるから、$|\supp(p)| < \nu$（$\nu \in \supp(p)$ でも $+1$ は影響しない）かつ各 $\kappa \in \supp(p)$ に対し $|p(\kappa)| < \kappa \le \nu$ である。
 したがって $|\tilde{p}| = \sum_{\kappa \in \supp(p)} |p(\kappa)| < \nu$ であり、$\tilde{p} \in \Fn(I_{\le \nu}, 2, \nu)$ である。
 しかも $p_1, p_2 \in \Pbb_{\le \nu}$ に対して、$\tilde{p}_1 \cup \tilde{p}_2$ が関数であることと $p_1 \compat p_2$（in $\Pbb_{\le \nu}$）は同値である（実際、$\tilde{p}_1 \cup \tilde{p}_2$ が関数なら $r(\kappa) = p_1(\kappa) \cup p_2(\kappa)$ は $|r(\kappa)| < \kappa$ と $\supp(r) = \supp(p_1) \cup \supp(p_2)$ の Easton 台条件を満たし $r \in \Pbb_{\le \nu}$ となる）。
 したがって $\Pbb_{\le \nu}$ の反鎖は $\Fn(I_{\le \nu}, 2, \nu)$ の反鎖に移る。

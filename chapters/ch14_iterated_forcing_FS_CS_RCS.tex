@@ -1,11 +1,11 @@
 \chapter{反復強制法（有限台・可算台・改訂可算台 RCS）}\label{ch:ch14}
 
-第 IV 部（\cref{ch:ch13}）では、互いに独立な複数の強制半順序を並列に結合する積強制法を扱った。
+前章（\cref{ch:ch13}）では、互いに独立な複数の強制半順序を並列に結合する積強制法を扱った。
 しかし、たとえば $\MA + \neg\CH$ の無矛盾性を証明しようとすると、1 回の強制で新しい実数や新しい c.c.c. 強制半順序が次々と生み出されるため、「前の強制拡大で誕生した対象を用いて、次の強制半順序を定義する」という\textbf{直列}の操作を超限回にわたって繰り返す必要がある。
 これが\textbf{反復強制法}（iterated forcing）である。
 
 反復強制法において最も決定的な設計選択は、極限段階 $\lambda$ で「過去のどの座標に非自明な条件を置くことを許すか（\textbf{台条件}）」にある。
-有限台（FS）は c.c.c. を保存して Solovay--Tennenbaum の定理（$\MA + \neg\CH$ の無矛盾性）を導き、可算台（CS）は $\omega_1$-閉性や次章の固有性を保存する。さらに半固有強制法のためには、共終数が可算に変化した極限段階で台条件を動的に切り替える\textbf{改訂可算台（RCS）}が導入される\cite{kunen1980set,jech2003set,fuchino_iterated,shelah119rcs,schlindwein1996revised}。
+有限台（FS）は c.c.c. を保存して Solovay--Tennenbaum の定理（$\MA + \neg\CH$ の無矛盾性）を導き、可算台（CS）は $\omega_1$-閉性（およびより広い強制法クラス）を保存する。さらに非可算基数の共終数を可算に変える強制法を反復するためには、共終数が可算に変化した極限段階で台条件を動的に切り替える\textbf{改訂可算台（RCS）}が導入される\cite{kunen1980set,jech2003set,fuchino_iterated,shelah119rcs,schlindwein1996revised}。
 
 % ==============================================================================
 \section{2段階反復強制法と商強制}\label{sec:ch14_two_step_and_quotient}
@@ -141,8 +141,7 @@ $r_2$ の還元 $p_4$ をとると、$p_3 \forces \checkname{r_2} \in \checkname
 $K$ は $M$-ジェネリックかつ $i(p_0) \in K$ なので、$r \in K \cap \tilde{D}$ は $r \le i(p)$ かつ $p \forces \checkname{r} \in \name{D}$ なる $p \le p_0$ をもつ。$r \in K$ より $i(p) \in K$ すなわち $p \in G$ であり、ゆえに $r \in K \cap D$ となる。したがって $K$ は $\Rbb / G$ 上の $M[G]$-ジェネリックフィルターである。
 
 (2) $G$ を $\Pbb$ 上の $M$-ジェネリックフィルター、$H$ を $\Rbb / G$ 上の $M[G]$-ジェネリックフィルターとする。
-まず任意の $p \in G$ に対し、$D_p = \{r \in \Rbb / G \mid r \le_{\Rbb} i(p)\}$ は $\Rbb / G$ で稠密である（任意の $r \in \Rbb / G$ は $i(p)$ と両立するため、共通拡張 $r' \le r, i(p)$ をとるとき、$r'$ の任意の還元 $p'$ でなくとも $r \in \Rbb / G$ の元のすべてに対して $r'$ が $\Rbb / G$ に属するとは限らないため、$G$ のジェネリック性で直接確認する：任意の $r \in \Rbb / G$ に対し $r_1 \le r, i(p)$ をとる代わりに、$M$ 内で $E_r = \{u \in \Pbb \mid \exists w \le r, i(p)\,(u \text{ は } w \text{ の還元})\} \cup \{u \in \Pbb \mid i(u) \incompat r \lor i(u) \incompat i(p)\}$ が稠密であることを用いる。実際、任意の $u_0 \in \Pbb$ に対し $i(u_0) \compat r$ かつ $i(u_0) \compat i(p)$ のとき、さらに $i(u_0), r, i(p)$ の 3 つが同時両立しない場合は $u_0$ の拡張で非両立になるものがある；$u_0 \in G$ なら $p \in G$ と共通拡張 $u_1 \le u_0, p$ が $G$ にあり $i(u_1) \compat r$ なので $w \le r, i(u_1) \le i(p)$ をとり $w$ の還元 $u_2$ をとれば $u_2 \compat u_1$ ゆえ $u_3 \le u_2, u_1$ が $u_3 \in E_r$ を満たす！）。
-したがって $G \cap E_r \neq \emptyset$ により、任意の $r \in \Rbb / G$ に対し $w \le r, i(p)$ かつ $w \in \Rbb / G$ なる $w$ が存在し、$D_p$ は $\Rbb / G$ で稠密である。
+まず任意の $p \in G$ に対し、$D_p = \{r \in \Rbb / G \mid r \le_{\Rbb} i(p)\}$ が $\Rbb / G$ で稠密であることを示す。任意の $r \in \Rbb / G$ をとり、$M$ 内で集合 $E_r = \{u \in \Pbb \mid \exists w \in \Rbb\,(w \le r, i(p) \land u \text{ は } w \text{ の還元})\} \cup \{u \in \Pbb \mid i(u) \incompat r \lor u \incompat p\}$ を考える。$E_r$ は $\Pbb$ で稠密である（任意の $u_0 \in \Pbb$ に対し $u_0 \incompat p$ なら $u_0 \in E_r$ であり、$u_0 \compat p$ なら共通拡張 $u_1 \le u_0, p$ をとると、$i(u_1) \incompat r$ なら $u_1 \in E_r$、$i(u_1) \compat r$ なら共通拡張 $w \le r, i(u_1) \le i(p)$ とその還元 $u_2$ について $i(u_2) \compat w \le i(u_1)$ より $u_2 \compat u_1$ ゆえ共通拡張 $u_3 \le u_2, u_1$ が $u_3 \in E_r$ を満たす）。$G$ の $M$-ジェネリック性より $u \in G \cap E_r$ が存在し、$r \in \Rbb / G$ と $p \in G$ より $i(u) \compat r$ かつ $u \compat p$ なので、対応する $w \le r, i(p)$ は $u \in G$ を還元にもち（したがって任意の $p' \in G$ に対し $u, p'$ の共通拡張 $u' \in G$ が $i(u') \compat w$ すなわち $i(p') \compat w$ を与え）$w \in \Rbb / G$ となる。よって $w \in D_p$ かつ $w \le r$ であり、$D_p$ は $\Rbb / G$ で稠密である。
 よって $H \cap D_p \neq \emptyset$、上方閉性より $i(p) \in H$ であり $G \subseteq i^{-1}[H]$ を得る。
 逆向きの包含 $i^{-1}[H] \subseteq G$ は、$p \notin G$ ならば $G$ が極大フィルターゆえある $p' \in G$ が $p \incompat p'$ を満たし、$i(p) \incompat i(p') \in H$ より $i(p) \notin H$ となることから従う。
 最後に $E \in M$ を $\Rbb$ の稠密集合とすると、$E \cap (\Rbb / G)$ は $\Rbb / G$ で稠密である（任意の $r \in \Rbb / G$ に対し、上の論法と同様に $E'_r = \{u \in \Pbb \mid \exists w \in E\,(w \le r \land u \text{ は } w \text{ の還元})\} \cup \{u \in \Pbb \mid i(u) \incompat r\}$ が $\Pbb$ で稠密なので、$u \in G \cap E'_r$ に対応する $w \in E$ が $w \le r$ かつ $w \in \Rbb / G$ を満たす）。
@@ -248,7 +247,7 @@ $p^* \in G$ なる $M$-ジェネリックフィルター $G$（ここでは $V$ 
 \end{proof}
 
 \begin{theorem}[FS 反復における c.c.c. 保存定理]\label{thm:ch14_fs_preserves_ccc}
-\index{さなじょうけんほぞん@FS 反復における c.c.c. 保存定理}
+\index{さじょうけんほぞん@FS 反復における c.c.c. 保存定理}
 $\langle \Pbb_\xi, \name{\Qbb}_\xi \mid \xi < \alpha \rangle$ を有限台反復（FS）とし、すべての $\xi < \alpha$ に対して $1_{\Pbb_\xi} \forces_{\Pbb_\xi} \text{「}\name{\Qbb}_\xi \text{ は c.c.c. を満たす」}$と仮定する。
 このとき、すべての $\xi \le \alpha$ に対して $\Pbb_\xi$ は c.c.c. を満たす。
 \end{theorem}
@@ -342,7 +341,7 @@ $\kappa = \omega_2^M$ は正則なので、ある $\alpha < \kappa$ が存在し
 したがって $\name{\le}_{\Qbb}$ と $\langle \name{D}_\gamma \mid \gamma < \omega_1 \rangle$ はすべて $M^{\Pbb_\alpha}$ に属する（特に $\Qbb, \mathcal{D} \in M[G_\alpha]$ である）。
 また、$\Qbb$ は $M[G]$ で c.c.c. を満たし、$M[G_\alpha] \subseteq M[G]$ かつ $M[G_\alpha]$ と $M[G]$ で $\omega_1$ が一致するので、$\Qbb$ は $M[G_\alpha]$（さらには任意の $\xi \in [\alpha, \kappa)$ の $M[G_\xi]$）でも c.c.c. を満たす（非可算反鎖は上方絶対的）。
 よってある $p_0 \in G_\alpha$ が存在して $p_0 \forces_{\Pbb_\alpha} \text{「}(\checkname{\omega_1}, \name{\le}_{\Qbb}) \text{ は c.c.c. 強制半順序である」}$となる。
-この $\name{\le}_{\Qbb}$ を、$p_0$ の下では $\name{\le}_{\Qbb}$ に一致し、$p_0$ と非両立な条件の下では $\Fn(\omega, 2)$ に一致するよう修正したよい名前 $\name{R}^* \in M^{\Pbb_\alpha}$ をとれば、$1_{\Pbb_\alpha} \forces_{\Pbb_\alpha} \text{「}(\checkname{\omega_1}, \name{R}^*) \text{ は c.c.c.」}$かつ $\val{(\name{R}^*)}{G_\alpha} = \le_{\Qbb}$ である。
+この $\name{\le}_{\Qbb}$ を、$p_0$ の下では $\name{\le}_{\Qbb}$ に一致し、$p_0$ と非両立な条件の下では $\checkname{\omega_1} \times \checkname{\omega_1}$（全元が互いに両立する自明な c.c.c. 擬順序）に一致するよう修正したよい名前 $\name{R}^* \in M^{\Pbb_\alpha}$ をとれば、$1_{\Pbb_\alpha} \forces_{\Pbb_\alpha} \text{「}(\checkname{\omega_1}, \name{R}^*) \text{ は c.c.c.」}$かつ $\val{(\name{R}^*)}{G_\alpha} = \le_{\Qbb}$ である。
 
 簿記列の定義より、ある $\beta < \kappa$ に対して $\name{R}^* = \name{R}_{\alpha, \beta}$ であり、$h$ の性質からある $\xi \ge \alpha$ が存在して $h(\xi) = (\alpha, \beta)$ となる。
 すると段階 $\xi$ において $\name{\Qbb}_\xi = (\checkname{\omega_1}, \name{R}^*)$ が採用されており、$M[G_{\xi+1}] = M[G_\xi][H_\xi] \subseteq M[G]$ において $H_\xi$ は $\val{\name{\Qbb}_\xi}{G_\xi} = \Qbb$ 上の $M[G_\xi]$-ジェネリックフィルターである。

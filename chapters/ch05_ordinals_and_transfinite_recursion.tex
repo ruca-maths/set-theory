@@ -1,7 +1,7 @@
 \chapter{順序数・整礎関係・超限帰納法と超限再帰}
 \label{ch:ch05}
 
-第4章では自然数集合 $\omega$ を構築し、有限のステップ $0, 1, 2, \dots$ に沿った数学的帰納法と $\omega$ 上の再帰定理（\cref{thm:ch04_omega_recursion}）を証明した。しかし公理的集合論では、$\omega$ 全体を完了した後にさらに $\omega, \omega+1, \omega+2, \dots, \omega+\omega, \dots$ と無限に続く段階に沿って対象を定義し性質を証明する必要がある。
+\cref{ch:ch04}では自然数集合 $\omega$ を構築し、有限のステップ $0, 1, 2, \dots$ に沿った数学的帰納法と $\omega$ 上の再帰定理（\cref{thm:ch04_omega_recursion}）を証明した。しかし公理的集合論では、$\omega$ 全体を完了した後にさらに $\omega, \omega+1, \omega+2, \dots, \omega+\omega, \dots$ と無限に続く段階に沿って対象を定義し性質を証明する必要がある。
 
 これを担うのが\textbf{von Neumann 順序数}と\textbf{超限帰納法・超限再帰定理}である。有限のドミノ倒しでは「$n$ が倒れれば $n+1$ が倒れる」だけで十分だったが、超限のドミノ倒しでは「$\alpha$ 未満のすべてのドミノが倒れれば $\alpha$ も倒れる」という条件を用いることで極限段階を飛び越える。また超限再帰では、すでに構成された族 $\{F(\xi) \mid \xi \in \alpha\}$ を 1 つの集合に束ねるために置換公理図式（\cref{ax:ch04_replacement}）が決定的な役割を果たす。本章では $\ZF$（選択公理不使用）のもとで順序数・超限再帰・整礎再帰・順序数算術・累積階層 $V_\alpha$・Mostowski 崩壊補題を完全に構築する\cite{kunen1980set,kunen2011set,jech2003set,karagila2017ast}。
 
@@ -133,7 +133,7 @@ $C = \{\delta \in \Ord \mid \delta\text{-近似が存在する}\}$ とおき、\
 と単一のクラス関数 $G \colon V \to V$ に統合することで前半から直ちに従う。
 \end{proof}
 
-次に、順序数に限らず任意の\textbf{整礎かつ集合的な関係}へ超限再帰を一般化する。これは後の階数関数 $\rk(x)$、Mostowski 崩壊補題、および第IV部の強制法における名前の解釈・強制関係の定義に不可欠である。
+次に、順序数に限らず任意の\textbf{整礎かつ集合的な関係}へ超限再帰を一般化する。これは後の階数関数 $\rk(x)$、Mostowski 崩壊補題、さらにはモデル理論や独立性証明における各種の再帰的構成に不可欠である。
 
 \begin{definition}[整礎関係と集合的関係]\label{def:ch05_wellfounded_setlike}
 クラス $A$ 上の 2 項クラス関係 $R$（すなわち $R \subseteq A \times A$）について：
@@ -395,7 +395,7 @@ $\alpha \in \Lim$ のとき、$V_\alpha \cap \Ord = \bigcup_{\xi < \alpha}(V_\xi
 \label{sec:ch05_mostowski}
 % ==============================================================================
 
-集合論のモデル理論（第III部の $L$ や第VI部の超冪 $\Ult(V, U)$）では、与えられた構造 $(A, R)$ を「本物の帰属関係 $\in$ を持つ推移クラス $(M, \in)$」へ同型写像で折り畳む操作が頻繁に現れる。これを保証するのが\textbf{Mostowski 崩壊補題}である。
+集合論のモデル理論では、与えられた構造 $(A, R)$ を「本物の帰属関係 $\in$ を持つ推移クラス $(M, \in)$」へ同型写像で折り畳む操作が頻繁に現れる。これを保証するのが\textbf{Mostowski 崩壊補題}である。
 
 \begin{definition}[外延的関係]\label{def:ch05_extensional_rel}
 クラス $A$ 上の 2 項クラス関係 $R$ が\textbf{外延的}\index{がいえんてきかんけい@外延的関係}（extensional）であるとは、

@@ -4,7 +4,7 @@
 \chapter{絶対性・Lévy 階層・反映定理}\label{ch:ch08}
 
 第II部までに我々は、$\ZFC$ の公理系から出発して順序数・超限再帰・基数算術・組合せ集合論を展開した。
-しかし、第3章で証明した Gödel の第二不完全性定理（\cref{thm:ch03_godel_second}）が教えるように、$\ZFC$ が無矛盾であっても、$\ZFC$ の内部で $\ZFC$ 自身の無矛盾性を証明することはできない。
+しかし、\cref{ch:ch03}で証明した Gödel の第二不完全性定理（\cref{thm:ch03_godel_second}）が教えるように、$\ZFC$ が無矛盾であっても、$\ZFC$ の内部で $\ZFC$ 自身の無矛盾性を証明することはできない。
 したがって、連続体仮説 $\CH$ や選択公理 $\AC$ などの命題が $\ZF$ や $\ZFC$ から独立であることを示すには、与えられた集合論の宇宙 $V$ の内部に別の部分クラス（あるいは集合）$M$ を構成し、「$M$ の立場から見たとき $\ZFC$ や対象とする命題が成り立つ」という\emph{相対無矛盾性}を示す戦略をとることになる。
 
 ここで本質的な問いが生じる。
@@ -100,7 +100,7 @@ $M$ は推移的であるから $x \subseteq M$ かつ $y \subseteq M$ である
 % ------------------------------------------------------------------------------
 
 どの論理式が推移モデル間で真偽を変えないかを系統的に分類するのが、Lévy による論理式の階層である。
-第3章で算術の言語に対して導入した有界量化子（\cref{def:ch03_sigma1_representability}）の集合論版を定義しよう。
+\cref{ch:ch03}で算術の言語に対して導入した有界量化子（\cref{def:ch03_sigma1_representability}）の集合論版を定義しよう。
 
 \begin{definition}[有界量化子と Lévy 階層]\label{def:ch08_levy_hierarchy}
 \index{ゆうかいりょうかし@有界量化子 (bounded quantifier)}
@@ -112,10 +112,10 @@ $\LangSet$-論理式において、$x$ と $y$ が異なる変数のとき、
   \exists x \in y\,\varphi \;\equiv\; \exists x\,(x \in y \land \varphi)
 \]
 を\textbf{有界量化子}（bounded quantifier）という。
-$\LangSet$-論理式のクラス $\Sigma_n, \Pi_n$（$n \in \mathbb{N}$）を帰納的に次のように定義する：
+$\LangSet$-論理式のクラス $\Sigma_n, \Pi_n$（$n \in \omega$）を帰納的に次のように定義する：
 \begin{enumerate}
   \item $\Delta_0 = \Sigma_0 = \Pi_0$ は、原子論理式（$x = y$, $x \in y$）から論理結合子 $\neg, \to, \land, \lor, \leftrightarrow$ および有界量化子 $\forall x \in y, \exists x \in y$ のみを有限回適用して得られる $\LangSet$-論理式全体の集合とする。
-  \item 各 $n \in \mathbb{N}$ に対し、$\varphi$ が $\Sigma_{n+1}$-論理式であるとは、$\varphi$ が $\exists x_1 \dots \exists x_k\,\psi$（$k \ge 0$、$\psi \in \Pi_n$）の形であることをいい、$\varphi$ が $\Pi_{n+1}$-論理式であるとは、$\varphi$ が $\forall x_1 \dots \forall x_k\,\psi$（$k \ge 0$、$\psi \in \Sigma_n$）の形であることをいう。
+  \item 各 $n \in \omega$ に対し、$\varphi$ が $\Sigma_{n+1}$-論理式であるとは、$\varphi$ が $\exists x_1 \dots \exists x_k\,\psi$（$k \ge 0$、$\psi \in \Pi_n$）の形であることをいい、$\varphi$ が $\Pi_{n+1}$-論理式であるとは、$\varphi$ が $\forall x_1 \dots \forall x_k\,\psi$（$k \ge 0$、$\psi \in \Sigma_n$）の形であることをいう。
 \end{enumerate}
 また、集合論の理論 $T \subseteq \Sent(\LangSet)$（たとえば $T = \ZF$ や $T = \ZFC$）に対し、$\LangSet$-論理式 $\varphi(\vec{x})$ が\textbf{$T$ 上で $\Sigma_n$}（resp.\ $\Pi_n$）であるとは、ある $\Sigma_n$-論理式（resp.\ $\Pi_n$-論理式）$\psi(\vec{x})$ が存在して $T \Proves \forall \vec{x}\,(\varphi(\vec{x}) \leftrightarrow \psi(\vec{x}))$ となることをいう。
 $\varphi(\vec{x})$ が $T$ 上で $\Sigma_n$ かつ $\Pi_n$ であるとき、$\varphi$ は\textbf{$T$ 上で $\Delta_n$}（$\Delta_n^T$）であるという。
@@ -255,7 +255,7 @@ $F_1(\vec{x}) = y$ を定義する論理式を $\theta(\vec{x}, y)$ とすると
   \[
     \bigl(\forall u \in x\,\forall v \in u\,(v \in z)\bigr) \land \bigl(\forall v \in z\,\exists u \in x\,(v \in u)\bigr)
   \]
-  と $\Delta_0$ に書ける。$x \cup y = \bigcup \{x, y\}$、$z = x \cap y \iff \forall u \in z\,(u \in x \land u \in y) \land \forall u \in x\,(u \in y \to u \in z)$、$x \setminus y$、$x^+ = x \cup \{x\}$ も同様に $\Delta_0$ である。
+  と $\Delta_0$ に書ける。$z = x \cup y \iff \forall u \in z\,(u \in x \lor u \in y) \land \forall u \in x\,(u \in z) \land \forall u \in y\,(u \in z)$、$z = x \cap y \iff \forall u \in z\,(u \in x \land u \in y) \land \forall u \in x\,(u \in y \to u \in z)$、$z = x \setminus y$、$z = x^+ = x \cup \{x\}$ も同様に $\Delta_0$ である。
   \item $z = (x, y) \iff z = \{\{x\}, \{x, y\}\}$ は
   \[
     \exists u \in z\,\exists v \in z\,\bigl(z = \{u, v\} \land u = \{x\} \land v = \{x, y\}\bigr)
@@ -374,7 +374,7 @@ $M \subseteq N$ を $\ZF^-$ の推移モデルとする。このとき以下が�
 \section{Lévy--Montague の反映定理}\label{sec:ch08_reflection}
 % ------------------------------------------------------------------------------
 
-第3章の不完全性定理により、$\ZFC$ の中で「$\ZFC$ 全体の集合モデルが存在する」ことを証明することはできない。
+\cref{ch:ch03}の不完全性定理により、$\ZFC$ の中で「$\ZFC$ 全体の集合モデルが存在する」ことを証明することはできない。
 しかし、任意の\emph{有限個}の $\LangSet$-論理式 $\varphi_1, \dots, \varphi_m$ を固定するならば、宇宙 $V$ 全体での真偽と完全に一致する集合モデル $V_\alpha$ が（しかも $\Ord$ 上に非有界にいくらでも大きく）存在することを $\ZF$ の中で証明できる。
 これが\textbf{反映定理}（Reflection Theorem）であり、集合論におけるモデル理論的技法の根幹をなす。
 
@@ -514,7 +514,7 @@ $\ZFC$ 自身の内部では $\ZFC$ 全体の可算推移モデルの存在は�
 まず、$H(\theta)$ が真のクラスではなく確かに集合であり、$V_\theta$ に含まれる推移集合であることを確認しよう。
 
 \begin{proposition}[$H(\theta)$ の集合性と基本性質]\label{prop:ch08_H_theta_basics}
-任意の無限基数 $\theta$ に対し、以下が成り立つ：
+$\ZFC$ において、任意の無限基数 $\theta$ に対し以下が成り立つ：
 \begin{enumerate}
   \item $H(\theta) \subseteq V_\theta$。特に $H(\theta)$ は集合である。
   \item $H(\theta)$ は推移集合であり、$H(\theta) \cap \Ord = \theta$ である。

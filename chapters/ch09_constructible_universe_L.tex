@@ -3,7 +3,7 @@
 % ==============================================================================
 \chapter{Gödel の構成可能宇宙 \texorpdfstring{$L$}{L} と \texorpdfstring{$\GCH, \AC$}{GCH, AC} の相対無矛盾性}\label{ch:ch09}
 
-第5章で定義した von Neumann 累積階層 $V_\alpha$（\cref{rec:ch05_V_alpha}）では、各後続段階において $V_{\alpha+1} = \power(V_\alpha)$ と「可能な部分集合をすべて無制限に」取り込んでいた。
+\cref{ch:ch05}で定義した von Neumann 累積階層 $V_\alpha$（\cref{rec:ch05_V_alpha}）では、各後続段階において $V_{\alpha+1} = \power(V_\alpha)$ と「可能な部分集合をすべて無制限に」取り込んでいた。
 そのため、$V$ の内部では冪集合の大きさ（連続体仮説 $\CH$ や一般連続体仮説 $\GCH$）も、任意の集合を整列可能とする選択公理 $\AC$ の成否も、$\ZF$ の公理だけでは決まらない余地が残る。
 
 1938 年に Kurt Gödel が導入した\textbf{構成可能宇宙}（constructible universe）$L$ は、この「無制限な冪集合 $\power(V_\alpha)$」を「すでに構成された階層 $L_\alpha$ の上で\emph{一階論理式によって定義可能な部分集合全体} $\Def(L_\alpha)$」へと置き換えて得られる階層 $L = \bigcup_{\alpha \in \Ord} L_\alpha$ である。
@@ -69,7 +69,7 @@ $\Def(X)$ が冪集合公理を用いずに $\ZF^-$ 内で集合として存在�
 \begin{proposition}[$\Def(X)$ の集合性・基本性質・絶対性]\label{prop:ch09_def_basics_and_abs}
 $\ZF^-$ において以下が成り立つ：
 \begin{enumerate}
-  \item 任意の集合 $X$ に対し $\Def(X)$ は集合であり、$X \subseteq \Def(X) \subseteq \power(X)$（$X$ が推移的ならばさらに $X \in \Def(X)$）を満たす。
+  \item 任意の集合 $X$ に対し $\Def(X)$ は集合であり、$X \in \Def(X) \subseteq \power(X)$ を満たす。さらに $X$ が推移集合ならば $X \subseteq \Def(X)$ も成り立つ。
   \item $X$ が推移集合ならば、$\Def(X)$ も推移集合である。
   \item $M \subseteq N$ を $\ZF^-$ の推移モデルとするとき、集合 $\mathrm{Form}_{\in}$、関係 $\Sat(X, \varphi, s)$、および関数 $X \mapsto \Def(X)$ は $M$ と $N$ の間で絶対である。特に、任意の $X \in M$ に対し $\Def^M(X) = \Def^N(X) \in M$ である。
 \end{enumerate}
@@ -326,8 +326,8 @@ $L_\beta \Models T_L$ かつ $T_L$ は外延性の公理を含むから、$X \el
 \end{proof}
 
 \begin{remark}[より一般的な凝縮補題と $L_\beta \Models T_L$ の十分性]\label{rem:ch09_condensation_general}
-実際には $L_\beta$ が任意の極限順序数 $\beta$ であっても、微細構造（第10章）の枠組みを用いれば $V = L$ の初等性なしに凝縮補題が成り立つことが知られている。
-一方で本書の第9章の応用（$L \Models \GCH$ および $L \Models \diamondsuit$）においては、$L$ の内部で反映定理（\cref{thm:ch08_reflection}）を有限集合 $T_L \cup \{V = L\}$ に適用するだけで、任意の順序数 $\gamma$ より大きく $L_\beta \Models T_L \cup \{V = L\}$ を満たす極限順序数 $\beta$ がいくらでも存在するため、\cref{thm:ch09_condensation} の形で完全に十分である。
+実際には $L_\beta$ が任意の極限順序数 $\beta$ であっても、微細構造の枠組みを用いれば $V = L$ の初等性なしに凝縮補題が成り立つことが知られている。
+一方で本章の応用（$L \Models \GCH$ および $L \Models \diamondsuit$）においては、$L$ の内部で反映定理（\cref{thm:ch08_reflection}）を有限集合 $T_L \cup \{V = L\}$ に適用するだけで、任意の順序数 $\gamma$ より大きく $L_\beta \Models T_L \cup \{V = L\}$ を満たす極限順序数 $\beta$ がいくらでも存在するため、\cref{thm:ch09_condensation} の形で完全に十分である。
 \end{remark}
 
 \begin{theorem}[$V = L$ から $\GCH$ の導出]\label{thm:ch09_L_models_GCH}
@@ -442,7 +442,7 @@ $\alpha = X \cap \omega_1$ は推移的ゆえ $\pi \restr \alpha = \id_\alpha$ �
 \[
   \pi(A) = A \cap \alpha,\qquad \pi(C) = C \cap \alpha
 \]
-となる。また、列 $S = \langle (A_\xi, C_\xi) \mid \xi < \omega_1 \rangle$ の定義は $L_\beta$ と $L_\gamma$ の間で絶対であるため、$\pi(S) = \langle (A_\xi, C_\xi) \mid \xi < \alpha \rangle$ となる。
+となる。また、任意の $\xi < \alpha = X \cap \omega_1$ に対して $\xi, S \in X$ ゆえ $(A_\xi, C_\xi) = S(\xi) \in X$ であり、$A_\xi, C_\xi \subseteq \xi \subseteq \alpha$ かつ $\pi \restr \alpha = \id_\alpha$ なので $\pi(A_\xi) = A_\xi, \pi(C_\xi) = C_\xi$ である。したがって $\pi(S) = \langle (A_\xi, C_\xi) \mid \xi < \alpha \rangle$ となる。
 さらに $\pi$ は初等埋め込み $\pi^{-1} \colon L_\gamma \to L_\beta$ の逆であるから、$L_\gamma$ において「$(A \cap \alpha, C \cap \alpha)$ は、$A' \subseteq \alpha$, $C' \subseteq \alpha$ が $\alpha$ のクラブ集合かつ $\forall \xi \in C'\,(A' \cap \xi \neq A_\xi)$ を満たす対のうち $<_L$-最小である」が成り立つ。
 ここで $L_\gamma \Models T_L \cup \{V = L\}$ であり、$<_L$ の初期切片性から $L_\gamma$ での $<_L$-最小性は $V = L$ での $<_L$-最小性と完全に一致する（なぜなら、もし $L$ に $(A \cap \alpha, C \cap \alpha)$ より $<_L$-小さい反例対 $(A', C')$ があれば、$<_L$ の初期切片性より $(A', C') \in L_\gamma$ となり $L_\gamma$ での最小性に反するためである）。また $C \cap \alpha$ が $\alpha$ におけるクラブ集合であること（非有界性 $\forall \eta < \alpha\,\exists \xi \in C \cap \alpha\,(\eta < \xi)$ および閉性 $\forall \delta < \alpha\,(\delta \in \Lim \land \forall \eta < \delta\,\exists \xi \in C \cap \alpha\,(\eta < \xi < \delta) \to \delta \in C \cap \alpha)$）はいずれも $\Delta_0$-論理式ゆえ $L_\gamma$ と $V$ の間で絶対である。
 ゆえに \cref{rec:ch09_diamond_seq} の構成規則により、ちょうど
@@ -454,7 +454,7 @@ $\alpha = X \cap \omega_1$ は推移的ゆえ $\pi \restr \alpha = \id_\alpha$ �
 すると $A \cap \alpha = A_\alpha$ かつ $\alpha \in C$ となり、$(A, C)$ が「すべての $\xi \in C$ で $A \cap \xi \neq A_\xi$」を満たすという仮定に矛盾する。
 \end{proof}
 
-$\diamondsuit$ の最も有名な応用として、第7章で定義した $\omega_1$-Suslin 木（\cref{def:ch07_trees}）の構成を完成させる。
+$\diamondsuit$ の最も有名な応用として、\cref{ch:ch07}で定義した $\omega_1$-Suslin 木（\cref{def:ch07_trees}）の構成を完成させる。
 
 \begin{theorem}[$\diamondsuit$ から $\omega_1$-Suslin 木の存在（Jensen）]\label{thm:ch09_diamond_implies_suslin}
 \index{すすりんきのそんざい@$\omega_1$-Suslin 木の存在}
@@ -512,7 +512,7 @@ $\diamondsuit$-列の性質により、ある $\alpha \in C$ が存在して $A 
 \section{相対構成可能宇宙 \texorpdfstring{$L[A]$}{L[A]} と \texorpdfstring{$L(A)$}{L(A)}}\label{sec:ch09_relative_L}
 % ------------------------------------------------------------------------------
 
-第10章や第VI部（巨大基数論）以降では、与えられた集合やクラス $A$ を取り込んだ構成可能宇宙の変種が重要な役割を果たす。これには「述語 $A$ を言語に付け加える」$L[A]$ と、「出発点の集合として $A$ を丸ごと置く」$L(A)$ の 2 種類があり、選択公理の成否が大きく異なる。
+後続の内部モデル理論や巨大基数論では、与えられた集合やクラス $A$ を取り込んだ構成可能宇宙の変種が重要な役割を果たす。これには「述語 $A$ を言語に付け加える」$L[A]$ と、「出発点の集合として $A$ を丸ごと置く」$L(A)$ の 2 種類があり、選択公理の成否が大きく異なる。
 
 \begin{transfinitedef}[label={rec:ch09_rel_L}]{相対構成可能宇宙 $L[A]$ および $L(A)$}
 \index{そうたいこうせいかのううちゅう@相対構成可能宇宙 ($L[A], L(A)$)}
