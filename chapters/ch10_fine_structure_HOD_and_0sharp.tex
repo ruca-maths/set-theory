@@ -3,7 +3,7 @@
 % ==============================================================================
 \chapter{微細構造・\texorpdfstring{$\HOD$}{HOD}・\texorpdfstring{$\zeroSharp$}{0\#} への導入}\label{ch:ch10}
 
-第9章では、構成可能宇宙 $L$ が $\ZF$ の最小の内部モデルであり、$\AC$・$\GCH$・$\diamondsuit$ を満たすことを証明した。
+\cref{ch:ch09}では、構成可能宇宙 $L$ が $\ZF$ の最小の内部モデルであり、$\AC$・$\GCH$・$\diamondsuit$ を満たすことを証明した。
 しかし現代の集合論では、$L$ は「小さすぎる」内部モデルでもあり、たとえば可測基数などの巨大基数が存在すると $V \neq L$ となる。
 では、$L$ と宇宙全体 $V$ のあいだにはどのような構造が広がっているのだろうか。
 
@@ -17,8 +17,8 @@
 % ------------------------------------------------------------------------------
 
 直観的には、集合 $x$ が「順序数定義可能」であるとは、何らかの $\LangSet$-論理式 $\psi(v_0, v_1, \dots, v_k)$ と順序数 $\gamma_1, \dots, \gamma_k \in \Ord$ によって $x$ が宇宙 $V$ 内で一意に特徴づけられることをいう。
-ところが第3章の Tarski の真理定義不可能性定理（\cref{thm:ch03_tarski_undefinability}）により、「ある論理式 $\psi$ が宇宙 $V$ 全体で成り立つ」という関係そのものは単一の $\LangSet$-論理式では書けない。
-この困難を一挙に解決するのが、第8章の Lévy--Montague の反映定理（\cref{thm:ch08_reflection}）である。すなわち、「$V$ 全体で順序数から定義可能」という条件を「ある累積階層 $V_\alpha$ の内部で順序数から定義可能」と置き換え、第9章で構築した集合論内の充足関係 $\Sat(V_\alpha, \varphi, s)$（\cref{rec:ch09_internal_sat}）によって単一の $\LangSet$-論理式として定義する。
+ところが\cref{ch:ch03}の Tarski の真理定義不可能性定理（\cref{thm:ch03_tarski_undefinability}）により、「ある論理式 $\psi$ が宇宙 $V$ 全体で成り立つ」という関係そのものは単一の $\LangSet$-論理式では書けない。
+この困難を一挙に解決するのが、\cref{ch:ch08}の Lévy--Montague の反映定理（\cref{thm:ch08_reflection}）である。すなわち、「$V$ 全体で順序数から定義可能」という条件を「ある累積階層 $V_\alpha$ の内部で順序数から定義可能」と置き換え、\cref{ch:ch09}で構築した集合論内の充足関係 $\Sat(V_\alpha, \varphi, s)$（\cref{rec:ch09_internal_sat}）によって単一の $\LangSet$-論理式として定義する。
 
 \begin{definition}[順序数定義可能集合 $\OD$ と遺伝的順序数定義可能集合 $\HOD$]\label{def:ch10_OD_HOD}
 \index{じゅんじょすうていぎかのうしゅうごう@順序数定義可能集合 ($\OD$)}
@@ -121,7 +121,7 @@ $L$ については常に $L^L = L$ が成り立つ（\cref{thm:ch09_L_absoluten
 \section{基礎的関数・Jensen の \texorpdfstring{$J_\alpha$}{J\_α}-階層・微細構造の基礎}\label{sec:ch10_fine_structure}
 % ------------------------------------------------------------------------------
 
-第9章で構築した Gödel の階層 $L_\alpha$ は、$\GCH$ や $\diamondsuit$ の証明には極めて有効であったが、後続順序数段階 $L_{\alpha+1} = \Def(L_\alpha)$ では順序対や基本集合演算に関して閉じておらず、また一挙に任意の量化子複雑度の定義可能部分集合を取り込んでしまうため、$L_\alpha$ の内部における $\Sigma_n$-定義可能性を精密に制御しにくいという弱点がある。
+\cref{ch:ch09}で構築した Gödel の階層 $L_\alpha$ は、$\GCH$ や $\diamondsuit$ の証明には極めて有効であったが、後続順序数段階 $L_{\alpha+1} = \Def(L_\alpha)$ では順序対や基本集合演算に関して閉じておらず、また一挙に任意の量化子複雑度の定義可能部分集合を取り込んでしまうため、$L_\alpha$ の内部における $\Sigma_n$-定義可能性を精密に制御しにくいという弱点がある。
 Ronald Jensen（1972）は、一階定義可能性 $\Def$ の代わりに\textbf{基礎的関数}（rudimentary functions）による閉包を用いることで、どの段階 $J_\alpha$ も推移的かつ基礎的関数で閉じた階層 $J_\alpha$ を構成し、\textbf{微細構造理論}（fine structure theory）を切り開いた。
 
 \begin{definition}[基礎的関数（Rudimentary Functions）]\label{def:ch10_rudimentary}
@@ -267,7 +267,7 @@ $R \subseteq J_\alpha \times J_\alpha$ をパラメータ $p \in J_\alpha$ を�
 % ------------------------------------------------------------------------------
 
 本章の最後に、構成可能宇宙 $L$ の限界を劇的に示す超越的対象 $\zeroSharp$（ゼロ・シャープ）を導入する。
-第2章のモデル理論の道具である\textbf{識別不可能集合}（indiscernibles）を $L_\lambda$ に適用することで、「$L$ の内部からは決して見えない対称性」を捉えることができる。
+\cref{ch:ch02}のモデル理論の道具である\textbf{識別不可能集合}（indiscernibles）を $L_\lambda$ に適用することで、「$L$ の内部からは決して見えない対称性」を捉えることができる。
 
 \begin{definition}[順序識別不可能集合]\label{def:ch10_indiscernibles}
 \index{じゅんじょしきべつふかのうしゅうごう@順序識別不可能集合 (order indiscernibles)}
@@ -310,13 +310,7 @@ $I \subseteq \Ord$ を Silver 識別不可能類（\cref{def:ch10_zero_sharp}）
 \end{lemma}
 
 \begin{proof}
-任意の $\lambda \in I$、$\LangSet$-論理式 $\varphi(v_1, \dots, v_n)$、および $a_1, \dots, a_n \in L_\lambda$ をとる。
-\cref{def:ch10_zero_sharp}(1) により $I$ は $\Ord$ 上で非有界であるから、累積クラス階層 $\langle L_\alpha \mid \alpha \in \Ord \rangle$ と単一の論理式 $\varphi$ に対して反映定理（\cref{thm:ch08_reflection}）を適用して得られる $\beta > \lambda$ をさらに大きくとり、ある $\mu \in I$（$\mu > \lambda$）であって
-\[
-  \varphi^{L_\mu}(a_1, \dots, a_n) \iff \varphi^L(a_1, \dots, a_n)
-\]
-を満たすものを選ぶことができる（あるいはより直接に、$I$ の元 $\mu > \lambda$ の列挙上で $\varphi$ に対する Tarski--Vaught テスト \cref{thm:ch02_tarski_vaught} を適用してもよい：\cref{def:ch10_zero_sharp}(4) より任意の $\lambda < \mu$ in $I$ について $L_\lambda \elem L_\mu$ なので、$L = \bigcup_{\mu \in I} L_\mu$ において論理式の構造帰納法で直ちに $L_\lambda \elem L$ が従う）。
-ここでは後者の構造帰納法を明示する：原子論理式は推移包含 $L_\lambda \subseteq L$ より一致し、$\neg, \to$ は帰納仮定から保存される。$\varphi \equiv \exists v_0\,\psi(v_0, v_1, \dots, v_n)$ のとき、もし $\varphi^{L_\lambda}(\vec{a})$ なら証人 $b \in L_\lambda \subseteq L$ に対し帰納仮定より $\psi^L(b, \vec{a})$ ゆえ $\varphi^L(\vec{a})$ である。逆に $\varphi^L(\vec{a})$ ならある $b \in L$ で $\psi^L(b, \vec{a})$ が成り立つ。$I$ の非有界性より $b \in L_\mu$ かつ $\mu > \lambda$ なる $\mu \in I$ をとれば、帰納仮定を $\mu$ に適用して $\psi^{L_\mu}(b, \vec{a})$、ゆえに $L_\mu \Models \exists v_0\,\psi[v_0, \vec{a}]$ である。\cref{def:ch10_zero_sharp}(4) より $L_\lambda \elem L_\mu$ なので $L_\lambda \Models \exists v_0\,\psi[v_0, \vec{a}]$ を得る。
+\cref{def:ch10_zero_sharp}(1),(4) により $I$ は $\Ord$ 上で非有界（ゆえに $L = \bigcup_{\mu \in I} L_\mu$）であり、任意の $\lambda < \mu$（$\lambda, \mu \in I$）に対して $L_\lambda \elem L_\mu$ が成り立つ。したがって、すべての $\lambda \in I$ と $a_1, \dots, a_n \in L_\lambda$ について $L_\lambda \Models \varphi[\vec{a}] \iff \varphi^L(\vec{a})$ が成り立つことを $\varphi$ の構造帰納法で示す：原子論理式は推移包含 $L_\lambda \subseteq L$ より一致し、$\neg, \to$ は帰納仮定から保存される。$\varphi \equiv \exists v_0\,\psi(v_0, v_1, \dots, v_n)$ のとき、もし $\varphi^{L_\lambda}(\vec{a})$ なら証人 $b \in L_\lambda \subseteq L$ に対し帰納仮定より $\psi^L(b, \vec{a})$ ゆえ $\varphi^L(\vec{a})$ である。逆に $\varphi^L(\vec{a})$ ならある $b \in L$ で $\psi^L(b, \vec{a})$ が成り立つ。$I$ の非有界性より $b \in L_\mu$ かつ $\mu > \lambda$ なる $\mu \in I$ をとれば、帰納仮定を $\mu$ に適用して $\psi^{L_\mu}(b, \vec{a})$、ゆえに $L_\mu \Models \exists v_0\,\psi[v_0, \vec{a}]$ である。\cref{def:ch10_zero_sharp}(4) より $L_\lambda \elem L_\mu$ なので $L_\lambda \Models \exists v_0\,\psi[v_0, \vec{a}]$ を得る。
 \end{proof}
 
 \begin{theorem}[$\zeroSharp$ の存在から非自明初等埋め込み $j \colon L \to L$ と $V \neq L$]\label{thm:ch10_zero_sharp_embedding}
