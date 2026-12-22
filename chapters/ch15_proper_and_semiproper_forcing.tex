@@ -10,7 +10,7 @@
 % ==============================================================================
 \section{可算初等部分モデルと固有強制法}\label{sec:ch15_proper_forcing}
 
-第 8 章（\cref{thm:ch08_H_theta_model_ZFCm}）で示した通り、非可算正則基数 $\theta$ に対して $H(\theta) = \{x \mid |\tc(x)| < \theta\}$ は $\ZFCm$ の推移モデルである。
+\cref{ch:ch08}（\cref{thm:ch08_H_theta_model_ZFCm}）で示した通り、非可算正則基数 $\theta$ に対して $H(\theta) = \{x \mid |\tc(x)| < \theta\}$ は $\ZFCm$ の推移モデルである。
 強制半順序 $\Pbb$ に対し $\theta$ を十分大きくとれば（たとえば $\theta > (2^{|\Pbb|})^+$）、$\Pbb, \power(\Pbb), \power(\power(\Pbb))$ や必要な $\Pbb$-名前がすべて $H(\theta)$ に属する。
 Löwenheim--Skolem の定理（\cref{thm:ch02_downward_ls}）により、任意の集合 $a \in H(\theta)$ に対して $a \in M$ なる可算初等部分構造 $M \elem H(\theta)$ が存在する。
 直観的には、「$M$ の外にいる条件 $q \in \Pbb$ が、$M$ の中にあるすべての稠密集合を $M$ の内部だけで処理し切れる」とき、強制拡大 $M[G]$ は $M$ に新しい順序数を紛れ込ませず、結果として $\omega_1$ を守る。
@@ -188,11 +188,11 @@ $q \forces_{\Pbb} \text{「}\name{\Qbb} \text{ は固有かつ } \checkname{M}[\
 \begin{transfinitedef}[label={rec:ch15_cs_fusion_seq}]{CS 反復の極限段階における $\omega$-融合列 $\langle (q_n, \name{p}_n) \mid n < \omega \rangle$}
 \index{ゆうごうれつ@$\omega$-融合列 (fusion sequence)}
 \recbasis{$\omega$ 上の再帰定理（\cref{thm:ch04_omega_recursion}）。}
-\recclassfn{$\lambda$ を極限順序数、$\langle \Pbb_\xi, \name{\Qbb}_\xi \mid \xi < \lambda \rangle$ を各段階が固有な CS 反復とし、$M \elem H(\theta)$ を $\lambda, \langle \Pbb_\xi, \name{\Qbb}_\xi \rangle \in M$ なる可算初等部分構造、$\xi_0 \in \lambda \cap M$、$p \in \Pbb_\lambda \cap M$、$q \in \Pbb_{\xi_0}$ を $q \le p \restr \xi_0$ なる $(M, \Pbb_{\xi_0})$-ジェネリック条件とする。
+\recclassfn{$\lambda$ を極限順序数、$\langle \Pbb_\xi, \name{\Qbb}_\xi \mid \xi < \lambda \rangle$ を各段階が固有な CS 反復とし、$M \elem H(\theta)$ を $\lambda, \langle \Pbb_\xi, \name{\Qbb}_\xi \rangle \in M$ なる可算初等部分構造、$\xi_0 \in \lambda \cap M$、$q \in \Pbb_{\xi_0}$ を $(M, \Pbb_{\xi_0})$-ジェネリック条件、$\name{p}$ を $q \forces_{\Pbb_{\xi_0}} (\name{p} \in \checkname{\Pbb_\lambda} \cap \checkname{M} \land \name{p} \restr \checkname{\xi_0} \in \name{G}_{\xi_0})$ を満たす $\Pbb_{\xi_0}$-名前とする。
 $\lambda \cap M$ に共終な狭義単調増加列 $\xi_0 = \alpha_0 < \alpha_1 < \dots$ in $\lambda \cap M$ と、$M$ に属する $\Pbb_\lambda$ の稠密集合全体の枚挙 $\langle D_n \mid n < \omega \rangle$ を固定し、また $H(\theta)$ の整列順序 $\triangleleft$ を 1 つ固定する。
 各段階 $\eta < \lambda$ で拡張補題（帰納仮定）が成り立っているとき、単一のクラス関数 $G_{\mathrm{fus}}$ により列 $\langle (q_n, \name{p}_n) \mid n < \omega \rangle$ を次のように再帰定義する：
 \begin{itemize}
-  \item $n = 0$：$q_0 = q \in \Pbb_{\alpha_0}$、$\name{p}_0 = \checkname{p}$（$\Pbb_{\alpha_0}$-名前）。
+  \item $n = 0$：$q_0 = q \in \Pbb_{\alpha_0}$、$\name{p}_0 = \name{p}$（$\Pbb_{\alpha_0}$-名前）。
   \item $n \mapsto n + 1$：$q_n \in \Pbb_{\alpha_n}$（$(M, \Pbb_{\alpha_n})$-ジェネリック）および $\Pbb_{\alpha_n}$-名前 $\name{p}_n$（$q_n \forces_{\Pbb_{\alpha_n}} \name{p}_n \in \checkname{\Pbb_\lambda} \cap \checkname{M} \land \name{p}_n \restr \checkname{\alpha_n} \in \name{G}_{\alpha_n}$）が定まったとする。
   $q_n$ の下で $\name{p}_n \in \checkname{M}$ かつ $D_n \in M$ なので、極大原理により $\Pbb_{\alpha_n}$-名前 $\name{p}_{n+1}$ を（$\triangleleft$-最小に）選び、
   \[
@@ -212,19 +212,19 @@ $\lambda \cap M$ に共終な狭義単調増加列 $\xi_0 = \alpha_0 < \alpha_1 
 \index{しぇらのこゆうせいほぞんていり@Shelah の固有性保存定理 (CS iteration)}
 $\langle \Pbb_\xi, \name{\Qbb}_\xi \mid \xi < \alpha \rangle$ を可算台反復（CS）とし、すべての $\xi < \alpha$ に対して $1_{\Pbb_\xi} \forces_{\Pbb_\xi} \text{「}\name{\Qbb}_\xi \text{ は固有である」}$と仮定する。
 このとき $\Pbb_\alpha$ は固有である。
-より一般に、十分大きな正則基数 $\theta$ と $\langle \Pbb_\xi, \name{\Qbb}_\xi \mid \xi < \alpha \rangle \in M$ なる任意の可算初等部分構造 $M \elem H(\theta)$ に対して、すべての $\xi_0 \le \eta \le \alpha$（$\xi_0, \eta \in M \cup \{\alpha\}$）、任意の $p \in \Pbb_\eta \cap M$、および $q \le_{\Pbb_{\xi_0}} p \restr \xi_0$ なる任意の $(M, \Pbb_{\xi_0})$-ジェネリック条件 $q \in \Pbb_{\xi_0}$ に対し、$(M, \Pbb_\eta)$-ジェネリック条件 $r \in \Pbb_\eta$ が存在して $r \le_{\Pbb_\eta} p$ かつ $r \restr \xi_0 = q$ を満たす（\textbf{拡張補題}）。
+より一般に、十分大きな正則基数 $\theta$ と $\langle \Pbb_\xi, \name{\Qbb}_\xi \mid \xi < \alpha \rangle \in M$ なる任意の可算初等部分構造 $M \elem H(\theta)$ に対して、すべての $\xi_0 \le \eta \le \alpha$（$\xi_0, \eta \in M \cup \{\alpha\}$）、任意の $(M, \Pbb_{\xi_0})$-ジェネリック条件 $q \in \Pbb_{\xi_0}$、および $q \forces_{\Pbb_{\xi_0}} (\name{p} \in \checkname{\Pbb_\eta} \cap \checkname{M} \land \name{p} \restr \checkname{\xi_0} \in \name{G}_{\xi_0})$ を満たす任意の $\Pbb_{\xi_0}$-名前 $\name{p}$ に対し、$(M, \Pbb_\eta)$-ジェネリック条件 $r \in \Pbb_\eta$ が存在して $r \restr \xi_0 = q$ かつ $r \forces_{\Pbb_\eta} \name{p} \in \name{G}_\eta$ を満たす（\textbf{拡張補題}）。
 \end{theorem}
 
 \begin{proof}
-拡張補題を $\eta \le \alpha$ に関する超限帰納法で証明する（$\xi_0 = 0, \eta = \alpha, q = \emptyset$ とすれば $\Pbb_\alpha$ の固有性が直ちに得られる）。
+拡張補題を $\eta \le \alpha$ に関する超限帰納法で証明する（$\Pbb_\alpha$ の固有性は、任意の $p \in \Pbb_\alpha \cap M$ に対して $\xi_0 = 0, \eta = \alpha, q = \emptyset, \name{p} = \checkname{p}$ として拡張補題を適用して得られる $(M, \Pbb_\alpha)$-ジェネリック条件 $r$ が $r \forces_{\Pbb_\alpha} \checkname{p} \in \name{G}_\alpha$ を満たすため $r \compat p$ であり、共通拡張 $r' \le r, p$ が再び $(M, \Pbb_\alpha)$-ジェネリック条件となることから直ちに従う）。
 
 $\eta = 0$ のときは $\xi_0 = 0, r = \emptyset$ で成立する。
 
 \textbf{後続段階 $\eta = \beta + 1$}：$\xi_0 = \beta + 1$ なら $r = q$ とすればよい。
-$\xi_0 \le \beta$ のとき、まず帰納仮定を $\beta$ に適用して、$q' \in \Pbb_\beta$ を $q' \le_{\Pbb_\beta} p \restr \beta$、$q' \restr \xi_0 = q$ かつ $(M, \Pbb_\beta)$-ジェネリックとなるようにとる。
-次に $p(\beta) \in M$ かつ $q' \le_{\Pbb_\beta} p \restr \beta$ なので、$q' \forces_{\Pbb_\beta} \text{「}\name{\Qbb}_\beta \text{ は固有かつ } p(\beta) \in \name{\Qbb}_\beta \cap \checkname{M}[\name{G}_\beta]\text{」}$である。
-極大原理により名前 $\name{s}$ を $q' \forces_{\Pbb_\beta} \text{「}\name{s} \le p(\beta) \text{ は } (\checkname{M}[\name{G}_\beta], \name{\Qbb}_\beta)\text{-ジェネリック」}$となるように選び、$r = q' \cup \{(\beta, \name{s})\} \in \Pbb_{\beta+1}$ とおく。
-すると $r \restr \xi_0 = q' \restr \xi_0 = q$、$r \le_{\Pbb_{\beta+1}} p$ であり、\cref{lem:ch15_two_step_proper} により $r$ は $(M, \Pbb_{\beta+1})$-ジェネリック条件である。
+$\xi_0 \le \beta$ のとき、まず帰納仮定を $\beta$ と $\name{p} \restr \checkname{\beta}$ に適用して、$(M, \Pbb_\beta)$-ジェネリック条件 $q' \in \Pbb_\beta$ を $q' \restr \xi_0 = q$ かつ $q' \forces_{\Pbb_\beta} \name{p} \restr \checkname{\beta} \in \name{G}_\beta$ となるようにとる。
+すると $q' \forces_{\Pbb_\beta} \text{「}\name{\Qbb}_\beta \text{ は固有かつ } \name{p}(\checkname{\beta}) \in \name{\Qbb}_\beta \cap \checkname{M}[\name{G}_\beta]\text{」}$である。
+極大原理により名前 $\name{s}$ を $q' \forces_{\Pbb_\beta} \text{「}\name{s} \le \name{p}(\checkname{\beta}) \text{ は } (\checkname{M}[\name{G}_\beta], \name{\Qbb}_\beta)\text{-ジェネリック」}$となるように選び、$r = q' \cup \{(\beta, \name{s})\} \in \Pbb_{\beta+1}$ とおく。
+すると $r \restr \xi_0 = q' \restr \xi_0 = q$、$r \forces_{\Pbb_{\beta+1}} \name{p} \in \name{G}_{\beta+1}$ であり、\cref{lem:ch15_two_step_proper} により $r$ は $(M, \Pbb_{\beta+1})$-ジェネリック条件である。
 
 \textbf{極限段階 $\eta = \lambda \in \Lim$}：$\xi_0 = \lambda$ なら $r = q$ でよい。
 $\xi_0 < \lambda$ のとき、\cref{rec:ch15_cs_fusion_seq} により $\omega$-融合列 $\langle (q_n, \name{p}_n) \mid n < \omega \rangle$（$\xi_0 = \alpha_0 < \alpha_1 < \dots$ は $\lambda \cap M$ に共終）を構成する。
@@ -239,9 +239,7 @@ $\xi_0 < \lambda$ のとき、\cref{rec:ch15_cs_fusion_seq} により $\omega$-�
 と定義する。$q_{n+1} \restr \alpha_n = q_n$ より $r(\zeta)$ は $n$ の選び方によらず一意に定まり、$\supp(r) = \bigcup_{n < \omega} \supp(q_n)$ は可算集合の可算和ゆえ高々可算である。
 またすべての $\zeta < \lambda$ で $r \restr \zeta \in \Pbb_\zeta$ なので $r \in \Pbb_\lambda$（CS 反復の定義 \cref{rec:ch14_fs_cs_iteration}）であり、$r \restr \xi_0 = q_0 = q$ である。
 
-まず $r \le_{\Pbb_\lambda} p$ を確認する。$p \in M$ なので $\supp(p) \in M$ は可算集合ゆえ $\supp(p) \subseteq M \cap \lambda = \bigcup_{n < \omega} (\alpha_n \cap M)$ である。
-各 $\zeta \in \supp(p)$ に対し $\zeta < \alpha_n$ なる $n$ をとると、$r \restr \alpha_n = q_n$ は $q_n \forces_{\Pbb_{\alpha_n}} \name{p}_n \le \checkname{p} \land \name{p}_n \restr \checkname{\alpha_n} \in \name{G}_{\alpha_n}$ を満たす。
-特に $q_n \le_{\Pbb_{\alpha_n}} p \restr \alpha_n$（実際、任意の $q' \le q_n$ は $p \restr \alpha_n$ と両立しつつ、各座標で $q_n \restr \zeta \forces r(\zeta) \name{\le}_\zeta p(\zeta)$ が強まる：厳密には \cref{rec:ch15_cs_fusion_seq} で $q_n \le_{\Pbb_{\alpha_n}} p \restr \alpha_n$ も同時に保つよう、$q_0 = q \le p \restr \alpha_0$ かつ段階 $n \to n+1$ で帰納仮定を適用する際に $p \restr \alpha_{n+1}$ ではなく $\name{p}_{n+1} \restr \alpha_{n+1}$ の下の条件として $q_{n+1} \forces \name{p}_{n+1} \restr \alpha_{n+1} \in \name{G}_{\alpha_{n+1}}$ を保証するため、任意の $G \ni r$ に対しすべての $n$ で $p_n \restr \alpha_n \in G_{\alpha_n}$、ゆえに $p \restr \alpha_n \in G_{\alpha_n}$ となり、$r$ はすべての $\zeta < \lambda$ で $r \restr \zeta \forces r(\zeta) \name{\le}_\zeta p(\zeta)$ を満たす）。
+まず $r \forces_{\Pbb_\lambda} \name{p} \in \name{G}_\lambda$ を確認する。$r \in G$ なる任意の $\Pbb_\lambda$-ジェネリックフィルター $G$ をとり、$p_0 := \val{\name{p}}{G_{\xi_0}} \in \Pbb_\lambda \cap M$ とおく。$p_0 \in M$ なので $\supp(p_0) \in M$ は可算集合ゆえ $\supp(p_0) \subseteq M \cap \lambda = \bigcup_{n < \omega} \alpha_n$ である。すべての $n < \omega$ に対して $r \restr \alpha_n = q_n \in G_{\alpha_n}$ であり、構成より $p_n := \val{\name{p}_n}{G_{\alpha_n}} \le p_0$ かつ $p_n \restr \alpha_n \in G_{\alpha_n}$ なので $p_0 \restr \alpha_n \in G_{\alpha_n}$ である。もし $p_0 \notin G$ ならば、稠密集合 $\{u \in \Pbb_\lambda \mid u \le p_0 \lor u \incompat p_0\}$ と $G$ の交わりからある $u \in G$ が $u \incompat p_0$ を満たすが、$u$ と $p_0$ が非両立となる最小座標 $\zeta$ は $\zeta \in \supp(p_0) \subseteq \bigcup_{n < \omega} \alpha_n$ ゆえある $n < \omega$ で $\zeta < \alpha_n$ となり、$u \restr \alpha_n, p_0 \restr \alpha_n \in G_{\alpha_n}$ の両立性に矛盾する。よって $p_0 \in G$ であり、$r \forces_{\Pbb_\lambda} \name{p} \in \name{G}_\lambda$ が従う。
 
 最後に $r$ が $(M, \Pbb_\lambda)$-ジェネリックであることを示す。任意の稠密集合 $D_n \in M$（$n < \omega$）と任意の $u \le_{\Pbb_\lambda} r$ をとる。
 $u \in G$ なる $\Pbb_\lambda$-ジェネリックフィルター $G$ をとると、$r \in G$ よりすべての $k < \omega$ に対して $q_k = r \restr \alpha_k \in G_{\alpha_k}$ である。
