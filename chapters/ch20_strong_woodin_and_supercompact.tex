@@ -1,8 +1,8 @@
 \chapter{強基数・Woodin 基数・超コンパクト基数}\label{ch:ch20}
 
-第19章で導入した可測基数 $\kappa$ は、非自明初等埋め込み $\jmap$（$\crit(j) = \kappa$）の臨界点として特徴づけられた。正規測度 $U$ から構成される超冪埋め込み $j_U \colon V \to M$ は ${}^\kappa M \subseteq M$（したがって $V_{\kappa + 1} \subseteq M$）を満たすが、単一の超フィルターだけでは $M$ と $V$ の一致を $V_\lambda$（$\lambda > \kappa + 1$）まで引き上げることはできない。
+\cref{ch:ch19}で導入した可測基数 $\kappa$ は、非自明初等埋め込み $\jmap$（$\crit(j) = \kappa$）の臨界点として特徴づけられた。正規測度 $U$ から構成される超冪埋め込み $j_U \colon V \to M$ は ${}^\kappa M \subseteq M$（したがって $V_{\kappa + 1} \subseteq M$）を満たすが、単一の超フィルターだけでは $M$ と $V$ の一致を $V_\lambda$（$\lambda > \kappa + 1$）まで引き上げることはできない。
 
-本章では、埋め込みの像 $M$ が宇宙 $V$ にどれだけ強く似ているか——すなわち\textbf{閉性}（$V_\lambda \subseteq M$ あるいは ${}^\lambda M \subseteq M$）の強さ——によって定義される 3 つの中心的巨大基数（\textbf{強基数}・\textbf{Woodin 基数}・\textbf{超コンパクト基数}）を導入する\cite{kanamori2003higher,jech2003set,foremankanamori2010}。さらに、超コンパクト基数と $\Pkappa{\kappa}{\lambda}$ 上の正規細超フィルターの同値性を完全に証明し、第23章における $\PFA$・$\MM$ の無矛盾性証明の要となる \textbf{Laver 関数の存在定理}を確立する。
+本章では、埋め込みの像 $M$ が宇宙 $V$ にどれだけ強く似ているか——すなわち\textbf{閉性}（$V_\lambda \subseteq M$ あるいは ${}^\lambda M \subseteq M$）の強さ——によって定義される 3 つの中心的巨大基数（\textbf{強基数}・\textbf{Woodin 基数}・\textbf{超コンパクト基数}）を導入する\cite{kanamori2003higher,jech2003set,foremankanamori2010}。さらに、超コンパクト基数と $\Pkappa{\kappa}{\lambda}$ 上の正規細超フィルターの同値性を完全に証明し、$\PFA$・$\MM$ の無矛盾性証明の要となる \textbf{Laver 関数の存在定理}を確立する。
 
 \section{Extender・強基数・Woodin 基数}
 
@@ -108,12 +108,12 @@ $\kappa$ が超コンパクト基数ならば、\cref{thm:ch20_supercompact_equi
 \end{proof}
 
 \begin{remark}[Solovay の定理：強コンパクト基数上での $\mathrm{SCH}$]\label{rem:ch20_solovay_sch}
-強コンパクト基数 $\kappa$ は基数算術に対して極めて強い制約を課す。Solovay（1974）は、$\kappa$ が強コンパクト基数ならば $\kappa$ 以上の任意の特異強極限基数 $\lambda$ に対して $2^\lambda = \lambda^+$（すなわち特異基数仮説 $\mathrm{SCH}$）が成り立つことを証明した\cite{kanamori2003higher,jech2003set}。他方、第23章で見るように、可測基数の段階では Prikry 強制法と組み合わせることで $\mathrm{SCH}$ を破るモデルを構成できる。
+強コンパクト基数 $\kappa$ は基数算術に対して極めて強い制約を課す。Solovay（1974）は、$\kappa$ が強コンパクト基数ならば $\kappa$ 以上の任意の特異強極限基数 $\lambda$ に対して $2^\lambda = \lambda^+$（すなわち特異基数仮説 $\mathrm{SCH}$）が成り立つことを証明した\cite{kanamori2003higher,jech2003set}。他方、可測基数の段階では Prikry 強制法と組み合わせることで $\mathrm{SCH}$ を破るモデルを構成できる。
 \end{remark}
 
 \section{超コンパクト基数上の Laver 関数の存在定理}
 
-第23章で超コンパクト基数から $\PFA$ や $\MM$ の相対無矛盾性を証明する際、宇宙の任意の集合 $x$ を初等埋め込み $j(f)(\kappa) = x$ によって予言する「万能予測関数」 $f \colon \kappa \to V_\kappa$ が決定的な役割を果たす。Richard Laver（1978）は、任意の超コンパクト基数上にこのような関数が必然的に存在することを、最小反例による超限再帰で証明した\cite{kanamori2003higher,jech2003set}。
+超コンパクト基数から $\PFA$ や $\MM$ の相対無矛盾性を証明する際、宇宙の任意の集合 $x$ を初等埋め込み $j(f)(\kappa) = x$ によって予言する「万能予測関数」 $f \colon \kappa \to V_\kappa$ が決定的な役割を果たす。Richard Laver（1978）は、任意の超コンパクト基数上にこのような関数が必然的に存在することを、最小反例による超限再帰で証明した\cite{kanamori2003higher,jech2003set}。
 
 \begin{transfinitedef}[label={rec:ch20_laver_function}]{超コンパクト基数 $\kappa$ 上の Laver 関数の候補 $f \colon \kappa \to V_\kappa$}
 $\kappa$ を超コンパクト基数とし、$V_\kappa$ 上の整列順序 $\lhd$ を 1 つ固定する。任意の基数 $\alpha \le \lambda < \kappa$、関数 $g \colon \alpha \to V_\alpha$、および $x \in H(\lambda^+)$ に対して、論理式 $\Phi(\alpha, g, \lambda, x)$ を

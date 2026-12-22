@@ -1,6 +1,6 @@
 \chapter{巨大基数論の最前線 — 超冪公理 \texorpdfstring{$\UA$}{UA} と Exacting 基数}\label{ch:ch22}
 
-第19章〜第21章で築き上げた到達不能基数から $I_0$・Kunen 不整合限界に至る古典的巨大基数階層の上で、2010年代後半から2020年代にかけて、集合論的宇宙 $V$ の大域構造をめぐる\textbf{二大最前線}が劇的に対峙する展開を迎えた。
+\cref{ch:ch19}〜\cref{ch:ch21}で築き上げた到達不能基数から $I_0$・Kunen 不整合限界に至る古典的巨大基数階層の上で、2010年代後半から2020年代にかけて、集合論的宇宙 $V$ の大域構造をめぐる\textbf{二大最前線}が劇的に対峙する展開を迎えた。
 
 第 1 の潮流は、Kunen による $L[U]$ の比較理論（\cref{rem:ch19_kunen_LU}）を任意の超冪へ抽象化した Gabriel Goldberg の\textbf{超冪公理 $\UA$}（Ultrapower Axiom）と、W.\ Hugh Woodin の \textbf{$\HOD$ 予想・Ultimate-$L$ プログラム}である\cite{goldberg2017ua,goldberg2018ua_eq,goldberg2020ua}。ここでは $V$ が $\HOD$ に近い「正準的内部モデル」としての秩序をもち、巨大基数間の順序が線形化される。
 
@@ -94,7 +94,7 @@ $\ZFC + \UA$ において、任意の可測基数 $\kappa$ 上の正規測度全
 $\UA$ における比較列（あるいは一般の内部モデル比較における最小不一致点による反復超冪）は、超限再帰の枠組みで次のように記述される。
 
 \begin{transfinitedef}[label={rec:ch22_comparison_iteration}]{2つのモデル $(M, U), (N, W)$ の最小不一致点による比較反復列}
-第19章の反復超冪（\cref{rec:ch19_iterated_ultrapower}）の枠組みで、2 つの可測基数内部モデル対 $(M_0, U_0)$ と $(N_0, W_0)$（例えば $M_0 = L[U_0]$、$N_0 = L[W_0]$）を比較するため、各順序数 $\alpha$ に対し推移的クラス対 $(M_\alpha, N_\alpha)$ と可換な初等埋め込み系 $i_{\xi,\alpha} \colon M_\xi \to M_\alpha$、$k_{\xi,\alpha} \colon N_\xi \to N_\alpha$ を超限再帰で定義する。
+\cref{ch:ch19}の反復超冪（\cref{rec:ch19_iterated_ultrapower}）の枠組みで、2 つの可測基数内部モデル対 $(M_0, U_0)$ と $(N_0, W_0)$（例えば $M_0 = L[U_0]$、$N_0 = L[W_0]$）を比較するため、各順序数 $\alpha$ に対し推移的クラス対 $(M_\alpha, N_\alpha)$ と可換な初等埋め込み系 $i_{\xi,\alpha} \colon M_\xi \to M_\alpha$、$k_{\xi,\alpha} \colon N_\xi \to N_\alpha$ を超限再帰で定義する。
 \recbasis{\cref{thm:ch05_transfinite_recursion}（順序数上の超限再帰定理）を用いる。}
 \recclassfn{各段階 $\alpha$ で $U_\alpha = i_{0,\alpha}(U_0) \in M_\alpha$（基数 $\kappa_\alpha$ 上の正規測度）、$W_\alpha = k_{0,\alpha}(W_0) \in N_\alpha$（基数 $\lambda_\alpha$ 上の正規測度）とおく：
 \begin{itemize}
@@ -116,7 +116,7 @@ Goldberg は $\ZFC + \UA$ のもとで、\cref{thm:ch22_UA_mitchell_linear} を�
 
 \section{構造的反映・Exacting 基数・Ultraexacting 基数（2024--2026 最前線）}
 
-Woodin の $\HOD$ 予想および Ultimate-$L$ 予想は、「十分大きな正則基数は $\HOD$（第10章）の中で宇宙 $V$ に極めて近い振る舞いをする（例えば $V = \HOD$ はすべての $\ZFC$-無矛盾な巨大基数公理と両立する）」という描像に基づいていた。
+Woodin の $\HOD$ 予想および Ultimate-$L$ 予想は、「十分大きな正則基数は $\HOD$（\cref{ch:ch10}）の中で宇宙 $V$ に極めて近い振る舞いをする（例えば $V = \HOD$ はすべての $\ZFC$-無矛盾な巨大基数公理と両立する）」という描像に基づいていた。
 
 2024年〜2025年、Aguilera・Bagaria・Goldberg・Lücke は\textbf{構造的反映}（Structural Reflection）の解析から、この描像に根本的な問いを突きつける新しい巨大基数概念——\textbf{exacting 基数}と\textbf{ultraexacting 基数}——を導入した\cite{aguilera2024exacting,aguilera2025beyondhod}。
 

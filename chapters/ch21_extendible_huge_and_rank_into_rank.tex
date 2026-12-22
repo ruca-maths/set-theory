@@ -1,6 +1,6 @@
 \chapter{拡張可能基数・巨大基数・階数から階数への埋め込み（\texorpdfstring{$I_3$〜$I_0$}{I3-I0}）}\label{ch:ch21}
 
-第20章では、埋め込みの像 $M$ の閉性（$V_\lambda \subseteq M$ や ${}^\lambda M \subseteq M$）を強めることで強基数・Woodin 基数・超コンパクト基数へと登り詰めた。では、この閉性の要求を極限まで推し進め、「宇宙全体から宇宙全体への非自明初等埋め込み $j \colon V \to V$」を要求したらどうなるであろうか。
+\cref{ch:ch20}では、埋め込みの像 $M$ の閉性（$V_\lambda \subseteq M$ や ${}^\lambda M \subseteq M$）を強めることで強基数・Woodin 基数・超コンパクト基数へと登り詰めた。では、この閉性の要求を極限まで推し進め、「宇宙全体から宇宙全体への非自明初等埋め込み $j \colon V \to V$」を要求したらどうなるであろうか。
 
 1971年、Kenneth Kunen は $\ZFC$（特に選択公理 $\AC$）のもとでは\textbf{非自明初等埋め込み $j \colon V \to V$ は存在しない}という劇的な限界（\textbf{Kunen の不整合定理}）を証明した\cite{kanamori2003higher,jech2003set,dimonte2017i0}。本章では、超コンパクト基数とこの「天井」の間に位置する\textbf{拡張可能基数}・\textbf{Vopěnka の原理}・\textbf{巨大基数（huge cardinal）}および\textbf{階数から階数への公理 $I_3, I_2, I_1, I_0$} を厳密に定義し、$I_0 \implies I_1 \implies I_2 \implies I_3$ の階層と Kunen の不整合定理を完全に証明する。
 
@@ -17,7 +17,7 @@
 \end{enumerate}
 \end{definition}
 
-拡張可能基数は、第20章で導入した超コンパクト基数を真に上回る強さをもつ。
+拡張可能基数は、\cref{ch:ch20}で導入した超コンパクト基数を真に上回る強さをもつ。
 
 \begin{theorem}[拡張可能基数は超コンパクト基数である]\label{thm:ch21_extendible_implies_supercompact}
 すべての拡張可能基数 $\kappa$ は超コンパクト基数である。
@@ -96,7 +96,7 @@ $I_2 \implies I_3$：$\jmap$ が $V_\lambda \subseteq M$（$\lambda = \sup_{n<\o
 
 \section{Kunen の不整合定理（1971）}
 
-いよいよ本章の頂点である\textbf{Kunen の不整合定理}を証明する。第7章で証明した Solovay の定常集合分割定理（\cref{thm:ch07_solovay_splitting}）を用いることで、$\ZFC$ において非自明初等埋め込み $j \colon V \to V$ が存在し得ないことが驚くほど透明かつ完全に証明される\cite{kanamori2003higher,jech2003set}。
+いよいよ本章の頂点である\textbf{Kunen の不整合定理}を証明する。\cref{ch:ch07}で証明した Solovay の定常集合分割定理（\cref{thm:ch07_solovay_splitting}）を用いることで、$\ZFC$ において非自明初等埋め込み $j \colon V \to V$ が存在し得ないことが驚くほど透明かつ完全に証明される\cite{kanamori2003higher,jech2003set}。
 
 \begin{theorem}[Kunen の不整合定理（Kunen, 1971）]\label{thm:ch21_kunen_inconsistency}
 $\ZFC$ において、宇宙全体から宇宙全体への非自明初等埋め込み $j \colon V \to V$ は存在しない。
