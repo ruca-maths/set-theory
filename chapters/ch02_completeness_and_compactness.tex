@@ -1,7 +1,7 @@
 \chapter{完全性定理・コンパクト性・モデル理論基礎}
 \label{ch:ch02}
 
-第1章の\cref{thm:ch01_soundness}（健全性定理）は、ヒルベルト式演繹体系 $\Hilb$ で形式証明できる主張は必ず意味論的にも真である（$\Gamma \Proves \varphi \implies \Gamma \Models \varphi$）ことを保証した。本章の最大の目標は、その逆方向すなわち\textbf{Gödel の完全性定理}（$\Gamma \Models \varphi \implies \Gamma \Proves \varphi$）を Henkin の構成法によって完全証明することである。
+\cref{ch:ch01}の\cref{thm:ch01_soundness}（健全性定理）は、ヒルベルト式演繹体系 $\Hilb$ で形式証明できる主張は必ず意味論的にも真である（$\Gamma \Proves \varphi \implies \Gamma \Models \varphi$）ことを保証した。本章の最大の目標は、その逆方向すなわち\textbf{Gödel の完全性定理}（$\Gamma \Models \varphi \implies \Gamma \Proves \varphi$）を Henkin の構成法によって完全証明することである。
 
 完全性定理の本質は、「矛盾を導かない公理の集まりには必ずモデルが存在する」という驚くべき事実にある。すなわち、ある命題 $\sigma$ が理論 $T$ から証明できないことは、$T \cup \{\neg\sigma\}$ を満たす具体的な反例モデルが存在することと完全に同値になる。本章ではまず可算言語上で完全性定理とコンパクト性定理を確立し、さらにモデル間の関係を記述する初等部分構造・Tarski--Vaught テスト・下方 Löwenheim--Skolem 定理・超積と Łoś の定理を構築する\cite{olp2026slc,enderton2001logic,marker_intro_mt,geschke_mt,vandendries2007logic}。
 
@@ -182,7 +182,7 @@ $\Lang$ を可算言語、$T \subseteq \Sent(\Lang)$ を無矛盾な文の集合
   \Lang_{n+1} &= \Lang_n \cup \{c_{\varphi, x} \mid (\varphi, x) \in P_n\}, \\
   T_{n+1} &= T_n \cup \{\exists x\,\varphi \to \varphi[c_{\varphi, x}/x] \mid (\varphi, x) \in P_n\}
 \end{align*}
-と定める。$\Lang_{n+1}$ は可算言語の可算和ゆえ可算言語である。$T_{n+1}$ が $\Lang_{n+1}$ において無矛盾であることを示す。任意の有限部分集合 $F \subseteq T_{n+1}$ をとると、$F \subseteq T_n \cup \{\eta_1, \dots, \eta_r\}$（各 $\eta_j$ は相異なる新定数 $c_j$ に対する Henkin 公理）と書ける。\cref{lem:ch02_henkin_witness_consistent} を $r$ 回繰り返し適用すれば $T_n \cup \{\eta_1, \dots, \eta_r\}$ は $\Lang_n \cup \{c_1, \dots, c_r\}$ で無矛盾であり、\cref{lem:ch02_const_generalization}(1)（有限個の新定数の追加に対する保存拡大性）により $F$ は $\Lang_{n+1}$ においても無矛盾である。ゆえに\cref{lem:ch02_consistency_equiv}(2) より $T_{n+1}$ は $\Lang_{n+1}$ で無矛盾である。
+と定める。$\Lang_{n+1}$ は可算言語の可算和ゆえ可算言語である。$T_{n+1}$ が $\Lang_{n+1}$ において無矛盾であることを示す。任意の有限部分集合 $F \subseteq T_{n+1}$ をとると、$F \subseteq T_n \cup \{\eta_1, \dots, \eta_r\}$（各 $\eta_j$ は相異なる新定数 $c_j$ に対する Henkin 公理）と書ける。\cref{lem:ch02_henkin_witness_consistent} を $r$ 回繰り返し適用すれば $T_n \cup \{\eta_1, \dots, \eta_r\}$ は $\Lang_n \cup \{c_1, \dots, c_r\}$ で無矛盾である。もし $F$ が $\Lang_{n+1}$ で矛盾するならば、その矛盾の形式証明は有限列ゆえ $\Lang_{n+1} \setminus (\Lang_n \cup \{c_1, \dots, c_r\})$ に属する新定数を高々有限個しか含まないから、\cref{lem:ch02_const_generalization}(1)（保存拡大性）をその有限個の新定数について繰り返し適用すれば $F$ が $\Lang_n \cup \{c_1, \dots, c_r\}$ でも矛盾することになり不合理である。よって $F$ は $\Lang_{n+1}$ において無矛盾である。ゆえに\cref{lem:ch02_consistency_equiv}(2) より $T_{n+1}$ は $\Lang_{n+1}$ で無矛盾である。
 
 次に $\Lang^* = \bigcup_{n \in \mathbb{N}} \Lang_n$、$T_\omega = \bigcup_{n \in \mathbb{N}} T_n$ とおく。$\Lang^*$ は可算個の可算言語の和ゆえ可算言語である。$T_\omega$ の任意の有限部分集合 $F$ はある $T_m$ に含まれ、$T_m$ は $\Lang_m$ で無矛盾である。さらに $F$ からの $\Lang^*$-証明は有限列ゆえある $\Lang_k$（$k \ge m$）の中に収まるが、$T_k$ は $\Lang_k$ で無矛盾ゆえ $F$ も $\Lang^*$ で無矛盾である。よって\cref{lem:ch02_consistency_equiv}(2) より $T_\omega$ は $\Lang^*$ で無矛盾である。
 
@@ -338,6 +338,10 @@ $\Mfrak, \Nfrak$ をそれぞれ台集合 $M, N$ を持つ $\Lang$-構造とす�
 
 なお、初等埋め込み $j \colon M \to N$ は等号論理式 $(v_0 = v_1)$ の保存により自動的に単射であり、原子論理式の保存により埋め込みになる。
 
+\begin{example}[部分構造と初等部分構造の違い]\label{ex:ch02_sub_vs_elem}
+順序関係の言語 $\Lang_< = \{<\}$ において、整数全体の順序構造 $\Mfrak = (\mathbb{Z}, <)$ は有理数全体の順序構造 $\Nfrak = (\mathbb{Q}, <)$ の部分構造（$\Mfrak \subseteq \Nfrak$）である。しかし、論理式 $\varphi(x, y) \equiv \exists z\,(x < z \land z < y)$ と $s(x) = 0, s(y) = 1$ を考えると、$\Nfrak \Models \varphi[s]$（証人 $z = 1/2 \in \mathbb{Q}$）である一方、$\Mfrak \not\Models \varphi[s]$ である。ゆえに $\Mfrak \not\elem \Nfrak$ であり、部分構造であっても初等部分構造とは限らない。
+\end{example}
+
 部分構造 $\Mfrak \subseteq \Nfrak$ が初等部分構造 $\Mfrak \elem \Nfrak$ になるための極めて実用的な判定法が\textbf{Tarski--Vaught テスト}である。
 
 \begin{theorem}[Tarski--Vaught テスト]\label{thm:ch02_tarski_vaught}
@@ -438,7 +442,7 @@ $\Lang$ と $M$ がともに可算であるから、$\Lang_M$ にさらに 1 個
 \label{sec:ch02_ultraproducts_los}
 % ==============================================================================
 
-最後に、構造の族から新しい構造を代数的に構成し、しかも一階論理の真理を「多数決」によって完全に制御する\textbf{超積}（ultraproduct）と\textbf{Łoś の定理}を導入する。この手法は、第VI部で可測基数や超冪公理 $\UA$ を扱う際の直接の基盤となる。
+最後に、構造の族から新しい構造を代数的に構成し、しかも一階論理の真理を「多数決」によって完全に制御する\textbf{超積}（ultraproduct）と\textbf{Łoś の定理}を導入する。
 
 \begin{definition}[フィルターと超フィルター]\label{def:ch02_filter_ultrafilter}
 $I$ を空でない集合とし、$I$ の部分集合全体の集合を $\power(I)$ と記す。部分族 $U \subseteq \power(I)$ が次の 3 条件を満たすとき、$U$ を $I$ 上の\textbf{フィルター}\index{ふぃるたー@フィルター}（filter）と呼ぶ：
@@ -449,6 +453,14 @@ $I$ を空でない集合とし、$I$ の部分集合全体の集合を $\power(
 \end{enumerate}
 さらに、すべての $A \subseteq I$ に対して $A \in U$ または $I \setminus A \in U$ のいずれかが成り立つフィルター $U$ を、$I$ 上の\textbf{超フィルター}\index{ちょうふぃるたー@超フィルター}（ultrafilter）と呼ぶ。ある $i_0 \in I$ に対して $U = \{A \subseteq I \mid i_0 \in A\}$ の形である超フィルターを\textbf{単項超フィルター}\index{たんこうちょうふぃるたー@単項超フィルター}（principal ultrafilter）、そうでないものを\textbf{非単項超フィルター}\index{ひたんこうちょうふぃるたー@非単項超フィルター}（nonprincipal ultrafilter）という。
 \end{definition}
+
+\begin{example}[補有限フィルター（Fréchet フィルター）]\label{ex:ch02_frechet_filter}
+自然数集合 $I = \mathbb{N}$ 上で、補集合が有限である部分集合全体
+\[
+  \mathcal{F}_{\mathrm{cof}} = \{A \subseteq \mathbb{N} \mid \mathbb{N} \setminus A \text{ は有限集合}\}
+\]
+は非自明性・有限交叉閉性・上方閉性をすべて満たすフィルター（\textbf{補有限フィルター}または\textbf{Fréchet フィルター}\index{ほゆうげんふぃるたー@補有限フィルター}）である。ただし偶数全体 $E = \{2n \mid n \in \mathbb{N}\}$ と奇数全体 $\mathbb{N} \setminus E$ のいずれも補集合が無限であるため、$\mathcal{F}_{\mathrm{cof}}$ 自身は超フィルターではない（非単項超フィルターの存在証明には選択公理が必要となる）。
+\end{example}
 
 \begin{lemma}[超フィルターの和集合分解性質]\label{lem:ch02_ultrafilter_char}
 $U$ を空でない集合 $I$ 上のフィルターとする。$U$ が超フィルターであることと、任意の $A, B \subseteq I$ について
@@ -531,7 +543,7 @@ $\Mfrak = \prod_{i \in I} \Mfrak_i / U$ を超積とする。割り当て $s \co
   \item $\varphi = (\forall x\,\psi)$ のとき：
   （$\Leftarrow$）$A = [\![\forall x\,\psi]\!]_s \in U$ とする。任意の元 $[h]_U \in M$（$h \in \prod_{i \in I} M_i$）をとり、$s' = s[x \mapsto [h]_U]$ とおく（代表元は $x$ だけ $h$ に変え、$s'_i = s_i[x \mapsto h(i)]$ とする）。すべての $i \in A$ について $\Mfrak_i \Models (\forall x\,\psi)[s_i]$ ゆえ $\Mfrak_i \Models \psi[s_i[x \mapsto h(i)]]$ である。よって $A \subseteq [\![\psi]\!]_{s'}$ となり、上方閉性より $[\![\psi]\!]_{s'} \in U$。帰納法の仮定より $\Mfrak \Models \psi[s[x \mapsto [h]_U]]$ を得る。$[h]_U \in M$ は任意ゆえ $\Mfrak \Models (\forall x\,\psi)[s]$ である。
 
-  （$\Rightarrow$）対偶を示す。$[\![\forall x\,\psi]\!]_s \notin U$ と仮定する。すると $B = I \setminus [\![\forall x\,\psi]\!]_s = \{i \in I \mid \exists b \in M_i\,(\Mfrak_i \not\Models \psi[s_i[x \mapsto b]])\} \in U$ である。関数 $h \in \prod_{i \in I} M_i$ を、各 $i \in B$ に対して $\Mfrak_i \not\Models \psi[s_i[x \mapsto h(i)]]$ となる元 $h(i) \in M_i$ を選び、各 $i \in I \setminus B$ に対しては任意の元 $h(i) \in M_i$ を選ぶことで定める（メタレベルでの選択）。$s' = s[x \mapsto [h]_U]$ とおくと $B \subseteq I \setminus [\![\psi]\!]_{s'}$ であるから、上方閉性より $I \setminus [\![\psi]\!]_{s'} \in U$、すなわち $[\![\psi]\!]_{s'} \notin U$ である。帰納法の仮定より $\Mfrak \not\Models \psi[s[x \mapsto [h]_U]]$ となるため、$\Mfrak \not\Models (\forall x\,\psi)[s]$ が導かれる。
+  （$\Rightarrow$）対偶を示す。$[\![\forall x\,\psi]\!]_s \notin U$ と仮定する。すると $B = I \setminus [\![\forall x\,\psi]\!]_s = \{i \in I \mid \exists b \in M_i\,(\Mfrak_i \not\Models \psi[s_i[x \mapsto b]])\} \in U$ である。関数 $h \in \prod_{i \in I} M_i$ を、各 $i \in B$ に対して $\Mfrak_i \not\Models \psi[s_i[x \mapsto h(i)]]$ となる元 $h(i) \in M_i$ を選び、各 $i \in I \setminus B$ に対しては任意の元 $h(i) \in M_i$ を選ぶことで定める（メタレベルでの添字集合 $I$ にわたる選択；一般の $I$ では選択公理を用いる）。$s' = s[x \mapsto [h]_U]$ とおくと $B \subseteq I \setminus [\![\psi]\!]_{s'}$ であるから、上方閉性より $I \setminus [\![\psi]\!]_{s'} \in U$、すなわち $[\![\psi]\!]_{s'} \notin U$ である。帰納法の仮定より $\Mfrak \not\Models \psi[s[x \mapsto [h]_U]]$ となるため、$\Mfrak \not\Models (\forall x\,\psi)[s]$ が導かれる。
 \end{itemize}
 以上で Łoś の超積定理が完全に証明された。
 \end{proof}

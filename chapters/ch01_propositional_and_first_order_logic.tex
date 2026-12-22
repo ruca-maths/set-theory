@@ -231,7 +231,14 @@ $\Lang$ の\textbf{論理式}\index{ろんりしき@論理式}の集合 $\Fml(\L
   \item 2 文字目が変数・定数・関数記号なら、項で始まる型 (a) に限られる。
   \item 2 文字目が ``$($'' または関係記号 $R$ なら、論理式 $\psi_1$ で始まる型 (d) に限られる（項の先頭記号は変数・定数・関数記号のいずれかであり、``$($'' や関係記号にはなり得ないため、型 (a) と型 (d) は排他的である）。
 \end{itemize}
-構成要素の一意性を各型で確認する。型 (b) で $R(t_1, \dots, t_n) = R'(t_1', \dots, t_{n'}')$ とすると、先頭記号の比較より $R = R'$（したがって $n = \arity(R) = n'$）である。もし $t_i \neq t_i'$ となる添字があれば最小の添字 $k$ をとると、``$R($'' と $t_1, \dots, t_{k-1}$ およびカンマを削り落とした文字列において $t_k$ と $t_k'$ の一方が他方の真の初期切片となり\cref{lem:ch01_paren_balance}(1) に矛盾するため、すべての $i$ で $t_i = t_i'$ である。型 (a) で $(t_1 = t_2) = (t_1' = t_2')$ ならば、先頭の ``$($'' を除いて $t_1$ と $t_1'$ を比較すると、\cref{lem:ch01_paren_balance}(1) より一方が他方の真の初期切片になり得ないので $t_1 = t_1'$ であり、残りの比較から $t_2 = t_2'$ を得る。型 (c) で $(\neg \psi) = (\neg \psi')$ ならば両端を除いて $\psi = \psi'$ である。型 (e) で $(\forall x\,\psi) = (\forall x'\,\psi')$ ならば 3 文字目の比較から $x = x'$、残りの比較から $\psi = \psi'$ を得る。型 (d) で $(\psi_1 \to \psi_2) = (\psi_1' \to \psi_2')$ ならば、先頭の ``$($'' を除いて $\psi_1$ と $\psi_1'$ を比較すると、\cref{lem:ch01_paren_balance}(2) より一方が他方の真の初期切片になり得ないので $\psi_1 = \psi_1'$ であり、残りの比較から $\psi_2 = \psi_2'$ を得る。
+構成要素の一意性を各型ごとに確認する：
+\begin{itemize}
+  \item 型 (a)：$(t_1 = t_2) = (t_1' = t_2')$ のとき、先頭の ``$($'' を除いて $t_1$ と $t_1'$ を比較すると、\cref{lem:ch01_paren_balance}(1) より一方が他方の真の初期切片になり得ないので $t_1 = t_1'$ であり、残りの比較から $t_2 = t_2'$ を得る。
+  \item 型 (b)：$R(t_1, \dots, t_n) = R'(t_1', \dots, t_{n'}')$ のとき、先頭記号の比較より $R = R'$（したがって $n = \arity(R) = n'$）である。もし $t_i \neq t_i'$ となる添字があれば最小の添字 $k$ をとると、``$R($'' と $t_1, \dots, t_{k-1}$ およびカンマを削り落とした文字列において $t_k$ と $t_k'$ の一方が他方の真の初期切片となり\cref{lem:ch01_paren_balance}(1) に矛盾するため、すべての $i$ で $t_i = t_i'$ である。
+  \item 型 (c)：$(\neg \psi) = (\neg \psi')$ ならば、両端を除いて $\psi = \psi'$ である。
+  \item 型 (d)：$(\psi_1 \to \psi_2) = (\psi_1' \to \psi_2')$ ならば、先頭の ``$($'' を除いて $\psi_1$ と $\psi_1'$ を比較すると、\cref{lem:ch01_paren_balance}(2) より一方が他方の真の初期切片になり得ないので $\psi_1 = \psi_1'$ であり、残りの比較から $\psi_2 = \psi_2'$ を得る。
+  \item 型 (e)：$(\forall x\,\psi) = (\forall x'\,\psi')$ ならば、3 文字目の比較から $x = x'$、残りの比較から $\psi = \psi'$ を得る。
+\end{itemize}
 \end{proof}
 
 \begin{proposition}[構造帰納法と構造再帰の原理]\label{prop:ch01_structural_recursion}
@@ -307,6 +314,14 @@ $\Lang$ の\textbf{論理式}\index{ろんりしき@論理式}の集合 $\Fml(\L
 \end{enumerate}
 \end{definition}
 
+\begin{example}[自由変数と代入可能性の具体例]\label{ex:ch01_sub_capture}
+集合論の言語 $\LangSet$ の論理式 $\varphi \equiv \exists y\,(x \in y)$（すなわち $\neg\forall y\,\neg(x \in y)$）を考える。\cref{def:ch01_free_vars}より $\FV(\varphi) = \{x\}$ であり、$x$ は自由変数、$y$ は束縛変数である。
+\begin{itemize}
+  \item 変数 $z$（$z \neq y$）は $y \notin \Var(z)$ かつ原子論理式 $x \in y$ で $x$ に代入可能なので、$\varphi$ において $x$ に代入可能であり、$\varphi[z/x] = \exists y\,(z \in y)$ は元の意味（「$z$ を元にもつ集合が存在する」）を正しく保つ。
+  \item 一方、変数 $y$ は $x \in \FV(\forall y\,\neg(x \in y))$ かつ $y \in \Var(y)$ であるため、\cref{def:ch01_substitution}(3) の (i), (ii) のいずれも満たさず、$\varphi$ において $x$ に代入可能ではない（形式的に代入すると $\exists y\,(y \in y)$ となり $y$ が捕獲される）。
+\end{itemize}
+\end{example}
+
 次節の代入補題に先立ち、自由出現しない変数への代入が項・論理式を不変に保つことを明示的に確認しておく。
 
 \begin{lemma}[空虚な代入の不変性]\label{lem:ch01_vacuous_sub}
@@ -376,6 +391,14 @@ $\Mfrak$ を $\Lang$-構造、$\varphi \in \Fml(\Lang)$、$\Gamma \subseteq \Fml
   \item $\Mfrak \Models \Gamma$ を満たすすべての $\Lang$-構造 $\Mfrak$ に対して $\Mfrak \Models \varphi$ が成り立つとき、$\Gamma \Models \varphi$ と書き、$\varphi$ は $\Gamma$ の\textbf{論理的帰結}\index{ろんりてききけつ@論理的帰結}であるという。
 \end{enumerate}
 \end{definition}
+
+\begin{example}[$\LangSet$-構造における充足の具体例]\label{ex:ch01_semantics_example}
+台集合 $M = \{0, 1\}$ と二項関係 $E = \{(0, 1)\}$ からなる $\LangSet$-構造 $\Mfrak = (M, E)$ を考える。
+\begin{itemize}
+  \item 文 $\sigma_1 \equiv \exists x\,\forall y\,(\neg(y \in x))$（「元を一つももたない要素が存在する」）は、$x$ に $0 \in M$ を割り当てればすべての $a \in M$ で $(a, 0) \notin E$ ゆえ $\Mfrak \Models \sigma_1$ である。
+  \item 一方、文 $\sigma_2 \equiv \forall x\,\exists y\,(x \in y)$（「すべての要素が何らかの要素に属する」）は、$x$ に $1 \in M$ を割り当てると $(1, a) \in E$ となる $a \in M$ が存在しないため $\Mfrak \not\Models \sigma_2$ である。
+\end{itemize}
+\end{example}
 
 論理式の真偽はそこに現れる自由変数の値のみに依存する。これを次の補題で確認する。
 
@@ -472,7 +495,7 @@ $\varphi = (\forall y\,\psi)$ のとき、$t$ が $\varphi$ において $x$ に
 意味論（$\Gamma \Models \varphi$）は「すべての可能な構造 $\Mfrak$ を渡る」という非有限的な概念である。これに対し、有限の記号操作のみによって推論を捉える枠組みが\textbf{演繹体系}\index{えんえきたいけい@演繹体系}である。本書では、メタ定理（健全性・演繹定理・不完全性定理）の証明が最も見通しよく行える\textbf{ヒルベルト式演繹体系} $\Hilb$\index{ひるべるとしきえんえきたいけい@ヒルベルト式演繹体系}を採用する。
 
 \begin{definition}[ヒルベルト式演繹体系 $\Hilb$]\label{def:ch01_hilbert_system}
-一階言語 $\Lang$ の\textbf{論理公理}\index{ろんりこうり@論理公理}とは、任意の $\varphi, \psi, \chi \in \Fml(\Lang)$、$x, y, z, x_1, \dots, x_n, y_1, \dots, y_n \in \Var$、$t \in \Term(\Lang)$、$f \in \mathcal{F}$（$\arity(f)=n$）、$R \in \mathcal{R}$（$\arity(R)=n$）に対する次の各形の論理式である（最外殻の括弧は第1.1節の規約に従い省略して記す）：
+一階言語 $\Lang$ の\textbf{論理公理}\index{ろんりこうり@論理公理}とは、任意の $\varphi, \psi, \chi \in \Fml(\Lang)$、$x, y, z, x_1, \dots, x_n, y_1, \dots, y_n \in \Var$、$t \in \Term(\Lang)$、$f \in \mathcal{F}$（$\arity(f)=n$）、$R \in \mathcal{R}$（$\arity(R)=n$）に対する次の各形の論理式である（最外殻の括弧は\cref{sec:ch01_metalanguage_and_prop}の規約に従い省略して記す）：
 \begin{enumerate}
   \item[\textbf{(A1)}] $\varphi \to (\psi \to \varphi)$
   \item[\textbf{(A2)}] $(\varphi \to (\psi \to \chi)) \to ((\varphi \to \psi) \to (\varphi \to \chi))$

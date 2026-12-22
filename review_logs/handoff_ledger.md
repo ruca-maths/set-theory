@@ -19,8 +19,8 @@
 
 | バッチID | 対象部・章 | 対象 `.tex` ファイル | 行数 | ステータス | ラウンド数 | 最終コミット |
 | :--- | :--- | :--- | :---: | :---: | :---: | :--- |
-| `Batch-01` | 第I部 第1–3章 | `ch01`, `ch02`, `ch03` | 1,634 | `IN_PROGRESS` | 0 | - |
-| `Batch-02` | 第II部 第4–7章 | `ch04`, `ch05`, `ch06`, `ch07` | 1,562 | `TODO` | 0 | - |
+| `Batch-01` | 第I部 第1–3章 | `ch01`, `ch02`, `ch03` | 1,634 | `DONE` | 2 | `d01b471` |
+| `Batch-02` | 第II部 第4–7章 | `ch04`, `ch05`, `ch06`, `ch07` | 1,562 | `IN_PROGRESS` | 0 | - |
 | `Batch-03` | 第III部 第8–10章 | `ch08`, `ch09`, `ch10` | 1,526 | `TODO` | 0 | - |
 | `Batch-04` | 第IV部 第11–13章 | `ch11`, `ch12`, `ch13` | 1,313 | `TODO` | 0 | - |
 | `Batch-05` | 第V部前半 第14–16章 | `ch14`, `ch15`, `ch16` | 942 | `TODO` | 0 | - |
@@ -29,7 +29,7 @@
 | `Batch-08` | 第VII・VIII部 第23–26章 | `ch23`, `ch24`, `ch25`, `ch26` | 907 | `TODO` | 0 | - |
 
 ## 3. 次回再開ポイント
-- **次の着手対象**: `Batch-01`（第1–3章：`ch01_propositional_and_first_order_logic.tex`, `ch02_completeness_and_compactness.tex`, `ch03_incompleteness_and_metamathematics.tex`）の Round 1 並列校閲（Sub-Agent A〜D）。
+- **次の着手対象**: `Batch-02`（第4–7章：`ch04`, `ch05`, `ch06`, `ch07`）の Round 1 校閲（Sub-Agent A〜D）。
 
 ## 4. 過去の章への差し戻しメモ
 - （現在なし）

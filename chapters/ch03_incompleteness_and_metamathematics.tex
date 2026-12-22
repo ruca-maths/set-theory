@@ -1,7 +1,7 @@
 \chapter{不完全性定理とメタ数学の基礎}
 \label{ch:ch03}
 
-第2章の\cref{thm:ch02_completeness}（Gödel の完全性定理）は、一階述語論理の演繹体系そのものが「すべてのモデルで真な文を残らず証明できる」という意味で完全であることを示した。それでは、一階述語論理の上で自然数論（Peano 算術 $\PA$）や集合論（$\ZFC$）のような特定の数学的公理系 $T$ を書き下したとき、$T$ の公理だけで「標準モデルで真な文をすべて証明する」ことはできるだろうか。
+\cref{ch:ch02}の\cref{thm:ch02_completeness}（Gödel の完全性定理）は、一階述語論理の演繹体系そのものが「すべてのモデルで真な文を残らず証明できる」という意味で完全であることを示した。それでは、一階述語論理の上で自然数論（Peano 算術 $\PA$）や集合論（$\ZFC$）のような特定の数学的公理系 $T$ を書き下したとき、$T$ の公理だけで「標準モデルで真な文をすべて証明する」ことはできるだろうか。
 
 1931 年に Kurt Gödel が証明した\textbf{不完全性定理}は、この問いに対して決定的な「否」を突きつける。自然数の加法と乗法を十分に扱える無矛盾かつ実効的に公理化された理論 $T$ には、必ず $T \nProves \sigma$ かつ $T \nProves \neg\sigma$（ここで $T \nProves \varphi$ は $T \Proves \varphi$ でないことを表す）となる\textbf{決定不能文}\index{けっていふのうぶん@決定不能文} $\sigma$ が存在し（第一不完全性定理）、さらに $T$ 自身の無矛盾性を述べる文 $\Con(T)$ さえも $T$ の中では証明できない（第二不完全性定理）。本章では、Robinson 算術 $Q$ と Peano 算術 $\PA$、原始再帰関数の表現可能性、Gödel 数化、対角線補題、Tarski の真理定義不可能性定理を経て、Gödel--Rosser の第一不完全性定理および Löb の定理・第二不完全性定理を厳密に構築する\cite{godel1931,olp2026ic,smith2013godel,enderton2001logic,kurahashi_incomp}。
 
@@ -51,7 +51,7 @@
 \end{enumerate}
 \end{definition}
 
-$\PA$ は帰納法公理図式を $\varphi(x) \equiv (x = 0 \lor \exists y\,(x = S(y)))$ に適用すれば、$\varphi(0)$ が $0 = 0$ より成立し、任意の $x$ について $\varphi(S(x))$ が $y = x$ を証人として成立するため、直ちに $\PA \Proves \text{(Q3)}$ である。したがって $\PA$ のすべての定理は $Q$ の定理を含み（$\PA \supseteq Q$ の意味で $Q$ の拡大理論であり）、さらに標準モデル $\Nfrak$ は $Q$ と $\PA$ の双方のモデルである。
+（なお本章では慣例に従い Robinson 算術の公理を (Q1)–(Q7) と記す；\cref{def:ch01_hilbert_system}の量化公理 (Q1), (Q2) と区別が必要な場合は明記する。）$\PA$ は帰納法公理図式を $\varphi(x) \equiv (x = 0 \lor \exists y\,(x = S(y)))$ に適用すれば、$\varphi(0)$ が $0 = 0$ より成立し、任意の $x$ について $\varphi(S(x))$ が $y = x$ を証人として成立するため、直ちに $\PA \Proves \text{(Q3)}$ である。したがって $\PA$ のすべての定理は $Q$ の定理を含み（$\PA \supseteq Q$ の意味で $Q$ の拡大理論であり）、さらに標準モデル $\Nfrak$ は $Q$ と $\PA$ の双方のモデルである。
 
 一見すると極めて弱い有限公理系 $Q$ には結合法則も交換法則も含まれていないが、具体的な数項 $\numeral{n}$ に関する基本算術と順序比較は $Q$ だけで完全に証明できる。
 
@@ -67,7 +67,7 @@ $\PA$ は帰納法公理図式を $\varphi(x) \equiv (x = 0 \lor \exists y\,(x =
 \end{lemma}
 
 \begin{proof}
-第2章の完全性定理（\cref{thm:ch02_completeness}(2)）により、$Q \Proves \sigma$ を示すことは、$Q$ の任意のモデル $\Mfrak \Models Q$ において $\Mfrak \Models \sigma$ を示すことと同値である。以下では $Q$ の任意のモデル $\Mfrak$ を固定し、$\Mfrak$ 内で (Q1)–(Q7) のみを用いて各主張を検証する（なお $\Mfrak$ 内での数項 $\numeral{n}^{\Mfrak}$ も混同の恐れがない限り $\numeral{n}$ と書く）。
+\cref{ch:ch02}の完全性定理（\cref{thm:ch02_completeness}(2)）により、$Q \Proves \sigma$ を示すことは、$Q$ の任意のモデル $\Mfrak \Models Q$ において $\Mfrak \Models \sigma$ を示すことと同値である。以下では $Q$ の任意のモデル $\Mfrak$ を固定し、$\Mfrak$ 内で (Q1)–(Q7) のみを用いて各主張を検証する（なお $\Mfrak$ 内での数項 $\numeral{n}^{\Mfrak}$ も混同の恐れがない限り $\numeral{n}$ と書く）。
 
 (1) $n$ に関するメタ帰納法で示す。$n = 0$ のとき、(Q4) より $\numeral{m} + \numeral{0} = \numeral{m} = \numeral{m+0}$、(Q6) より $\numeral{m} \cdot \numeral{0} = \numeral{0} = \numeral{m \cdot 0}$ である。$n$ で成り立つと仮定すると、(Q5) と帰納法の仮定より
 \[
@@ -163,7 +163,7 @@ $Q$ が真な $\Sigma_1$ 文をすべて証明できること（\textbf{$\Sigma_
   \item $\sigma = (\exists x \le t\,\psi(x))$ のとき：$\exists x \le t\,\psi$ は $\neg\forall x \le t\,\neg\psi$ と論理同値であり、$\forall x \le t$ の場合と否定の規則から直ちに従う。
 \end{itemize}
 
-(2) $\sigma = \exists y_1 \cdots \exists y_m\,\psi(y_1, \dots, y_m)$（$\psi$ は $\Delta_0$）が $\Nfrak \Models \sigma$ を満たすとき、ある $n_1, \dots, n_m \in \mathbb{N}$ が存在して $\Nfrak \Models \psi(\numeral{n_1}, \dots, \numeral{n_m})$ である。(1) より $Q \Proves \psi(\numeral{n_1}, \dots, \numeral{n_m})$ であり、第1章の量化公理 (Q1)（$\forall y\,\neg\theta \to \neg\theta[t/y]$）の対偶と二重否定除去から得られる存在導入 $\theta[t/y] \to \exists y\,\theta$ を $m$ 回適用すれば $Q \Proves \sigma$ を得る。
+(2) $\sigma = \exists y_1 \cdots \exists y_m\,\psi(y_1, \dots, y_m)$（$\psi$ は $\Delta_0$）が $\Nfrak \Models \sigma$ を満たすとき、ある $n_1, \dots, n_m \in \mathbb{N}$ が存在して $\Nfrak \Models \psi(\numeral{n_1}, \dots, \numeral{n_m})$ である。(1) より $Q \Proves \psi(\numeral{n_1}, \dots, \numeral{n_m})$ であり、\cref{def:ch01_hilbert_system}の量化公理 (Q1)（$\forall y\,\neg\theta \to \neg\theta[t/y]$）の対偶と二重否定除去から得られる存在導入 $\theta[t/y] \to \exists y\,\theta$ を $m$ 回適用すれば $Q \Proves \sigma$ を得る。
 \end{proof}
 
 原始再帰の定義では、任意の長さ $n$ の計算履歴 $(a_0, a_1, \dots, a_n)$ をただ 2 個の自然数 $(c, d)$ に符号化する必要がある。これを実現するのが\textbf{Gödel の $\beta$ 関数補題}である。
@@ -196,7 +196,7 @@ $s = \max(n, a_0, a_1, \dots, a_n) + 1$ とおき、$d = s!$（階乗）、$m_i 
 \end{theorem}
 
 \begin{proof}
-(1) まず一般補題として、関数 $f \colon \mathbb{N}^k \to \mathbb{N}$ のグラフ $\{(\vec{n}, m) \mid f(\vec{n}) = m\}$ が標準モデル $\Nfrak$ においてある $\Sigma_1$ 論理式 $\exists w\,\psi(\vec{x}, y, w)$（$\psi$ は $\Delta_0$）で定義可能ならば、$f$ はある $\Sigma_1$ 論理式 $\varphi^*(\vec{x}, y)$ によって $Q$ で表現可能であることを証明する。実際、$\Delta_0$ 論理式
+(1) まず一般補題として、関数 $f \colon \mathbb{N}^k \to \mathbb{N}$ のグラフ $\{(\vec{n}, m) \mid f(\vec{n}) = m\}$ が標準モデル $\Nfrak$ においてある $\Sigma_1$ 論理式で定義可能ならば、複数の先頭存在量化子 $\exists w_1 \cdots \exists w_r\,\theta$ は $\Nfrak$ 上で単一の存在量化子 $\exists w\,\exists w_1 \le w \cdots \exists w_r \le w\,\theta$（$w = \max(w_1,\dots,w_r)$ ととる）に同値に束ねられるため、単一量化の $\Sigma_1$ 論理式 $\exists w\,\psi(\vec{x}, y, w)$（$\psi$ は $\Delta_0$）で定義可能としてよい。このとき、$f$ はある $\Sigma_1$ 論理式 $\varphi^*(\vec{x}, y)$ によって $Q$ で表現可能であることを証明する。実際、$\Delta_0$ 論理式
 \[
   \psi_1(\vec{x}, y, w) \;\equiv\; y \le w \land \exists w' \le w\,\psi(\vec{x}, y, w')
 \]
@@ -239,7 +239,7 @@ $s = \max(n, a_0, a_1, \dots, a_n) + 1$ とおき、$d = s!$（階乗）、$m_i 
 算術の論理式を使って「論理式自身や証明についての主張」を記述する鍵が\textbf{Gödel 数化}（算術化、arithmetization）である。
 
 \begin{definition}[Gödel 数化]\label{def:ch03_godel_numbering}
-言語 $\LangAr$ の各記号（論理記号 $\neg, \to, \forall, =, (, ), \text{``},\text{''}$、非論理記号 $0, S, +, \cdot$、および変数 $v_0, v_1, v_2, \dots$）に対し、互いに異なる正の整数コード $\mathrm{code}(s) \ge 1$ を割り当てる（たとえば論理・非論理記号に $1$ から $12$、変数 $v_k$ に $13 + k$ を割り当てる）。
+言語 $\LangAr$ の各記号（論理記号 $\neg, \to, \forall, =, (, ), \text{``},\text{''}$、非論理記号 $0, S, +, \cdot$、および変数 $v_0, v_1, v_2, \dots$）に対し、互いに異なる正の整数コード $\mathrm{code}(s) \ge 1$ を割り当てる（たとえば 7 個の論理記号と 4 個の非論理記号の計 11 個に $1$ から $11$、変数 $v_k$ に $12 + k$ を割り当てる）。
 
 $i$ 番目の素数（$p_0 = 2, p_1 = 3, p_2 = 5, \dots$）を用いて、正の整数の有限列 $\langle a_0, \dots, a_{m-1} \rangle$ を単一の自然数
 \[
@@ -274,7 +274,7 @@ $T \subseteq \Sent(\LangAr)$ を $Q$ を含む理論（すなわち $Q$ のす�
 \[
   \theta(v_0) \;\equiv\; \exists y\,\bigl(\delta(v_0, y) \land \psi(y)\bigr)
 \]
-（$y$ は $\psi$ に束縛されず自由変数の衝突がない変数とする）を定め、その Gödel 数を $k = \gn{\theta} \in \mathbb{N}$ とおく。そして文
+（$y$ は $\delta, \psi$ に現れない変数とし、$\psi(y)$ は $\psi[y/v_0]$ を表す）を定め、その Gödel 数を $k = \gn{\theta} \in \mathbb{N}$ とおく。そして文
 \[
   \sigma \;\equiv\; \theta[\numeral{k}/v_0] \;=\; \exists y\,\bigl(\delta(\numeral{k}, y) \land \psi(y)\bigr)
 \]
@@ -288,6 +288,10 @@ $T \subseteq \Sent(\LangAr)$ を $Q$ を含む理論（すなわち $Q$ のす�
 \]
 が成立する。完全性定理（\cref{thm:ch02_completeness}(2)）より $T \Proves \sigma \leftrightarrow \psi(\numeral{\gn{\sigma}})$ を得る。
 \end{proof}
+
+\begin{remark}[対角線補題の直観的意味]\label{rem:ch03_diagonal_intuition}
+\cref{thm:ch03_diagonal_lemma}の文 $\sigma$ は「私自身の Gödel 数は性質 $\psi$ を満たす」という自己言及を、無限後退に陥ることなく有限の記号列 $\theta[\numeral{\gn{\theta}}/v_0]$ として実現したものである。以下で $\psi$ として「偽である（$\neg\mathrm{Tr}$）」を選べば Tarski の定理、「証明できない（$\neg\Prv_T$）」を選べば Gödel の第一不完全性定理が直ちに導かれる。
+\end{remark}
 
 対角線補題の最初の劇的な帰結が、「算術の真理それ自体は算術の内部で定義できない」という\textbf{Tarski の真理定義不可能性定理}である。
 
