@@ -1,6 +1,6 @@
 \chapter{到達不能基数・Mahlo・弱コンパクト・可測基数}\label{ch:ch19}
 
-第 I 部〜第 V 部では、$\ZFC$ の公理系から出発して構成可能宇宙 $L$ と現代強制法理論の体系を築き上げた。しかし第17章（Prikry 強制法）の $\kappa$-完備正規超フィルターや第18章（$\PFA, \MM, \MMpp$）の無矛盾性証明が示唆するように、$\ZFC$ 自身の内部では存在を証明できない巨大な無限基数——\textbf{巨大基数}（large cardinals）——を導入することで、集合論的宇宙 $V$ の構造と相対無矛盾性強度の階層が一気に姿を現す\cite{kanamori2003higher,jech2003set,fujita_lc,karagila2025lc}。
+第 I 部〜第 V 部では、$\ZFC$ の公理系から出発して構成可能宇宙 $L$ と現代強制法理論の体系を築き上げた。しかし\cref{ch:ch17}（Prikry 強制法）の $\kappa$-完備正規超フィルターや\cref{ch:ch18}（$\PFA, \MM, \MMpp$）の無矛盾性証明が示唆するように、$\ZFC$ 自身の内部では存在を証明できない巨大な無限基数——\textbf{巨大基数}（large cardinals）——を導入することで、集合論的宇宙 $V$ の構造と相対無矛盾性強度の階層が一気に姿を現す\cite{kanamori2003higher,jech2003set,fujita_lc,karagila2025lc}。
 
 本章では、巨大基数階層の土台をなす 4 つの代表的基数（到達不能基数・Mahlo 基数・弱コンパクト基数・可測基数）を順に導入する。特に可測基数において初めて「宇宙全体 $V$ から推移的内部モデル $M$ への非自明初等埋め込み $\jmap$」が登場し、Scott の定理（$V \neq L$）によって構成可能宇宙 $L$ の限界が劇的に示される。
 
@@ -54,7 +54,7 @@ Mahlo 基数 $\kappa$ においては、$\kappa$ 未満の\textbf{強到達不�
 
 \section{弱コンパクト基数：木性質と分割性質}
 
-第7章（\cref{thm:ch07_aronszajn_exists}）で、$\omega_1$ 上には共終枝をもたない $\omega_1$-木（$\omega_1$-Aronszajn 木）が $\ZFC$ だけで存在することを証明した。これに対し、より高い正則基数 $\kappa$ 上で「すべての $\kappa$-木が長さ $\kappa$ の枝をもつ」という性質（König の補題の $\kappa$-版）が成り立つとき、$\kappa$ は強到達不能性のもとで極めて強い組合せ論的対称性をもつ。
+\cref{ch:ch07}（\cref{thm:ch07_aronszajn_exists}）で、$\omega_1$ 上には共終枝をもたない $\omega_1$-木（$\omega_1$-Aronszajn 木）が $\ZFC$ だけで存在することを証明した。これに対し、より高い正則基数 $\kappa$ 上で「すべての $\kappa$-木が長さ $\kappa$ の枝をもつ」という性質（König の補題の $\kappa$-版）が成り立つとき、$\kappa$ は強到達不能性のもとで極めて強い組合せ論的対称性をもつ。
 
 \begin{definition}[木性質・弱コンパクト基数]\label{def:ch19_weakly_compact}
 $\kappa$ を非可算正則基数とする。
@@ -83,7 +83,7 @@ $T = \{t_\alpha \mid \alpha < \kappa\} \subseteq {}^{<\kappa} 2$ を包含関係
 (2) $\Rightarrow$ (1)：$(T, <_T)$ を任意の $\kappa$-木とする。各レベルの濃度は $<\kappa$ かつ高さは $\kappa$ であるから $|T| = \kappa$ であり、一般性を失わず $T$ の台集合を $\kappa$ と同一視できる（各要素は順序数 $\alpha < \kappa$）。$T$ 上の全順序 $\prec$ を次のように定義する：異なる $x, y \in T$ に対し、
 \begin{itemize}
   \item $x <_T y$ ならば $x \prec y$（$y <_T x$ ならば $y \prec x$）。
-  \item $x$ と $y$ が $<_T$ で比較不能ならば、$x, y$ の共通祖先でない最小レベル $\alpha < \kappa$ における $x, y$ の祖先（高さ $\alpha$ の元）をそれぞれ $x_\alpha, y_\alpha \in T_\alpha$ とし、順序数の大小 $x_\alpha < y_\alpha$ のとき $x \prec y$ と定める。
+  \item $x$ と $y$ が $<_T$ で比較不能ならば、$x, y$ の祖先が異なる最小のレベル $\alpha < \kappa$ における $x, y$ の祖先（高さ $\alpha$ の元）をそれぞれ $x_\alpha, y_\alpha \in T_\alpha$ とし、順序数の大小 $x_\alpha < y_\alpha$ のとき $x \prec y$ と定める。
 \end{itemize}
 この $\prec$ は $T$ 上の厳密全順序であり、特に比較不能な 2 元 $x \prec y$ に対して、$x$ の任意の子孫 $x' \ge_T x$ と $y$ の任意の子孫 $y' \ge_T y$ も同じ分岐レベル $\alpha$ で $x_\alpha < y_\alpha$ を保つため $x' \prec y'$ が成り立つ。
 
@@ -98,7 +98,7 @@ $T = \{t_\alpha \mid \alpha < \kappa\} \subseteq {}^{<\kappa} 2$ を包含関係
 
 \section{可測基数・クラス超冪・初等埋め込みと Scott の定理}
 
-第17章で Prikry 強制法の仮定として用いた「非単項 $\kappa$-完備超フィルターをもつ非可算基数」こそが、巨大基数論の転換点となる\textbf{可測基数}である。
+\cref{ch:ch17}で Prikry 強制法の仮定として用いた「非単項 $\kappa$-完備超フィルターをもつ非可算基数」こそが、巨大基数論の転換点となる\textbf{可測基数}である。
 
 \begin{definition}[可測基数]\label{def:ch19_measurable}
 非可算基数 $\kappa$ 上に非単項 $\kappa$-完備超フィルター $U$（\cref{def:ch17_normal_ultrafilter}）が存在するとき、$\kappa$ を\textbf{可測基数}\index{かそくきすう@可測基数}（measurable cardinal）という。また $\kappa$ 上の非単項 $\kappa$-完備超フィルターを $\kappa$ 上の\textbf{測度}\index{そくど@測度（超フィルター）}、正規であるものを\textbf{正規測度}\index{せいきそくど@正規測度}（normal measure）と呼ぶ。
@@ -119,7 +119,7 @@ $U$ を $\kappa$ 上の非単項 $\kappa$-完備超フィルターとする。�
 と定める（$\xi < \kappa$ と $\kappa$-完備性より右辺は $U$ に属し空でない）。任意の $\eta < \xi < \kappa$ に対し $\alpha_\xi \in X_{\alpha_\eta, i^*}$ より $c(\{\alpha_\eta, \alpha_\xi\}) = i^*$ であるから、$H = \{\alpha_\xi \mid \xi < \kappa\}$ は濃度 $\kappa$ の均質集合である。ゆえに \cref{thm:ch19_wc_ramsey_equiv} より $\kappa$ は弱コンパクト基数である。
 \end{proof}
 
-可測基数の真の力は、第2章（\cref{def:ch02_ultraproduct}）の超冪構成を集合論的宇宙全体 $V$ へ適用した\textbf{クラス超冪} $\Ult(V, U)$ にある。ただし $V$ は真のクラスであるため、通常の同値類 $\{g \in {}^\kappa V \mid g \sim_U f\}$ も真のクラスになってしまい、同値類のクラスを直接作れない。これを回避する標準技法が \textbf{Scott のトリック}\index{すこっとのとりっく@Scott のトリック}（Scott's trick）である：各 $f \in {}^\kappa V$ に対し、同値類の中で\textbf{最小階数}（\cref{rec:ch05_rank}）をもつ代表元のみを集めた集合
+可測基数の真の力は、\cref{ch:ch02}（\cref{def:ch02_ultraproduct}）の超冪構成を集合論的宇宙全体 $V$ へ適用した\textbf{クラス超冪} $\Ult(V, U)$ にある。ただし $V$ は真のクラスであるため、通常の同値類 $\{g \in {}^\kappa V \mid g \sim_U f\}$ も真のクラスになってしまい、同値類のクラスを直接作れない。これを回避する標準技法が \textbf{Scott のトリック}\index{すこっとのとりっく@Scott のトリック}（Scott's trick）である：各 $f \in {}^\kappa V$ に対し、同値類の中で\textbf{最小階数}（\cref{rec:ch05_rank}）をもつ代表元のみを集めた集合
 \[
   [f]_U = \bigl\{ g \in {}^\kappa V \bigm| g \sim_U f \land \forall h \in {}^\kappa V\,(h \sim_U f \to \rk(g) \le \rk(h)) \bigr\}
 \]
@@ -177,13 +177,13 @@ $\kappa$-完備性と正規性を示す。任意の $\gamma < \kappa$ と族 $\v
 \cref{thm:ch19_measurable_iff_embedding} の証明後半から、任意の可測基数が自動的に\textbf{正規測度}をもつという重要な系が直ちに従う。
 
 \begin{corollary}[可測基数上の正規測度の存在]\label{cor:ch19_normal_measure_exists}
-任意の可測基数 $\kappa$ 上には、非単項 $\kappa$-完備\textbf{正規}超フィルター（正規測度）が存在する。特に、第17章の Prikry 強制法は任意の可測基数に対して適用可能である。
+任意の可測基数 $\kappa$ 上には、非単項 $\kappa$-完備\textbf{正規}超フィルター（正規測度）が存在する。特に、\cref{ch:ch17}の Prikry 強制法は任意の可測基数に対して適用可能である。
 \end{corollary}
 \begin{proof}
 $\kappa$ 上の任意の非単項 $\kappa$-完備超フィルター $U$ から \cref{thm:ch19_measurable_iff_embedding} により超冪埋め込み $j_U \colon V \to M$（$\crit(j_U) = \kappa$）を構成し、同じ定理の後半で構成した $U_{j_U} = \{A \subseteq \kappa \mid \kappa \in j_U(A)\}$ を取れば、$U_{j_U}$ は $\kappa$ 上の正規測度である。
 \end{proof}
 
-この初等埋め込みの特徴づけを用いると、可測基数が構成可能宇宙 $L$（第9章）と決定的に相容れないことを示す \textbf{Scott の定理}（1961）が驚くほど簡潔に証明される\cite{kanamori2003higher,jech2003set}。
+この初等埋め込みの特徴づけを用いると、可測基数が構成可能宇宙 $L$（\cref{ch:ch09}）と決定的に相容れないことを示す \textbf{Scott の定理}（1961）が驚くほど簡潔に証明される\cite{kanamori2003higher,jech2003set}。
 
 \begin{theorem}[Scott の定理：$V \neq L$]\label{thm:ch19_scott_V_neq_L}
 可測基数が存在するならば、$V \neq L$ である。
@@ -213,5 +213,5 @@ $\kappa$ を可測基数、$U$ を $\kappa$ 上の正規測度とする。すべ
 \end{transfinitedef}
 
 \begin{remark}[{Kunen の内部モデル $L[U]$ の剛性}]\label{rem:ch19_kunen_LU}
-Scott の定理（\cref{thm:ch19_scott_V_neq_L}）により $L$ は可測基数を含み得ないが、正規測度 $U$ を述語として相対化した構成可能宇宙 $L[U]$（\cref{rec:ch09_rel_L}）では $U \cap L[U]$ が依然として $\kappa$ 上の正規測度となり、$L[U] \Models \ZFC + \text{「}\kappa \text{ は可測基数」}$ が成り立つ。Kunen は反復超冪（\cref{rec:ch19_iterated_ultrapower}）の比較理論（comparison）を創始し、$L[U]$ においては $\GCH$ が成立すること、$U \cap L[U]$ が $L[U]$ 内の\textbf{唯一の}正規測度であること、および異なる正規測度 $U, W$ から作られる $L[U]$ と $L[W]$ が常に同じクラスになることを証明した\cite{kanamori2003higher,jech2003set}。この「比較可能性」という発想は、第22章で扱う現代の超冪公理 $\UA$ へと直結する。
+Scott の定理（\cref{thm:ch19_scott_V_neq_L}）により $L$ は可測基数を含み得ないが、正規測度 $U$ を述語として相対化した構成可能宇宙 $L[U]$（\cref{rec:ch09_rel_L}）では $U \cap L[U]$ が依然として $\kappa$ 上の正規測度となり、$L[U] \Models \ZFC + \text{「}\kappa \text{ は可測基数」}$ が成り立つ。Kunen は反復超冪（\cref{rec:ch19_iterated_ultrapower}）の比較理論（comparison）を創始し、$L[U]$ においては $\GCH$ が成立すること、$U \cap L[U]$ が $L[U]$ 内の\textbf{唯一の}正規測度であること、および異なる正規測度 $U, W$ から作られる $L[U]$ と $L[W]$ が常に同じクラスになることを証明した\cite{kanamori2003higher,jech2003set}。この「比較可能性」という発想は、現代の超冪公理 $\UA$ の議論へと直結する。
 \end{remark}

@@ -1,6 +1,6 @@
 \chapter{強制法公理（\texorpdfstring{$\MA, \PFA, \MM, \MMpp$}{MA, PFA, MM, MM++} と Woodin の公理 \texorpdfstring{$(*)$}{(*)}）}\label{ch:ch18}
 
-第12章で導入した Martin の公理 $\MA(\omega_1)$ は、「c.c.c. を満たす任意の強制半順序と高々 $\aleph_1$ 個の稠密集合族に対し、それらすべてと交わるフィルターが宇宙 $V$ の中に実在する」という飽和原理であった。しかし第15章・第16章で見たように、$\omega_1$ や定常集合を破壊しない穏やかな強制法のクラスは c.c.c. よりもはるかに広く、固有強制法・半固有強制法・さらには定常集合保存強制法へと段階的に広がる。
+\cref{ch:ch12}で導入した Martin の公理 $\MA(\omega_1)$ は、「c.c.c. を満たす任意の強制半順序と高々 $\aleph_1$ 個の稠密集合族に対し、それらすべてと交わるフィルターが宇宙 $V$ の中に実在する」という飽和原理であった。しかし\cref{ch:ch15}・\cref{ch:ch16}で見たように、$\omega_1$ や定常集合を破壊しない穏やかな強制法のクラスは c.c.c. よりもはるかに広く、固有強制法・半固有強制法・さらには定常集合保存強制法へと段階的に広がる。
 
 本章では、これらの強制法クラスに対応する強大な強制法公理の階層
 \[
@@ -44,7 +44,7 @@
 \end{enumerate}
 \end{definition}
 
-第15章で確立した固有性・半固有性の包含関係から、これら 5 つの強制法公理の間の厳密な含意階層が直ちに従う。
+\cref{ch:ch15}で確立した固有性・半固有性の包含関係から、これら 5 つの強制法公理の間の厳密な含意階層が直ちに従う。
 
 \begin{proposition}[強制法公理の階層]\label{prop:ch18_hierarchy}
 $\ZFC$ において次の含意が成り立つ：
@@ -193,7 +193,7 @@ $\delta$ への厳密増加共終列 $\langle \xi_n \mid n < \omega \rangle$ を
 \end{proof}
 
 \begin{remark}[$\PFA$・$\MM$ 下での連続体濃度 $2^{\aleph_0} = \aleph_2$]\label{rem:ch18_PFA_continuum}
-\cref{thm:ch18_MA_implies_b_ge_omega2} により $\PFA \implies \mathfrak{b} \ge \aleph_2$（したがって $2^{\aleph_0} \ge \aleph_2$）が得られるが、さらに Todorcevic と Veličković は $\PFA$（ひいては $\MM$）のもとで連続体濃度が正確に $2^{\aleph_0} = \aleph_2$ に決定されることを証明した\cite{jech2003set,foremankanamori2010}。これは $\ZFC$ において独立であった連続体問題（第12章）に対し、強い強制法公理が $\CH$ ではなく「$2^{\aleph_0} = \aleph_2$」という明確な解を与えることを意味している。
+\cref{thm:ch18_MA_implies_b_ge_omega2} により $\PFA \implies \mathfrak{b} \ge \aleph_2$（したがって $2^{\aleph_0} \ge \aleph_2$）が得られるが、さらに Todorcevic と Veličković は $\PFA$（ひいては $\MM$）のもとで連続体濃度が正確に $2^{\aleph_0} = \aleph_2$ に決定されることを証明した\cite{jech2003set,foremankanamori2010}。これは $\ZFC$ において独立であった連続体問題（\cref{ch:ch12}）に対し、強い強制法公理が $\CH$ ではなく「$2^{\aleph_0} = \aleph_2$」という明確な解を与えることを意味している。
 \end{remark}
 
 \section{Woodin の \texorpdfstring{$\Pmax$}{Pmax}、公理 \texorpdfstring{$(*)$}{(*)}、および Asperó--Schindler の定理}
@@ -224,14 +224,14 @@ $L(\mathbb{R}) \Models \AD$ が成り立つ状況のもとで、\textbf{Woodin �
 \end{enumerate}
 \end{definition}
 
-Woodin は $(*)$ が $H(\omega_2)$ における $\Pi_2$-文の最大性を与え、特に $2^{\aleph_0} = \aleph_2$ を導くことを示したが、長年にわたり「$\MMpp$ と $(*)$ は互いに独立なのか、それとも一方が他方を導くのか」は現代集合論の最重要未解決問題であった。2021年、David Asperó と Ralf Schindler は第16章で導入した側条件法を精巧に発展させることで、この大問題を決定的に解決した\cite{aspero2021martins}。
+Woodin は $(*)$ が $H(\omega_2)$ における $\Pi_2$-文の最大性を与え、特に $2^{\aleph_0} = \aleph_2$ を導くことを示したが、長年にわたり「$\MMpp$ と $(*)$ は互いに独立なのか、それとも一方が他方を導くのか」は現代集合論の最重要未解決問題であった。2021年、David Asperó と Ralf Schindler は\cref{ch:ch16}で導入した側条件法を精巧に発展させることで、この大問題を決定的に解決した\cite{aspero2021martins}。
 
 \begin{remark}[Asperó--Schindler の定理（2021）：$\MMpp \implies (*)$]\label{rem:ch18_aspero_schindler}
 David Asperó と Ralf Schindler は次の画期的定理を証明した\cite{aspero2021martins}：
 \begin{quote}
   \textbf{定理（Asperó--Schindler, 2021）}：$\ZFC + \MMpp$（および $\AD^{L(\mathbb{R})}$ と標準的イデアル反復可能性を保証する大基数仮定の下）において、Woodin の公理 $(*)$ が成り立つ。
 \end{quote}
-その証明の核心は、与えられた $\Pmax$-条件 $p \in \Pmax$ と稠密集合 $D \subseteq \Pmax$ に対し、第16章の\textbf{可算初等部分モデルによる側条件法}を応用して「$D$ に属する $\Pmax$-条件のジェネリック反復列を直接組み立てる定常集合保存強制半順序 $\Qbb$」を構成する点にある。この $\Qbb$ に $\MMpp$ を適用すると、$V$ の内部に所望の $\Pmax$-ジェネリックフィルター $G \subseteq \Pmax$ が抽出され、$L(\power(\omega_1)) = L(\mathbb{R})[G]$ が確立される。こうして、強制法公理（$\MMpp$）の路線と記述集合論的標準モデル（$L(\mathbb{R})^{\Pmax}$）の路線は、現代集合論において見事に 1 本の理論へと合流した。
+その証明の核心は、与えられた $\Pmax$-条件 $p \in \Pmax$ と稠密集合 $D \subseteq \Pmax$ に対し、\cref{ch:ch16}の\textbf{可算初等部分モデルによる側条件法}を応用して「$D$ に属する $\Pmax$-条件のジェネリック反復列を直接組み立てる定常集合保存強制半順序 $\Qbb$」を構成する点にある。この $\Qbb$ に $\MMpp$ を適用すると、$V$ の内部に所望の $\Pmax$-ジェネリックフィルター $G \subseteq \Pmax$ が抽出され、$L(\power(\omega_1)) = L(\mathbb{R})[G]$ が確立される。こうして、強制法公理（$\MMpp$）の路線と記述集合論的標準モデル（$L(\mathbb{R})^{\Pmax}$）の路線は、現代集合論において見事に 1 本の理論へと合流した。
 \end{remark}
 
 \begin{outlookbox}[第 V 部のまとめと第 VI 部への接続]
