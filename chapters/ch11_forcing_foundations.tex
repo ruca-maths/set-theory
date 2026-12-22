@@ -1,0 +1,445 @@
+% ==============================================================================
+% 第11章：強制法の基本定理と可算推移モデル
+% ==============================================================================
+\chapter{強制法の基本定理と可算推移モデル}\label{ch:ch11}
+
+第9章では、構成可能宇宙 $L$ を構成することで $\Con(\ZF) \implies \Con(\ZFC + \GCH)$ を証明した。
+すなわち、$\ZFC$ が無矛盾ならば、$\ZFC$ から連続体仮説 $\CH$ の否定 $\neg\CH$ を証明することはできない。
+では逆に、$\ZFC$ から $\CH$ を証明することはできるだろうか。
+もし $\ZFC + \neg\CH$ のモデルを作ろうとするならば、内部モデルをとる手法（宇宙を「削る」手法）は使えない。なぜなら最小の内部モデル $L$ ではすでに $\CH$ が成り立っており、$L$ から始めて新しい実数（$\omega$ の部分集合）を少なくとも $\aleph_2$ 個\emph{外側から付け加える}必要があるからである。
+
+1963 年に Paul Cohen が創始した\textbf{強制法}（forcing）は、与えられた $\ZFC$ の推移モデル $M$（\textbf{基盤モデル}、ground model）に対し、$M$ の外にある新しい集合 $G$ を付け加えて、再び $\ZFC$ の推移モデルとなる最小の拡大モデル $M[G]$（\textbf{強制拡大}、generic extension）を構成する革命的技法である。
+直観的には、「無限の $0$-$1$ 列」のような新しい対象を一度に与えるのではなく、その「有限の近似情報」（条件 $p \in \Pbb$）を矛盾なく無数に張り合わせて理想的な極限対象 $G$ を作る。
+そして驚くべきことに、$M[G]$ のすべての元は $M$ の内部にある「設計図」（$\Pbb$-名前 $\name{x}$）によって表現され、拡大モデル $M[G]$ で何が真になるかという真理条件までもが、元のモデル $M$ の内部で定義可能な\textbf{強制関係} $p \forces_{\Pbb} \varphi$ によって完全に記述される。
+
+本章では、強制法の順序規約を本書全体で統一する \textbf{Kunen 流}（$p \le q$ は「$p$ の方が $q$ より強い条件」）に固定した上で、強制半順序・$M$-ジェネリックフィルター・$\Pbb$-名前・解釈・強制関係を超限再帰（\texttt{transfinitedef}）によって厳密に構築し、\textbf{強制法の基本定理}および $M[G] \Models \ZFC$ の完全検証を行う（参考文献：\cite{kunen1980set, kunen2011set, jech2003set, karagila2023forcing, fuchino2008forcing}）。
+
+% ------------------------------------------------------------------------------
+\section{強制半順序・稠密集合・ジェネリックフィルター}\label{sec:ch11_posets_and_generics}
+% ------------------------------------------------------------------------------
+
+\begin{definition}[強制半順序・両立性・稠密集合・フィルター]\label{def:ch11_forcing_poset}
+\index{きょうせいはんじゅんじょ@強制半順序 (forcing poset)}
+\index{ちゅうみつしゅうごう@稠密集合 (dense set)}
+\index{じぇねりっくふぃるたー@$M$-ジェネリックフィルター ($M$-generic filter)}
+\begin{enumerate}
+  \item \textbf{強制半順序}（forcing poset）とは、3 組 $(\Pbb, \le, \oneP)$ であって、$\Pbb$ は空でない集合、$\le$ は $\Pbb$ 上の擬順序（反射的かつ推移的な二項関係）、$\oneP \in \Pbb$ は最大元（すべての $p \in \Pbb$ に対し $p \le \oneP$）であるものをいう。
+  $\Pbb$ の元 $p \in \Pbb$ を\textbf{条件}（condition）と呼ぶ。
+  \textbf{【Kunen 流の規約】} 本書全体を通じて、$p \le q$ は「\textbf{$p$ の方が $q$ よりも強い条件}（$p$ は $q$ の拡張であり、より多くの情報を持つ）」ことを意味し、$\oneP$ は最も弱い（情報を持たない）条件を表す。
+  \item 条件 $p, q \in \Pbb$ が\textbf{両立する}（compatible、$p \compat q$ と記す）とは、共通の拡張 $r \in \Pbb$（$r \le p$ かつ $r \le q$）が存在することをいう。両立しないとき\textbf{非両立}（incompatible）といい $p \incompat q$ と記す。
+  \item 部分集合 $D \subseteq \Pbb$ が\textbf{稠密}（dense）であるとは、$\forall p \in \Pbb\,\exists q \in D\,(q \le p)$ が成り立つことをいう。
+  また条件 $p \in \Pbb$ に対し、$D$ が\textbf{$p$ の下で稠密}（dense below $p$）であるとは、$\forall q \le p\,\exists r \in D\,(r \le q)$ が成り立つことをいう。
+  $D$ が\textbf{開稠密}（open dense）であるとは、$D$ が稠密かつ下に閉じている（$q \in D \land r \le q \implies r \in D$）ことをいう。
+  $E \subseteq \Pbb$ が\textbf{前稠密}（predense）であるとは、$\forall p \in \Pbb\,\exists q \in E\,(p \compat q)$ が成り立つことをいう。
+  \item 部分集合 $G \subseteq \Pbb$ が\textbf{フィルター}（filter）であるとは、次を満たすことをいう：
+  \begin{enumerate}
+    \item $G \neq \emptyset$（特に $\oneP \in G$）；
+    \item \textbf{上方閉性}：$p \in G$ かつ $p \le q$ ならば $q \in G$；
+    \item \textbf{下方有向性（両立性）}：任意の $p, q \in G$ に対し、ある $r \in G$ が存在して $r \le p$ かつ $r \le q$。
+  \end{enumerate}
+  \item 推移モデル $M$ に対し $\Pbb \in M$ とする。フィルター $G \subseteq \Pbb$ が\textbf{$M$-ジェネリックフィルター}（$M$-generic filter over $\Pbb$）であるとは、$M$ に属する\emph{すべての}稠密集合 $D \in M$（$D \subseteq \Pbb$）に対して $G \cap D \neq \emptyset$ が成り立つことをいう。
+\end{enumerate}
+\end{definition}
+
+\begin{example}[Cohen 強制半順序 $\Fn(\omega, 2)$]\label{ex:ch11_cohen_poset}
+\index{こーえんきょうせい@Cohen 強制 ($\Fn(\omega, 2)$)}
+一般の集合 $I, J$ と無限基数 $\kappa$ に対し、$I$ から $J$ への濃度 $< \kappa$ の部分関数全体を
+\[
+  \Fn(I, J, \kappa) = \{p \mid p \text{ は関数},\; \dom(p) \subseteq I,\; \ran(p) \subseteq J,\; |p| < \kappa\}
+\]
+と記し、特に $\kappa = \omega$（有限部分関数全体）を $\Fn(I, J)$ と略記する。
+順序を包含の逆向き $p \le q \iff p \supseteq q$、最大元を $\oneP = \emptyset$ と定めると、$(\Fn(\omega, 2), \supseteq, \emptyset)$ は強制半順序となる（より多くの座標の値を決めた部分関数ほど強い条件である）。
+推移モデル $M \Models \ZFC$ において $\Pbb = \Fn(\omega, 2)^M = \Fn(\omega, 2)$（有限関数の絶対性 \cref{thm:ch08_wf_and_recursion_abs}(1) による）をとり、$G \subseteq \Pbb$ を $M$-ジェネリックフィルターとする。
+\begin{itemize}
+  \item フィルターの両立性より、任意の $p, q \in G$ は共通拡大 $r \supseteq p \cup q$ を持つため、和集合 $f_G = \bigcup G$ は $\omega$ から $2$ への部分関数となる。
+  \item 各 $n \in \omega$ に対し、$D_n = \{p \in \Pbb \mid n \in \dom(p)\} \in M$ は稠密である（任意の $q \in \Pbb$ に対し $n \notin \dom(q)$ なら $q \cup \{(n, 0)\} \in D_n$ が $q$ を拡張する）。よって $G \cap D_n \neq \emptyset$ ゆえ $n \in \dom(f_G)$ であり、$f_G \colon \omega \to 2$ は全域関数となる。
+  \item 任意の関数 $g \in ({}^\omega 2)^M$ に対し、$E_g = \{p \in \Pbb \mid \exists n \in \dom(p)\,(p(n) \neq g(n))\} \in M$ も稠密である（任意の $q \in \Pbb$ に対し $\dom(q)$ は有限なので $n \in \omega \setminus \dom(q)$ をとり $q \cup \{(n, 1 - g(n))\} \in E_g$ とできる）。よって $G \cap E_g \neq \emptyset$ ゆえ $f_G \neq g$ である。
+\end{itemize}
+したがって $f_G \notin M$ であり、ジェネリックフィルター $G$ は基盤モデル $M$ の外にある真に新しい $0$-$1$ 列 $f_G$ を生み出す。
+\end{example}
+
+ジェネリックフィルター $G$ は常に存在するわけではないが、基盤モデル $M$ が可算であれば必ず存在する。
+
+\begin{lemma}[Rasiowa--Sikorski の補題]\label{lem:ch11_rasiowa_sikorski}
+\index{らしおわしこるすきーのほだい@Rasiowa--Sikorski の補題}
+$M$ を $\ZFCm$ の可算推移モデルとし、$(\Pbb, \le, \oneP) \in M$ を強制半順序とする。
+このとき、任意の条件 $p_0 \in \Pbb$ に対して、$p_0 \in G$ を満たす $M$-ジェネリックフィルター $G \subseteq \Pbb$ が存在する。
+\end{lemma}
+
+\begin{proof}
+$M$ は可算集合であるから、$M$ に属する $\Pbb$ の稠密部分集合全体も可算（または空でない可算族；$\Pbb$ 自身が稠密ゆえ空ではない）である。
+よって $M$ に属するすべての稠密部分集合を $\langle D_n \mid n \in \omega \rangle$ と列挙できる（$V$ における操作である）。
+$\omega$ 上の再帰により、条件の減少列 $p_0 \ge p_1 \ge p_2 \ge \dots$ を次のように構成する：
+$p_n \in \Pbb$ が定まったとき、$D_n$ は稠密であるから、$q \le p_n$ かつ $q \in D_n$ を満たす $q \in \Pbb$ が存在する。そのような元を 1 つ選んで $p_{n+1}$ とおく（$\Pbb$ は可算なので $\Pbb$ 上の整列順序を固定して最小元を選べる）。
+最後に
+\[
+  G = \{q \in \Pbb \mid \exists n \in \omega\,(p_n \le q)\}
+\]
+とおく。
+\begin{itemize}
+  \item $p_0 \le p_0$ なので $p_0 \in G$ であり、$G \neq \emptyset$。
+  \item $q \in G$ かつ $q \le r$ ならば、ある $n \in \omega$ で $p_n \le q \le r$ なので $r \in G$（上方閉性）。
+  \item $q_1, q_2 \in G$ ならば、ある $n_1, n_2 \in \omega$ で $p_{n_1} \le q_1$ かつ $p_{n_2} \le q_2$ である。$m = \max(n_1, n_2)$ とおくと $p_m \in G$ かつ $p_m \le p_{n_1} \le q_1$ および $p_m \le p_{n_2} \le q_2$ である（下方有向性）。
+  \item 任意の稠密集合 $D \in M$ に対し、ある $n \in \omega$ で $D = D_n$ であるから $p_{n+1} \in G \cap D_n$ となり $G \cap D \neq \emptyset$ である。
+\end{itemize}
+よって $G$ は $p_0 \in G$ を満たす $M$-ジェネリックフィルターである。
+\end{proof}
+
+\begin{lemma}[分岐半順序におけるジェネリックフィルターの非帰属性]\label{lem:ch11_generic_not_in_M}
+強制半順序 $(\Pbb, \le, \oneP) \in M$ が\textbf{分岐的}（splitting / atomless：すべての $p \in \Pbb$ に対し $q_1, q_2 \le p$ かつ $q_1 \incompat q_2$ なる条件が存在する）であるとする。
+このとき、任意の $M$-ジェネリックフィルター $G \subseteq \Pbb$ に対して $G \notin M$ である。
+\end{lemma}
+
+\begin{proof}
+背理法により $G \in M$ と仮定する。すると $D = \Pbb \setminus G \in M$ である。
+$D$ が稠密であることを示す：任意の $p \in \Pbb$ をとる。分岐性より $q_1, q_2 \le p$ かつ $q_1 \incompat q_2$ なる条件が存在する。
+フィルター $G$ の任意の 2 元は両立するので、$q_1$ と $q_2$ の両方が $G$ に属することはできない。よって $q_1 \in D$ または $q_2 \in D$ であり、いずれにせよ $p$ の拡張が $D$ に属する。
+したがって $D \in M$ は稠密であるが、$G \cap D = G \cap (\Pbb \setminus G) = \emptyset$ となり、$G$ が $M$-ジェネリックであることに矛盾する。
+\end{proof}
+
+% ------------------------------------------------------------------------------
+\section{\texorpdfstring{$\Pbb$}{P}-名前・標準名前・強制拡大 \texorpdfstring{$M[G]$}{M[G]}}\label{sec:ch11_names_and_MG}
+% ------------------------------------------------------------------------------
+
+ジェネリックフィルター $G$ は $M$ の外にあるため、$M$ の内部から $M[G]$ の元を直接指し示すことはできない。
+そこで、$M[G]$ の各元を「条件 $p \in \Pbb$ が $G$ に入ったときに初めて元として採用される設計図」である\textbf{$\Pbb$-名前}によって $M$ の内部で符号化する。
+
+\begin{transfinitedef}[label={rec:ch11_P_names}]{$\Pbb$-名前の階層 $V^{\Pbb}_\alpha$ とクラス $V^{\Pbb}$}
+\index{Pなまえ@$\Pbb$-名前 ($\Pbb$-name)}
+\recbasis{順序数上の超限再帰定理（\cref{thm:ch05_transfinite_recursion}）を用いる。}
+\recclassfn{強制半順序 $(\Pbb, \le, \oneP)$ を固定し、規定クラス関数 $G(\alpha, s)$ を
+\[
+  G(\alpha, s) = \begin{cases}
+    \emptyset & (\alpha = 0), \\
+    \power(s(\beta) \times \Pbb) & (\alpha = \beta + 1 \in \Succ), \\
+    \bigcup \ran(s) & (\alpha \in \Lim)
+  \end{cases}
+\]
+によって定める。これにより得られる階層 $V^{\Pbb}_\alpha$ の合併クラス $V^{\Pbb} = \bigcup_{\alpha \in \Ord} V^{\Pbb}_\alpha$ の元を\textbf{$\Pbb$-名前}（$\Pbb$-name）と呼ぶ。すなわち、$\tau$ が $\Pbb$-名前であるとは、$\tau$ が関係であって、すべての $(\sigma, p) \in \tau$ について $\sigma$ が $\Pbb$-名前かつ $p \in \Pbb$ であることをいう。}
+\recwelldef{冪集合・直積・和集合・置換公理により各段階 $V^{\Pbb}_\alpha$ は一意な集合として定まる。また推移モデル $M \Models \ZFC$ に対して $M^{\Pbb} = (V^{\Pbb})^M = \{\tau \in M \mid (\tau \in V^{\Pbb})^M\}$ と記す（「$\tau$ は $\Pbb$-名前である」ことは整礎再帰の絶対性 \cref{thm:ch08_wf_and_recursion_abs} により $M$ と $V$ の間で絶対なので $M^{\Pbb} = V^{\Pbb} \cap M$ である）。}
+\end{transfinitedef}
+
+元のモデル $M$ の各元 $a \in M$ と、ジェネリックフィルター $G$ 自身を表す標準的な $\Pbb$-名前を定義する。
+
+\begin{transfinitedef}[label={rec:ch11_check_names}]{標準名前 $\checkname{a}$ とジェネリックフィルターの名前 $\name{G}$}
+\index{ひょうじゅんなまえ@標準名前 ($\checkname{a}$)}
+\recbasis{$(V, \in)$ 上の整礎再帰定理（\cref{thm:ch05_wf_recursion}）を用いる。}
+\recclassfn{任意の集合 $a$ に対し、規定クラス関数 $G(a, s) = \{(s(b), \oneP) \mid b \in a\}$ により一意に定まる $\Pbb$-名前
+\[
+  \checkname{a} = \{(\checkname{b}, \oneP) \mid b \in a\}
+\]
+を $a$ の\textbf{標準名前}（canonical check name）と呼ぶ。また、
+\[
+  \name{G} = \{(\checkname{p}, p) \mid p \in \Pbb\}
+\]
+を\textbf{ジェネリックフィルターの標準名前}と呼ぶ。}
+\recwelldef{$(V, \in)$ は基礎の公理により整礎かつ集合的であり、各 $a$ に対し像 $\{(\checkname{b}, \oneP) \mid b \in a\}$ は置換公理により集合となる。また $\in$-帰納法により $\checkname{a} \in V^{\Pbb}$ であり、絶対性（\cref{thm:ch08_wf_and_recursion_abs}(3)）より $a \in M \implies \checkname{a} \in M^{\Pbb}$、さらに $\name{G} \in M^{\Pbb}$ である。}
+\end{transfinitedef}
+
+次に、フィルター $G \subseteq \Pbb$ が与えられたときに、各 $\Pbb$-名前 $\tau$ がどのような集合を指示するかを整礎再帰で定める。
+
+\begin{transfinitedef}[label={rec:ch11_val}]{$\Pbb$-名前の解釈 $\val{\tau}{G}$ と強制拡大 $M[G]$}
+\index{かいしゃく@$\Pbb$-名前の解釈 ($\val{\tau}{G}$)}
+\index{きょうせいかくだい@強制拡大 ($M[G]$)}
+\recbasis{クラス $V^{\Pbb}$ 上の整礎関係 $\sigma \prec_{\mathrm{name}} \tau \iff \exists p \in \Pbb\,((\sigma, p) \in \tau)$ に関する整礎再帰定理（\cref{thm:ch05_wf_recursion}）を用いる。}
+\recclassfn{任意の部分集合 $G \subseteq \Pbb$ を固定する。各 $\tau \in V^{\Pbb}$ に対し、規定クラス関数
+\[
+  G_{\mathrm{val}}(\tau, s) = \{s(\sigma) \mid \exists p \in G\,((\sigma, p) \in \tau)\}
+\]
+により一意に定まる集合
+\[
+  \val{\tau}{G} = \{\val{\sigma}{G} \mid \exists p \in G\,((\sigma, p) \in \tau)\}
+\]
+を $\tau$ の\textbf{$G$ による解釈}（interpretation / valuation）という。
+推移モデル $M \Models \ZFC$、$\Pbb \in M$、および $M$-ジェネリックフィルター $G \subseteq \Pbb$ に対し、
+\[
+  M[G] = \{\val{\tau}{G} \mid \tau \in M^{\Pbb}\}
+\]
+を $M$ の $G$ による\textbf{強制拡大}（generic extension）という。}
+\recwelldef{任意の $(\sigma, p) \in \tau$ に対し、Kuratowski 順序対の構成から $\rk(\sigma) < \rk((\sigma, p)) < \rk(\tau)$ であるから、関係 $\prec_{\mathrm{name}}$ は整礎的かつ集合的（$\pred_{\prec_{\mathrm{name}}}(\tau) = \dom(\tau)$ は集合）である。よって整礎再帰定理と置換公理により $\val{\tau}{G}$ が一意に定まり、$M[G]$ は $M^{\Pbb}$ の像として集合となる。}
+\end{transfinitedef}
+
+\begin{proposition}[{強制拡大 $M[G]$ の基本性質}]\label{prop:ch11_MG_basics}
+$M$ を $\ZFC$ の推移モデル、$(\Pbb, \le, \oneP) \in M$ を強制半順序、$G \subseteq \Pbb$ を任意のフィルター（特に $\oneP \in G$）とする。このとき以下が成り立つ：
+\begin{enumerate}
+  \item $M[G]$ は推移集合である。
+  \item すべての $a \in M$ に対し $\val{\checkname{a}}{G} = a$ であり、ゆえに $M \subseteq M[G]$ である。
+  \item $\val{\name{G}}{G} = G$ であり、ゆえに $G \in M[G]$ である。
+  \item すべての $\tau \in M^{\Pbb}$ に対し $\rk(\val{\tau}{G}) \le \rk(\tau)$ であり、したがって $M[G] \cap \Ord = M \cap \Ord$ である。
+  \item $N$ が $M \subseteq N$ かつ $G \in N$ を満たす $\ZF^-$ の推移モデルならば、$M[G] \subseteq N$ である。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $x \in M[G]$ かつ $y \in x$ とする。ある $\tau \in M^{\Pbb}$ に対し $x = \val{\tau}{G}$ であるから、\cref{rec:ch11_val} よりある $(\sigma, p) \in \tau$ が存在して $p \in G$ かつ $y = \val{\sigma}{G}$ である。$M$ は推移的なので $\sigma \in M$、かつ $\sigma \in V^{\Pbb}$ より $\sigma \in M^{\Pbb}$ である。ゆえに $y = \val{\sigma}{G} \in M[G]$ となり、$M[G]$ は推移的である。
+
+(2) $a \in M$ の階数に関する超限帰納法（$\in$-帰納法）で示す。すべての $b \in a$ に対し $\val{\checkname{b}}{G} = b$ を仮定すると、$\oneP \in G$ より
+\[
+  \val{\checkname{a}}{G} = \{\val{\checkname{b}}{G} \mid b \in a \land \oneP \in G\} = \{b \mid b \in a\} = a
+\]
+を得る。各 $a \in M$ に対し $\checkname{a} \in M^{\Pbb}$ なので $M \subseteq M[G]$ である。
+
+(3) $\name{G} = \{(\checkname{p}, p) \mid p \in \Pbb\} \in M^{\Pbb}$ に対し、(2) を用いて
+\[
+  \val{\name{G}}{G} = \{\val{\checkname{p}}{G} \mid p \in G\} = \{p \mid p \in G\} = G \in M[G]
+\]
+を得る。
+
+(4) $\tau \in M^{\Pbb}$ の階数に関する帰納法で $\rk(\val{\tau}{G}) \le \rk(\tau)$ を示す。任意の $y \in \val{\tau}{G}$ はある $(\sigma, p) \in \tau$ について $y = \val{\sigma}{G}$ と書ける。$\rk(\sigma) < \rk(\tau)$ かつ帰納法の仮定より $\rk(y) = \rk(\val{\sigma}{G}) \le \rk(\sigma) < \rk(\tau)$ なので、$\rk(\val{\tau}{G}) = \sup\{\rk(y)+1 \mid y \in \val{\tau}{G}\} \le \rk(\tau)$ を得る。
+したがって任意の順序数 $\alpha \in M[G]$ は $\alpha = \val{\tau}{G}$（$\tau \in M^{\Pbb}$）と書けて $\alpha = \rk(\alpha) \le \rk(\tau) \in M \cap \Ord$ となる。$M \cap \Ord$ は推移的なので $\alpha \in M \cap \Ord$ である。逆包含は (2) の $M \subseteq M[G]$ より従う。
+
+(5) $N \Models \ZF^-$ が推移的で $M \subseteq N$ かつ $G \in N$ ならば、$\tau \mapsto \val{\tau}{G}$ の整礎再帰（\cref{rec:ch11_val}）はパラメータ $G \in N$ に関して $N$ と $V$ の間で絶対である（\cref{thm:ch08_wf_and_recursion_abs}(3)）。よって任意の $\tau \in M^{\Pbb} \subseteq N$ に対し $\val{\tau}{G} = (\val{\tau}{G})^N \in N$ となり、$M[G] \subseteq N$ を得る。
+\end{proof}
+
+% ------------------------------------------------------------------------------
+\section{構文強制関係と強制法の基本定理}\label{sec:ch11_forcing_theorem}
+% ------------------------------------------------------------------------------
+
+強制法の核心は、「条件 $p$ が $G$ に属するならば $M[G] \Models \varphi[\val{\tau_1}{G}, \dots, \val{\tau_n}{G}]$ が必ず成り立つ」という関係（意味論的強制関係 $p \forces \varphi$）が、$M$ の内部だけで定義可能な構文強制関係 $p \forces^* \varphi$ と完全に一致するという\textbf{強制法の基本定理}にある。
+まず原子論理式 $\tau_1 \subseteq \tau_2, \tau_1 = \tau_2, \tau_1 \in \tau_2$ に対する構文強制関係を超限再帰で定義しよう。
+
+\begin{transfinitedef}[label={rec:ch11_atomic_forcing}]{原子論理式に対する構文強制関係 $p \forces^* \tau_1 = \tau_2, \tau_1 \in \tau_2$}
+\index{こうぶんきょうせいかんけい@構文強制関係 ($p \forces^* \varphi$)}
+\recbasis{対のクラス $V^{\Pbb} \times V^{\Pbb}$ 上の整礎関係 $(\sigma, \pi) \prec (\tau_1, \tau_2) \iff \max(\rk(\sigma), \rk(\pi)) < \max(\rk(\tau_1), \rk(\tau_2))$ に関する整礎再帰定理（\cref{thm:ch05_wf_recursion}）を用いる。}
+\recclassfn{強制半順序 $(\Pbb, \le, \oneP)$ を固定する。各 $(\tau_1, \tau_2) \in V^{\Pbb} \times V^{\Pbb}$ に対し、部分集合 $E(\tau_1, \tau_2) \subseteq \Pbb$（$p \in E(\tau_1, \tau_2)$ を $p \forces^* \tau_1 = \tau_2$ と記す）を、補助記法
+\[
+  p \forces^* \tau_1 \subseteq \tau_2 \;\iff\; \forall (\sigma, s) \in \tau_1\,\forall q \le p\,\bigl(q \le s \to \exists r \le q\,\exists (\pi, t) \in \tau_2\,(r \le t \land r \forces^* \sigma = \pi)\bigr)
+\]
+を通じて
+\[
+  p \forces^* \tau_1 = \tau_2 \;\iff\; (p \forces^* \tau_1 \subseteq \tau_2) \land (p \forces^* \tau_2 \subseteq \tau_1)
+\]
+と定義する。さらにこれを用いて、原子論理式 $\tau_1 \in \tau_2$ に対する構文強制関係を（再帰なしに直接）
+\[
+  p \forces^* \tau_1 \in \tau_2 \;\iff\; \forall q \le p\,\exists r \le q\,\exists (\pi, t) \in \tau_2\,(r \le t \land r \forces^* \tau_1 = \pi)
+\]
+と定義する。}
+\recwelldef{$p \forces^* \tau_1 \subseteq \tau_2$ および $p \forces^* \tau_2 \subseteq \tau_1$ の右辺に現れる再帰呼び出し $r \forces^* \sigma = \pi$ では、常に $(\sigma, s) \in \tau_1$ かつ $(\pi, t) \in \tau_2$（またはその逆）であるため $\rk(\sigma) < \rk(\tau_1)$ かつ $\rk(\pi) < \rk(\tau_2)$、ゆえに $\max(\rk(\sigma), \rk(\pi)) < \max(\rk(\tau_1), \rk(\tau_2))$ が厳密に成り立つ。関係 $\prec$ は整礎かつ集合的（各 $(\tau_1, \tau_2)$ に対し先行元は $V_{\alpha}^{\Pbb} \times V_{\alpha}^{\Pbb}$ に含まれる集合、$\alpha = \max(\rk(\tau_1), \rk(\tau_2))$）であるため、整礎再帰定理により $p \forces^* \tau_1 = \tau_2$ および $p \forces^* \tau_1 \in \tau_2$ は一意な $\ZFC$-定義可能関係として確定する。}
+\end{transfinitedef}
+
+次に、すべての $\LangSet$-論理式 $\varphi(v_1, \dots, v_n)$ に対して、メタレベルの構造再帰により構文強制関係 $p \forces^* \varphi(\tau_1, \dots, \tau_n)$ を定義する（論理式は原子論理式と $\land, \neg, \exists$ で書かれているとし、$\varphi \to \psi \equiv \neg(\varphi \land \neg\psi)$、$\forall x\,\varphi \equiv \neg\exists x\,\neg\varphi$ と展開する）。
+
+\begin{definition}[一般論理式の構文強制関係]\label{def:ch11_syntactic_forcing}
+任意の $\LangSet$-論理式 $\varphi(v_1, \dots, v_n)$、条件 $p \in \Pbb$、および $\Pbb$-名前 $\tau_1, \dots, \tau_n \in V^{\Pbb}$ に対し、$\LangSet$-論理式 $p \forces^*_{\Pbb} \varphi(\tau_1, \dots, \tau_n)$（混乱のないときは $p \forces^* \varphi(\vec{\tau})$）を次のように定義する：
+\begin{enumerate}
+  \item 原子論理式 $\tau_1 = \tau_2$ および $\tau_1 \in \tau_2$ については \cref{rec:ch11_atomic_forcing} による。
+  \item $p \forces^* (\varphi \land \psi)(\vec{\tau}) \iff (p \forces^* \varphi(\vec{\tau})) \land (p \forces^* \psi(\vec{\tau}))$。
+  \item $p \forces^* (\neg \varphi)(\vec{\tau}) \iff \forall q \le p\,\neg(q \forces^* \varphi(\vec{\tau}))$。
+  \item $p \forces^* (\exists x\,\varphi(x, \vec{\tau})) \iff \forall q \le p\,\exists r \le q\,\exists \sigma \in V^{\Pbb}\,(r \forces^* \varphi(\sigma, \vec{\tau}))$。
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[構文強制関係の基本性質]\label{lem:ch11_forcing_basic_props}
+$\ZFC$ において、任意の強制半順序 $\Pbb$、任意の $\LangSet$-論理式 $\varphi(v_1, \dots, v_n)$、$p \in \Pbb$、および $\vec{\tau} \in (V^{\Pbb})^n$ に対し、以下が成り立つ：
+\begin{enumerate}
+  \item \textbf{強化性（単調性）}：$p \forces^* \varphi(\vec{\tau})$ かつ $q \le p$ ならば $q \forces^* \varphi(\vec{\tau})$。
+  \item \textbf{稠密性特徴づけ}：$p \forces^* \varphi(\vec{\tau}) \iff \{q \le p \mid q \forces^* \varphi(\vec{\tau})\}$ が $p$ の下で稠密。
+  \item \textbf{無矛盾性}：$p \forces^* \varphi(\vec{\tau})$ と $p \forces^* \neg\varphi(\vec{\tau})$ は同時に成り立たない。
+  \item \textbf{決定可能性}：任意の $p \in \Pbb$ に対し、ある $q \le p$ が存在して $q \forces^* \varphi(\vec{\tau})$ または $q \forces^* \neg\varphi(\vec{\tau})$ が成り立つ。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+まず (3) と (4) は \cref{def:ch11_syntactic_forcing}(3) から直ちに従う：もし $p \forces^* \neg\varphi(\vec{\tau})$ ならすべての $q \le p$（特に $q = p$）で $\neg(q \forces^* \varphi(\vec{\tau}))$ なので $p \forces^* \varphi(\vec{\tau})$ とは両立しない。また $p \forces^* \neg\varphi(\vec{\tau})$ が偽ならば、ある $q \le p$ が存在して $q \forces^* \varphi(\vec{\tau})$ となるので (4) が成り立つ。
+
+次に (1) と (2) を $\varphi$ の構造帰納法で同時に示す。
+\begin{itemize}
+  \item \textbf{原子論理式 $\tau_1 \subseteq \tau_2$, $\tau_1 = \tau_2$, $\tau_1 \in \tau_2$}：
+  \cref{rec:ch11_atomic_forcing} の定義式はいずれも $\forall q \le p\,\exists r \le q\,(\dots)$（あるいは $\forall (\sigma, s) \in \tau_1\,\forall q \le p\,(q \le s \to \exists r \le q\,\dots)$）の形をしている。
+  ゆえに $q_0 \le p$ ならば任意の $q \le q_0$ は $q \le p$ を満たすので (1) が成り立つ。
+  また (2) の ($\Leftarrow$) を示す：$\{q' \le p \mid q' \forces^* \tau_1 \subseteq \tau_2\}$ が $p$ の下で稠密であると仮定する。任意の $(\sigma, s) \in \tau_1$ と $q \le p$（$q \le s$）をとると、仮定より $q' \le q$ であって $q' \forces^* \tau_1 \subseteq \tau_2$ なるものが存在する。この $q'$ は $q' \le q \le s$ を満たすので、$q' \forces^* \tau_1 \subseteq \tau_2$ の定義によりある $r \le q' \le q$ と $(\pi, t) \in \tau_2$ が存在して $r \le t \land r \forces^* \sigma = \pi$ となる。よって $p \forces^* \tau_1 \subseteq \tau_2$ である。$\tau_1 = \tau_2$ については $\{q' \le p \mid q' \forces^* \tau_1 = \tau_2\}$ の稠密性から $\tau_1 \subseteq \tau_2$ と $\tau_2 \subseteq \tau_1$ の双方で稠密性が成り立つため上の結果より $p \forces^* \tau_1 = \tau_2$ を得る。$\tau_1 \in \tau_2$ についても任意の $q \le p$ に対し $q' \le q$ で $q' \forces^* \tau_1 \in \tau_2$ なるものをとれば、定義より $r \le q' \le q$ と $(\sigma, s) \in \tau_2$ で $r \le s \land r \forces^* \tau_1 = \sigma$ となるものが存在するので $p \forces^* \tau_1 \in \tau_2$ である。
+  \item \textbf{連言 $\varphi \land \psi$}：(1) は帰納法の仮定から直ちに保存される。(2) の ($\Leftarrow$)：$\{q \le p \mid q \forces^* \varphi \land \psi\}$ が $p$ の下で稠密ならば、$\{q \le p \mid q \forces^* \varphi\}$ と $\{q \le p \mid q \forces^* \psi\}$ もともに $p$ の下で稠密なので、帰納法の仮定より $p \forces^* \varphi$ かつ $p \forces^* \psi$、すなわち $p \forces^* \varphi \land \psi$ を得る。
+  \item \textbf{否定 $\neg\varphi$}：(1) は $\forall q \le p$ の形ゆえ直ちに成り立つ。(2) の ($\Leftarrow$)：$\{q \le p \mid q \forces^* \neg\varphi\}$ が $p$ の下で稠密であると仮定する。もし $p \forces^* \neg\varphi$ が偽ならある $q_0 \le p$ で $q_0 \forces^* \varphi$ となるが、稠密性よりある $r \le q_0$ が存在して $r \forces^* \neg\varphi$ となる。一方 (1) の帰納仮定より $r \le q_0 \implies r \forces^* \varphi$ となり、(3) に矛盾する。
+  \item \textbf{存在量化 $\exists x\,\varphi(x, \vec{\tau})$}：定義式が $\forall q \le p\,\exists r \le q\,(\dots)$ の形であるため、(1) も (2) も原子論理式の場合と同じ論法で直ちに従う。
+\end{itemize}
+以上で (1)–(4) すべてが証明された。
+\end{proof}
+
+いよいよ、強制法の中心定理を証明する。
+
+\begin{theorem}[強制法の基本定理（定義可能性補題・真理補題）]\label{thm:ch11_fundamental_forcing}
+\index{きょうせいほうのきほんていり@強制法の基本定理 (Fundamental Theorem of Forcing)}
+\index{しんりほだい@真理補題 (Truth Lemma)}
+$M$ を $\ZFC$ の推移モデル、$(\Pbb, \le, \oneP) \in M$ を強制半順序とする。任意の $\LangSet$-論理式 $\varphi(v_1, \dots, v_n)$ について以下が成り立つ：
+\begin{enumerate}
+  \item \textbf{定義可能性補題（Definability Lemma）}：関係 $\{(p, \tau_1, \dots, \tau_n) \in \Pbb \times (M^{\Pbb})^n \mid (p \forces^* \varphi(\tau_1, \dots, \tau_n))^M\}$ は $M$ 内でパラメータ $\Pbb$ を持つ $\LangSet$-論理式で定義可能である。
+  \item \textbf{真理補題（Truth Lemma）}：任意の $M$-ジェネリックフィルター $G \subseteq \Pbb$ および任意の $\tau_1, \dots, \tau_n \in M^{\Pbb}$ に対して、
+  \[
+    M[G] \Models \varphi[\val{\tau_1}{G}, \dots, \val{\tau_n}{G}] \iff \exists p \in G\,\bigl((p \forces^* \varphi(\tau_1, \dots, \tau_n))^M\bigr).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) は \cref{rec:ch11_atomic_forcing,def:ch11_syntactic_forcing} の構成そのものである（各メタ論理式 $\varphi$ に対し $p \forces^* \varphi(\vec{\tau})$ はパラメータ $\Pbb$ のみを持つ 1 本の $\LangSet$-論理式である）。
+
+(2) を証明する。以下、$M$ への相対化 $(p \forces^* \varphi(\vec{\tau}))^M$ を単に $p \forces^* \varphi(\vec{\tau})$ と略記する。
+
+\textbf{第 1 段階（原子論理式 $\tau_1 \subseteq \tau_2$ および $\tau_1 = \tau_2$）}：
+すべての $\tau_1, \tau_2 \in M^{\Pbb}$ に対し
+\[
+  (\text{A})\quad \val{\tau_1}{G} \subseteq \val{\tau_2}{G} \iff \exists p \in G\,(p \forces^* \tau_1 \subseteq \tau_2),
+\]
+\[
+  (\text{B})\quad \val{\tau_1}{G} = \val{\tau_2}{G} \iff \exists p \in G\,(p \forces^* \tau_1 = \tau_2)
+\]
+が成り立つことを、$\alpha = \max(\rk(\tau_1), \rk(\tau_2))$ に関する超限帰納法で示す。
+まず (A) の ($\Leftarrow$)：$p \in G$ かつ $p \forces^* \tau_1 \subseteq \tau_2$ とする。任意の $x \in \val{\tau_1}{G}$ をとると、ある $(\sigma, s) \in \tau_1$ で $s \in G$ かつ $x = \val{\sigma}{G}$ である。
+集合 $D = \{r \in \Pbb \mid \exists (\pi, t) \in \tau_2\,(r \le t \land r \forces^* \sigma = \pi)\}$ は $M$ に属する。
+$G$ はフィルターゆえ $p, s \in G$ の共通拡張 $q_0 \in G$（$q_0 \le p, q_0 \le s$）が存在する。
+$p \forces^* \tau_1 \subseteq \tau_2$ の定義より、任意の $q \le q_0$（ゆえに $q \le p, q \le s$）に対してある $r \le q$ が $D$ に属する。すなわち $D$ は $q_0$ の下で稠密であり、$D' = D \cup \{u \in \Pbb \mid u \incompat q_0\} \in M$ は $\Pbb$ 全体で稠密である。
+$G$ は $M$-ジェネリックかつ $q_0 \in G$ なので $G \cap D' \neq \emptyset$、しかも $G$ の元は $q_0$ と両立するためある $r \in G \cap D$ が存在する。
+よってある $(\pi, t) \in \tau_2$ で $r \le t$（ゆえに上方閉性から $t \in G$）かつ $r \forces^* \sigma = \pi$ となる。
+$\max(\rk(\sigma), \rk(\pi)) < \max(\rk(\tau_1), \rk(\tau_2))$ ゆえ帰納法の仮定 (B) により $x = \val{\sigma}{G} = \val{\pi}{G} \in \val{\tau_2}{G}$ を得る。
+
+次に (A) の ($\Rightarrow$)：$\val{\tau_1}{G} \subseteq \val{\tau_2}{G}$ と仮定する。$M$ において集合
+\[
+  D = \{p \in \Pbb \mid p \forces^* \tau_1 \subseteq \tau_2\} \cup \{p \in \Pbb \mid \exists (\sigma, s) \in \tau_1\,(p \le s \land \forall r \le p\,\forall (\pi, t) \in \tau_2\,(r \le t \to \neg(r \forces^* \sigma = \pi)))\}
+\]
+を考える。$D \in M$ であり、任意の $p_0 \in \Pbb$ に対し、もし $p_0 \forces^* \tau_1 \subseteq \tau_2$ が成り立てば $p_0 \in D$、偽ならば定義の否定からまさに第 2 項に属する $q \le p_0$ が存在するため、$D$ は稠密である。
+よってある $p \in G \cap D$ が存在する。もし $p$ が第 2 項に属すると仮定すると、ある $(\sigma, s) \in \tau_1$ に対し $p \le s$（ゆえに $s \in G$、したがって $\val{\sigma}{G} \in \val{\tau_1}{G} \subseteq \val{\tau_2}{G}$）である。するとある $(\pi, t) \in \tau_2$ が存在して $t \in G$ かつ $\val{\sigma}{G} = \val{\pi}{G}$ となる。帰納法の仮定 (B) よりある $u \in G$ が $u \forces^* \sigma = \pi$ を満たす。$p, t, u \in G$ の共通拡張 $r \in G$ をとれば $r \le p$, $r \le t$, かつ強化性（\cref{lem:ch11_forcing_basic_props}(1)）より $r \forces^* \sigma = \pi$ となり、第 2 項の条件に矛盾する。
+したがって $p$ は第 1 項に属し、$p \forces^* \tau_1 \subseteq \tau_2$ を得る。
+
+(B) は (A) とフィルターの下方有向性から従う：$\val{\tau_1}{G} = \val{\tau_2}{G} \iff (\val{\tau_1}{G} \subseteq \val{\tau_2}{G} \land \val{\tau_2}{G} \subseteq \val{\tau_1}{G}) \iff (\exists p_1 \in G\,(p_1 \forces^* \tau_1 \subseteq \tau_2) \land \exists p_2 \in G\,(p_2 \forces^* \tau_2 \subseteq \tau_1))$ であり、$p \le p_1, p_2$ なる $p \in G$ をとれば強化性より $p \forces^* \tau_1 = \tau_2$ を得る（逆も同様）。
+
+\textbf{第 2 段階（原子論理式 $\tau_1 \in \tau_2$）}：
+($\Leftarrow$) $p \in G$ かつ $p \forces^* \tau_1 \in \tau_2$ とする。$D = \{r \in \Pbb \mid \exists (\pi, t) \in \tau_2\,(r \le t \land r \forces^* \tau_1 = \pi)\} \in M$ は $p$ の下で稠密ゆえ $G \cap D \neq \emptyset$ となる。$r \in G \cap D$ をとれば、ある $(\pi, t) \in \tau_2$ で $t \in G$ かつ $r \forces^* \tau_1 = \pi$ であり、第 1 段階 (B) より $\val{\tau_1}{G} = \val{\pi}{G} \in \val{\tau_2}{G}$ を得る。
+($\Rightarrow$) $\val{\tau_1}{G} \in \val{\tau_2}{G}$ とする。ある $(\pi, t) \in \tau_2$ で $t \in G$ かつ $\val{\tau_1}{G} = \val{\pi}{G}$ である。第 1 段階 (B) よりある $u \in G$ が $u \forces^* \tau_1 = \pi$ を満たす。$t, u \in G$ の共通拡張 $p \in G$ をとれば、任意の $q \le p$ に対し $r = q$ が $r \le t$ かつ $r \forces^* \tau_1 = \pi$ を満たすので $p \forces^* \tau_1 \in \tau_2$ を得る。
+
+\textbf{第 3 段階（一般の論理式：構造帰納法）}：
+\begin{itemize}
+  \item \textbf{連言 $\varphi \land \psi$}：帰納法の仮定、強化性（\cref{lem:ch11_forcing_basic_props}(1)）、およびフィルターの下方有向性から直ちに同値性が従う。
+  \item \textbf{否定 $\neg\varphi$}：($\Leftarrow$) $p \in G$ かつ $p \forces^* \neg\varphi(\vec{\tau})$ とする。もし $M[G] \Models \varphi[\vec{\tau}^G]$ ならば帰納法の仮定よりある $q \in G$ で $q \forces^* \varphi(\vec{\tau})$ となり、$p, q$ の共通拡張 $r \in G$ が $r \forces^* \varphi(\vec{\tau})$ と $r \forces^* \neg\varphi(\vec{\tau})$ を同時に満たして \cref{lem:ch11_forcing_basic_props}(3) に矛盾する。
+  ($\Rightarrow$) $M[G] \Models \neg\varphi[\vec{\tau}^G]$ とする。$D = \{p \in \Pbb \mid p \forces^* \varphi(\vec{\tau}) \lor p \forces^* \neg\varphi(\vec{\tau})\} \in M$ は \cref{lem:ch11_forcing_basic_props}(4) より稠密なのである $p \in G \cap D$ が存在する。もし $p \forces^* \varphi(\vec{\tau})$ なら帰納仮定より $M[G] \Models \varphi[\vec{\tau}^G]$ となり矛盾するため、$p \forces^* \neg\varphi(\vec{\tau})$ を得る。
+  \item \textbf{存在量化 $\exists x\,\varphi(x, \vec{\tau})$}：($\Leftarrow$) $p \in G$ かつ $p \forces^* \exists x\,\varphi(x, \vec{\tau})$ とする。$D = \{r \in \Pbb \mid \exists \sigma \in M^{\Pbb}\,(r \forces^* \varphi(\sigma, \vec{\tau}))\} \in M$ は $p$ の下で稠密なのである $r \in G \cap D$ が存在し、対応する $\sigma \in M^{\Pbb}$ に対して帰納法の仮定より $M[G] \Models \varphi[\val{\sigma}{G}, \vec{\tau}^G]$、ゆえに $M[G] \Models \exists x\,\varphi[x, \vec{\tau}^G]$ を得る。
+  ($\Rightarrow$) $M[G] \Models \exists x\,\varphi[x, \vec{\tau}^G]$ ならば、ある $\sigma \in M^{\Pbb}$ が存在して $M[G] \Models \varphi[\val{\sigma}{G}, \vec{\tau}^G]$ である。帰納法の仮定よりある $p \in G$ が $p \forces^* \varphi(\sigma, \vec{\tau})$ を満たす。すると任意の $q \le p$ に対し $r = q$ が $r \forces^* \varphi(\sigma, \vec{\tau})$ を満たすので $p \forces^* \exists x\,\varphi(x, \vec{\tau})$ である。
+\end{itemize}
+以上で真理補題が完全に証明された。
+\end{proof}
+
+\begin{corollary}[構文強制関係と意味論的強制関係の一致]\label{cor:ch11_semantic_equiv}
+$M$ を $\ZFC$ の可算推移モデル、$\Pbb \in M$、$p \in \Pbb$、$\vec{\tau} \in (M^{\Pbb})^n$ とする。このとき、
+\[
+  (p \forces^* \varphi(\vec{\tau}))^M \iff \text{すべての } M\text{-ジェネリックフィルター } G \ni p \text{ に対し } M[G] \Models \varphi[\vec{\tau}^G].
+\]
+また、論理式 $\varphi$ が論理的帰結 $\psi$ を導く（特に $\ZFC \Proves \varphi \to \psi$）とき、$p \forces^* \varphi \implies p \forces^* \psi$ が成り立つ。
+以後、この関係を一貫して $p \forces_{\Pbb} \varphi(\vec{\tau})$（または単に $p \forces \varphi(\vec{\tau})$）と記す。
+\end{corollary}
+
+\begin{proof}
+($\Rightarrow$) は \cref{thm:ch11_fundamental_forcing}(2) から直ちに従う。
+($\Leftarrow$) 対偶を示す：$(p \forces^* \varphi(\vec{\tau}))^M$ が偽ならば、\cref{lem:ch11_forcing_basic_props}(2) よりある $q \le p$ が存在して $q$ の下に $\varphi(\vec{\tau})$ を強制する条件が存在しない、すなわち $(q \forces^* \neg\varphi(\vec{\tau}))^M$ である。Rasiowa--Sikorski の補題（\cref{lem:ch11_rasiowa_sikorski}）により $q \in G$（ゆえに $p \in G$）なる $M$-ジェネリックフィルター $G$ が存在し、真理補題より $M[G] \Models \neg\varphi[\vec{\tau}^G]$ となる。
+\end{proof}
+
+% ------------------------------------------------------------------------------
+\section{\texorpdfstring{$M[G] \Models \ZFC$}{M[G] |= ZFC} の完全検証と相対無矛盾性の正当化}\label{sec:ch11_MG_models_ZFC}
+% ------------------------------------------------------------------------------
+
+$M[G]$ が $\ZFC$ のすべての公理を満たすことを証明するため、まず名前を張り合わせる基本補題（極大原理）を示す。
+
+\begin{lemma}[極大原理（Maximal Principle）]\label{lem:ch11_max_principle}
+\index{きょくだいげんり@極大原理 (Maximal Principle)}
+$\ZFC$ において、強制半順序 $\Pbb$、論理式 $\varphi(v_0, \vec{v})$、条件 $p \in \Pbb$、および名前 $\vec{\tau} \in (V^{\Pbb})^n$ に対し、もし $p \forces \exists x\,\varphi(x, \vec{\tau})$ ならば、ある単一の $\Pbb$-名前 $\sigma \in V^{\Pbb}$ が存在して $p \forces \varphi(\sigma, \vec{\tau})$ が成り立つ。
+\end{lemma}
+
+\begin{proof}
+集合 $D = \{q \le p \mid \exists \sigma_q \in V^{\Pbb}\,(q \forces \varphi(\sigma_q, \vec{\tau}))\}$ は $p \forces \exists x\,\varphi(x, \vec{\tau})$ より $p$ の下で稠密である。
+Zorn の補題（\cref{thm:ch06_ac_equivalents}）により、$D$ の元からなる極大な対非両立族（極大反鎖）$A \subseteq D$ をとる。
+各 $q \in A$ に対し、$q \forces \varphi(\sigma_q, \vec{\tau})$ を満たす名前 $\sigma_q \in V^{\Pbb}$ を 1 つずつ選ぶ（選択公理）。
+ここで混合名前（mixing name）$\sigma$ を
+\[
+  \sigma = \{(\pi, r) \mid \exists q \in A\,\exists s \in \Pbb\,((\pi, s) \in \sigma_q \land r \le q \land r \le s)\}
+\]
+と定義する（置換公理により集合であり、$\sigma \in V^{\Pbb}$ である）。
+任意の $q \in A$ に対し $q \forces \sigma = \sigma_q$ であることを確認しよう：
+\begin{itemize}
+  \item $q \forces \sigma_q \subseteq \sigma$：任意の $(\pi, s) \in \sigma_q$ と $r \le q, s$ に対し $(\pi, r) \in \sigma$ かつ $r \forces \pi = \pi$ なので成立。
+  \item $q \forces \sigma \subseteq \sigma_q$：任意の $(\pi, r) \in \sigma$ と $u \le q, r$ をとる。$\sigma$ の定義よりある $q' \in A$ と $(\pi, s) \in \sigma_{q'}$ が存在して $r \le q'$ かつ $r \le s$ である。すると $u \le q$ かつ $u \le r \le q'$ なので $q \compat q'$ である。$A$ は対非両立族ゆえ $q' = q$ でなければならず、したがって $(\pi, s) \in \sigma_q$ かつ $u \le r \le s$ かつ $u \forces \pi = \pi$ を得る。
+\end{itemize}
+ゆえにすべての $q \in A$ に対して $q \forces \sigma = \sigma_q$ かつ $q \forces \varphi(\sigma_q, \vec{\tau})$ なので、$q \forces \varphi(\sigma, \vec{\tau})$ である。
+$A$ は $D$ における極大反鎖ゆえ $\{r \le p \mid r \forces \varphi(\sigma, \vec{\tau})\}$ は $p$ の下で稠密であり、\cref{lem:ch11_forcing_basic_props}(2) により $p \forces \varphi(\sigma, \vec{\tau})$ を得る。
+\end{proof}
+
+\begin{theorem}[強制拡大における $\ZFC$ の成立]\label{thm:ch11_MG_models_ZFC}
+\index{きょうせいかくだいとZFC@$M[G] \Models \ZFC$}
+$M$ を $\ZFC$ の推移モデル、$(\Pbb, \le, \oneP) \in M$ を強制半順序、$G \subseteq \Pbb$ を $M$-ジェネリックフィルターとする。このとき、強制拡大 $M[G]$ は $\ZFC$ の推移モデルである。
+\end{theorem}
+
+\begin{proof}
+\cref{prop:ch11_MG_basics}(1) より $M[G]$ は推移集合である。$\ZFC$ の全 10 公理を順に検証する。
+\begin{itemize}
+  \item \textbf{外延性・空集合・無限・基礎の公理}：$M[G]$ は推移集合なので外延性（\cref{prop:ch08_trans_extensionality}）と基礎の公理が成り立つ。$\emptyset, \omega \in M \subseteq M[G]$ であり、空集合と $\omega$ の帰納的集合性は $\Delta_0$-絶対なので空集合・無限公理も成り立つ。
+  \item \textbf{対の公理}：$a = \val{\tau_1}{G}, b = \val{\tau_2}{G} \in M[G]$（$\tau_1, \tau_2 \in M^{\Pbb}$）に対し、名前 $\sigma = \{(\tau_1, \oneP), (\tau_2, \oneP)\} \in M^{\Pbb}$ をとると、$\oneP \in G$ より $\val{\sigma}{G} = \{\val{\tau_1}{G}, \val{\tau_2}{G}\} = \{a, b\} \in M[G]$ である。
+  \item \textbf{和集合の公理}：$a = \val{\tau}{G} \in M[G]$（$\tau \in M^{\Pbb}$）に対し、$M$ において名前
+  \[
+    \sigma = \{(\rho, r) \in \dom(\bigcup \dom(\tau)) \times \Pbb \mid \exists (\pi, p) \in \tau\,\exists s \in \Pbb\,((\rho, s) \in \pi \land r \le p \land r \le s)\} \in M^{\Pbb}
+  \]
+  をとる（より簡潔には $\sigma = \{(\rho, r) \mid \exists (\pi, p) \in \tau\,\exists (\rho, s) \in \pi\,(r \le p \land r \le s)\}$）。
+  任意の $x \in \val{\sigma}{G}$ はある $(\rho, r) \in \sigma$（$r \in G$）で $x = \val{\rho}{G}$ であり、$r \le p, s$ より $p, s \in G$ ゆえ $x = \val{\rho}{G} \in \val{\pi}{G} \in \val{\tau}{G} = a$ となる。逆に $x \in y \in a$ なら、ある $(\pi, p) \in \tau$（$p \in G, y = \val{\pi}{G}$）と $(\rho, s) \in \pi$（$s \in G, x = \val{\rho}{G}$）があり、$p, s \in G$ の共通拡張 $r \in G$ をとれば $(\rho, r) \in \sigma$ ゆえ $x \in \val{\sigma}{G}$ である。よって $\val{\sigma}{G} = \bigcup a \in M[G]$ である。
+  \item \textbf{分出公理図式}：$a = \val{\tau}{G} \in M[G]$、パラメータ $\vec{b} = \val{\vec{\rho}}{G} \in M[G]$、および論理式 $\varphi(x, \vec{b})$ をとる。
+  $M$ の内部で分出公理を用いて名前
+  \[
+    \sigma = \{(\pi, p) \in \dom(\tau) \times \Pbb \mid (p \forces \pi \in \tau \land \varphi(\pi, \vec{\rho}))^M\} \in M^{\Pbb}
+  \]
+  を定義する（定義可能性補題 \cref{thm:ch11_fundamental_forcing}(1) を使用）。
+  任意の $x \in \val{\sigma}{G}$ に対し、ある $(\pi, p) \in \sigma$ で $p \in G$ かつ $x = \val{\pi}{G}$ であるから、真理補題より $x \in \val{\tau}{G} = a$ かつ $M[G] \Models \varphi[x, \vec{b}]$ である。
+  逆に $x \in a$ かつ $M[G] \Models \varphi[x, \vec{b}]$ ならば、ある $(\pi, q) \in \tau$（$q \in G, x = \val{\pi}{G}$）があり、真理補題よりある $r \in G$ が $r \forces \pi \in \tau \land \varphi(\pi, \vec{\rho})$ を満たす。よって $(\pi, r) \in \sigma$ かつ $r \in G$ ゆえ $x = \val{\pi}{G} \in \val{\sigma}{G}$ である。したがって $\val{\sigma}{G} = \{x \in a \mid M[G] \Models \varphi[x, \vec{b}]\} \in M[G]$ を得る。
+  \item \textbf{冪集合公理}：$a = \val{\tau}{G} \in M[G]$（$\tau \in M^{\Pbb}$）とする。$M$ において集合
+  \[
+    S = \power^M(\dom(\tau) \times \Pbb) \in M
+  \]
+  をとり、名前 $\Theta = \{(\sigma, \oneP) \mid \sigma \in S\} \in M^{\Pbb}$ を定義する。
+  任意の $y \in \power(a) \cap M[G]$ に対し $y \in \val{\Theta}{G}$ を示せば、分出公理により $\power^{M[G]}(a) = \{y \in \val{\Theta}{G} \mid y \subseteq a\} \in M[G]$ が従う。
+  $y = \val{\rho}{G} \subseteq \val{\tau}{G}$ とする。$M$ において名前
+  \[
+    \sigma = \{(\pi, p) \in \dom(\tau) \times \Pbb \mid (p \forces \pi \in \rho)^M\} \in S
+  \]
+  をとる（このような $\dom(\tau) \times \Pbb$ の部分集合である名前を $\tau$ 上の\textbf{簡約名前}という）。
+  任意の $x \in \val{\sigma}{G}$ はある $(\pi, p) \in \sigma$（$p \in G$）で $x = \val{\pi}{G}$ ゆえ真理補題より $x \in \val{\rho}{G} = y$ である。
+  逆に $x \in y \subseteq \val{\tau}{G}$ ならば、ある $\pi \in \dom(\tau)$ で $x = \val{\pi}{G}$ であり、$M[G] \Models \val{\pi}{G} \in \val{\rho}{G}$ ゆえ真理補題よりある $p \in G$ で $p \forces \pi \in \rho$ となる。したがって $(\pi, p) \in \sigma$ より $x = \val{\pi}{G} \in \val{\sigma}{G}$ である。
+  ゆえに $y = \val{\sigma}{G} \in \val{\Theta}{G}$ を得る。
+  \item \textbf{置換公理図式}：$a = \val{\tau}{G} \in M[G]$、$\vec{b} = \val{\vec{\rho}}{G} \in M[G]$ とし、$M[G]$ で $\forall x \in a\,\exists! y\,\varphi(x, y, \vec{b})$ が成り立つとする。
+  $M$ の内部において、各 $(\pi, p) \in \dom(\tau) \times \Pbb$ に対し、もし「$\exists \eta \in M^{\Pbb}\,(p \forces \varphi(\pi, \eta, \vec{\rho}))$」が成り立つならば、そのような $\eta \in M^{\Pbb}$ の最小の階数 $\rk(\eta)$ を $\alpha_{\pi, p} \in M \cap \Ord$ とおき、そうでなければ $\alpha_{\pi, p} = 0$ とおく。
+  $M$ における置換公理により $\gamma = \sup\{\alpha_{\pi, p} + 1 \mid (\pi, p) \in \dom(\tau) \times \Pbb\} \in M \cap \Ord$ は順序数である。
+  そこで $S = (V_\gamma^{\Pbb})^M \in M$ とし、名前 $\Theta = \{(\eta, \oneP) \mid \eta \in S\} \in M^{\Pbb}$ をとる。
+  任意の $x \in a$ と $M[G] \Models \varphi[x, y, \vec{b}]$ を満たす $y \in M[G]$ に対し、ある $\pi \in \dom(\tau)$ で $x = \val{\pi}{G}$、ある $\eta' \in M^{\Pbb}$ で $y = \val{\eta'}{G}$ であり、真理補題よりある $p \in G$ が $p \forces \varphi(\pi, \eta', \vec{\rho})$ を満たす。
+  すると $\alpha_{\pi, p}$ の定義よりある $\eta \in S$ が $p \forces \varphi(\pi, \eta, \vec{\rho})$ を満たし、$M[G] \Models \varphi[x, \val{\eta}{G}, \vec{b}]$ となる。一意性より $y = \val{\eta}{G} \in \val{\Theta}{G}$ である。
+  よって像 $\{y \in \val{\Theta}{G} \mid \exists x \in a\,\varphi^{M[G]}(x, y, \vec{b})\}$ は分出公理により $M[G]$ に属する。
+  \item \textbf{選択公理}：任意の $a = \val{\tau}{G} \in M[G]$ をとる。$M \Models \AC$ なので、$M$ 内に全単射 $f \colon \lambda \to \dom(\tau)$（$\lambda \in M \cap \Ord$）が存在する。
+  $M$ において名前 $\sigma = \{(\mathrm{op}(\checkname{\xi}, f(\xi)), \oneP) \mid \xi < \lambda\} \in M^{\Pbb}$ を構成する（ここで $\mathrm{op}(\eta_1, \eta_2)$ は Kuratowski 順序対の標準名前 $\{(\{(\eta_1, \oneP)\}, \oneP), (\{(\eta_1, \oneP), (\eta_2, \oneP)\}, \oneP)\}$ であり $\val{\mathrm{op}(\eta_1, \eta_2)}{G} = (\val{\eta_1}{G}, \val{\eta_2}{G})$ を満たす）。
+  すると $\val{\sigma}{G} \in M[G]$ は $\lambda$ から $\{\val{\pi}{G} \mid \pi \in \dom(\tau)\} \supseteq a$ への全射である。
+  したがって $a$ の各元 $x \in a$ に最小の $\xi < \lambda$（$\val{\sigma}{G}(\xi) = x$）を対応させることで $M[G]$ 内で $a$ が整列可能となり、\cref{thm:ch06_ac_equivalents} より $M[G] \Models \AC$ を得る。
+\end{itemize}
+以上で $M[G] \Models \ZFC$ が完全に証明された。
+\end{proof}
+
+最後に、可算推移モデルの存在を仮定せずに強制法を $\ZFC$ の相対無矛盾性証明として正当化するメタ定理を述べる。
+
+\begin{theorem}[強制法による相対無矛盾性証明のメタ数学的正当化]\label{thm:ch11_rel_con_forcing}
+\index{きょうせいほうとそうたいむむじゅんせい@強制法と相対無矛盾性}
+ある $\LangSet$-文 $\sigma$ に対し、$\ZFC$ の有限個の公理のみを用いて「強制半順序 $\Pbb$ と条件 $p \in \Pbb$ が存在して $p \forces_{\Pbb} \sigma$」であることが $\ZFC$ から証明できるとする。
+このとき、
+\[
+  \Con(\ZFC) \implies \Con(\ZFC + \sigma)
+\]
+が成り立つ。
+\end{theorem}
+
+\begin{proof}
+背理法により $\ZFC + \sigma$ が矛盾すると仮定する。するとある有限部分集合 $T_0 \subseteq \ZFC$ が存在して $T_0 \cup \{\sigma\} \Proves \bot$ である。
+\cref{thm:ch11_MG_models_ZFC} の証明において $M[G] \Models T_0$ を導出するのに必要な $M$ 側の $\ZFC$ の公理は有限個であり、さらに $\Pbb, p$ の構成と $p \forces_{\Pbb} \sigma$ の検証に必要な $\ZFC$ の公理も有限個である。
+これらすべてを合わせた有限部分集合を $T \subseteq \ZFC$ とおく。
+すると $\ZFC$ の内部で、\cref{cor:ch08_ctm_finite_fragment} により $T$ の可算推移モデル $M$ が存在し、Rasiowa--Sikorski の補題（\cref{lem:ch11_rasiowa_sikorski}）により $p \in G$ なる $M$-ジェネリックフィルター $G$ が存在して、$M[G] \Models T_0 \cup \{\sigma\}$ となる。
+これは健全性定理（\cref{thm:ch01_soundness}）により $T_0 \cup \{\sigma\} \Proves \bot$ と矛盾する。
+よって $\ZFC$ 自身から矛盾が導出され、$\Con(\ZFC)$ に反する。
+\end{proof}
+
+\begin{remark}[ブール値モデルによる定式化]\label{rem:ch11_boolean_valued}
+\index{ぶーるちもでる@ブール値モデル ($V^{\BoolB}$)}
+可算推移モデルを経由する上の枠組みと完全に同値な別アプローチとして、$\Pbb$ の正則開完備化である完備ブール代数 $\BoolB = \mathrm{ro}(\Pbb)$ を用いて、$V^{\BoolB}$ 上に真理値 $[\![ \varphi(\vec{\tau}) ]\!] \in \BoolB$ を割り当てる\textbf{ブール値モデル}（Scott--Solovay）がある。この枠組みでは $p \forces \varphi(\vec{\tau}) \iff p \le [\![ \varphi(\vec{\tau}) ]\!]$ となる。本書では以後の章で反復強制法・固有強制法・巨大基数の埋め込み持ち上げを直観的かつ統一的に扱うため、可算推移モデル（および $V$ 上のクラス強制記法 $V[G]$）を標準として採用する。
+\end{remark}
+
+\begin{outlookbox}{第12章・第13章への展望}
+本章で強制拡大 $M[G]$ が常に $\ZFC$ を満たすことが確立された。
+次章（第12章）では、強制半順序の 2 大組合せ性質である\textbf{鎖条件}（$\kappa$-c.c.）と\textbf{閉性}（$\kappa$-closed）を導入し、基数崩壊を防ぐメカニズムを解明した上で、$\Add(\omega, \omega_2)$ による Cohen の定理（$\neg\CH$ の相対無矛盾性）およびマーティンの公理 $\MA(\kappa)$ を展開する。
+\end{outlookbox}

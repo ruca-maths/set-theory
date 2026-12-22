@@ -1,0 +1,553 @@
+\chapter{完全性定理・コンパクト性・モデル理論基礎}
+\label{ch:ch02}
+
+第1章の\cref{thm:ch01_soundness}（健全性定理）は、ヒルベルト式演繹体系 $\Hilb$ で形式証明できる主張は必ず意味論的にも真である（$\Gamma \Proves \varphi \implies \Gamma \Models \varphi$）ことを保証した。本章の最大の目標は、その逆方向すなわち\textbf{Gödel の完全性定理}（$\Gamma \Models \varphi \implies \Gamma \Proves \varphi$）を Henkin の構成法によって完全証明することである。
+
+完全性定理の本質は、「矛盾を導かない公理の集まりには必ずモデルが存在する」という驚くべき事実にある。すなわち、ある命題 $\sigma$ が理論 $T$ から証明できないことは、$T \cup \{\neg\sigma\}$ を満たす具体的な反例モデルが存在することと完全に同値になる。本章ではまず可算言語上で完全性定理とコンパクト性定理を確立し、さらにモデル間の関係を記述する初等部分構造・Tarski--Vaught テスト・下方 Löwenheim--Skolem 定理・超積と Łoś の定理を構築する\cite{olp2026slc,enderton2001logic,marker_intro_mt,geschke_mt,vandendries2007logic}。
+
+% ==============================================================================
+\section{無矛盾性と極大無矛盾集合}
+\label{sec:ch02_consistency_lindenbaum}
+% ==============================================================================
+
+「すべてのモデルで真なら証明可能である」ことを直接示すのは難しい。そこで対偶をとり、「$T$ から $\sigma$ が証明できないならば、$T \cup \{\neg\sigma\}$ は矛盾せず、したがって $T \cup \{\neg\sigma\}$ のモデルが存在する」という形に帰着させる。この帰着の土台となる概念が\textbf{無矛盾性}である。以下、$\Gamma \Proves \varphi$ が成り立たないことを $\Gamma \nProves \varphi$、$\Gamma \Models \varphi$ が成り立たないことを $\Gamma \not\Models \varphi$ と記し、使用する言語 $\Lang$ を明示する必要があるときは $\Gamma \Proves_{\Lang} \varphi$ のように添字を付す。
+
+\begin{definition}[無矛盾性と極大無矛盾集合]\label{def:ch02_consistency}
+一階言語 $\Lang$ の文の集合 $T \subseteq \Sent(\Lang)$ を考える。
+\begin{enumerate}
+  \item ある文 $\sigma \in \Sent(\Lang)$ が存在して $T \Proves \sigma$ かつ $T \Proves \neg\sigma$ となるとき、$T$ は\textbf{矛盾する}\index{むじゅん@矛盾}（inconsistent）といい、そのような文が存在しないとき $T$ は\textbf{無矛盾}\index{むむじゅん@無矛盾}（consistent）であるという。
+  \item $T$ が無矛盾であり、かつすべての文 $\sigma \in \Sent(\Lang)$ について $\sigma \in T$ または $\neg\sigma \in T$ のいずれかが成り立つとき、$T$ は\textbf{極大無矛盾}\index{きょくだいむむじゅん@極大無矛盾}（maximally consistent）であるという。
+\end{enumerate}
+\end{definition}
+
+無矛盾性と証明可能性の間の基本性質をすべて確認しておく。
+
+\begin{lemma}[無矛盾性の基本性質]\label{lem:ch02_consistency_equiv}
+$T \subseteq \Sent(\Lang)$ を文の集合とする。
+\begin{enumerate}
+  \item $T$ が矛盾することと、すべての論理式 $\psi \in \Fml(\Lang)$ に対して $T \Proves \psi$ が成り立つことは同値である。
+  \item \textbf{（有限性）} $T$ が無矛盾であることと、$T$ のすべての有限部分集合 $T_0 \subseteq T$ が無矛盾であることは同値である。
+  \item 任意の文 $\sigma \in \Sent(\Lang)$ に対し、
+  \[
+    T \Proves \sigma \iff T \cup \{\neg\sigma\} \text{ は矛盾する}, \qquad
+    T \cup \{\sigma\} \text{ は無矛盾} \iff T \nProves \neg\sigma.
+  \]
+  \item $T$ が極大無矛盾ならば、任意の文 $\sigma, \tau \in \Sent(\Lang)$ に対して次が成り立つ：
+  \begin{enumerate}
+    \item[(a)] $T \Proves \sigma \iff \sigma \in T$（演繹閉性）。
+    \item[(b)] $\neg\sigma \in T \iff \sigma \notin T$。
+    \item[(c)] $(\sigma \to \tau) \in T \iff (\sigma \notin T \text{ または } \tau \in T)$。
+  \end{enumerate}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) （$\Rightarrow$）$T$ が矛盾するとすると、ある文 $\sigma$ について $T \Proves \sigma$ かつ $T \Proves \neg\sigma$ である。任意の $\psi \in \Fml(\Lang)$ に対し、\cref{prop:ch01_basic_deductions}(2) より $\Proves \neg\sigma \to (\sigma \to \psi)$ であるから、MP を 2 回適用して $T \Proves \psi$ を得る。（$\Leftarrow$）すべての論理式が $T$ から証明可能ならば、固定した任意の文 $\sigma$（たとえば $\forall v_0\,(v_0 = v_0)$）に対して $T \Proves \sigma$ かつ $T \Proves \neg\sigma$ となるので $T$ は矛盾する。
+
+(2) （$\Rightarrow$）対偶を示す。ある有限部分集合 $T_0 \subseteq T$ が矛盾すれば、$T_0 \Proves \sigma$ かつ $T_0 \Proves \neg\sigma$ となる文 $\sigma$ が存在し、同じ形式証明はそのまま $T$ からの形式証明でもあるから $T$ も矛盾する。（$\Leftarrow$）対偶を示す。$T$ が矛盾すれば、ある文 $\sigma$ に対して $T$ からの $\sigma$ の形式証明と $\neg\sigma$ の形式証明が存在する。形式証明は\cref{def:ch01_proof}より有限列であるため、これら 2 つの証明中に現れる $T$ の元をすべて集めた集合 $T_0 \subseteq T$ は有限集合であり、$T_0 \Proves \sigma$ かつ $T_0 \Proves \neg\sigma$ となる。ゆえに $T_0$ は矛盾する。
+
+(3) 前半：（$\Rightarrow$）$T \Proves \sigma$ ならば $T \cup \{\neg\sigma\} \Proves \sigma$ であり、仮定より $T \cup \{\neg\sigma\} \Proves \neg\sigma$ なので $T \cup \{\neg\sigma\}$ は矛盾する。（$\Leftarrow$）$T \cup \{\neg\sigma\}$ が矛盾すれば、ある文 $\psi$ で $T \cup \{\neg\sigma\} \Proves \psi$ かつ $T \cup \{\neg\sigma\} \Proves \neg\psi$ となるから、$\sigma \in \Sent(\Lang)$ に対する背理法（\cref{prop:ch01_basic_deductions}(4)）より $T \Proves \sigma$ を得る。
+後半：前半を $\neg\sigma$ に適用すると $T \Proves \neg\sigma \iff T \cup \{\neg\neg\sigma\}$ が矛盾する。ここで\cref{prop:ch01_basic_deductions}(3) の二重否定除去 $\Proves \neg\neg\sigma \to \sigma$ および二重否定導入 $\Proves \sigma \to \neg\neg\sigma$ と MP により、$T \cup \{\sigma\}$ と $T \cup \{\neg\neg\sigma\}$ は同じ論理式を証明する（したがって無矛盾性が一致する）。よって $T \cup \{\sigma\}$ が無矛盾 $\iff T \nProves \neg\sigma$ である。
+
+(4) (a) $\sigma \in T \implies T \Proves \sigma$ は定義より従う。逆向きに $T \Proves \sigma$ と仮定する。もし $\sigma \notin T$ ならば、極大性より $\neg\sigma \in T$ ゆえ $T \Proves \neg\sigma$ となり、$T$ の無矛盾性に反する。よって $\sigma \in T$ である。
+(b) 極大性より $\sigma \in T$ または $\neg\sigma \in T$ である。また無矛盾性より $\sigma \in T$ と $\neg\sigma \in T$ は同時には成り立たない。ゆえに $\neg\sigma \in T \iff \sigma \notin T$ である。
+(c) （$\Rightarrow$）$(\sigma \to \tau) \in T$ かつ $\sigma \in T$ とする。MP により $T \Proves \tau$ となるから (a) より $\tau \in T$ である。（$\Leftarrow$）まず $\tau \in T$ ならば公理 (A1) $\tau \to (\sigma \to \tau)$ と MP により $T \Proves \sigma \to \tau$ ゆえ (a) より $(\sigma \to \tau) \in T$ である。次に $\sigma \notin T$ ならば (b) より $\neg\sigma \in T$ であり、\cref{prop:ch01_basic_deductions}(2) の $\Proves \neg\sigma \to (\sigma \to \tau)$ と MP により $T \Proves \sigma \to \tau$、したがって (a) より $(\sigma \to \tau) \in T$ である。
+\end{proof}
+
+本章では、選択公理や Zorn の補題を用いる前のメタ数学的枠組みで完全に自己完結した証明を与えるため、まず\textbf{可算言語}を定義する。
+
+\begin{definition}[可算言語]\label{def:ch02_countable_language}
+一階言語 $\Lang = (\mathcal{C}, \mathcal{F}, \mathcal{R}, \arity)$ の非論理記号全体の集合 $\mathcal{C} \cup \mathcal{F} \cup \mathcal{R}$ が空集合、有限集合、または自然数 $\mathbb{N}$ と全単射を持つ集合であるとき、$\Lang$ を\textbf{可算言語}\index{かさんげんご@可算言語}と呼ぶ。
+\end{definition}
+
+可算言語 $\Lang$ においては、非論理記号・変数記号・論理記号を合わせたアルファベット全体 $\Sigma$ が可算無限であり（$\Var = \{v_0, v_1, \dots\}$ を含むため）、$\Sigma$ 上の有限列全体の集合も可算無限である。したがって $\Term(\Lang), \Fml(\Lang), \Sent(\Lang)$ はいずれも可算無限集合であり、すべての文を自然数で番号付け $\Sent(\Lang) = \{\sigma_0, \sigma_1, \sigma_2, \dots\}$ できる。
+
+\begin{lemma}[Lindenbaum の補題（可算言語版）]\label{lem:ch02_lindenbaum}
+\index{りんでんばうむのほだい@Lindenbaum の補題}
+$\Lang$ を可算言語とし、$T \subseteq \Sent(\Lang)$ を無矛盾な文の集合とする。このとき、$T \subseteq T^*$ を満たす極大無矛盾な文の集合 $T^* \subseteq \Sent(\Lang)$ が存在する。
+\end{lemma}
+
+\begin{proof}
+$\Lang$ は可算言語であるから、$\Sent(\Lang)$ のすべての元を $\sigma_0, \sigma_1, \sigma_2, \dots$ と番号付けする。自然数 $n \in \mathbb{N}$ に関する帰納法で文の集合の増大列 $T_0 \subseteq T_1 \subseteq T_2 \subseteq \cdots$ を次により構成する：
+\begin{align*}
+  T_0 &= T, \\
+  T_{n+1} &= \begin{cases}
+    T_n \cup \{\sigma_n\} & (T_n \cup \{\sigma_n\} \text{ が無矛盾のとき}), \\
+    T_n & (\text{それ以外のとき}).
+  \end{cases}
+\end{align*}
+各 $n \in \mathbb{N}$ について $T_n$ が無矛盾であることは、$n = 0$ の仮定と構成規則から $n$ に関する数学的帰納法で直ちに従う。ここで $T^* = \bigcup_{n \in \mathbb{N}} T_n$ とおく。
+
+まず $T^*$ の無矛盾性を示す。$T^*$ の任意の有限部分集合 $F \subseteq T^*$ をとると、列 $\{T_n\}_{n \in \mathbb{N}}$ は包含に関して単調増大であるから、ある $m \in \mathbb{N}$ が存在して $F \subseteq T_m$ となる。$T_m$ は無矛盾なので\cref{lem:ch02_consistency_equiv}(2) より $F$ も無矛盾である。$F$ は任意ゆえ再び\cref{lem:ch02_consistency_equiv}(2) より $T^*$ は無矛盾である。
+
+次に $T^*$ の極大性を示す。任意の文 $\sigma \in \Sent(\Lang)$ をとると、ある $n \in \mathbb{N}$ で $\sigma = \sigma_n$ である。もし $\sigma_n \notin T^*$ ならば、構成規則より $T_n \cup \{\sigma_n\}$ は矛盾する。したがって\cref{lem:ch02_consistency_equiv}(3) より $T_n \Proves \neg\sigma_n$、ゆえに $T^* \Proves \neg\sigma_n$ である。ここで $\neg\sigma_n = \sigma_k$ となる $k \in \mathbb{N}$ をとる。もし $T_k \cup \{\neg\sigma_n\}$ が矛盾すると仮定すると、$T^* \cup \{\neg\sigma_n\}$ も矛盾するが、$T^* \Proves \neg\sigma_n$ ゆえ $T^*$ 自身が矛盾することになり不合理である。よって $T_k \cup \{\neg\sigma_n\}$ は無矛盾であり、構成規則より $\neg\sigma_n \in T_{k+1} \subseteq T^*$ である。以上より $T^*$ は $T$ を含む極大無矛盾集合である。
+\end{proof}
+
+% ==============================================================================
+\section{Henkin 構成と Gödel の完全性定理}
+\label{sec:ch02_henkin_completeness}
+% ==============================================================================
+
+極大無矛盾集合 $T^*$ が得られたとしても、それだけでは直ちにモデルを構成できない。たとえば $T^*$ が $\exists x\,\varphi(x)$ を含んでいても、$\Lang$ の中に $\varphi(t)$ を満たす具体的な項 $t$ が一つも存在しないかもしれないからである。Henkin の卓抜な発想は、すべての存在主張 $\exists x\,\varphi(x)$ に対して「もしそのような対象が存在するなら、それを $c$ と名付ける」という新しい定数記号（\textbf{証人定数}）と公理 $\exists x\,\varphi \to \varphi[c/x]$ を言語に次々と付け加えることにある。
+
+まず、新しい定数記号を追加しても既存の論理式の証明可能性が変わらないこと、および前提に現れない定数記号は全称量化できることを厳密に証明する。その準備として、論理式に現れない新しい変数 $z$ で自由変数 $x$ を一時的に置き換えて元に戻す構文補題を確認しておく。
+
+\begin{lemma}[新変数への置換と復元]\label{lem:ch02_var_rename_back}
+$x, z \in \Var$ とし、$z$ は項 $u \in \Term(\Lang)$ または論理式 $\varphi \in \Fml(\Lang)$ の記号列中に一度も現れない変数（束縛出現も含まない）とする。
+\begin{enumerate}
+  \item 任意の項 $u$ に対し、$(u[z/x])[x/z] = u$ である。
+  \item 任意の論理式 $\varphi$ に対し、$z$ は $\varphi$ において $x$ に代入可能であり、$x$ は $\varphi[z/x]$ において $z$ に代入可能であり、かつ $(\varphi[z/x])[x/z] = \varphi$ が成り立つ。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) $u$ に関する構造帰納法で示す。$u = y \in \Var$ のとき仮定より $y \neq z$ である。$y = x$ なら $(x[z/x])[x/z] = z[x/z] = x$、$y \neq x$ なら $(y[z/x])[x/z] = y[x/z] = y$ である。$u = c \in \mathcal{C}$ のときは $(c[z/x])[x/z] = c$ である。$u = f(u_1, \dots, u_n)$ のときは帰納法の仮定より各 $i$ で $(u_i[z/x])[x/z] = u_i$ ゆえ $(u[z/x])[x/z] = f((u_1[z/x])[x/z], \dots, (u_n[z/x])[x/z]) = u$ を得る。
+
+(2) $\varphi$ に関する構造帰納法で示す。原子論理式 $(u_1 = u_2)$ および $R(u_1, \dots, u_n)$ では代入可能性は定義より常に成り立ち、等式は (1) から直ちに従う。$\varphi = (\neg \psi)$ および $\varphi = (\psi_1 \to \psi_2)$ の場合は、構成要素に対する帰納法の仮定と\cref{def:ch01_substitution}(2),(3) から直ちに 3 主張すべてが従う。
+
+$\varphi = (\forall y\,\psi)$ のとき、仮定より $z \neq y$ かつ $z$ は $\psi$ に現れない。帰納法の仮定より $z$ は $\psi$ において $x$ に代入可能であり、$y \notin \{z\} = \Var(z)$ ゆえ\cref{def:ch01_substitution}(3)(ii) より $z$ は $\forall y\,\psi$ において $x$ に代入可能である。次に残りの 2 主張を $y = x$ と $y \neq x$ に分けて確認する。
+\begin{itemize}
+  \item $y = x$ のとき：$\varphi[z/x] = (\forall x\,\psi)$ である。$z$ は $\psi$ に現れないので $z \notin \FV(\forall x\,\psi)$ であり、\cref{def:ch01_substitution}(3)(i) より $x$ は $\varphi[z/x]$ において $z$ に代入可能である。また\cref{lem:ch01_vacuous_sub}(2) より $(\varphi[z/x])[x/z] = (\forall x\,\psi)[x/z] = \forall x\,\psi = \varphi$ である。
+  \item $y \neq x$ のとき：$\varphi[z/x] = (\forall y\,(\psi[z/x]))$ である。帰納法の仮定より $x$ は $\psi[z/x]$ において $z$ に代入可能であり、$y \notin \{x\} = \Var(x)$ ゆえ\cref{def:ch01_substitution}(3)(ii) より $x$ は $\forall y\,(\psi[z/x])$ において $z$ に代入可能である。さらに $y \neq z$ と帰納法の仮定より $(\forall y\,(\psi[z/x]))[x/z] = \forall y\,((\psi[z/x])[x/z]) = \forall y\,\psi = \varphi$ である。
+\end{itemize}
+以上で (2) の証明が完了した。
+\end{proof}
+
+\begin{lemma}[定数記号の保存拡大と一般化補題]\label{lem:ch02_const_generalization}
+言語 $\Lang$ に含まれない新しい定数記号 $c$ を加えた言語を $\Lang' = \Lang \cup \{c\}$ とし、$\Gamma \subseteq \Fml(\Lang)$、$\varphi \in \Fml(\Lang)$、$x \in \Var$ とする。
+\begin{enumerate}
+  \item \textbf{（保存拡大性）} $\Gamma \Proves_{\Lang'} \varphi$ ならば $\Gamma \Proves_{\Lang} \varphi$ である。
+  \item \textbf{（定数記号の一般化）} $\Gamma \Proves_{\Lang'} \varphi[c/x]$ ならば $\Gamma \Proves_{\Lang} \forall x\,\varphi$ である。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+任意の $\Lang'$-論理式 $\psi$ および変数 $z \in \Var$ に対し、$\psi$ の記号列中に現れるすべての $c$ を $z$ で置き換えた $\Lang$-論理式を $\psi^{c \to z}$ と記す（項 $t$ についても同様に $t^{c \to z}$ を定める）。
+
+$\langle \psi_1, \dots, \psi_m \rangle$ を $\Lang'$ における $\Gamma$ からの任意の形式証明とする。この有限列および $\varphi$ に一度も現れない新しい変数 $z \in \Var$ を 1 つ固定する（$\Var$ は無限集合であり、有限個の論理式に現れる変数は有限個ゆえ必ず存在する）。各 $k = 1, \dots, m$ について、$\langle \psi_1^{c \to z}, \dots, \psi_m^{c \to z} \rangle$ が $\Lang$ における $\Gamma$ からの形式証明であることを検証する。
+\begin{itemize}
+  \item $\psi_k \in \Gamma$ のとき：$\Gamma \subseteq \Fml(\Lang)$ ゆえ $c$ を含まず、$\psi_k^{c \to z} = \psi_k \in \Gamma$ である。
+  \item $\psi_k$ が論理公理のとき：(A1)–(A3) および (E1)–(E4b) の形は $c$ を $z$ に一括置換しても同じ公理図式のインスタンスである。(Q1) が $(\forall y\,\theta) \to \theta[t/y]$（$t$ は $\theta$ で $y$ に代入可能）のとき、$z$ は $\theta$ にも $t$ にも現れないため $\theta^{c \to z}$ には量記号 $\forall z$ が一切含まれず、$\Var(t^{c \to z}) \subseteq \Var(t) \cup \{z\}$ ゆえ $t^{c \to z}$ の置換によって $z$ が捕獲されることはない。したがって $\theta$ の構造帰納法より $t^{c \to z}$ は $\theta^{c \to z}$ において $y$ に代入可能であり、また $c \neq y$ ゆえ項および論理式の構造帰納法から $(\theta[t/y])^{c \to z} = \theta^{c \to z}[t^{c \to z}/y]$ が成り立つ。(Q2) が $(\forall y\,(\theta_1 \to \theta_2)) \to (\theta_1 \to \forall y\,\theta_2)$（$y \notin \FV(\theta_1)$）のとき、$y \neq z$ より $y \notin \FV(\theta_1^{c \to z})$ ゆえ $\psi_k^{c \to z}$ も (Q2) のインスタンスである。
+  \item MP のとき：$\psi_j = (\psi_i \to \psi_k)$ ならば $\psi_j^{c \to z} = (\psi_i^{c \to z} \to \psi_k^{c \to z})$ ゆえ MP がそのまま成り立つ。
+  \item Gen のとき：$\psi_k = (\forall y\,\psi_i)$ ならば $\psi_k^{c \to z} = (\forall y\,\psi_i^{c \to z})$ ゆえ Gen がそのまま成り立つ。
+\end{itemize}
+したがって $\Gamma \Proves_{\Lang} \psi_m^{c \to z}$ である。
+
+(1) $\psi_m = \varphi \in \Fml(\Lang)$ のとき、$\varphi$ は $c$ を含まないので $\psi_m^{c \to z} = \varphi$ であり、$\Gamma \Proves_{\Lang} \varphi$ を得る。
+
+(2) $\psi_m = \varphi[c/x]$ のとき、$\varphi$ は $c$ を含まないため $(\varphi[c/x])^{c \to z} = \varphi[z/x]$ である。よって $\Gamma \Proves_{\Lang} \varphi[z/x]$ を得る。これに Gen を適用して $\Gamma \Proves_{\Lang} \forall z\,(\varphi[z/x])$ を得る。$z$ は $\varphi$ に現れないため\cref{lem:ch02_var_rename_back}(2) より $x$ は $\varphi[z/x]$ において $z$ に代入可能であり、かつ $(\varphi[z/x])[x/z] = \varphi$ である。ゆえに公理 (Q1) のインスタンス $(\forall z\,(\varphi[z/x])) \to (\varphi[z/x])[x/z]$ と MP により $\Gamma \Proves_{\Lang} \varphi$ を得、最後に Gen を適用して $\Gamma \Proves_{\Lang} \forall x\,\varphi$ を得る。
+\end{proof}
+
+次に、1 個の Henkin 公理を加えても無矛盾性が保たれることを証明する。
+
+\begin{lemma}[Henkin 公理の無矛盾性]\label{lem:ch02_henkin_witness_consistent}
+$T \subseteq \Sent(\Lang)$ を無矛盾な文の集合、$\varphi \in \Fml(\Lang)$ を $\FV(\varphi) \subseteq \{x\}$ を満たす論理式、$c$ を $\Lang$ に含まれない新しい定数記号とし、$\Lang' = \Lang \cup \{c\}$ とおく。このとき、文の集合
+\[
+  T \cup \{\exists x\,\varphi \to \varphi[c/x]\} \subseteq \Sent(\Lang')
+\]
+は $\Lang'$ において無矛盾である。
+\end{lemma}
+
+\begin{proof}
+背理法により示す。$T \cup \{\exists x\,\varphi \to \varphi[c/x]\}$ が $\Lang'$ で矛盾すると仮定する。$\eta \equiv (\exists x\,\varphi \to \varphi[c/x]) \in \Sent(\Lang')$ とおくと、\cref{lem:ch02_consistency_equiv}(3) より $T \Proves_{\Lang'} \neg\eta$ である。
+
+まず、任意の文 $\alpha, \beta \in \Sent(\Lang')$ に対して $\{\neg(\alpha \to \beta)\} \Proves_{\Lang'} \alpha$ および $\{\neg(\alpha \to \beta)\} \Proves_{\Lang'} \neg\beta$ が成り立つことを確認する：
+\begin{itemize}
+  \item $\{\neg(\alpha \to \beta), \neg\alpha\}$ からは\cref{prop:ch01_basic_deductions}(2) により $\alpha \to \beta$ が導かれ $\neg(\alpha \to \beta)$ と矛盾するため、背理法（\cref{prop:ch01_basic_deductions}(4)）より $\{\neg(\alpha \to \beta)\} \Proves_{\Lang'} \alpha$ を得る。
+  \item $\{\neg(\alpha \to \beta), \neg\neg\beta\}$ からは二重否定除去（\cref{prop:ch01_basic_deductions}(3)）により $\beta$ が得られ、公理 (A1) $\beta \to (\alpha \to \beta)$ と MP により $\alpha \to \beta$ が導かれて $\neg(\alpha \to \beta)$ と矛盾するため、$\neg\beta \in \Sent(\Lang')$ に対する背理法（\cref{prop:ch01_basic_deductions}(4)）より $\{\neg(\alpha \to \beta)\} \Proves_{\Lang'} \neg\beta$ を得る。
+\end{itemize}
+これを $\alpha = \exists x\,\varphi \equiv \neg\forall x\,\neg\varphi$、$\beta = \varphi[c/x]$ に適用すると、
+\[
+  T \Proves_{\Lang'} \neg\forall x\,\neg\varphi \quad \text{かつ} \quad T \Proves_{\Lang'} \neg(\varphi[c/x])
+\]
+を得る。ここで $\neg(\varphi[c/x]) = (\neg\varphi)[c/x]$ であるから、\cref{lem:ch02_const_generalization}(2) より $T \Proves_{\Lang} \forall x\,\neg\varphi$ である。一方、\cref{lem:ch02_const_generalization}(1) より $T \Proves_{\Lang} \neg\forall x\,\neg\varphi$ でもある。これは $T$ が $\Lang$ において無矛盾であるという仮定に矛盾する。
+\end{proof}
+
+\begin{definition}[Henkin 理論]\label{def:ch02_henkin_theory}
+一階言語 $\Lang^*$ 上の文の集合 $T^* \subseteq \Sent(\Lang^*)$ が次の条件を満たすとき、$T^*$ は\textbf{証人性質}\index{しょうにんせいしつ@証人性質}（witness property）を持つといい、特に無矛盾なものを\textbf{Henkin 理論}\index{へんきんりろん@Henkin 理論}と呼ぶ：
+\begin{quote}
+$\FV(\varphi) \subseteq \{x\}$ を満たすすべての論理式 $\varphi \in \Fml(\Lang^*)$ と変数 $x \in \Var$ に対し、ある定数記号 $c$（$\Lang^*$ に属する定数記号）が存在して、文 $(\exists x\,\varphi \to \varphi[c/x])$ が $T^*$ に属する。
+\end{quote}
+\end{definition}
+
+\begin{lemma}[Henkin 拡大補題]\label{lem:ch02_henkin_extension}
+$\Lang$ を可算言語、$T \subseteq \Sent(\Lang)$ を無矛盾な文の集合とする。このとき、$\Lang$ に可算無限個の新しい定数記号を加えて得られる可算言語 $\Lang^* \supseteq \Lang$ と、$T \subseteq T^*$ を満たす $\Lang^*$ 上の極大無矛盾な Henkin 理論 $T^* \subseteq \Sent(\Lang^*)$ が存在する。
+\end{lemma}
+
+\begin{proof}
+自然数 $n \in \mathbb{N}$ に関する帰納法により、可算言語の増大列 $\Lang_0 \subseteq \Lang_1 \subseteq \cdots$ と文の集合の増大列 $T_0 \subseteq T_1 \subseteq \cdots$（$T_n \subseteq \Sent(\Lang_n)$）を次のように構成する。
+
+まず $\Lang_0 = \Lang$、$T_0 = T$ とおく。可算言語 $\Lang_n$ と無矛盾な $T_n \subseteq \Sent(\Lang_n)$ が定まったと仮定する。$\FV(\varphi) \subseteq \{x\}$ を満たす対 $(\varphi, x) \in \Fml(\Lang_n) \times \Var$ 全体の集合を $P_n$ とおくと、$\Lang_n$ は可算ゆえ $P_n$ も可算無限である。各 $(\varphi, x) \in P_n$ に対して、$\Lang_n$ に含まれない互いに異なる新しい定数記号 $c_{\varphi, x}$ を 1 つずつ用意し、
+\begin{align*}
+  \Lang_{n+1} &= \Lang_n \cup \{c_{\varphi, x} \mid (\varphi, x) \in P_n\}, \\
+  T_{n+1} &= T_n \cup \{\exists x\,\varphi \to \varphi[c_{\varphi, x}/x] \mid (\varphi, x) \in P_n\}
+\end{align*}
+と定める。$\Lang_{n+1}$ は可算言語の可算和ゆえ可算言語である。$T_{n+1}$ が $\Lang_{n+1}$ において無矛盾であることを示す。任意の有限部分集合 $F \subseteq T_{n+1}$ をとると、$F \subseteq T_n \cup \{\eta_1, \dots, \eta_r\}$（各 $\eta_j$ は相異なる新定数 $c_j$ に対する Henkin 公理）と書ける。\cref{lem:ch02_henkin_witness_consistent} を $r$ 回繰り返し適用すれば $T_n \cup \{\eta_1, \dots, \eta_r\}$ は $\Lang_n \cup \{c_1, \dots, c_r\}$ で無矛盾であり、\cref{lem:ch02_const_generalization}(1)（有限個の新定数の追加に対する保存拡大性）により $F$ は $\Lang_{n+1}$ においても無矛盾である。ゆえに\cref{lem:ch02_consistency_equiv}(2) より $T_{n+1}$ は $\Lang_{n+1}$ で無矛盾である。
+
+次に $\Lang^* = \bigcup_{n \in \mathbb{N}} \Lang_n$、$T_\omega = \bigcup_{n \in \mathbb{N}} T_n$ とおく。$\Lang^*$ は可算個の可算言語の和ゆえ可算言語である。$T_\omega$ の任意の有限部分集合 $F$ はある $T_m$ に含まれ、$T_m$ は $\Lang_m$ で無矛盾である。さらに $F$ からの $\Lang^*$-証明は有限列ゆえある $\Lang_k$（$k \ge m$）の中に収まるが、$T_k$ は $\Lang_k$ で無矛盾ゆえ $F$ も $\Lang^*$ で無矛盾である。よって\cref{lem:ch02_consistency_equiv}(2) より $T_\omega$ は $\Lang^*$ で無矛盾である。
+
+最後に可算言語 $\Lang^*$ に\cref{lem:ch02_lindenbaum}を適用して、$T_\omega \subseteq T^*$ を満たす極大無矛盾集合 $T^* \subseteq \Sent(\Lang^*)$ を得る。$\FV(\varphi) \subseteq \{x\}$ を満たす任意の $\varphi \in \Fml(\Lang^*)$ は有限列であるから、ある $n \in \mathbb{N}$ について $\varphi \in \Fml(\Lang_n)$ となり、$(\exists x\,\varphi \to \varphi[c_{\varphi, x}/x]) \in T_{n+1} \subseteq T_\omega \subseteq T^*$ である。ゆえに $T^*$ は極大無矛盾な Henkin 理論である。
+\end{proof}
+
+ここで、任意の極大無矛盾な Henkin 理論 $T^*$ から、言語の記号自身を材料にしてモデル（\textbf{項モデル}または\textbf{Henkin モデル}）を構成する。記号の変数が現れない項 $t \in \Term(\Lang^*)$（すなわち $\Var(t) = \emptyset$）を\textbf{閉項}\index{へいこう@閉項}（closed term）と呼び、閉項全体の集合を $\Term_0(\Lang^*)$ と記す。
+
+\begin{theorem}[Henkin モデルの存在]\label{thm:ch02_henkin_model}
+$\Lang^*$ を可算言語とし、$T^* \subseteq \Sent(\Lang^*)$ を極大無矛盾な Henkin 理論とする。このとき、$T^*$ の可算モデル $\Mfrak^*$ が存在する。
+\end{theorem}
+
+\begin{proof}
+$T^*$ は Henkin 理論であり、たとえば $\varphi \equiv (v_0 = v_0)$ に対する証人定数 $c$ が $\Lang^*$ に属するため、$\Term_0(\Lang^*) \neq \emptyset$ である。また $\Lang^*$ は可算ゆえ $\Term_0(\Lang^*)$ は可算集合である。
+
+$\Term_0(\Lang^*)$ 上の二項関係 $\sim$ を
+\[
+  t_1 \sim t_2 \iff (t_1 = t_2) \in T^*
+\]
+で定義する。$\sim$ が同値関係であることを確認する。任意の閉項 $t_1, t_2, t_3 \in \Term_0(\Lang^*)$ は変数を含まないため任意の論理式において任意の変数に代入可能である。公理 (E1) $v_0 = v_0$ に Gen と (Q1) を適用して $\Proves t_1 = t_1$、ゆえに\cref{lem:ch02_consistency_equiv}(4)(a) より $t_1 \sim t_1$（反射律）。同様に (E2) に Gen と (Q1) を 2 回適用して $\Proves t_1 = t_2 \to t_2 = t_1$、ゆえに $t_1 \sim t_2 \implies t_2 \sim t_1$（対称律）。(E3) に Gen と (Q1) を 3 回適用して $\Proves t_1 = t_2 \to (t_2 = t_3 \to t_1 = t_3)$、ゆえに $t_1 \sim t_2$ かつ $t_2 \sim t_3$ ならば $t_1 \sim t_3$（推移律）。
+
+各 $t \in \Term_0(\Lang^*)$ の $\sim$ による同値類を $[t] = \{u \in \Term_0(\Lang^*) \mid t \sim u\}$ と記し、商集合 $M^* = \{[t] \mid t \in \Term_0(\Lang^*)\}$ を台集合とする $\Lang^*$-構造 $\Mfrak^*$ を次により定める：
+\begin{itemize}
+  \item 定数記号 $c$ に対し、$c^{\Mfrak^*} = [c]$。
+  \item 関数記号 $f$（$\arity(f) = n$）に対し、$f^{\Mfrak^*}([t_1], \dots, [t_n]) = [f(t_1, \dots, t_n)]$。
+  \item 関係記号 $R$（$\arity(R) = n$）に対し、$([t_1], \dots, [t_n]) \in R^{\Mfrak^*} \iff R(t_1, \dots, t_n) \in T^*$。
+\end{itemize}
+この定義が代表元の取り方に依存しない（well-defined である）ことを確認する。各 $i = 1, \dots, n$ で $[t_i] = [t_i']$ すなわち $(t_i = t_i') \in T^*$ とする。公理 (E4a) に Gen と (Q1) を $2n$ 回適用すると
+\[
+  \Proves t_1 = t_1' \to (\cdots \to (t_n = t_n' \to f(t_1,\dots,t_n) = f(t_1',\dots,t_n'))\cdots)
+\]
+を得るから、MP を $n$ 回適用して $T^* \Proves f(t_1,\dots,t_n) = f(t_1',\dots,t_n')$、すなわち $[f(t_1,\dots,t_n)] = [f(t_1',\dots,t_n')]$ である。公理 (E4b) に同様に Gen と (Q1) を $2n$ 回、MP を $n$ 回適用すると $T^* \Proves R(t_1,\dots,t_n) \to R(t_1',\dots,t_n')$（および逆向き）を得るから、$R(t_1,\dots,t_n) \in T^* \iff R(t_1',\dots,t_n') \in T^*$ となり $R^{\Mfrak^*}$ も well-defined である。また $M^*$ は可算集合 $\Term_0(\Lang^*)$ の商集合ゆえ可算である。
+
+次に、任意の閉項 $t \in \Term_0(\Lang^*)$ と任意の割り当て $s \colon \Var \to M^*$ に対し $t^{\Mfrak^*}[s] = [t]$ であることを $t$ の構造帰納法で示す。$t = c$ なら $c^{\Mfrak^*}[s] = c^{\Mfrak^*} = [c]$。$t = f(t_1, \dots, t_n)$ なら帰納法の仮定より $t^{\Mfrak^*}[s] = f^{\Mfrak^*}([t_1], \dots, [t_n]) = [f(t_1, \dots, t_n)] = [t]$ である。
+
+最後に、各論理式 $\varphi \in \Fml(\Lang^*)$ の論理演算子数 $d(\varphi) \in \mathbb{N}$ を構造再帰（\cref{prop:ch01_structural_recursion}(2)）により、原子論理式で $d(\varphi) = 0$、$d(\neg \psi) = d(\psi) + 1$、$d(\psi_1 \to \psi_2) = d(\psi_1) + d(\psi_2) + 1$、$d(\forall x\,\psi) = d(\psi) + 1$ と定める。項の代入は原子論理式を原子論理式へ移し各結合子・量記号の個数を変えないため、$\psi$ の構造帰納法より任意の $t \in \Term(\Lang^*)$ と $x \in \Var$ で $d(\psi[t/x]) = d(\psi)$ が成り立つ。ここで、すべての文 $\sigma \in \Sent(\Lang^*)$ に対して
+\[
+  \Mfrak^* \Models \sigma \iff \sigma \in T^*
+\]
+が成り立つことを、$d(\sigma) \in \mathbb{N}$ に関する完全帰納法で証明する。
+
+\emph{基礎段階：$d(\sigma) = 0$（原子文）のとき。}
+$\sigma = (t_1 = t_2)$（$t_1, t_2 \in \Term_0(\Lang^*)$）ならば、任意の割り当て $s$ について
+\[
+  \Mfrak^* \Models (t_1 = t_2)[s] \iff t_1^{\Mfrak^*}[s] = t_2^{\Mfrak^*}[s] \iff [t_1] = [t_2] \iff (t_1 = t_2) \in T^*
+\]
+である。$\sigma = R(t_1, \dots, t_n)$ ならば、
+\[
+  \Mfrak^* \Models R(t_1, \dots, t_n)[s] \iff ([t_1], \dots, [t_n]) \in R^{\Mfrak^*} \iff R(t_1, \dots, t_n) \in T^*
+\]
+である。\cref{cor:ch01_sentence_truth} よりいずれの場合も $\Mfrak^* \Models \sigma \iff \sigma \in T^*$ である。
+
+\emph{帰納段階：$d(\sigma) > 0$ とし、$d(\tau) < d(\sigma)$ を満たすすべての文 $\tau \in \Sent(\Lang^*)$ で主張が成り立つと仮定する。}
+\begin{itemize}
+  \item $\sigma = (\neg \psi)$ のとき：$d(\psi) = d(\sigma) - 1 < d(\sigma)$ ゆえ、\cref{cor:ch01_sentence_truth}、帰納法の仮定、および\cref{lem:ch02_consistency_equiv}(4)(b) より
+  \[
+    \Mfrak^* \Models (\neg \psi) \iff \Mfrak^* \not\Models \psi \iff \psi \notin T^* \iff (\neg \psi) \in T^*.
+  \]
+  \item $\sigma = (\psi_1 \to \psi_2)$ のとき：$d(\psi_1), d(\psi_2) < d(\sigma)$ ゆえ、\cref{cor:ch01_sentence_truth}、帰納法の仮定、および\cref{lem:ch02_consistency_equiv}(4)(c) より
+  \begin{align*}
+    \Mfrak^* \Models (\psi_1 \to \psi_2) &\iff (\Mfrak^* \not\Models \psi_1 \text{ または } \Mfrak^* \Models \psi_2) \\
+                                         &\iff (\psi_1 \notin T^* \text{ または } \psi_2 \in T^*) \iff (\psi_1 \to \psi_2) \in T^*.
+  \end{align*}
+  \item $\sigma = (\forall x\,\psi)$ のとき：$\FV(\psi) \subseteq \{x\}$ である。
+  （$\Leftarrow$）$(\forall x\,\psi) \in T^*$ とする。任意の割り当て $s \colon \Var \to M^*$ と任意の元 $a = [t] \in M^*$（$t \in \Term_0(\Lang^*)$）をとる。$t$ は閉項ゆえ $\psi$ において $x$ に代入可能であり、公理 (Q1) $(\forall x\,\psi) \to \psi[t/x]$ と MP より $T^* \Proves \psi[t/x]$、すなわち\cref{lem:ch02_consistency_equiv}(4)(a) より $\psi[t/x] \in T^*$ である。$\psi[t/x] \in \Sent(\Lang^*)$ かつ $d(\psi[t/x]) = d(\psi) = d(\sigma) - 1 < d(\sigma)$ であるから帰納法の仮定より $\Mfrak^* \Models \psi[t/x]$、したがって\cref{lem:ch01_substitution}(2) と $t^{\Mfrak^*}[s] = [t] = a$ より $\Mfrak^* \Models \psi[s[x \mapsto a]]$ を得る。$a \in M^*$ と $s$ は任意ゆえ $\Mfrak^* \Models \forall x\,\psi$ である。
+
+  （$\Rightarrow$）対偶を示す。$(\forall x\,\psi) \notin T^*$ と仮定する。極大性より $(\neg \forall x\,\psi) \in T^*$ である。ここで $\Proves \neg\forall x\,\psi \to \neg\forall x\,\neg\neg\psi$（すなわち $\Proves \neg\forall x\,\psi \to \exists x\,\neg\psi$）を確認する：仮定 $\{\forall x\,\neg\neg\psi\}$ から (Q1)（$t = x$）と MP で $\neg\neg\psi$、\cref{prop:ch01_basic_deductions}(3) の $\Proves \neg\neg\psi \to \psi$ と MP で $\psi$、さらに Gen により $\forall x\,\psi$ を得る。$\forall x\,\neg\neg\psi$ は文なので\cref{thm:ch01_deduction}より $\Proves \forall x\,\neg\neg\psi \to \forall x\,\psi$ である。一般に任意の文 $\alpha, \beta$ に対し、$\{\alpha \to \beta, \neg\beta, \neg\neg\alpha\}$ からは二重否定除去（\cref{prop:ch01_basic_deductions}(3)）で $\alpha$、MP で $\beta$ を得て $\neg\beta$ と矛盾するため、$\neg\alpha \in \Sent(\Lang^*)$ に対する背理法（\cref{prop:ch01_basic_deductions}(4)）で $\{\alpha \to \beta, \neg\beta\} \Proves \neg\alpha$、演繹定理（\cref{thm:ch01_deduction}）で $\{\alpha \to \beta\} \Proves \neg\beta \to \neg\alpha$ が従う。これを $\alpha = \forall x\,\neg\neg\psi$、$\beta = \forall x\,\psi$ に適用すれば $\Proves \neg\forall x\,\psi \to \neg\forall x\,\neg\neg\psi$ を得る。よって $T^* \Proves \exists x\,\neg\psi$、すなわち $\exists x\,\neg\psi \in T^*$ である。
+
+  $T^*$ は Henkin 理論であるから、ある定数記号 $c$ が存在して $(\exists x\,\neg\psi \to (\neg\psi)[c/x]) \in T^*$ である。MP と\cref{lem:ch02_consistency_equiv}(4)(a) より $\neg(\psi[c/x]) = (\neg\psi)[c/x] \in T^*$、ゆえに無矛盾性より $\psi[c/x] \notin T^*$ である。$d(\psi[c/x]) = d(\psi) < d(\sigma)$ より帰納法の仮定から $\Mfrak^* \not\Models \psi[c/x]$ となる。任意の割り当て $s$ について\cref{lem:ch01_substitution}(2) と $c^{\Mfrak^*}[s] = [c]$ より $\Mfrak^* \not\Models \psi[s[x \mapsto [c]]]$ となり、$\Mfrak^* \not\Models \forall x\,\psi$ が導かれる。
+\end{itemize}
+以上によりすべての $\sigma \in T^*$ で $\Mfrak^* \Models \sigma$ となり、$\Mfrak^*$ は $T^*$ の可算モデルである。
+\end{proof}
+
+これで Gödel の完全性定理を直ちに得る。
+
+\begin{theorem}[Gödel の完全性定理（可算言語版）]\label{thm:ch02_completeness}
+\index{げーでる@Gödel の完全性定理}
+$\Lang$ を可算言語、$T \subseteq \Sent(\Lang)$ を文の集合とする。
+\begin{enumerate}
+  \item \textbf{（モデル存在定理）} $T$ が無矛盾であることと、$T$ がモデルを持つことは同値であり、さらに $T$ が無矛盾ならば $T$ は可算モデルを持つ。
+  \item \textbf{（強完全性定理）} 任意の文 $\sigma \in \Sent(\Lang)$ に対し、
+  \[
+    T \Models \sigma \iff T \Proves \sigma.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) （$\Leftarrow$）$T$ がモデル $\Mfrak$ を持つとする。もし $T$ が矛盾すればある文 $\sigma$ で $T \Proves \sigma$ かつ $T \Proves \neg\sigma$ となり、健全性定理（\cref{thm:ch01_soundness}）より $\Mfrak \Models \sigma$ かつ $\Mfrak \Models \neg\sigma$ となって矛盾する。よって $T$ は無矛盾である。
+（$\Rightarrow$）$T$ が無矛盾ならば、\cref{lem:ch02_henkin_extension}により可算拡大言語 $\Lang^* \supseteq \Lang$ と極大無矛盾な Henkin 理論 $T^* \supseteq T$ が存在し、\cref{thm:ch02_henkin_model}より $T^*$ の可算モデル $\Mfrak^*$ が存在する。$\Mfrak^*$ の解釈を $\Lang$ の記号に制限して得られる $\Lang$-構造（\textbf{制限構造}\index{せいげんこうぞう@制限構造} $\Mfrak = \Mfrak^* \restr \Lang$）は同じ可算台集合 $M^*$ を持ち、すべての $\Lang$-論理式 $\varphi$ と割り当て $s$ について $\Mfrak \Models \varphi[s] \iff \Mfrak^* \Models \varphi[s]$ である（$\varphi$ に現れる記号の解釈が一致するため構造帰納法で直ちに従う）。特に $T \subseteq T^*$ ゆえ $\Mfrak \Models T$ である。
+
+(2) （$\Leftarrow$）は\cref{thm:ch01_soundness}そのものである。（$\Rightarrow$）対偶を示す。$T \nProves \sigma$ と仮定すると、\cref{lem:ch02_consistency_equiv}(3) より $T \cup \{\neg\sigma\}$ は無矛盾である。ゆえに (1) より $T \cup \{\neg\sigma\}$ のモデル $\Mfrak$ が存在する。この $\Mfrak$ は $\Mfrak \Models T$ かつ $\Mfrak \not\Models \sigma$ を満たすため、$T \not\Models \sigma$ である。
+\end{proof}
+
+\begin{outlookbox}{非可算言語への完全性定理の拡張}
+\cref{thm:ch02_completeness}ではメタ数学における可算帰納法のみで証明を完結させるため可算言語に限定した。第II部（第6章）で選択公理および Zorn の補題（あるいは超限再帰）を確立すれば、\cref{lem:ch02_lindenbaum}と\cref{lem:ch02_henkin_extension}は任意の濃度の言語 $\Lang$ へそのまま拡張され、モデル存在定理（サイズ $|\Lang| + \aleph_0$ 以下のモデルが存在）およびコンパクト性定理が一般濃度で成立する。
+\end{outlookbox}
+
+% ==============================================================================
+\section{コンパクト性定理と初等部分構造}
+\label{sec:ch02_compactness_elementary}
+% ==============================================================================
+
+完全性定理の最も強力な帰結の一つが\textbf{コンパクト性定理}である。論理の証明は常に有限の仮定しか使えないという構文的性質が、完全性定理を通じて「有限部分ごとにモデルがあれば全体にもモデルがある」という意味論的性質へ翻訳される。
+
+\begin{theorem}[コンパクト性定理（可算言語版）]\label{thm:ch02_compactness}
+\index{こんぱくとせいていり@コンパクト性定理}
+$\Lang$ を可算言語、$T \subseteq \Sent(\Lang)$ を文の集合とする。
+\begin{enumerate}
+  \item $T$ がモデルを持つことと、$T$ のすべての有限部分集合 $T_0 \subseteq T$ がモデルを持つことは同値である。
+  \item 任意の文 $\sigma \in \Sent(\Lang)$ に対し、$T \Models \sigma$ であるための必要十分条件は、ある有限部分集合 $T_0 \subseteq T$ が存在して $T_0 \Models \sigma$ となることである。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) \cref{thm:ch02_completeness}(1) と\cref{lem:ch02_consistency_equiv}(2) より、
+\begin{align*}
+  T \text{ がモデルを持つ} &\iff T \text{ が無矛盾} \\
+  &\iff \text{すべての有限部分集合 } T_0 \subseteq T \text{ が無矛盾} \\
+  &\iff \text{すべての有限部分集合 } T_0 \subseteq T \text{ がモデルを持つ}.
+\end{align*}
+(2) \cref{thm:ch02_completeness}(2) より $T \Models \sigma \iff T \Proves \sigma$ である。形式証明は有限列ゆえ $T \Proves \sigma \iff$ ある有限部分集合 $T_0 \subseteq T$ が存在して $T_0 \Proves \sigma$、再び\cref{thm:ch02_completeness}(2) よりこれは $T_0 \Models \sigma$ と同値である。
+\end{proof}
+
+\begin{example}[コンパクト性定理の応用：算術の非標準モデル]\label{ex:ch02_nonstandard_arithmetic}
+順序環の言語 $\Lang_{\mathrm{or}} = (0, 1, +, \cdot, <)$ の標準構造 $\Nfrak = (\mathbb{N}, 0, 1, +, \cdot, <)$ を考え、$\Lang_{\mathrm{or}}$ に新しい定数記号 $c$ を 1 つ加えた可算言語 $\Lang' = \Lang_{\mathrm{or}} \cup \{c\}$ 上で、文の集合
+\[
+  T = \{\sigma \in \Sent(\Lang_{\mathrm{or}}) \mid \Nfrak \Models \sigma\} \cup \{0 < c,\, 1 < c,\, 1+1 < c,\, \dots,\, \underbrace{1+\dots+1}_{n\text{個}} < c \mid n \ge 1\}
+\]
+を考える。$T$ の任意の有限部分集合 $T_0$ はある最大の数 $N$ までの不等式しか含まないため、$\Nfrak$ に $c^{\Nfrak} = N + 1$ という解釈を与えれば $T_0$ のモデルになる。ゆえに\cref{thm:ch02_compactness}(1) より $T$ 全体がモデル $\Mfrak$ を持つ。この $\Mfrak$ は $\mathbb{N}$ と同じ一階論理の文をすべて満たしながら、すべての標準自然数より大きい「無限大元」$c^{\Mfrak}$ を含む（\textbf{非標準モデル}\index{ひひょうじゅんもでる@非標準モデル}）。同様に、「台集合が有限である」ことを表す一階文の集合は存在しないことも直ちに従う。
+\end{example}
+
+次に、2 つの構造の間で「一階論理の真理がどれだけ保存されるか」を測るモデル理論の基本概念を導入する。
+
+\begin{definition}[構造の理論・部分構造・初等部分構造・初等埋め込み]\label{def:ch02_substructure_and_elem}
+$\Mfrak, \Nfrak$ をそれぞれ台集合 $M, N$ を持つ $\Lang$-構造とする。
+\begin{enumerate}
+  \item $\Mfrak$ で真な文全体の集合 $\Th(\Mfrak) = \{\sigma \in \Sent(\Lang) \mid \Mfrak \Models \sigma\}$ を $\Mfrak$ の\textbf{完全理論}（または単に\textbf{理論}）\index{りろん@理論}と呼ぶ。$\Th(\Mfrak) = \Th(\Nfrak)$ のとき $\Mfrak$ と $\Nfrak$ は\textbf{初等的に同値}\index{しょとうてきにどうち@初等的に同値}であるといい、$\Mfrak \equiv \Nfrak$ と記す。
+  \item $M \subseteq N$ であり、すべての $c \in \mathcal{C}$ で $c^{\Mfrak} = c^{\Nfrak}$、すべての $n$ 項関数記号 $f \in \mathcal{F}$ で $f^{\Mfrak} = f^{\Nfrak} \restr M^n$、すべての $n$ 項関係記号 $R \in \mathcal{R}$ で $R^{\Mfrak} = R^{\Nfrak} \cap M^n$ が成り立つとき、$\Mfrak$ を $\Nfrak$ の\textbf{部分構造}\index{ぶぶんこうぞう@部分構造}と呼び、$\Mfrak \subseteq \Nfrak$ と記す（また $\Nfrak$ を $\Mfrak$ の拡大と呼ぶ）。
+  \item 単射 $h \colon M \to N$ がすべての $c \in \mathcal{C}$ で $h(c^{\Mfrak}) = c^{\Nfrak}$、すべての $f \in \mathcal{F}$ と $a_1,\dots,a_n \in M$ で $h(f^{\Mfrak}(a_1,\dots,a_n)) = f^{\Nfrak}(h(a_1),\dots,h(a_n))$、すべての $R \in \mathcal{R}$ と $a_1,\dots,a_n \in M$ で $(a_1,\dots,a_n) \in R^{\Mfrak} \iff (h(a_1),\dots,h(a_n)) \in R^{\Nfrak}$ を満たすとき、$h$ を\textbf{埋め込み}\index{うめこみ@埋め込み}という。全射な埋め込みを\textbf{同型}\index{どうけい@同型}と呼び、同型が存在するとき $\Mfrak \cong \Nfrak$ と記す。
+  \item $\Mfrak \subseteq \Nfrak$ であり、さらにすべての論理式 $\varphi \in \Fml(\Lang)$ とすべての割り当て $s \colon \Var \to M$ に対して
+  \[
+    \Mfrak \Models \varphi[s] \iff \Nfrak \Models \varphi[s]
+  \]
+  が成り立つとき、$\Mfrak$ を $\Nfrak$ の\textbf{初等部分構造}\index{しょとうぶぶんこうぞう@初等部分構造}（elementary substructure）と呼び、$\Mfrak \elem \Nfrak$ と記す（また $\Nfrak$ を $\Mfrak$ の\textbf{初等拡大}\index{しょとうかくだい@初等拡大}という）。
+  \item 写像 $j \colon M \to N$ が、すべての論理式 $\varphi \in \Fml(\Lang)$ とすべての割り当て $s \colon \Var \to M$ に対して
+  \[
+    \Mfrak \Models \varphi[s] \iff \Nfrak \Models \varphi[j \circ s]
+  \]
+  を満たすとき、$j$ を\textbf{初等埋め込み}\index{しょとううめこみ@初等埋め込み}（elementary embedding）と呼ぶ。
+\end{enumerate}
+\end{definition}
+
+なお、初等埋め込み $j \colon M \to N$ は等号論理式 $(v_0 = v_1)$ の保存により自動的に単射であり、原子論理式の保存により埋め込みになる。
+
+部分構造 $\Mfrak \subseteq \Nfrak$ が初等部分構造 $\Mfrak \elem \Nfrak$ になるための極めて実用的な判定法が\textbf{Tarski--Vaught テスト}である。
+
+\begin{theorem}[Tarski--Vaught テスト]\label{thm:ch02_tarski_vaught}
+\index{たるすきーう゛ぉーとてすと@Tarski--Vaught テスト}
+$\Mfrak \subseteq \Nfrak$ を $\Lang$-構造とその部分構造とする。このとき、次の 2 条件は同値である：
+\begin{enumerate}
+  \item $\Mfrak \elem \Nfrak$。
+  \item すべての論理式 $\varphi \in \Fml(\Lang)$、すべての変数 $x \in \Var$、およびすべての割り当て $s \colon \Var \to M$ に対し、もしある $b \in N$ が存在して $\Nfrak \Models \varphi[s[x \mapsto b]]$ が成り立つならば、ある $a \in M$ が存在して $\Nfrak \Models \varphi[s[x \mapsto a]]$ が成り立つ。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+（1 $\Rightarrow$ 2）$\Mfrak \elem \Nfrak$ とし、ある $b \in N$ に対して $\Nfrak \Models \varphi[s[x \mapsto b]]$ と仮定する。これは $\Nfrak \Models (\exists x\,\varphi)[s]$ を意味する（実際、$\exists x\,\varphi \equiv \neg\forall x\,\neg\varphi$ の充足定義より、すべての $b \in N$ で $\Nfrak \not\Models \varphi[s[x \mapsto b]]$ ではないことと同値である）。$\Mfrak \elem \Nfrak$ より $\Mfrak \Models (\exists x\,\varphi)[s]$ であるから、ある $a \in M$ が存在して $\Mfrak \Models \varphi[s[x \mapsto a]]$ となる。再び $\Mfrak \elem \Nfrak$ より $\Nfrak \Models \varphi[s[x \mapsto a]]$ を得る。
+
+（2 $\Rightarrow$ 1）まず、$\Mfrak \subseteq \Nfrak$ であることから、任意の項 $t \in \Term(\Lang)$ と割り当て $s \colon \Var \to M$ に対して $t^{\Mfrak}[s] = t^{\Nfrak}[s]$ であることを $t$ の構造帰納法で確認する：$t = x$ なら $s(x)$、$t = c$ なら $c^{\Mfrak} = c^{\Nfrak}$、$t = f(t_1, \dots, t_n)$ なら帰納法の仮定と $f^{\Mfrak} = f^{\Nfrak} \restr M^n$ より $t^{\Mfrak}[s] = f^{\Mfrak}(t_1^{\Mfrak}[s], \dots, t_n^{\Mfrak}[s]) = f^{\Nfrak}(t_1^{\Nfrak}[s], \dots, t_n^{\Nfrak}[s]) = t^{\Nfrak}[s]$ である。
+
+次に、すべての論理式 $\psi \in \Fml(\Lang)$ について「すべての割り当て $s \colon \Var \to M$ に対して $\Mfrak \Models \psi[s] \iff \Nfrak \Models \psi[s]$」が成り立つことを $\psi$ の構造帰納法で示す。
+\begin{itemize}
+  \item $\psi = (t_1 = t_2)$ のとき：$t_1^{\Mfrak}[s] = t_1^{\Nfrak}[s]$ かつ $t_2^{\Mfrak}[s] = t_2^{\Nfrak}[s]$ より直ちに同値である。
+  \item $\psi = R(t_1, \dots, t_n)$ のとき：各 $t_i^{\Mfrak}[s] \in M$ であり $R^{\Mfrak} = R^{\Nfrak} \cap M^n$ ゆえ、$(t_1^{\Mfrak}[s], \dots, t_n^{\Mfrak}[s]) \in R^{\Mfrak} \iff (t_1^{\Nfrak}[s], \dots, t_n^{\Nfrak}[s]) \in R^{\Nfrak}$ である。
+  \item $\psi = (\neg \theta)$ および $\psi = (\theta_1 \to \theta_2)$ のとき：帰納法の仮定と否定・含意の充足定義から直ちに従う。
+  \item $\psi = (\forall x\,\theta)$ のとき：任意の $s \colon \Var \to M$ をとる。
+  まず $\Nfrak \Models (\forall x\,\theta)[s]$ と仮定する。任意の $a \in M \subseteq N$ に対して $\Nfrak \Models \theta[s[x \mapsto a]]$ であり、帰納法の仮定を $\theta$ と割り当て $s[x \mapsto a] \colon \Var \to M$ に適用すれば $\Mfrak \Models \theta[s[x \mapsto a]]$ を得る。$a \in M$ は任意ゆえ $\Mfrak \Models (\forall x\,\theta)[s]$ である。
+
+  逆に $\Mfrak \Models (\forall x\,\theta)[s]$ とし、背理法のため $\Nfrak \not\Models (\forall x\,\theta)[s]$ と仮定する。するとある $b \in N$ が存在して $\Nfrak \not\Models \theta[s[x \mapsto b]]$、すなわち $\Nfrak \Models (\neg \theta)[s[x \mapsto b]]$ となる。条件 (2) を論理式 $\varphi = (\neg \theta)$ に適用すると、ある $a \in M$ が存在して $\Nfrak \Models (\neg \theta)[s[x \mapsto a]]$ すなわち $\Nfrak \not\Models \theta[s[x \mapsto a]]$ となる。帰納法の仮定より $\Mfrak \not\Models \theta[s[x \mapsto a]]$ となり、$\Mfrak \Models (\forall x\,\theta)[s]$ に矛盾する。ゆえに $\Nfrak \Models (\forall x\,\theta)[s]$ である。
+\end{itemize}
+以上で $\Mfrak \elem \Nfrak$ が証明された。
+\end{proof}
+
+% ==============================================================================
+\section{Löwenheim--Skolem の定理と初等図式}
+\label{sec:ch02_lowenheim_skolem}
+% ==============================================================================
+
+Tarski--Vaught テストを用いると、いかに巨大な構造 $\Nfrak$（たとえば非可算な実数体や集合論のモデル）であっても、言語が可算ならばその中にまったく同じ一階論理の性質を共有する\textbf{可算な初等部分構造} $\Mfrak \elem \Nfrak$ を切り出せることが証明できる。これが\textbf{下方 Löwenheim--Skolem 定理}である。
+
+\begin{theorem}[下方 Löwenheim--Skolem 定理（可算言語版）]\label{thm:ch02_downward_ls}
+\index{かほうれーう゛ぇんはいむすこーれむていり@下方 Löwenheim--Skolem 定理}
+$\Lang$ を可算言語、$\Nfrak$ を $\Lang$-構造（台集合 $N$）とし、$A \subseteq N$ を空または可算な部分集合とする。このとき、$A \subseteq M$ を満たす可算な初等部分構造 $\Mfrak \elem \Nfrak$ が存在する。
+\end{theorem}
+
+\begin{proof}
+メタ数学において可算個の非空集合族からの元選択（可算選択）を用いて、可算部分集合の増大列 $M_0 \subseteq M_1 \subseteq M_2 \subseteq \cdots \subseteq N$ を自然数 $k \in \mathbb{N}$ に関する帰納法で構成する。
+
+まず $M_0$ を、$A \neq \emptyset$ のときは $M_0 = A$ とし、$A = \emptyset$ のときは $N \neq \emptyset$ から 1 元 $a_0 \in N$ を選んで $M_0 = \{a_0\}$ と定める。$M_0$ は空でない可算集合である。
+
+次に空でない可算集合 $M_k \subseteq N$ が定まったと仮定する。各 $\varphi \in \Fml(\Lang)$ と各 $x \in \Var$ に対し、$\FV(\varphi) \setminus \{x\} = \{y_1, \dots, y_r\}$（有限集合）とおく。任意の $r$-組 $\vec{a} = (a_1, \dots, a_r) \in M_k^r$ について、$s_{\vec{a}}(y_i) = a_i$（$i=1,\dots,r$）かつその他の変数は $M_k$ の固定元へ送る割り当て $s_{\vec{a}} \colon \Var \to M_k$ を 1 つ定める。もしある $b \in N$ が存在して $\Nfrak \Models \varphi[s_{\vec{a}}[x \mapsto b]]$ が成り立つならば、そのような元 $b \in N$ を 1 つ選んで $w(\varphi, x, \vec{a}) = b$ とおく（存在しない場合は $w(\varphi, x, \vec{a})$ を未定義とする）。ここで
+\begin{align*}
+  M_{k+1} &= M_k \cup \{c^{\Nfrak} \mid c \in \mathcal{C}\} \\
+          &\quad \cup \{f^{\Nfrak}(a_1, \dots, a_n) \mid f \in \mathcal{F},\, \arity(f)=n,\, a_1,\dots,a_n \in M_k\} \\
+          &\quad \cup \{w(\varphi, x, \vec{a}) \mid \varphi \in \Fml(\Lang),\, x \in \Var,\, \vec{a} \in M_k^r \text{ で定義されるもの}\}
+\end{align*}
+と定める。$\Lang$, $\Fml(\Lang)$, $\Var$, $M_k$ はいずれも可算であり、可算集合の有限直積 $M_k^r$ も可算であるから、$M_{k+1}$ は可算集合の可算和として再び可算である。
+
+$M = \bigcup_{k \in \mathbb{N}} M_k$ とおくと、$M$ は $A$ を含む空でない可算集合である。構成法より $M$ はすべての定数解釈 $c^{\Nfrak}$ を含み、また任意の $a_1, \dots, a_n \in M$ に対してある $k$ で $a_1, \dots, a_n \in M_k$ ゆえ $f^{\Nfrak}(a_1, \dots, a_n) \in M_{k+1} \subseteq M$ となる。したがって $M$ 上に解釈を制限することで部分構造 $\Mfrak \subseteq \Nfrak$ が定まる。
+
+最後に $\Mfrak \elem \Nfrak$ を\cref{thm:ch02_tarski_vaught}（Tarski--Vaught テスト）で検証する。任意の $\varphi \in \Fml(\Lang)$、$x \in \Var$、割り当て $s \colon \Var \to M$ をとり、ある $b \in N$ に対して $\Nfrak \Models \varphi[s[x \mapsto b]]$ が成り立つと仮定する。$\FV(\varphi) \setminus \{x\} = \{y_1, \dots, y_r\}$ は有限集合ゆえ、ある $k \in \mathbb{N}$ が存在して $s(y_1), \dots, s(y_r) \in M_k$ となる。$\vec{a} = (s(y_1), \dots, s(y_r)) \in M_k^r$ とおけば、割り当て $s[x \mapsto b]$ と $s_{\vec{a}}[x \mapsto b]$ は $\FV(\varphi)$ 上で一致するため、一致補題（\cref{lem:ch01_coincidence}(2)）より $\Nfrak \Models \varphi[s_{\vec{a}}[x \mapsto b]]$ が成り立つ。したがって $a = w(\varphi, x, \vec{a}) \in M_{k+1} \subseteq M$ が定義されており、$\Nfrak \Models \varphi[s_{\vec{a}}[x \mapsto a]]$ を満たす。再び $s[x \mapsto a]$ と $s_{\vec{a}}[x \mapsto a]$ は $\FV(\varphi)$ 上で一致するため、一致補題より $\Nfrak \Models \varphi[s[x \mapsto a]]$ を得る。よって\cref{thm:ch02_tarski_vaught}より $\Mfrak \elem \Nfrak$ である。
+\end{proof}
+
+逆に、無限構造 $\Mfrak$ を真に大きい初等拡大 $\Nfrak$ へ広げる手法が\textbf{初等図式}（elementary diagram）とコンパクト性定理の組み合わせである。
+
+\begin{definition}[初等図式]\label{def:ch02_elem_diagram}
+$\Mfrak$ を台集合 $M$ を持つ $\Lang$-構造とする。各元 $a \in M$ に対して互いに異なる新しい定数記号 $c_a$ を用意し、拡大言語を $\Lang_M = \Lang \cup \{c_a \mid a \in M\}$ とおく。$\Mfrak$ に $c_a^{\Mfrak_M} = a$ を追加した $\Lang_M$-構造を $\Mfrak_M = (\Mfrak, a)_{a \in M}$ と記すとき、$\Mfrak_M$ の完全理論
+\[
+  \DiagEl(\Mfrak) = \Th(\Mfrak_M) = \{\sigma \in \Sent(\Lang_M) \mid \Mfrak_M \Models \sigma\}
+\]
+を $\Mfrak$ の\textbf{初等図式}\index{しょとうずしき@初等図式}と呼ぶ。
+\end{definition}
+
+\begin{lemma}[初等図式と初等埋め込みの特徴づけ]\label{lem:ch02_diagram_lemma}
+$\Mfrak$ を $\Lang$-構造、$\Nfrak^*$ を $\Lang_M$-構造とし、$\Nfrak = \Nfrak^* \restr \Lang$ とおく。もし $\Nfrak^* \Models \DiagEl(\Mfrak)$ ならば、写像 $j \colon M \to N$ を $j(a) = c_a^{\Nfrak^*}$ で定めると、$j$ は $\Mfrak$ から $\Nfrak$ への初等埋め込みである。
+\end{lemma}
+
+\begin{proof}
+任意の $\varphi \in \Fml(\Lang)$ と任意の割り当て $s \colon \Var \to M$ をとる。$\FV(\varphi) = \{x_1, \dots, x_r\}$（有限集合）とし、$a_i = s(x_i) \in M$（$i = 1, \dots, r$）とおく。$\Lang_M$ の文 $\sigma = \varphi[c_{a_1}/x_1, \dots, c_{a_r}/x_r]$（閉項 $c_{a_1}, \dots, c_{a_r}$ を順に代入して得られる文）を考える。各 $c_{a_i}$ は閉項ゆえ代入可能であり、\cref{lem:ch01_substitution}(2) を $r$ 回適用して、$\Mfrak_M$ においては $c_{a_i}^{\Mfrak_M} = a_i = s(x_i)$ ゆえ $\Mfrak \Models \varphi[s] \iff \Mfrak_M \Models \sigma$ であり、$\Nfrak^*$ においては $c_{a_i}^{\Nfrak^*} = j(a_i) = (j \circ s)(x_i)$ ゆえ $\Nfrak \Models \varphi[j \circ s] \iff \Nfrak^* \Models \sigma$ である。
+
+ここで $\Mfrak \Models \varphi[s]$ ならば $\sigma \in \DiagEl(\Mfrak)$ ゆえ $\Nfrak^* \Models \sigma$ すなわち $\Nfrak \Models \varphi[j \circ s]$ である。逆に $\Mfrak \not\Models \varphi[s]$ ならば $\neg\sigma \in \DiagEl(\Mfrak)$ ゆえ $\Nfrak^* \Models \neg\sigma$ すなわち $\Nfrak \not\Models \varphi[j \circ s]$ である。したがって $\Mfrak \Models \varphi[s] \iff \Nfrak \Models \varphi[j \circ s]$ であり、$j$ は初等埋め込みである。
+\end{proof}
+
+\begin{proposition}[真の初等拡大の存在]\label{prop:ch02_proper_elem_ext}
+$\Lang$ を可算言語、$\Mfrak$ を可算無限の $\Lang$-構造とする。このとき、$\Mfrak$ からある可算 $\Lang$-構造 $\Nfrak$ への全射でない初等埋め込み $j \colon \Mfrak \to \Nfrak$（すなわち真の初等拡大）が存在する。
+\end{proposition}
+
+\begin{proof}
+$\Lang$ と $M$ がともに可算であるから、$\Lang_M$ にさらに 1 個の新しい定数記号 $d$ を加えた言語 $\Lang' = \Lang_M \cup \{d\}$ も可算言語である。$\Lang'$ 上の文の集合
+\[
+  T = \DiagEl(\Mfrak) \cup \{\neg(d = c_a) \mid a \in M\}
+\]
+を考える。$T$ の任意の有限部分集合 $T_0$ は高々有限個の元 $a_1, \dots, a_m \in M$ に対する $\neg(d = c_{a_i})$ しか含まない。$M$ は無限集合なので $b \in M \setminus \{a_1, \dots, a_m\}$ を 1 つ選んで $d^{\Mfrak_M} = b$ と解釈すれば、$(\Mfrak_M, b) \Models T_0$ である。よってコンパクト性定理（\cref{thm:ch02_compactness}(1)）および\cref{thm:ch02_completeness}(1) により、$T$ は可算モデル $\Nfrak'$ を持つ。$\Nfrak = \Nfrak' \restr \Lang$ とおけば、\cref{lem:ch02_diagram_lemma}より $j(a) = c_a^{\Nfrak'}$ は $\Mfrak$ から $\Nfrak$ への初等埋め込みであり、すべての $a \in M$ について $d^{\Nfrak'} \neq c_a^{\Nfrak'} = j(a)$ であるから $j$ は全射ではない。
+\end{proof}
+
+\begin{outlookbox}{上方 Löwenheim--Skolem 定理と Skolem のパラドックス}
+第6章で選択公理と一般濃度のコンパクト性定理を確立すると、\cref{prop:ch02_proper_elem_ext}の定数 $d$ を任意の無限濃度 $\kappa$ 個の定数 $\{d_\alpha \mid \alpha < \kappa\}$ と公理 $\{d_\alpha \neq d_\beta \mid \alpha < \beta < \kappa\}$ に置き換えることで、\textbf{上方 Löwenheim--Skolem 定理}（任意の無限構造は任意の大きい濃度 $\kappa \ge |\Lang| + |M|$ の初等拡大を持つ）が得られる。また、集合論の言語 $\LangSet = \{\in\}$ は可算言語ゆえ、もし $\ZFC$ がモデルを持てば\cref{thm:ch02_downward_ls}より可算モデルも存在する。可算モデルの中で「非可算集合が存在する」という定理が真になる現象（\textbf{Skolem のパラドックス}）は、モデル内部に全単射が欠如していることに由来し、第III部の絶対性と第IV部の強制法を理解する核心となる。
+\end{outlookbox}
+
+% ==============================================================================
+\section{フィルター・超積と Łoś の定理}
+\label{sec:ch02_ultraproducts_los}
+% ==============================================================================
+
+最後に、構造の族から新しい構造を代数的に構成し、しかも一階論理の真理を「多数決」によって完全に制御する\textbf{超積}（ultraproduct）と\textbf{Łoś の定理}を導入する。この手法は、第VI部で可測基数や超冪公理 $\UA$ を扱う際の直接の基盤となる。
+
+\begin{definition}[フィルターと超フィルター]\label{def:ch02_filter_ultrafilter}
+$I$ を空でない集合とし、$I$ の部分集合全体の集合を $\power(I)$ と記す。部分族 $U \subseteq \power(I)$ が次の 3 条件を満たすとき、$U$ を $I$ 上の\textbf{フィルター}\index{ふぃるたー@フィルター}（filter）と呼ぶ：
+\begin{enumerate}
+  \item $I \in U$ かつ $\emptyset \notin U$（非自明性）。
+  \item $A, B \in U \implies A \cap B \in U$（有限交叉閉性）。
+  \item $A \in U$ かつ $A \subseteq B \subseteq I \implies B \in U$（上方閉性）。
+\end{enumerate}
+さらに、すべての $A \subseteq I$ に対して $A \in U$ または $I \setminus A \in U$ のいずれかが成り立つフィルター $U$ を、$I$ 上の\textbf{超フィルター}\index{ちょうふぃるたー@超フィルター}（ultrafilter）と呼ぶ。ある $i_0 \in I$ に対して $U = \{A \subseteq I \mid i_0 \in A\}$ の形である超フィルターを\textbf{単項超フィルター}\index{たんこうちょうふぃるたー@単項超フィルター}（principal ultrafilter）、そうでないものを\textbf{非単項超フィルター}\index{ひたんこうちょうふぃるたー@非単項超フィルター}（nonprincipal ultrafilter）という。
+\end{definition}
+
+\begin{lemma}[超フィルターの和集合分解性質]\label{lem:ch02_ultrafilter_char}
+$U$ を空でない集合 $I$ 上のフィルターとする。$U$ が超フィルターであることと、任意の $A, B \subseteq I$ について
+\[
+  A \cup B \in U \implies (A \in U \text{ または } B \in U)
+\]
+が成り立つことは同値である。また超フィルター $U$ においては、任意の $A \subseteq I$ に対し $I \setminus A \in U \iff A \notin U$ である。
+\end{lemma}
+
+\begin{proof}
+後半：$A \in U$ かつ $I \setminus A \in U$ ならば有限交叉閉性より $\emptyset = A \cap (I \setminus A) \in U$ となり非自明性に矛盾するため、超フィルターの定義と合わせて $I \setminus A \in U \iff A \notin U$ を得る。
+
+前半：（$\Rightarrow$）$U$ を超フィルターとし、$A \cup B \in U$ かつ $A \notin U$ とする。後半より $I \setminus A \in U$ であるから、有限交叉閉性より $(A \cup B) \cap (I \setminus A) \in U$ である。ここで $(A \cup B) \cap (I \setminus A) \subseteq B$ であるから、上方閉性より $B \in U$ を得る。
+（$\Leftarrow$）任意の $A \subseteq I$ に対し $A \cup (I \setminus A) = I \in U$ であるから、仮定より $A \in U$ または $I \setminus A \in U$ となり、$U$ は超フィルターである。
+\end{proof}
+
+\begin{definition}[超積と超冪]\label{def:ch02_ultraproduct}
+$I$ を空でない集合、$U$ を $I$ 上の超フィルター、$\{\Mfrak_i\}_{i \in I}$ を $\Lang$-構造の族（各 $\Mfrak_i$ の台集合を $M_i$ とする）とする。直積集合 $\prod_{i \in I} M_i$（各 $i \in I$ に $f(i) \in M_i$ を割り当てる関数 $f$ の全体）上の二項関係 $\sim_U$ を
+\[
+  f \sim_U g \iff \{i \in I \mid f(i) = g(i)\} \in U
+\]
+で定義する。$f$ の同値類を $[f]_U$ と記し、商集合 $M = (\prod_{i \in I} M_i) / {\sim_U}$ を台集合とする $\Lang$-構造 $\Mfrak = \prod_{i \in I} \Mfrak_i / U$（\textbf{超積}\index{ちょうせき@超積}、ultraproduct）を次により定める：
+\begin{itemize}
+  \item 各定数記号 $c \in \mathcal{C}$ に対し、$c^{\Mfrak} = [\langle c^{\Mfrak_i} \mid i \in I \rangle]_U$。
+  \item 各 $n$ 項関数記号 $f \in \mathcal{F}$ に対し、$f^{\Mfrak}([g_1]_U, \dots, [g_n]_U) = [\langle f^{\Mfrak_i}(g_1(i), \dots, g_n(i)) \mid i \in I \rangle]_U$。
+  \item 各 $n$ 項関係記号 $R \in \mathcal{R}$ に対し、$([g_1]_U, \dots, [g_n]_U) \in R^{\Mfrak} \iff \{i \in I \mid (g_1(i), \dots, g_n(i)) \in R^{\Mfrak_i}\} \in U$。
+\end{itemize}
+特にすべての $i \in I$ で $\Mfrak_i = \Mfrak_0$ のとき、$\prod_{i \in I} \Mfrak_0 / U$ を $\Mfrak_0^I / U$ と書き、$\Mfrak_0$ の $U$ による\textbf{超冪}\index{ちょうべき@超冪}（ultrapower）と呼ぶ。
+\end{definition}
+
+\begin{lemma}[超積の定義の正当性]\label{lem:ch02_ultraproduct_welldef}
+\cref{def:ch02_ultraproduct}の $\sim_U$ は同値関係であり、$f^{\Mfrak}$ と $R^{\Mfrak}$ は代表元の取り方に依存せず well-defined である。
+\end{lemma}
+
+\begin{proof}
+反射律は $\{i \in I \mid g(i) = g(i)\} = I \in U$、対称律は $\{i \mid g(i) = h(i)\} = \{i \mid h(i) = g(i)\}$ による。推移律は $A = \{i \mid g(i) = h(i)\} \in U$ かつ $B = \{i \mid h(i) = k(i)\} \in U$ のとき $A \cap B \subseteq \{i \mid g(i) = k(i)\}$ ゆえ、有限交叉閉性と上方閉性より $\{i \mid g(i) = k(i)\} \in U$ となる。
+
+次に各 $k = 1, \dots, n$ で $g_k \sim_U g_k'$ とし、$A_k = \{i \in I \mid g_k(i) = g_k'(i)\} \in U$ とおく。有限交叉閉性を $n-1$ 回適用すると $A = A_1 \cap \dots \cap A_n \in U$ である。すべての $i \in A$ で $f^{\Mfrak_i}(g_1(i), \dots, g_n(i)) = f^{\Mfrak_i}(g_1'(i), \dots, g_n'(i))$ であるから、上方閉性より $f^{\Mfrak}$ の値は代表元によらない。また $S = \{i \mid (g_1(i), \dots, g_n(i)) \in R^{\Mfrak_i}\}$、$S' = \{i \mid (g_1'(i), \dots, g_n'(i)) \in R^{\Mfrak_i}\}$ とおくと $S \cap A = S' \cap A$ である。ゆえに $S \in U$ ならば $S \cap A \in U$ より $S' \cap A \subseteq S'$ から $S' \in U$ であり、逆も対称的に成り立つ。よって $R^{\Mfrak}$ も well-defined である。
+\end{proof}
+
+\begin{theorem}[Łoś の超積定理]\label{thm:ch02_los}
+\index{わすのちょうせきていり@Łoś の超積定理}
+$\Mfrak = \prod_{i \in I} \Mfrak_i / U$ を超積とする。割り当て $s \colon \Var \to M$ に対し、各変数 $x \in \Var$ について代表元 $g_x \in \prod_{i \in I} M_i$ を $s(x) = [g_x]_U$ となるように選び、各 $i \in I$ における割り当て $s_i \colon \Var \to M_i$ を $s_i(x) = g_x(i)$ と定める。
+\begin{enumerate}
+  \item 任意の項 $t \in \Term(\Lang)$ に対し、$t^{\Mfrak}[s] = [\langle t^{\Mfrak_i}[s_i] \mid i \in I \rangle]_U$ である。
+  \item 任意の論理式 $\varphi \in \Fml(\Lang)$ に対し、
+  \[
+    \Mfrak \Models \varphi[s] \iff \{i \in I \mid \Mfrak_i \Models \varphi[s_i]\} \in U.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) $t$ に関する構造帰納法で示す。$t = x \in \Var$ のとき $x^{\Mfrak}[s] = s(x) = [g_x]_U = [\langle s_i(x) \mid i \in I \rangle]_U = [\langle x^{\Mfrak_i}[s_i] \mid i \in I \rangle]_U$。$t = c \in \mathcal{C}$ のとき $c^{\Mfrak}[s] = c^{\Mfrak} = [\langle c^{\Mfrak_i} \mid i \in I \rangle]_U$。$t = f(t_1, \dots, t_n)$ のとき、帰納法の仮定より $t_k^{\Mfrak}[s] = [\langle t_k^{\Mfrak_i}[s_i] \mid i \in I \rangle]_U$ ゆえ、\cref{def:ch02_ultraproduct}より
+\[
+  t^{\Mfrak}[s] = f^{\Mfrak}(t_1^{\Mfrak}[s], \dots, t_n^{\Mfrak}[s]) = [\langle f^{\Mfrak_i}(t_1^{\Mfrak_i}[s_i], \dots, t_n^{\Mfrak_i}[s_i]) \mid i \in I \rangle]_U = [\langle t^{\Mfrak_i}[s_i] \mid i \in I \rangle]_U
+\]
+である。
+
+(2) $\varphi$ に関する構造帰納法で示す。各論理式 $\psi$ と割り当て族 $\{s_i\}$ に対し、$[\![\psi]\!]_s = \{i \in I \mid \Mfrak_i \Models \psi[s_i]\}$ と略記する。
+\begin{itemize}
+  \item $\varphi = (t_1 = t_2)$ のとき：(1) と $\sim_U$ の定義より
+  \[
+    \Mfrak \Models (t_1 = t_2)[s] \iff t_1^{\Mfrak}[s] = t_2^{\Mfrak}[s] \iff \{i \in I \mid t_1^{\Mfrak_i}[s_i] = t_2^{\Mfrak_i}[s_i]\} \in U \iff [\![t_1 = t_2]\!]_s \in U.
+  \]
+  \item $\varphi = R(t_1, \dots, t_n)$ のとき：(1) と $R^{\Mfrak}$ の定義より
+  \[
+    \Mfrak \Models R(t_1,\dots,t_n)[s] \iff \{i \in I \mid (t_1^{\Mfrak_i}[s_i], \dots, t_n^{\Mfrak_i}[s_i]) \in R^{\Mfrak_i}\} \in U \iff [\![R(t_1,\dots,t_n)]\!]_s \in U.
+  \]
+  \item $\varphi = (\neg \psi)$ のとき：帰納法の仮定と\cref{lem:ch02_ultrafilter_char}より
+  \[
+    \Mfrak \Models (\neg \psi)[s] \iff \Mfrak \not\Models \psi[s] \iff [\![\psi]\!]_s \notin U \iff I \setminus [\![\psi]\!]_s \in U \iff [\![\neg \psi]\!]_s \in U.
+  \]
+  \item $\varphi = (\psi_1 \to \psi_2)$ のとき：$[\![\psi_1 \to \psi_2]\!]_s = (I \setminus [\![\psi_1]\!]_s) \cup [\![\psi_2]\!]_s$ である。ゆえに\cref{lem:ch02_ultrafilter_char}と帰納法の仮定より
+  \begin{align*}
+    [\![\psi_1 \to \psi_2]\!]_s \in U &\iff (I \setminus [\![\psi_1]\!]_s \in U \text{ または } [\![\psi_2]\!]_s \in U) \\
+    &\iff ([\![\psi_1]\!]_s \notin U \text{ または } [\![\psi_2]\!]_s \in U) \\
+    &\iff (\Mfrak \not\Models \psi_1[s] \text{ または } \Mfrak \Models \psi_2[s]) \iff \Mfrak \Models (\psi_1 \to \psi_2)[s].
+  \end{align*}
+  \item $\varphi = (\forall x\,\psi)$ のとき：
+  （$\Leftarrow$）$A = [\![\forall x\,\psi]\!]_s \in U$ とする。任意の元 $[h]_U \in M$（$h \in \prod_{i \in I} M_i$）をとり、$s' = s[x \mapsto [h]_U]$ とおく（代表元は $x$ だけ $h$ に変え、$s'_i = s_i[x \mapsto h(i)]$ とする）。すべての $i \in A$ について $\Mfrak_i \Models (\forall x\,\psi)[s_i]$ ゆえ $\Mfrak_i \Models \psi[s_i[x \mapsto h(i)]]$ である。よって $A \subseteq [\![\psi]\!]_{s'}$ となり、上方閉性より $[\![\psi]\!]_{s'} \in U$。帰納法の仮定より $\Mfrak \Models \psi[s[x \mapsto [h]_U]]$ を得る。$[h]_U \in M$ は任意ゆえ $\Mfrak \Models (\forall x\,\psi)[s]$ である。
+
+  （$\Rightarrow$）対偶を示す。$[\![\forall x\,\psi]\!]_s \notin U$ と仮定する。すると $B = I \setminus [\![\forall x\,\psi]\!]_s = \{i \in I \mid \exists b \in M_i\,(\Mfrak_i \not\Models \psi[s_i[x \mapsto b]])\} \in U$ である。関数 $h \in \prod_{i \in I} M_i$ を、各 $i \in B$ に対して $\Mfrak_i \not\Models \psi[s_i[x \mapsto h(i)]]$ となる元 $h(i) \in M_i$ を選び、各 $i \in I \setminus B$ に対しては任意の元 $h(i) \in M_i$ を選ぶことで定める（メタレベルでの選択）。$s' = s[x \mapsto [h]_U]$ とおくと $B \subseteq I \setminus [\![\psi]\!]_{s'}$ であるから、上方閉性より $I \setminus [\![\psi]\!]_{s'} \in U$、すなわち $[\![\psi]\!]_{s'} \notin U$ である。帰納法の仮定より $\Mfrak \not\Models \psi[s[x \mapsto [h]_U]]$ となるため、$\Mfrak \not\Models (\forall x\,\psi)[s]$ が導かれる。
+\end{itemize}
+以上で Łoś の超積定理が完全に証明された。
+\end{proof}
+
+\begin{corollary}[超冪への対角初等埋め込み]\label{cor:ch02_ultrapower_elem_emb}
+$\Mfrak$ を $\Lang$-構造、$U$ を空でない集合 $I$ 上の超フィルターとする。各 $a \in M$ に対し定数関数 $c_a \colon I \to M$（すべての $i \in I$ で $c_a(i) = a$）を対応させる対角写像 $d \colon M \to M^I / U$、$d(a) = [c_a]_U$ は、$\Mfrak$ から超冪 $\Mfrak^I / U$ への初等埋め込みである。
+\end{corollary}
+
+\begin{proof}
+任意の論理式 $\varphi \in \Fml(\Lang)$ と割り当て $s \colon \Var \to M$ に対し、$(d \circ s)(x) = [c_{s(x)}]_U$ の代表元として定数関数 $c_{s(x)}$ を選べば、すべての $i \in I$ で $(d \circ s)_i = s$ である。したがって\cref{thm:ch02_los}(2) より
+\[
+  \Mfrak^I / U \Models \varphi[d \circ s] \iff \{i \in I \mid \Mfrak \Models \varphi[s]\} \in U.
+\]
+右辺の集合は $\Mfrak \Models \varphi[s]$ のとき $I \in U$ であり、$\Mfrak \not\Models \varphi[s]$ のとき $\emptyset \notin U$ である。ゆえに $\Mfrak \Models \varphi[s] \iff \Mfrak^I / U \Models \varphi[d \circ s]$ となり、$d$ は初等埋め込みである。
+\end{proof}
+
+\begin{outlookbox}{第3章（不完全性定理）と第VI部（可測基数の超冪）への展望}
+本章では一階述語論理そのものが「完全」であること（$\Gamma \Models \varphi \iff \Gamma \Proves \varphi$）を証明した。ところが次章（第3章）では、この完全な一階述語論理の上で自然数論（$\PA$ や $\ZFC$）のような特定の公理系 $T$ を記述すると、$T$ が無矛盾であっても「$T \nProves \sigma$ かつ $T \nProves \neg\sigma$」となる決定不能文 $\sigma$ が必然的に存在すること（\textbf{Gödel の不完全性定理}）を証明する。また、本節の\cref{cor:ch02_ultrapower_elem_emb}で構成した対角初等埋め込み $d \colon \Mfrak \to \Mfrak^I / U$ は、第VI部において集合論の宇宙全体 $V$ の超冪 $j \colon V \to \Ult(V, U)$ へと一般化され、巨大基数論の出発点となる。
+\end{outlookbox}

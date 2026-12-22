@@ -1,0 +1,149 @@
+\chapter{マントル \texorpdfstring{$\Mantle$}{M}・\texorpdfstring{$\DDG$}{DDG} 定理・岩盤と巨大基数}
+\label{ch:ch25_mantle_ddg}
+
+\section{マントル・ジェネリック・マントル・ジェネリック \texorpdfstring{$\HOD$}{HOD}}
+\label{sec:ch25_mantle_defs}
+
+前章では、現在の宇宙 $V$ の下にある個々の基盤モデル $W_r$ を一階言語で捉えることに成功した。すると、集合論的地質学における最も自然な次の問いが浮かび上がる。「$V$ のすべての基盤モデル $W_r$ に共通して含まれる集合のクラス——すなわち、どれだけ強制法の地層を剥がしても決して消えない『地球のマントル』に相当する核——はどのような構造を持つのか。」さらに視野を広げ、$V$ を一度外側へ強制拡大して $V[G]$ に進み、そこから再び内側へ掘削して得られる基盤モデル（\textbf{ジェネリック基盤}）をもすべて考慮に入れたとき、すべての強制拡大と基盤モデルの網（\textbf{ジェネリック・マルチバース}）の不変核は何になるのか。
+
+本章では、Fuchs--Hamkins--Reitz~\cite{fuchs2015geology} が創始したマントル $\Mantle$・ジェネリック・マントル $\gMantle$・ジェネリック $\HOD$ ($\gHOD$) の基礎理論を完全証明付きで展開し、続いて Usuba による劇的な解決——$\ZFC$ のみからの $\DDG$ 定理（2017）と拡張可能基数からの堅固な岩盤存在定理（2019）——へと至る現代地質学の頂点を描く。
+
+\begin{definition}[マントル・ジェネリック・マントル・$\gHOD$・$\DDG$]
+\label{def:ch25_mantle_gmantle_ghod}
+\cref{thm:ch24_laver_woodin_gmd} の一様族 $\{W_r \mid r \in V\}$ を用いる。
+\begin{enumerate}
+  \item $V$ の\textbf{マントル}\index{まんとる@マントル（$\Mantle$）}（mantle）$\Mantle$ を、$V$ のすべての基盤モデルの共通部分として定義する：
+  \[
+    \Mantle = \bigcap_{r \in V} W_r = \{\, x \in V \mid \forall r \in V\,(x \in W_r) \,\}.
+  \]
+  \item $V$ の\textbf{ジェネリック・マントル}\index{じぇねりっくまんとる@ジェネリック・マントル（$\gMantle$）}（generic mantle）$\gMantle$ を、すべての集合強制拡大のマントルに共通して属する集合のクラスとして定義する：
+  \[
+    \gMantle = \{\, x \in V \mid \forall \Pbb\,(\oneP \forces_{\Pbb} \checkname{x} \in \Mantle) \,\}.
+  \]
+  ここで $\Pbb$ は $V$ のすべての強制半順序をわたり、強制記号の右辺の $\Mantle$ は強制拡大 $V^{\Pbb}$ におけるマントルの定義式を表す。
+  \item $V$ の\textbf{ジェネリック $\HOD$}\index{じぇねりっくHOD@ジェネリック $\HOD$（$\gHOD$）}（generic HOD）$\gHOD$ を、すべての集合強制拡大の $\HOD$ に共通して属する集合のクラスとして定義する：
+  \[
+    \gHOD = \{\, x \in V \mid \forall \Pbb\,(\oneP \forces_{\Pbb} \checkname{x} \in \HOD) \,\}.
+  \]
+  \item \textbf{下方有向基盤仮説}\index{かほうゆうこうきばんかせつ@下方有向基盤仮説（$\DDG$）}（Downward Directed Grounds Hypothesis, $\DDG$）とは、任意の2つの基盤モデルの下に共通の基盤モデルが存在するという主張
+  \[
+    \DDG \;:\; \forall r, s \in V\,\exists t \in V\,(W_t \subseteq W_r \cap W_s)
+  \]
+  である。さらに、任意の集合添字族 $I \in V$ に対して $\exists t \in V\,(W_t \subseteq \bigcap_{r \in I} W_r)$ が成り立つとき\textbf{強 $\DDG$}（Strong $\DDG$）といい、すべての集合強制拡大で $\DDG$（resp.\ 強 $\DDG$）が成り立つとき\textbf{ジェネリック $\DDG$}（resp.\ \textbf{ジェネリック強 $\DDG$}）という。
+  \item メタ理論において、$V$ を含み集合強制拡大をとる操作と基盤モデルをとる操作の双方で閉じた最小のモデル族を $V$ の\textbf{ジェネリック・マルチバース}\index{じぇねりっくまるちばーす@ジェネリック・マルチバース}（generic multiverse）と呼ぶ~\cite{hamkins2011multiverse,fuchs2015geology}。また、ある集合強制拡大 $V[G]$ の基盤モデルであるような $W$ を $V$ の\textbf{ジェネリック基盤}（generic ground）という。
+\end{enumerate}
+\end{definition}
+
+$\Mantle, \gMantle, \gHOD$ はいずれもパラメータなしの一階論理式で一様に定義可能な推移クラスであり、すべての順序数を含む。なお、基盤公理 $\GA$ は $V = \Mantle$ と同値である。
+
+\section{内部モデル族の共通部分と \texorpdfstring{$\DDG$}{DDG} の帰結}
+\label{sec:ch25_ddg_consequences}
+
+基盤モデルの共通部分である $\Mantle$ や、降鎖の共通部分である $\gHOD$ が $\ZF$ あるいは $\ZFC$ のモデルになるための一般判定基準をまず確立する。
+
+\begin{lemma}[内部モデル族の共通部分が $\ZF$ / $\ZFC$ モデルとなる条件~\cite{fuchs2015geology}]
+\label{lem:ch25_intersection_inner_model}
+$\mathcal{W} = \{U_p \mid p \in I\}$ を $\ZFC$ の推移内部モデルのパラメータ付き定義可能族とし、$N = \bigcap_{p \in I} U_p$ とおく。
+\begin{enumerate}
+  \item $N$ が $\ZF$ の内部モデルであるための必要十分条件は、すべての順序数 $\alpha$ に対して $V_\alpha \cap N \in N$ となることである。特に、$N$ がすべての $U_p$（$p \in I$）において定義可能部分クラスであるならば $N \Models \ZF$ である。
+  \item もし $I = \Ord$ であり、$\alpha < \beta \implies U_\beta \subseteq U_\alpha$ を満たす降鎖であるならば、$N = \bigcap_{\alpha \in \Ord} U_\alpha$ は $\ZFC$ の内部モデルである。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) $N$ が $\ZF$ の内部モデルならば、各 $\alpha \in \Ord$ に対し $(V_\alpha)^N \in N$ であり、階数の絶対性（\cref{thm:ch08_wf_and_recursion_abs}）より $(V_\alpha)^N = V_\alpha \cap N \in N$ である。逆に、すべての $\alpha$ に対して $V_\alpha \cap N \in N$ と仮定する。各 $U_p$ が推移的で $\Ord$ を含み、Gödel の基礎的演算（対・差・直積・定義域・$\in$-関係・射影など、\cref{def:ch10_rudimentary}）で閉じているので、共通部分 $N$ も推移的で $\Ord \subseteq N$ かつこれら基礎的演算で閉じる。さらに任意の集合 $A \subseteq N$ に対し、$\alpha = \rk(A)$ とおけば $A \subseteq V_\alpha \cap N \in N$ なので $N$ は概普遍である。推移的・$\Ord$ 包含・基礎的演算閉包・概普遍の4条件から、$N \Models \ZF$ が従う（外延・空・対・和・無限・基礎・冪集合・分出・置換がすべて確認される~\cite[Theorem 13.9]{jech2003set}）。
+
+特に $N$ が各 $U_p$ 内で定義可能部分クラスであるとき、任意の $\alpha \in \Ord$ と $p \in I$ に対し、$V_\alpha \cap N = V_\alpha^{U_p} \cap N$ は $U_p$ の分出公理により $U_p$ の元となる。$p \in I$ は任意なので $V_\alpha \cap N \in \bigcap_{p \in I} U_p = N$ となり、前半から $N \Models \ZF$ を得る。
+
+(2) $\{U_\alpha \mid \alpha \in \Ord\}$ が降鎖であるとする。まず任意の $\alpha \in \Ord$ を固定し、$V_\alpha \cap N \in N$ を示す。各 $x \in V_\alpha \setminus N$ に対して $x \notin U_\beta$ となる最小の順序数 $\beta_x$ を対応させる。$V_\alpha$ は集合なので、$V$ での置換公理（\cref{ax:ch04_replacement}）により $\beta^* = \sup\{\beta_x \mid x \in V_\alpha \setminus N\} \in \Ord$ が存在する。するとすべての $\gamma \ge \beta^*$ に対して $V_\alpha \cap U_\gamma = V_\alpha \cap N$ である。よって任意の $\gamma \in \Ord$ に対し：$\gamma < \beta^*$ ならば $V_\alpha \cap N = V_\alpha^{U_{\beta^*}} \in U_{\beta^*} \subseteq U_\gamma$ であり、$\gamma \ge \beta^*$ ならば $V_\alpha \cap N = V_\alpha^{U_\gamma} \in U_\gamma$ である。したがって $V_\alpha \cap N \in \bigcap_{\gamma \in \Ord} U_\gamma = N$ となり、(1) より $N \Models \ZF$ である。
+
+最後に $N \Models \AC$ を示す。任意の集合 $y \in N$ をとり、$R = \{r \in V \mid r \text{ は } y \text{ 上の整列順序}\}$ とおく。各 $r \in R \setminus N$ に対し $r \notin U_{\beta_r}$ なる最小の $\beta_r$ をとり、$V$ での置換公理により $\gamma^* = \sup\{\beta_r \mid r \in R \setminus N\} \in \Ord$ とおく。すると $R \cap U_{\gamma^*} \subseteq N$ である。$y \in N \subseteq U_{\gamma^*}$ かつ $U_{\gamma^*} \Models \ZFC$ なので、$U_{\gamma^*}$ 内に $y$ の整列順序 $r_0 \in R \cap U_{\gamma^*}$ が存在し、よって $r_0 \in N$ となる。\cref{thm:ch06_ac_equivalents} より $N \Models \AC$ である。
+\end{proof}
+
+次に、$\DDG$ および強 $\DDG$ がマントル $\Mantle$ に与える構造的帰結を証明する。なお、$W \subseteq U \subseteq W[G]$ なる中間 $\ZFC$ モデル $U$ は $W$ の集合強制拡大かつ $W[G]$ の基盤モデルであるという古典的事実（中間モデル定理~\cite[Corollary 15.43]{jech2003set}、\cref{thm:ch14_quotient_lemma} の商強制による分解）を用いる。
+
+\begin{theorem}[$\DDG$・強 $\DDG$ とマントルの構造~\cite{fuchs2015geology}]
+\label{thm:ch25_ddg_mantle_zfc}
+\leavevmode
+\begin{enumerate}
+  \item $\DDG$ が成り立つならば、$\Mantle$ は $V$ のすべての基盤モデル $W$ で不変（$\Mantle^W = \Mantle$）であり、$\Mantle \Models \ZF$ である。
+  \item 強 $\DDG$ が成り立つならば、$\Mantle \Models \ZFC$ である。
+  \item ジェネリック $\DDG$ が成り立つならば、$\Mantle = \gMantle$ である。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) $\DDG$ を仮定し、$W$ を $V$ の任意の基盤モデルとする。$W$ の任意の基盤モデルは2段階反復強制（\cref{lem:ch14_two_step_lemma}）により $V$ の基盤モデルでもあるため、$\Mantle^V \subseteq \Mantle^W$ である。逆に $a \notin \Mantle^V$ ならば、ある基盤モデル $W'$ に対して $a \notin W'$ である。$\DDG$ により、ある基盤モデル $\overline{W}$ が存在して $\overline{W} \subseteq W \cap W'$ となる。$\overline{W} \subseteq W \subseteq V$ かつ $V$ は $\overline{W}$ の集合強制拡大なので、中間モデル定理により $\overline{W}$ は $W$ の基盤モデルである。よって $\Mantle^W \subseteq \overline{W}$ であり、$a \notin W' \supseteq \overline{W}$ から $a \notin \Mantle^W$ となる。したがって $\Mantle^W = \Mantle^V$ である。すると $\Mantle^V = \Mantle^W$ はすべての基盤モデル $W$ 内でパラメータなしに一階定義可能な部分クラスなので、\cref{lem:ch25_intersection_inner_model}(1) より $\Mantle \Models \ZF$ が従う。
+
+(2) 強 $\DDG$ を仮定する。強 $\DDG$ は $\DDG$ を含意するので (1) より $\Mantle \Models \ZF$ である。選択公理を示すため、任意の $y \in \Mantle$ をとり、$y$ 上の整列順序の集合 $R = \{z \in V \mid z \text{ は } y \text{ 上の整列順序}\}$ を考える。各 $z \in R \setminus \Mantle$ に対して $z \notin W_{r_z}$ なるパラメータ $r_z \in V$ を1つ選ぶ（$V$ の $\AC$ を使用）。集合 $I = \{r_z \mid z \in R \setminus \Mantle\} \in V$ に強 $\DDG$ を適用すると、ある基盤モデル $W_t$ が存在して $W_t \subseteq \bigcap_{r \in I} W_r$ となる。よって $R \cap W_t \subseteq \Mantle$ である。$y \in \Mantle \subseteq W_t$ かつ $W_t \Models \ZFC$ より、$W_t$ 内に $y$ の整列順序 $z_0 \in R \cap W_t$ が存在し、したがって $z_0 \in \Mantle$ である。\cref{thm:ch06_ac_equivalents} より $\Mantle \Models \ZFC$ を得る。
+
+(3) ジェネリック $\DDG$ を仮定する。$\gMantle \subseteq \Mantle$ は1点強制を考えることで即座に成り立つ。逆に $x \in \Mantle$ とし、任意の強制半順序 $\Pbb$ と $V$-ジェネリックフィルター $G \subseteq \Pbb$、および $V[G]$ の任意の基盤モデル $W$ をとる。$V$ も $V[G]$ の基盤モデルなので、$V[G]$ における $\DDG$ により $V[G]$ の基盤モデル $\overline{W} \subseteq V \cap W$ が存在する。$\overline{W} \subseteq V \subseteq V[G]$ より中間モデル定理から $\overline{W}$ は $V$ の基盤モデルである。よって $x \in \Mantle^V \subseteq \overline{W} \subseteq W$ である。$\Pbb, G, W$ は任意なので $\oneP \forces_{\Pbb} \checkname{x} \in \Mantle$、すなわち $x \in \gMantle$ である。
+\end{proof}
+
+\section{ジェネリック・マントルとジェネリック \texorpdfstring{$\HOD$}{HOD} の強制不変性}
+\label{sec:ch25_gmantle_ghod}
+
+次に、$\DDG$ のような追加仮定を一切置かずに $\ZFC$ のみから証明できる $\gMantle$ と $\gHOD$ の基本定理を示す。ここでは Lévy 崩壊 $\Col(\omega, \alpha) = \Fn(\omega, \alpha, \omega)$（\cref{def:ch13_levy_collapse}）の2つの標準的性質を用いる：
+\begin{itemize}
+  \item \textbf{弱均質性}（weak homogeneity）：任意の $p, q \in \Col(\omega, \alpha)$ に対し、$\pi(p) \compat q$ となる自己同型 $\pi \in \Aut(\Col(\omega, \alpha))$ が存在する（$p, q$ の定義域は有限なので、$\dom(p)$ を $\dom(q)$ と交わらない有限集合へ移す $\omega$ の置換をとればよい）。さらに $\Col(\omega, \alpha)$ 自体は順序数定義可能であるため、任意の $\Col(\omega, \alpha)$-ジェネリックフィルター $H$ に対して $\HOD^{V[H]} \subseteq \HOD^V$ であり、かつ $x \in \HOD^{V[H]} \iff \oneP \forces_{\Col(\omega,\alpha)} \checkname{x} \in \HOD$ となる。
+  \item \textbf{吸収性質}（absorption）：$|\Pbb| \le \alpha$ なる任意の非空強制半順序 $\Pbb$ に対し、積強制 $\Pbb \times \Col(\omega, \alpha)$ は $\Col(\omega, \alpha)$ と強制同値である（完備ブール代数への埋め込みが一意の可算非原子完備ブール代数を与えることによる~\cite[Lemma 26.7]{jech2003set}）。
+\end{itemize}
+
+\begin{theorem}[$\gMantle$ と $\gHOD$ の強制不変性と階層~\cite{fuchs2015geology}]
+\label{thm:ch25_gmantle_ghod_invariance}
+$\ZFC$ において以下が成り立つ：
+\begin{enumerate}
+  \item $\gMantle$ は集合強制の下で不変（任意の集合強制拡大 $V[G]$ に対して $\gMantle^V = \gMantle^{V[G]}$）であり、ジェネリック・マルチバース全体で一定な最大の強制不変定義可能クラスであり、かつ $\gMantle \Models \ZF$ である。
+  \item $\gHOD = \bigcap_{\alpha \in \Ord} \HOD^{V^{\Col(\omega, \alpha)}}$ が成り立ち、$\gHOD$ は集合強制の下で不変であり、かつ $\gHOD \Models \ZFC$ である。ここで $\HOD^{V^{\Col(\omega,\alpha)}} = \{x \in V \mid \oneP \forces_{\Col(\omega,\alpha)} \checkname{x} \in \HOD\}$ である。
+  \item 包含関係
+  \[
+    \gHOD \subseteq \gMantle \subseteq \Mantle \subseteq V \quad \text{および} \quad \gHOD \subseteq \HOD \subseteq V
+  \]
+  が成り立つ。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) まず強制不変性を示す。$V[G]$ を $\Pbb \in V$ による集合強制拡大とする。$V[G]$ の任意の集合強制拡大 $V[G][H]$ は2段階反復強制（\cref{lem:ch14_two_step_lemma}）により $V$ の集合強制拡大でもあるから、その基盤モデルは $V$ のジェネリック基盤である。よって $\gMantle^V \subseteq \gMantle^{V[G]}$ である。逆に $x \notin \gMantle^V$ ならば、ある $\Qbb \in V$ と条件 $q \in \Qbb$ が存在して $q \forces_{\Qbb} \checkname{x} \notin \Mantle$ となる。積強制 $\Pbb \times \Qbb$ を考え、$V[G]$ 上で $q \in H$ なる $V[G]$-ジェネリックフィルター $H \subseteq \Qbb$ をとると、積補題（\cref{lem:ch13_product_lemma}）より $G \times H$ は $V$-ジェネリックであり $V[G][H] = V[H][G]$ である。$q \in H$ より $V[H]$ には $x \notin W$ なる基盤モデル $W$ が存在し、$W$ は $V[H][G] = V[G][H]$ の基盤モデルでもある。よって $x \notin \gMantle^{V[G]}$ である。以上で $\gMantle^V = \gMantle^{V[G]}$ が示された。
+
+これにより、$\gMantle$ は強制拡大でも基盤モデルへの移行でも不変なので、ジェネリック・マルチバース全体で一定である。また任意の強制不変な定義可能クラス $C$ は、任意の集合強制拡大 $V[G]$ とその任意の基盤モデル $W$ に対して $C^V = C^{V[G]} = C^W \subseteq W$ を満たすため $C \subseteq \gMantle$ となり、$\gMantle$ は最大の強制不変定義可能クラスである。
+
+さらに $\gMantle \Models \ZF$ を示す。任意の順序数 $\alpha$ と $V$ の任意の基盤モデル $W$ に対し、強制不変性から $V_\alpha \cap \gMantle = V_\alpha^W \cap \gMantle^W \in W$ である。よってすべての基盤モデル $W$ に属するので $V_\alpha \cap \gMantle \in \Mantle$ が $\ZFC$ の定理として導かれる。この定理を任意の集合強制拡大 $V[G]$ に適用すれば、強制不変性から $V_\alpha \cap \gMantle^V = (V_\alpha \cap \gMantle)^{V[G]} \in \Mantle^{V[G]}$ である。$V[G]$ は任意なので $V_\alpha \cap \gMantle \in \gMantle$ となる。したがって $\gMantle$ は概普遍であり、推移的・$\Ord$ 包含・基礎的演算閉包（各ジェネリック基盤がこれらを満たすことから継承）と合わせて、\cref{lem:ch25_intersection_inner_model}(1) と同様の検証により $\gMantle \Models \ZF$ が従う。
+
+(2) $H^\alpha = \{x \in V \mid \oneP \forces_{\Col(\omega,\alpha)} \checkname{x} \in \HOD\}$ とおく。$\gHOD \subseteq \bigcap_{\alpha \in \Ord} H^\alpha$ は定義から直ちに従う。逆を示すため $x \in \bigcap_{\alpha \in \Ord} H^\alpha$ とし、任意の強制半順序 $\Pbb$ をとる。$\alpha = |\Pbb|$ とおき、$G \times H$ を $\Pbb \times \Col(\omega, \alpha)$ 上の $V$-ジェネリックフィルターとする。吸収性質により、ある $V$-ジェネリックフィルター $H' \subseteq \Col(\omega, \alpha)$ が存在して $V[G][H] = V[H']$ である。$\Col(\omega, \alpha)$ の弱均質性と順序数定義可能性から、
+\[
+  x \in H^\alpha = \HOD^{V[H']} = \HOD^{V[G][H]} \subseteq \HOD^{V[G]}
+\]
+となる。$\Pbb$ と $G$ は任意なので $x \in \gHOD$ である。
+
+同様に $\alpha \le \beta$ に対して $\Col(\omega, \alpha) \times \Col(\omega, \beta) \equiv \Col(\omega, \beta)$ より $H^\beta \subseteq H^\alpha$ が成り立つ。また $H^\alpha$ は $\Col(\omega, \alpha)$-ジェネリック拡大 $V[H]$ における $\HOD^{V[H]}$（\cref{thm:ch10_HOD_models_ZFC} により $\ZFC$ の内部モデル）に一致するため、$\langle H^\alpha \mid \alpha \in \Ord \rangle$ は $\ZFC$ の内部モデルの定義可能降鎖である。したがって \cref{lem:ch25_intersection_inner_model}(2) により $\gHOD = \bigcap_{\alpha \in \Ord} H^\alpha \Models \ZFC$ が従う。強制不変性も、任意の $\Pbb$-ジェネリック拡大 $V[G]$ と $\beta \ge |\Pbb|$ に対して $(H^\beta)^{V[G]} = \HOD^{V[G][H]} = \HOD^{V[H']} = H^\beta$ となることから、$\gHOD^{V[G]} = \bigcap_{\beta \ge |\Pbb|} (H^\beta)^{V[G]} = \bigcap_{\beta \ge |\Pbb|} H^\beta = \gHOD$ として直ちに得られる。
+
+(3) (2) より $\gHOD$ は強制不変な定義可能クラスなので、(1) の最大性から $\gHOD \subseteq \gMantle$ である。$\gMantle \subseteq \Mantle \subseteq V$ および $\gHOD \subseteq \HOD \subseteq V$ は1点強制をとることで直ちに成り立つ。
+\end{proof}
+
+\section{Usuba の \texorpdfstring{$\DDG$}{DDG} 定理・巨大基数と岩盤の存在}
+\label{sec:ch25_usuba_and_frontiers}
+
+Fuchs--Hamkins--Reitz~\cite{fuchs2015geology} の論文が発表された時点では、「$\ZFC$ だけで $\DDG$ が成り立つか」「$\Mantle \Models \ZFC$ か」「$\Mantle = \gMantle$ か」「岩盤は存在するとき一意か」はすべて集合論的地質学の最大の未解決問題であった。これらを2017年〜2019年に一挙に解決したのが、薄葉季路（Toshimichi Usuba）による2つの金字塔的定理である。
+
+\begin{remark}[Usuba の $\DDG$ 定理（2017）と拡張可能基数からの堅固な岩盤定理（2019）]
+\label{rem:ch25_usuba_ddg_and_extendible}
+\leavevmode
+\begin{enumerate}
+  \item \textbf{Usuba の $\DDG$ 定理}~\cite{usuba2017ddg}：$\ZFC$ のみ（巨大基数仮定なし）で\textbf{強 $\DDG$ が常に成立する}。したがってすべての集合強制拡大でも強 $\DDG$ が成り立ち（ジェネリック強 $\DDG$）、\cref{thm:ch25_ddg_mantle_zfc} と合わせることで、任意の $\ZFC$ のモデルにおいて以下が無条件に確定する：
+  \begin{itemize}
+    \item $\Mantle = \gMantle$ であり、$\Mantle \Models \ZFC$ が常に成り立つ。
+    \item $V$ に岩盤が存在すれば、それは唯一であり、必ず堅固な岩盤（すなわち $\Mantle$ 自身）に一致する。
+  \end{itemize}
+  \item \textbf{巨大基数と堅固な岩盤の存在}~\cite{usuba2017ddg,usuba2018extendible}：一方、Reitz~\cite{reitz2006ga} が示したように、$\ZFC$ のみでは岩盤の存在（$\BA$）は証明できない（$\neg\BA$ は相対無矛盾であり、掘っても底のない「底なし宇宙」が存在する）。ところが Usuba は、2017年に超巨大基数（hyper-huge cardinal）から、さらに2019年には\textbf{拡張可能基数}（extendible cardinal, \cref{def:ch21_extendible_vopenka_huge}）の存在だけから、以下が成り立つことを証明した：
+  \begin{quote}
+    拡張可能基数 $\kappa$ が存在するならば、$V$ の基盤モデルは高々集合個しか存在せず、マントル $\Mantle$ は $V$ の最小の基盤モデル（\textbf{堅固な岩盤}）である。すなわち、$V$ は $\Mantle$ の単一の集合強制拡大 $V = \Mantle[G]$ である。
+  \end{quote}
+  巨大基数が存在すると、集合論的宇宙は「底なし」ではあり得ず、必ず堅固な岩盤 $\Mantle$ の上に単一の集合強制で載っているという、地質学と巨大基数論の驚異的な結合が解明された。
+\end{enumerate}
+\end{remark}
+
+\begin{remark}[マントルの普遍性と超冪公理 $\UA$ との接点]
+\label{rem:ch25_fhr_universality_and_ua}
+Usuba の定理により $\Mantle = \gMantle \Models \ZFC$ が無条件に保証された一方で、Fuchs--Hamkins--Reitz~\cite{fuchs2015geology} の\textbf{マントル普遍性定理}は、任意の $\ZFC$ モデル $V$ に対して $V = \Mantle^{V[G]} = \gMantle^{V[G]}$ となるクラス強制拡大 $V[G]$ が存在することを示す。ゆえに $\ZFC$ だけではマントルに $\GCH$ や $V = \HOD$ といった追加の正則性を課すことはできない。しかし、第~\ref{ch:ch22}~章で導入した超冪公理 $\UA$ や巨大基数仮定の下では、Goldberg~\cite{goldberg2017ua,goldberg2020ua} が展開した内部超冪比較理論を通じて、$\Mantle$・$\HOD$・およびカノニカルな内部モデル構造の間の深い整合性が解明されつつある。
+\end{remark}

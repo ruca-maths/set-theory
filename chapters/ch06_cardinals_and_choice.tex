@@ -1,0 +1,394 @@
+\chapter{選択公理と基数算術}
+\label{ch:ch06}
+
+第5章の順序数 $\Ord$ は整列集合の「並び方（順序型）」を分類する尺度であった。これに対し、集合の要素の「個数（大きさ）」を測る尺度が\textbf{基数}（cardinal）である。たとえば $\omega$ と $\omega + 1$ は異なる順序数であるが、$0 \mapsto \omega$、$n+1 \mapsto n$ という全単射によって同じ大きさを持つ。
+
+任意の集合に「大きさ（基数）」を一意に割り当てるためには、その集合を何らかの順序数と全単射で対応づけること、すなわち\textbf{整列可能定理}が必要となり、これがまさに\textbf{選択公理} $\AC$ および\textbf{Zorn の補題}と $\ZF$ 上で完全に同値である。本章では、まず $\ZF$ 内で Cantor--Bernstein の定理と Cantor の定理を証明し、次に $\AC$・Zorn の補題・整列可能定理の同値性を確立した上で、Hartogs の補題、アレフ列 $\aleph_\alpha$・ベート列 $\beth_\alpha$、Hessenberg の定理、共終数 $\cf(\alpha)$、König の定理、および Hausdorff の漸化式を完全に証明する\cite{kunen1980set,kunen2011set,jech2003set,jech_ac,karagila2017ast}。
+
+% ==============================================================================
+\section{対等性・Cantor--Bernstein の定理・Cantor の定理}
+\label{sec:ch06_equinumerosity_cantor}
+% ==============================================================================
+
+\begin{definition}[集合の対等性と濃度比較]\label{def:ch06_equinumerosity}
+任意の集合 $A, B$ に対し：
+\begin{enumerate}
+  \item $A$ から $B$ への全単射が存在するとき、$A$ と $B$ は\textbf{対等}\index{たいとう@対等（集合）}（equinumerous）であるといい、$A \approx B$ と記す。
+  \item $A$ から $B$ への単射が存在するとき $A \preccurlyeq B$ と記し、$A \preccurlyeq B$ かつ $A \not\approx B$ のとき $A \prec B$ と記す。
+\end{enumerate}
+\end{definition}
+
+$A \preccurlyeq B$ かつ $B \preccurlyeq A$ ならば $A \approx B$ であるという事実は、選択公理を一切使わずに $\ZF$ のみで証明できる。
+
+\begin{theorem}[Cantor--Bernstein の定理]\label{thm:ch06_cantor_bernstein}
+\index{かんとーるべるんしゅたいんのていり@Cantor--Bernstein の定理}
+$\ZF$ において、任意の集合 $A, B$ に対し、単射 $f \colon A \to B$ および単射 $g \colon B \to A$ が存在するならば、全単射 $h \colon A \to B$ が存在する。
+\end{theorem}
+
+\begin{proof}
+\cref{thm:ch04_omega_recursion}（$\omega$ 上の再帰定理）により、$\power(A)$ 内の列 $\langle C_n \mid n \in \omega \rangle$ を
+\[
+  C_0 = A \setminus g[B], \qquad C_{n+1} = g\bigl[f[C_n]\bigr]
+\]
+と定め、$C = \bigcup \{C_n \mid n \in \omega\} \subseteq A$ とおく。このとき、
+\[
+  g\bigl[f[C]\bigr] \;=\; \bigcup_{n \in \omega} g\bigl[f[C_n]\bigr] \;=\; \bigcup_{n \in \omega} C_{n+1} \;=\; C \setminus C_0
+\]
+が成り立つ（任意の $x \in C_0 = A \setminus g[B]$ は $g[B]$ に属さないため $x \notin C_{n+1} \subseteq g[B]$ である）。したがって $A \setminus C \subseteq A \setminus C_0 = g[B]$ である。
+
+ここで関数 $h \colon A \to B$ を
+\[
+  h(a) \;=\; \begin{cases}
+    f(a) & (a \in C), \\
+    g^{-1}(a) & (a \in A \setminus C)
+  \end{cases}
+\]
+と定義する（$a \in A \setminus C \subseteq g[B]$ かつ $g$ は単射ゆえ $g^{-1}(a) \in B$ が唯一存在する）。
+\begin{itemize}
+  \item \textbf{単射性}：$h(a_1) = h(a_2)$ とする。$a_1, a_2 \in C$ なら $f$ の単射性より $a_1 = a_2$、$a_1, a_2 \in A \setminus C$ なら $g(h(a_1)) = a_1$ より $a_1 = a_2$ である。もし $a_1 \in C$ かつ $a_2 \in A \setminus C$ とすると $f(a_1) = g^{-1}(a_2)$ すなわち $a_2 = g(f(a_1)) \in g[f[C]] \subseteq C$ となり $a_2 \in A \setminus C$ に矛盾する。
+  \item \textbf{全射性}：任意の $b \in B$ をとる。$g(b) \in A \setminus C$ ならば $h(g(b)) = g^{-1}(g(b)) = b$ である。一方 $g(b) \in C$ ならば $g(b) \notin C_0 = A \setminus g[B]$ ゆえ $g(b) \in C \setminus C_0 = g[f[C]]$ である。したがってある $a \in C$ で $g(b) = g(f(a))$ となり、$g$ の単射性より $b = f(a) = h(a)$ を得る。
+\end{itemize}
+よって $h \colon A \to B$ は全単射である。
+\end{proof}
+
+\begin{theorem}[Cantor の定理]\label{thm:ch06_cantor}
+\index{かんとーるのていり@Cantor の定理}
+$\ZF$ において、任意の集合 $A$ に対し $A \prec \power(A)$ である。すなわち、$A$ から $\power(A)$ への全射は存在しない。
+\end{theorem}
+
+\begin{proof}
+写像 $a \mapsto \{a\}$ は $A \to \power(A)$ の単射ゆえ $A \preccurlyeq \power(A)$ である。背理法により全射 $f \colon A \to \power(A)$ が存在すると仮定し、分出公理図式（\cref{ax:ch04_separation}）により
+\[
+  D \;=\; \{a \in A \mid a \notin f(a)\} \;\in\; \power(A)
+\]
+を定める。$f$ の全射性よりある $a_0 \in A$ で $f(a_0) = D$ である。すると $D$ の定義より
+\[
+  a_0 \in D \iff a_0 \notin f(a_0) \iff a_0 \notin D
+\]
+となり矛盾する。よって $A \not\approx \power(A)$ である。
+\end{proof}
+
+% ==============================================================================
+\section{選択公理・Zorn の補題・整列可能定理の同値性}
+\label{sec:ch06_ac_equivalents}
+% ==============================================================================
+
+\begin{theorem}[$\AC$・整列可能定理・Zorn の補題の同値性]\label{thm:ch06_ac_equivalents}
+\index{せいれつかのうていり@整列可能定理}\index{つぉるんのほだい@Zorn の補題}
+$\ZF$ のもとで、次の 3 命題は互いに同値である：
+\begin{enumerate}
+  \item \textbf{選択公理 $\AC$}（\cref{ax:ch04_choice}、および同値な\cref{prop:ch04_ac_choice_fn}(2) の選択関数の存在）。
+  \item \textbf{整列可能定理}（Well-Ordering Theorem）：任意の集合 $A$ 上に整列順序 $<$ が存在する（同値に、ある順序数 $\gamma \in \Ord$ と全単射 $f \colon \gamma \to A$ が存在する）。
+  \item \textbf{Zorn の補題}（Zorn's Lemma）：非空な半順序集合 $(P, \le)$ において、すべての全順序部分集合（\textbf{鎖}\index{くさり@鎖（半順序）}、chain）が $P$ 内に上界を持つならば、$P$ は極大元を持つ。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) $\Rightarrow$ (2)：任意の集合 $A$ をとる。$\mathcal{F} = \power(A) \setminus \{\emptyset\}$ に選択公理（\cref{prop:ch04_ac_choice_fn}(2)）を適用し、選択関数 $c \colon \mathcal{F} \to A$（$\forall X \in \mathcal{F}\,(c(X) \in X)$）を得る。また $a^* = A$ とおくと基礎の公理（\cref{prop:ch04_foundation_conseq}(1)）より $a^* \notin A$ である。\cref{thm:ch05_transfinite_recursion}（超限再帰定理）によりクラス関数 $F \colon \Ord \to A \cup \{a^*\}$ を
+\[
+  F(\alpha) \;=\; \begin{cases}
+    c\bigl(A \setminus \ran(F \restr \alpha)\bigr) & (A \setminus \ran(F \restr \alpha) \neq \emptyset), \\
+    a^* & (A \setminus \ran(F \restr \alpha) = \emptyset)
+  \end{cases}
+\]
+と定義する。もしすべての $\alpha \in \Ord$ で $F(\alpha) \neq a^*$ ならば、$\alpha < \beta$ に対し $F(\alpha) \in \ran(F \restr \beta)$ かつ $F(\beta) \notin \ran(F \restr \beta)$ ゆえ $F$ は $\Ord \to A$ の単射となる。するとその逆写像を $F[\Ord] \subseteq A$ に適用して置換公理図式を用いれば $\Ord$ が集合となってしまい、Burali-Forti の定理（\cref{thm:ch05_burali_forti}）に矛盾する。したがって $F(\gamma) = a^*$ となる最小の順序数 $\gamma \in \Ord$ が存在する。このとき $A \setminus \ran(F \restr \gamma) = \emptyset$ かつ $F \restr \gamma$ は $\gamma \to A$ の単射であるから、$f = F \restr \gamma \colon \gamma \to A$ は全単射である。$a < b \iff f^{-1}(a) \in f^{-1}(b)$ と定めれば $(A, <)$ は整列集合である。
+
+(2) $\Rightarrow$ (3)：非空半順序集合 $(P, \le)$ が「すべての鎖が上界を持つ」を満たすとする。(2) によりある順序数 $\theta > 0$ と全単射 $e \colon \theta \to P$（すなわち $P = \{e(\xi) \mid \xi < \theta\}$）をとる。超限再帰定理（\cref{thm:ch05_transfinite_recursion}）により、$\theta$ 上の関数 $h \colon \theta \to \{0, 1\}$ を次のように定める（$\xi \ge \theta$ では $0$）：各 $\xi < \theta$ に対し、$C_\xi = \{e(\eta) \mid \eta < \xi \land h(\eta) = 1\}$ とおき、$C_\xi \cup \{e(\xi)\}$ が $(P, \le)$ の鎖であるとき $h(\xi) = 1$、そうでないとき $h(\xi) = 0$ とする。
+
+$C = \{e(\xi) \mid \xi < \theta \land h(\xi) = 1\} \subseteq P$ とおく。任意の異なる 2 元 $e(\xi_1), e(\xi_2) \in C$（$\xi_1 < \xi_2 < \theta$）に対し、$e(\xi_1) \in C_{\xi_2}$ かつ $C_{\xi_2} \cup \{e(\xi_2)\}$ は鎖ゆえ $e(\xi_1)$ と $e(\xi_2)$ は比較可能である。よって $C$ は $(P, \le)$ の鎖であり、仮定より $C$ は $P$ 内に上界 $m \in P$ を持つ。
+
+$m$ が $P$ の極大元であることを示す。もしある $p \in P$ で $m < p$ とすると、$p = e(\xi)$ となる $\xi < \theta$ が存在する。任意の $q \in C$ に対し $q \le m < p$ ゆえ $q < p$ であるから、特に $C_\xi \cup \{e(\xi)\}$ は鎖である。したがって定義より $h(\xi) = 1$、すなわち $p = e(\xi) \in C$ となるが、$m$ は $C$ の上界なので $p \le m$ となり $m < p$ に矛盾する。よって $m$ は $P$ の極大元である。
+
+(3) $\Rightarrow$ (1)：空集合を含まない任意の集合族 $\mathcal{F}$ をとる。$\mathcal{F}$ の部分集合上の選択関数全体の集合
+\[
+  \mathcal{P} \;=\; \bigl\{p \in \power\bigl(\mathcal{F} \times \bigcup \mathcal{F}\bigr) \;\big|\; p \text{ は関数かつ } \dom(p) \subseteq \mathcal{F} \land \forall A \in \dom(p)\,(p(A) \in A)\bigr\}
+\]
+に包含関係 $\subseteq$ を与えると、$\emptyset \in \mathcal{P}$ ゆえ $(\mathcal{P}, \subseteq)$ は非空半順序集合である。任意の鎖 $\mathcal{C} \subseteq \mathcal{P}$ に対し、$u = \bigcup \mathcal{C}$ は（任意の 2 元 $p, q \in \mathcal{C}$ が $p \subseteq q$ または $q \subseteq p$ を満たすため）関数であり $\dom(u) \subseteq \mathcal{F}$ かつ $\forall A \in \dom(u)\,(u(A) \in A)$ を満たすので $u \in \mathcal{P}$ かつ $\mathcal{C}$ の上界である。よって (3) より $\mathcal{P}$ は極大元 $f \in \mathcal{P}$ を持つ。もしある $A_0 \in \mathcal{F} \setminus \dom(f)$ が存在するならば、$A_0 \neq \emptyset$ ゆえ $a_0 \in A_0$ を 1 つ選んで $f' = f \cup \{(A_0, a_0)\}$ とおけば $f' \in \mathcal{P}$ かつ $f \subsetneq f'$ となり $f$ の極大性に矛盾する。したがって $\dom(f) = \mathcal{F}$ であり、$f \colon \mathcal{F} \to \bigcup \mathcal{F}$ は選択関数である。
+\end{proof}
+
+なお、Zorn の補題により、第2章で可算言語に対して証明した Lindenbaum の補題（\cref{lem:ch02_lindenbaum}）、Gödel の完全性定理（\cref{thm:ch02_completeness}）、およびコンパクト性定理（\cref{thm:ch02_compactness}）は、任意の非可算言語 $\Lang$ へ直ちに一般化される（無矛盾集合の拡大族の鎖の和集合が再び無矛盾であることから極大無矛盾拡大が Zorn の補題で得られる）。
+
+また、選択公理より弱いが解析学や強制法で頻繁に用いられる重要な原理として\textbf{従属選択公理}がある。
+
+\begin{definition}[従属選択公理 $\DC$]\label{def:ch06_dc}
+\textbf{従属選択公理}\index{じゅうぞくせんたくこうり@従属選択公理} $\DC$（Axiom of Dependent Choice）とは、次の主張である：任意の非空集合 $A$ と $A$ 上の全域的 2 項関係 $R \subseteq A \times A$（すなわち $\forall x \in A\,\exists y \in A\,(x \mathrel{R} y)$）および任意の $a_0 \in A$ に対し、$f(0) = a_0$ かつ $\forall n \in \omega\,(f(n) \mathrel{R} f(n+1))$ を満たす関数 $f \colon \omega \to A$ が存在する。
+\end{definition}
+
+\begin{proposition}[$\AC \implies \DC$]\label{prop:ch06_ac_implies_dc}
+$\ZFC$ において $\DC$ が成り立つ。
+\end{proposition}
+
+\begin{proof}
+$A, R, a_0$ を\cref{def:ch06_dc}の通りとする。$\mathcal{F} = \power(A) \setminus \{\emptyset\}$ 上の選択関数 $c \colon \mathcal{F} \to A$ を $\AC$ により 1 つ固定する。各 $x \in A$ に対し $R_x = \{y \in A \mid x \mathrel{R} y\}$ は仮定より非空ゆえ $c(R_x) \in R_x$ が定まる。したがって\cref{thm:ch04_omega_recursion}（$\omega$ 上の再帰定理）により $f(0) = a_0$、$f(n+1) = c(R_{f(n)})$ と定義すれば $f \colon \omega \to A$ は $\forall n \in \omega\,(f(n) \mathrel{R} f(n+1))$ を満たす。
+\end{proof}
+
+% ==============================================================================
+\section{基数・Hartogs の補題・アレフ列 \texorpdfstring{$\aleph_\alpha$}{aleph\_alpha} とベート列 \texorpdfstring{$\beth_\alpha$}{beth\_alpha}}
+\label{sec:ch06_cardinals_aleph_beth}
+% ==============================================================================
+
+\begin{definition}[基数と濃度]\label{def:ch06_cardinal}
+\begin{enumerate}
+  \item 順序数 $\kappa \in \Ord$ がすべての $\alpha < \kappa$ に対して $\alpha \not\approx \kappa$ を満たすとき、$\kappa$ を\textbf{基数}\index{きすう@基数}（始順序数、cardinal / initial ordinal）と呼び、すべての基数からなるクラスを $\Card$\index{かーど@$\Card$（基数のクラス）} と記す。
+  \item 任意の集合 $A$ に対し、$\ZFC$ の整列可能定理（\cref{thm:ch06_ac_equivalents}(2)）と順序数の最小元原理（\cref{thm:ch05_transfinite_induction_ord}(1)）より、$A \approx \kappa$ を満たす最小の順序数 $\kappa \in \Ord$ が唯一存在する。この $\kappa$ は自動的に基数であり、$A$ の\textbf{濃度}\index{のうど@濃度}（cardinality）と呼んで $|A|$ と記す。
+  \item $|A| < \omega$ のとき $A$ は\textbf{有限集合}、$|A| \ge \omega$ のとき\textbf{無限集合}、$|A| \le \omega$ のとき\textbf{可算集合}、$|A| > \omega$ のとき\textbf{非可算集合}という。
+\end{enumerate}
+\end{definition}
+
+すべての自然数 $n \in \omega$ および $\omega$ 自身は基数である。さらに任意の集合に対して、それより真に大きい基数が必ず存在する（$\ZF$ のみで証明可能）。
+
+\begin{theorem}[Hartogs の補題]\label{thm:ch06_hartogs}
+\index{はるとーぐすのほだい@Hartogs の補題}
+$\ZF$ において、任意の集合 $A$ に対し、$\kappa \not\preccurlyeq A$ を満たす最小の順序数 $\kappa \in \Ord$（\textbf{Hartogs 数}）が存在する。さらにこの $\kappa$ は基数である。
+\end{theorem}
+
+\begin{proof}
+集合 $W = \{(B, R) \in \power(A) \times \power(A \times A) \mid R \text{ は } B \text{ 上の整列順序}\}$ を分出公理図式で構成する。各 $(B, R) \in W$ には\cref{thm:ch05_wo_representation}により唯一の順序数 $\otp(B, R) \in \Ord$ が対応するから、置換公理図式（\cref{ax:ch04_replacement}）より
+\[
+  \kappa \;=\; \{\otp(B, R) \mid (B, R) \in W\}
+\]
+は順序数からなる集合である。任意の $\alpha \in \Ord$ に対し、$\alpha \in \kappa \iff \alpha \preccurlyeq A$ が成り立つ：実際、$\alpha = \otp(B, R)$ なら順序同型 $\alpha \to B \subseteq A$ が単射を与え、逆に単射 $f \colon \alpha \to A$ があれば $B = \ran(f)$ に $f$ で誘導した整列順序 $R$ を入れて $(B, R) \in W$ かつ $\otp(B, R) = \alpha \in \kappa$ である。
+
+これにより $\kappa$ は推移集合（$\beta \in \alpha \in \kappa \implies \beta \subseteq \alpha \preccurlyeq A \implies \beta \in \kappa$）かつ順序数の集合ゆえ $\kappa \in \Ord$ である。もし $\kappa \preccurlyeq A$ ならば $\kappa \in \kappa$ となり\cref{prop:ch04_foundation_conseq}(1) に矛盾するので $\kappa \not\preccurlyeq A$ である。また任意の $\alpha < \kappa$ は $\alpha \in \kappa$ ゆえ $\alpha \preccurlyeq A$ であり、$\kappa$ は $\kappa \not\preccurlyeq A$ を満たす最小の順序数である。さらに $\alpha < \kappa$ で $\alpha \approx \kappa$ ならば $\kappa \approx \alpha \preccurlyeq A$ となり矛盾するので、$\kappa \in \Card$ である。
+\end{proof}
+
+任意の基数 $\kappa \in \Card$ に対し、$\kappa$ より真に大きい最小の基数（Hartogs 数）を $\kappa^+$（\textbf{後続基数}\index{こうぞくきすう@後続基数}、順序数の後者 $\alpha+1$ と区別するため基数の後続を $\kappa^+$ と書き、順序数の後者は以下必要に応じて $\alpha + 1$ と記す）と表す。これにより無限基数を小さい順にすべて列挙する\textbf{アレフ列} $\aleph_\alpha$ および冪集合を繰り返す\textbf{ベート列} $\beth_\alpha$ を \texttt{transfinitedef} で定義できる。
+
+\begin{transfinitedef}[label=rec:ch06_aleph]{アレフ列 $\aleph_\alpha$（および $\omega_\alpha$）}
+\index{あれふ@$\aleph_\alpha$（アレフ列）}
+\recbasis{\cref{thm:ch05_transfinite_recursion}（順序数上の超限再帰定理）。}
+\recclassfn{クラス関数 $G \colon V \to V$ を
+\[
+  G(s) \;=\; \begin{cases}
+    \omega & (s = \emptyset), \\
+    \bigl(s(\beta)\bigr)^+ & (s \text{ が関数かつ } \dom(s) = \beta + 1), \\
+    \bigcup \ran(s) & (s \text{ が関数かつ } \dom(s) = \lambda \in \Lim), \\
+    \emptyset & (\text{それ以外})
+  \end{cases}
+\]
+と定義し、$F(\alpha) = \omega_\alpha = \aleph_\alpha$ とおく（ここで $\kappa^+$ は\cref{thm:ch06_hartogs}による $\kappa$ の次の基数）。すなわち $\aleph_0 = \omega$、$\aleph_{\alpha+1} = (\aleph_\alpha)^+$、$\aleph_\lambda = \sup_{\xi < \lambda} \aleph_\xi$（$\lambda \in \Lim$）である。}
+\recwelldef{極限段階において基数の集合の上限 $\lambda^* = \bigcup_{\xi < \lambda} \aleph_\xi$ が再び基数であることを確認する：任意の $\gamma < \lambda^*$ に対しある $\xi < \lambda$ で $\gamma < \aleph_\xi < \aleph_{\xi+1} \le \lambda^*$ であるから、もし $\gamma \approx \lambda^*$ ならば $\aleph_{\xi+1} \subseteq \lambda^* \approx \gamma \subseteq \aleph_\xi$ となり $\aleph_{\xi+1} \preccurlyeq \aleph_\xi$ となって矛盾する。よってすべての $\alpha \in \Ord$ で $\aleph_\alpha \in \Card$ が一意に定まり、超限帰納法によりすべての無限基数はある唯一の $\alpha \in \Ord$ で $\aleph_\alpha$ と表される。}
+\end{transfinitedef}
+
+\begin{transfinitedef}[label=rec:ch06_beth]{ベート列 $\beth_\alpha$}
+\index{べーと@$\beth_\alpha$（ベート列）}
+\recbasis{\cref{thm:ch05_transfinite_recursion}（順序数上の超限再帰定理、$\ZFC$ 下）。}
+\recclassfn{クラス関数 $G \colon V \to V$ を
+\[
+  G(s) \;=\; \begin{cases}
+    \aleph_0 & (s = \emptyset), \\
+    |\power(s(\beta))| & (s \text{ が関数かつ } \dom(s) = \beta + 1), \\
+    \bigcup \ran(s) & (s \text{ が関数かつ } \dom(s) = \lambda \in \Lim), \\
+    \emptyset & (\text{それ以外})
+  \end{cases}
+\]
+と定義し、$F(\alpha) = \beth_\alpha$ とおく。すなわち $\beth_0 = \aleph_0$、$\beth_{\alpha+1} = |\power(\beth_\alpha)|$、$\beth_\lambda = \sup_{\xi < \lambda} \beth_\xi$（$\lambda \in \Lim$）である。}
+\recwelldef{\cref{thm:ch06_cantor}より $|\power(\kappa)| > \kappa$ であり、\cref{rec:ch06_aleph}の検証の通り基数の集合の上限は再び基数であるから、すべての $\alpha \in \Ord$ で $\beth_\alpha \in \Card$ が一意に定まる。}
+\end{transfinitedef}
+
+\begin{definition}[極限基数・強極限基数・連続体仮説 $\CH, \GCH$]\label{def:ch06_ch_gch}
+\begin{enumerate}
+  \item 無限基数 $\kappa$ が任意の基数 $\lambda < \kappa$ に対して $\lambda^+ < \kappa$ を満たすとき $\kappa$ を\textbf{極限基数}\index{きょくげんきすう@極限基数}（limit cardinal）という（すなわち $\kappa = \aleph_0$ または $\lambda \in \Lim$ に対する $\kappa = \aleph_\lambda$）。
+  \item 非可算基数 $\kappa$ が任意の基数 $\lambda < \kappa$ に対して $|\power(\lambda)| < \kappa$ を満たすとき、$\kappa$ を\textbf{強極限基数}\index{きょうきょくげんきすう@強極限基数}（strong limit cardinal）という。
+  \item \textbf{連続体仮説}\index{れんぞくたいかせつ@連続体仮説（$\CH$）} $\CH$ とは $|\power(\aleph_0)| = \aleph_1$ という主張であり、\textbf{一般連続体仮説}\index{いっぱんれんぞくたいかせつ@一般連続体仮説（$\GCH$）} $\GCH$ とはすべての無限基数 $\kappa$（すなわちすべての $\alpha \in \Ord$）について $|\power(\aleph_\alpha)| = \aleph_{\alpha+1}$（同値に $\beth_\alpha = \aleph_\alpha$）が成り立つという主張である。
+\end{enumerate}
+\end{definition}
+
+% ==============================================================================
+\section{基数算術と Hessenberg の定理}
+\label{sec:ch06_cardinal_arith}
+% ==============================================================================
+
+\begin{definition}[基数の和・積・冪]\label{def:ch06_card_arith}
+$\ZFC$ において、任意の基数 $\kappa, \lambda \in \Card$ に対し、\textbf{基数和} $\kappa \oplus \lambda$、\textbf{基数積} $\kappa \otimes \lambda$、\textbf{基数冪} $\kappa^\lambda$ を次のように定める（文脈上順序数算術と混同しない場合は基数算術にも $+, \cdot$ を用いる）：
+\[
+  \kappa \oplus \lambda = \bigl|(\kappa \times \{0\}) \cup (\lambda \times \{1\})\bigr|, \qquad
+  \kappa \otimes \lambda = |\kappa \times \lambda|, \qquad
+  \kappa^\lambda = |{}^\lambda \kappa|.
+\]
+また基数族 $\{\kappa_i \mid i \in I\}$ に対し、\textbf{無限和}および\textbf{無限積}を
+\[
+  \sum_{i \in I} \kappa_i \;=\; \Bigl|\bigcup_{i \in I} (\kappa_i \times \{i\})\Bigr|, \qquad
+  \prod_{i \in I} \kappa_i \;=\; \Bigl|\prod_{i \in I} \kappa_i\Bigr|
+\]
+と定義する。
+\end{definition}
+
+\begin{theorem}[Hessenberg の定理]\label{thm:ch06_hessenberg}
+\index{へっせんべるぐのていり@Hessenberg の定理}
+$\ZF$ において、すべての無限基数 $\kappa \ge \aleph_0$ に対し、
+\[
+  \kappa \times \kappa \;\approx\; \kappa \qquad (\text{すなわち } \kappa \otimes \kappa = \kappa)
+\]
+が成り立つ。
+\end{theorem}
+
+\begin{proof}
+クラス $\Ord \times \Ord$ 上に\textbf{カノニカル整列順序} $\prec$ を次のように定義する：
+\begin{align*}
+  (\alpha_1, \beta_1) \prec (\alpha_2, \beta_2) \;\iff\;
+  &\max(\alpha_1, \beta_1) < \max(\alpha_2, \beta_2) \\
+  &\lor \Bigl(\max(\alpha_1, \beta_1) = \max(\alpha_2, \beta_2) \land \bigl(\alpha_1 < \alpha_2 \lor (\alpha_1 = \alpha_2 \land \beta_1 < \beta_2)\bigr)\Bigr).
+\end{align*}
+任意の非空部分集合 $X \subseteq \Ord \times \Ord$ に対し、まず $\max(\alpha, \beta)$ が最小の元を集め、その中で $\alpha$ が最小、さらに $\beta$ が最小の元をとれば $\prec$-最小元が得られるため、$(\Ord \times \Ord, \prec)$ は整列クラスであり、かつ各 $\delta \in \Ord$ に対し $(\delta \times \delta, \prec)$ は $(\Ord \times \Ord, \prec)$ の初期切片（$(\alpha, \beta) \prec (\gamma, \eta) \in \delta \times \delta \implies \max(\alpha, \beta) \le \max(\gamma, \eta) < \delta \implies (\alpha, \beta) \in \delta \times \delta$）である。
+
+ここで背理法により $\kappa \times \kappa \not\approx \kappa$ を満たす無限基数 $\kappa$ が存在すると仮定し、その最小のものを $\kappa$ とおく。すると任意の無限基数 $\mu < \kappa$ で $\mu \times \mu \approx \mu$ であり、任意の順序数 $\delta < \kappa$ は整列集合ゆえ $\AC$ を用いずとも最小の対等順序数（基数）$|\delta| < \kappa$ が定まり、
+\[
+  |\delta \times \delta| \;=\; |\delta| \otimes |\delta| \;<\; \kappa
+\]
+である（$\delta$ が有限なら $|\delta \times \delta| < \omega \le \kappa$、無限なら $|\delta| \otimes |\delta| = |\delta| < \kappa$）。
+
+\cref{thm:ch05_wo_representation}により、整列集合 $(\kappa \times \kappa, \prec)$ に順序同型な唯一の順序数 $\gamma = \otp(\kappa \times \kappa, \prec)$ と順序同型写像 $\Gamma \colon (\kappa \times \kappa, \prec) \to (\gamma, \in)$ をとる。$\kappa \times \{0\} \subseteq \kappa \times \kappa$ ゆえ $\kappa \preccurlyeq \kappa \times \kappa \approx \gamma$ であり、$\kappa \times \kappa \not\approx \kappa$ の仮定より $\kappa < \gamma$ である。したがってある $(\alpha_0, \beta_0) \in \kappa \times \kappa$ が存在して $\Gamma(\alpha_0, \beta_0) = \kappa$ となる。
+
+$\delta = \max(\alpha_0, \beta_0) + 1 < \kappa$ とおくと、$\Gamma$ の順序同型性より
+\[
+  \kappa \;=\; \Gamma(\alpha_0, \beta_0) \;=\; \{\Gamma(\alpha, \beta) \mid (\alpha, \beta) \prec (\alpha_0, \beta_0)\} \;\approx\; \{(\alpha, \beta) \mid (\alpha, \beta) \prec (\alpha_0, \beta_0)\} \;\subseteq\; \delta \times \delta
+\]
+を得る。したがって $\kappa \preccurlyeq \delta \times \delta$ すなわち $\kappa \le |\delta \times \delta| < \kappa$ となり矛盾する。よってすべての無限基数 $\kappa$ で $\kappa \times \kappa \approx \kappa$ である。
+\end{proof}
+
+\begin{corollary}[無限基数の和と積の吸収法則]\label{cor:ch06_card_add_mul}
+$\ZFC$ において、$\kappa, \lambda \in \Card$ の少なくとも一方が無限で双方が $0$ でなければ、
+\[
+  \kappa \oplus \lambda \;=\; \kappa \otimes \lambda \;=\; \max(\kappa, \lambda).
+\]
+\end{corollary}
+
+\begin{proof}
+$\mu = \max(\kappa, \lambda) \ge \aleph_0$ とおく。$\mu \le \kappa \oplus \lambda \le \mu \oplus \mu = |\mu \times 2| \le |\mu \times \mu| = \mu$（\cref{thm:ch06_hessenberg}）かつ $\mu \le \kappa \otimes \lambda \le \mu \otimes \mu = \mu$ であるから、Cantor--Bernstein の定理（\cref{thm:ch06_cantor_bernstein}）より $\kappa \oplus \lambda = \kappa \otimes \lambda = \mu$ を得る。
+\end{proof}
+
+\begin{proposition}[基数冪の基本法則]\label{prop:ch06_card_exp_laws}
+$\ZFC$ において、任意の基数 $\kappa, \lambda, \mu \in \Card$ に対し以下が成り立つ：
+\begin{enumerate}
+  \item $2^\kappa = |\power(\kappa)|$。
+  \item $\kappa^{\lambda \oplus \mu} = \kappa^\lambda \otimes \kappa^\mu$、および $(\kappa^\lambda)^\mu = \kappa^{\lambda \otimes \mu}$。
+  \item $\lambda \ge \aleph_0$ かつ $2 \le \kappa \le 2^\lambda$ ならば $\kappa^\lambda = 2^\lambda$。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) 各 $X \subseteq \kappa$ に特性関数 $\chi_X \in {}^\kappa 2$（$\alpha \in X$ なら $1$、$\alpha \notin X$ なら $0$）を対応させる写像は $\power(\kappa) \to {}^\kappa 2$ の全単射である。
+
+(2) $A = \lambda \times \{0\}$, $B = \mu \times \{1\}$ とおくと $A \cap B = \emptyset$ であり、各 $f \in {}^{A \cup B} \kappa$ に $(f \restr A, f \restr B) \in {}^A \kappa \times {}^B \kappa$ を対応させる写像は全単射ゆえ $\kappa^{\lambda \oplus \mu} = \kappa^\lambda \otimes \kappa^\mu$ である。また各 $F \in {}^\mu ({}^\lambda \kappa)$ に $G(\alpha, \beta) = (F(\beta))(\alpha)$（$(\alpha, \beta) \in \lambda \times \mu$）を対応させるカリー化写像は ${}^\mu ({}^\lambda \kappa) \to {}^{\lambda \times \mu} \kappa$ の全単射ゆえ $(\kappa^\lambda)^\mu = \kappa^{\lambda \otimes \mu}$ である。
+
+(3) $2 \le \kappa \le 2^\lambda$ より $2^\lambda \le \kappa^\lambda \le (2^\lambda)^\lambda = 2^{\lambda \otimes \lambda} = 2^\lambda$（(2) と\cref{thm:ch06_hessenberg}）であるから、Cantor--Bernstein の定理より $\kappa^\lambda = 2^\lambda$ を得る。
+\end{proof}
+
+% ==============================================================================
+\section{共終数 \texorpdfstring{$\cf(\alpha)$}{cf(alpha)}・König の定理・Hausdorff の漸化式}
+\label{sec:ch06_cofinality_konig}
+% ==============================================================================
+
+無限基数の冪 $\kappa^\lambda$ の振る舞いを支配する最重要の不変量が\textbf{共終数}（cofinality）である。直観的には「順序数 $\alpha$ の頂上まで到達するのに必要な階段の最小段数」を表す。
+
+\begin{definition}[共終部分集合・共終数・正則基数・特異基数]\label{def:ch06_cofinality}
+$\alpha \in \Ord$ を順序数とする。
+\begin{enumerate}
+  \item 部分集合 $X \subseteq \alpha$ が $\alpha$ において\textbf{共終}\index{きょうしゅう@共終（部分集合）}（cofinal）であるとは、$\sup X = \alpha$（すなわち $\alpha \in \Lim$ のとき $\forall \beta < \alpha\,\exists \gamma \in X\,(\beta \le \gamma)$）を満たすことをいう。
+  \item $\alpha$ の\textbf{共終数}\index{きょうしゅうすう@共終数}（cofinality）$\cf(\alpha)$ を、$\alpha$ 内に共終な像を持つ関数 $f \colon \delta \to \alpha$ が存在するような最小の順序数 $\delta \in \Ord$ と定義する（特に $\cf(0) = 0$、$\cf(\beta + 1) = 1$）。
+  \item 無限基数 $\kappa$ が $\cf(\kappa) = \kappa$ を満たすとき $\kappa$ を\textbf{正則基数}\index{せいそくきすう@正則基数}（regular cardinal）と呼び、正則基数のクラスを $\Reg$\index{れぐ@$\Reg$（正則基数のクラス）} と記す。$\cf(\kappa) < \kappa$ を満たす無限基数 $\kappa$ を\textbf{特異基数}\index{とくいきすう@特異基数}（singular cardinal）と呼ぶ。
+\end{enumerate}
+\end{definition}
+
+たとえば $\aleph_\omega = \sup_{n < \omega} \aleph_n$ は可算列 $\langle \aleph_n \mid n < \omega \rangle$ で頂上へ到達できるため $\cf(\aleph_\omega) = \omega < \aleph_\omega$ であり、最小の特異基数である。
+
+\begin{proposition}[共終数の基本性質]\label{prop:ch06_cf_properties}
+$\ZFC$ において、任意の極限順序数 $\alpha \in \Lim$ に対し以下が成り立つ：
+\begin{enumerate}
+  \item $\cf(\alpha) \le \alpha$ かつ $\cf(\alpha)$ は無限基数である。
+  \item 狭義単調増加な共終写像 $g \colon \cf(\alpha) \to \alpha$ が存在する。
+  \item $\cf(\cf(\alpha)) = \cf(\alpha)$。すなわち $\cf(\alpha) \in \Reg$ である。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) 恒等写像 $\id_\alpha \colon \alpha \to \alpha$ は共終ゆえ $\cf(\alpha) \le \alpha$ である。もし $\delta = \cf(\alpha)$ が基数でなければある $\gamma < \delta$ と全単射 $b \colon \gamma \to \delta$ が存在し、共終写像 $f \colon \delta \to \alpha$ との合成 $f \circ b \colon \gamma \to \alpha$ が共終となり $\delta$ の最小性に反する。また有限集合の像は最大元を持つため $\alpha \in \Lim$ で共終になり得ないので $\cf(\alpha) \ge \omega$ である。
+
+(2) $\delta = \cf(\alpha)$ とし、共終写像 $f \colon \delta \to \alpha$ を 1 つ固定する。超限再帰定理（\cref{thm:ch05_transfinite_recursion}）により $g \colon \delta \to \alpha$ を
+\[
+  g(\xi) \;=\; \max\Bigl(f(\xi),\, \sup\bigl\{g(\eta) + 1 \;\big|\; \eta < \xi\bigr\}\Bigr)
+\]
+と定義する。各 $\xi < \delta$ に対し $\eta < \xi$ の範囲は $\delta$ 未満ゆえ $\delta = \cf(\alpha)$ の最小性より $\sup\{g(\eta) + 1 \mid \eta < \xi\} < \alpha$ である（$\alpha \in \Lim$ ゆえ $g(\eta) + 1 < \alpha$）。よって $g(\xi) < \alpha$ がすべての $\xi < \delta$ で成立し、定義より $\eta < \xi \implies g(\eta) < g(\eta) + 1 \le g(\xi)$（狭義単調増加）かつ $g(\xi) \ge f(\xi)$（共終）である。
+
+(3) $\delta = \cf(\alpha)$、$\theta = \cf(\delta)$ とおく。(2) により狭義単調増加な共終写像 $g \colon \delta \to \alpha$ および $h \colon \theta \to \delta$ をとる。合成 $g \circ h \colon \theta \to \alpha$ は共終である（任意の $\beta < \alpha$ に対しある $\xi < \delta$ で $\beta \le g(\xi)$、ある $\eta < \theta$ で $\xi \le h(\eta)$ ゆえ $g$ の単調性より $\beta \le g(h(\eta))$）。したがって $\delta = \cf(\alpha) \le \theta = \cf(\delta) \le \delta$ を得、$\cf(\cf(\alpha)) = \cf(\alpha)$ である。
+\end{proof}
+
+\begin{corollary}[後続基数の正則性]\label{cor:ch06_succ_regular}
+$\ZFC$ において、すべての無限基数 $\kappa$ に対し、後続基数 $\kappa^+$ は正則基数である（$\cf(\kappa^+) = \kappa^+$）。
+\end{corollary}
+
+\begin{proof}
+背理法により $\delta = \cf(\kappa^+) < \kappa^+$（すなわち $\delta \le \kappa$）と仮定し、共終写像 $f \colon \delta \to \kappa^+$ をとる。すると $\kappa^+ = \bigcup_{\xi < \delta} f(\xi)$ である。各 $\xi < \delta$ に対し $f(\xi) < \kappa^+$ ゆえ $|f(\xi)| \le \kappa$ である。選択公理（\cref{prop:ch04_ac_choice_fn}(2)）を用いて各 $\xi < \delta$ ごとに単射 $e_\xi \colon f(\xi) \to \kappa$ を 1 つずつ選ぶ。各 $\alpha \in \kappa^+$ に対し $\alpha \in f(\xi)$ となる最小の $\xi_\alpha < \delta$ をとって $\Phi(\alpha) = (\xi_\alpha, e_{\xi_\alpha}(\alpha)) \in \delta \times \kappa$ と定めると、$\Phi$ は単射である。したがって\cref{cor:ch06_card_add_mul}より $\kappa^+ \le |\delta \times \kappa| \le \kappa \otimes \kappa = \kappa$ となり矛盾する。よって $\cf(\kappa^+) = \kappa^+$ である。
+\end{proof}
+
+\begin{theorem}[König の定理]\label{thm:ch06_konig}
+\index{けーにひのていり@König の定理}
+$\ZFC$ において、添字集合 $I$ 上の 2 つの基数族 $\{\kappa_i \mid i \in I\}$ と $\{\lambda_i \mid i \in I\}$ がすべての $i \in I$ について $\kappa_i < \lambda_i$ を満たすならば、
+\[
+  \sum_{i \in I} \kappa_i \;<\; \prod_{i \in I} \lambda_i.
+\]
+\end{theorem}
+
+\begin{proof}
+$S = \bigcup_{i \in I}(\kappa_i \times \{i\})$、$P = \prod_{i \in I} \lambda_i$ とおく。各 $i \in I$ で $\kappa_i < \lambda_i$ ゆえ $\lambda_i \neq \emptyset$ であり、選択公理（\cref{prop:ch04_ac_choice_fn}(3)）より $P \neq \emptyset$（特に $|P| \ge 1$）である。もし $S = \emptyset$ ならば $|S| = 0 < 1 \le |P|$ である。以下 $S \neq \emptyset$ とし、$S$ から $P$ への全射が存在しないことを対角線論法で示す（これにより $P \not\preccurlyeq S$ が従う）。
+
+任意の写像 $F \colon S \to P$ が与えられたとする。各 $i \in I$ に対し、集合
+\[
+  D_i \;=\; \bigl\{\bigl(F(\alpha, i)\bigr)(i) \;\big|\; \alpha \in \kappa_i\bigr\} \;\subseteq\; \lambda_i
+\]
+は $|D_i| \le \kappa_i < \lambda_i$ を満たすから、$\lambda_i \setminus D_i \neq \emptyset$ である。選択公理により各 $i \in I$ に対して $g(i) \in \lambda_i \setminus D_i$ を選ぶと、$g \in \prod_{i \in I} \lambda_i = P$ である。任意の $(\alpha, i) \in S$ に対して $g(i) \notin D_i$ かつ $(F(\alpha, i))(i) \in D_i$ であるから $g(i) \neq (F(\alpha, i))(i)$、ゆえに $g \neq F(\alpha, i)$ である。したがって $g \notin \ran(F)$ であり $F$ は全射ではない。以上より、$P \not\preccurlyeq S$ であり、$\AC$ による基数の比較可能性から $\sum_{i \in I} \kappa_i < \prod_{i \in I} \lambda_i$ を得る。
+\end{proof}
+
+\begin{corollary}[König の定理の帰結]\label{cor:ch06_konig_cor}
+$\ZFC$ において、任意の無限基数 $\kappa, \lambda$ に対し以下が成り立つ：
+\begin{enumerate}
+  \item $\kappa^{\cf(\kappa)} > \kappa$。
+  \item $\cf(\kappa^\lambda) > \lambda$。特に $\cf(2^\kappa) > \kappa$ である（ゆえに $2^{\aleph_0} \neq \aleph_\omega$）。
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) $\delta = \cf(\kappa)$ とし、共終写像 $f \colon \delta \to \kappa$ をとると各 $\xi < \delta$ で $|f(\xi)| < \kappa$ かつ $\kappa = \bigcup_{\xi < \delta} f(\xi)$ であるから、\cref{thm:ch06_konig}より
+\[
+  \kappa \;\le\; \sum_{\xi < \delta} |f(\xi)| \;<\; \prod_{\xi < \delta} \kappa \;=\; \kappa^\delta \;=\; \kappa^{\cf(\kappa)}.
+\]
+
+(2) 背理法により $\cf(\kappa^\lambda) \le \lambda$ と仮定する。(1) および\cref{prop:ch06_card_exp_laws}(2) と\cref{thm:ch06_hessenberg}より、
+\[
+  \kappa^\lambda \;<\; (\kappa^\lambda)^{\cf(\kappa^\lambda)} \;\le\; (\kappa^\lambda)^\lambda \;=\; \kappa^{\lambda \otimes \lambda} \;=\; \kappa^\lambda
+\]
+となり矛盾する。よって $\cf(\kappa^\lambda) > \lambda$ である。$\kappa$ を $2$ に、$\lambda$ を $\kappa$ に置き換えれば $\cf(2^\kappa) > \kappa$ を得る。特に $\cf(2^{\aleph_0}) > \aleph_0 = \cf(\aleph_\omega)$ ゆえ $2^{\aleph_0} \neq \aleph_\omega$ である。
+\end{proof}
+
+最後に、後続基数の冪を計算する古典的な\textbf{Hausdorff の漸化式}を証明する。
+
+\begin{theorem}[Hausdorff の漸化式]\label{thm:ch06_hausdorff}
+\index{はうすどるふのぜんかしき@Hausdorff の漸化式}
+$\ZFC$ において、任意の無限基数 $\kappa, \lambda$ に対し、
+\[
+  (\kappa^+)^\lambda \;=\; \kappa^\lambda \otimes \kappa^+.
+\]
+\end{theorem}
+
+\begin{proof}
+$\kappa \le \kappa^+$ ゆえ $\kappa^\lambda \le (\kappa^+)^\lambda$、また $\kappa^+ \le (\kappa^+)^\lambda$ であるから $\kappa^\lambda \otimes \kappa^+ \le (\kappa^+)^\lambda$ である。逆向き $(\kappa^+)^\lambda \le \kappa^\lambda \otimes \kappa^+$ を 2 つの場合に分けて示す。
+
+\emph{場合 1：$\lambda \ge \kappa^+$ のとき。}
+Cantor の定理（\cref{thm:ch06_cantor}）より $\kappa < 2^\kappa$ ゆえ $\kappa^+ \le 2^\kappa$ であり、したがって $2 \le \kappa^+ \le 2^\kappa \le 2^\lambda$ であるから、\cref{prop:ch06_card_exp_laws}(3) より $(\kappa^+)^\lambda = 2^\lambda = \kappa^\lambda \le \kappa^\lambda \otimes \kappa^+$ である。
+
+\emph{場合 2：$\lambda \le \kappa$ のとき。}
+\cref{cor:ch06_succ_regular}より $\kappa^+$ は正則基数であり $\lambda < \kappa^+$ であるから、任意の関数 $f \colon \lambda \to \kappa^+$ に対しその像の上限 $\alpha_f = \sup_{\xi < \lambda} f(\xi)$ は $\alpha_f < \kappa^+$ を満たし、ゆえに $f \in {}^\lambda \alpha$ となる $\alpha = \alpha_f + 1 < \kappa^+$ が存在する。したがって
+\[
+  {}^\lambda (\kappa^+) \;=\; \bigcup_{\alpha < \kappa^+} {}^\lambda \alpha.
+\]
+各 $\alpha < \kappa^+$ について $|\alpha| \le \kappa$ ゆえ $|{}^\lambda \alpha| \le \kappa^\lambda$ であるから、
+\[
+  (\kappa^+)^\lambda \;=\; \Bigl|\bigcup_{\alpha < \kappa^+} {}^\lambda \alpha\Bigr| \;\le\; \sum_{\alpha < \kappa^+} \kappa^\lambda \;=\; \kappa^+ \otimes \kappa^\lambda.
+\]
+いずれの場合も Cantor--Bernstein の定理より $(\kappa^+)^\lambda = \kappa^\lambda \otimes \kappa^+$ を得る。
+\end{proof}
+
+\begin{outlookbox}{第7章への展望：組合せ論的集合論へ}
+本章で確立した正則基数・特異基数・共終数・基数算術は、非可算無限の世界を精密に解析するための座標系である。次章では、非可算正則基数 $\kappa$ 上の「ほとんどすべての点」を表す\textbf{クラブ集合}と\textbf{定常集合}、Fodor の押し下げ補題、Solovay の定常集合分割定理、強制法の鎖条件証明で必須となる \textbf{$\Delta$-システム補題}、無限分割関係（Ramsey・Erdős--Rado の定理）、および $\omega_1$-Aronszajn 木の構成を $\ZFC$ で完全証明する。
+\end{outlookbox}

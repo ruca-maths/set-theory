@@ -1,0 +1,372 @@
+\chapter{積強制法・Easton 強制法・Lévy 崩壊}\label{ch:ch13}
+
+前章（\cref{ch:ch12}）では、単一の Cohen 強制 $\Add(\omega, \kappa)$ によって $2^{\aleph_0}$ の値を自在に制御できることを示した。
+では、たとえば「$2^{\aleph_0} = \aleph_2$、$2^{\aleph_1} = \aleph_5$、$2^{\aleph_2} = \aleph_5$、$2^{\aleph_3} = \aleph_{\omega+1}$」のように、多数の正則基数 $\kappa$ における連続体関数 $\kappa \mapsto 2^\kappa$ を\emph{同時かつ独立に}指定することはできるだろうか。
+あるいは逆に、ある大きな基数 $\lambda$ の下にあるすべての基数を意図的に「潰して（崩壊させて）」、$\lambda$ 自身を新しい $\omega_1$ や $\kappa^+$ に変身させることはできるだろうか。
+
+本章では、複数の強制半順序を「並列」に結合する\textbf{積強制法}（product forcing）を導入し、その基礎定理である\textbf{積補題}（Product Lemma）と\textbf{Easton の補題}（鎖条件と閉性の積における分配性保存）を証明する。
+これを用いて、$\GCH$ を満たす基盤モデル上で正則基数上の連続体関数を完全に制御する \textbf{Easton の定理}を確立し、最後に基数崩壊の標準道具である \textbf{Lévy 崩壊} $\Col(\kappa, < \lambda)$ の閉性・鎖条件・崩壊定理を証明する\cite{kunen1980set,jech2003set}。
+
+% ==============================================================================
+\section{積強制法と積補題（Product Lemma）}\label{sec:ch13_product_forcing}
+
+2 つの強制半順序 $\Pbb_1, \Pbb_2 \in M$ があるとき、$\Pbb_1$ による強制と $\Pbb_2$ による強制を互いに依存せず同時に行うのが\textbf{積強制法}である。
+まず、2 因子および一般の族に対する積強制半順序と「台（support）」を定義する。
+
+\begin{definition}[積強制半順序と台条件]\label{def:ch13_product_poset}
+\index{せききょうせいはんじゅんじょ@積強制半順序 (product forcing poset)}
+\index{だい@台 (support, $\supp(p)$)}
+\index{ゆうげんだいせき@有限台積 (finite-support product)}
+\index{だいせき@$\kappa$-台積 ($\kappa$-support product)}
+\begin{enumerate}
+  \item 2 つの強制半順序 $(\Pbb_1, \le_1, 1_{\Pbb_1})$ と $(\Pbb_2, \le_2, 1_{\Pbb_2})$ の\textbf{積強制半順序} $\Pbb_1 \times \Pbb_2$ とは、直積集合 $\Pbb_1 \times \Pbb_2$ に成分ごとの擬順序
+  \[
+    (p_1, p_2) \le (q_1, q_2) \iff p_1 \le_1 q_1 \land p_2 \le_2 q_2
+  \]
+  と最大元 $1_{\Pbb_1 \times \Pbb_2} = (1_{\Pbb_1}, 1_{\Pbb_2})$ を入れた強制半順序をいう。
+  \item 一般に、集合 $I$ で添字付けられた強制半順序の族 $\langle (\Pbb_i, \le_i, 1_i) \mid i \in I \rangle$ に対し、直積 $\prod_{i \in I} \Pbb_i$ の各元 $p$ の\textbf{台}（support）を
+  \[
+    \supp(p) = \{ i \in I \mid p(i) \neq 1_i \}
+  \]
+  と定義する。$\prod_{i \in I} \Pbb_i$ には成分ごとの順序 $p \le q \iff \forall i \in I\,(p(i) \le_i q(i))$ と最大元 $1(i) = 1_i$ を入れる（これを\textbf{全積}、full product という）。
+  \item 無限基数 $\kappa$ に対し、
+  \[
+    \prod_{i \in I}^{<\kappa} \Pbb_i = \Bigl\{ p \in \prod_{i \in I} \Pbb_i \;\Big|\; |\supp(p)| < \kappa \Bigr\}
+  \]
+  を\textbf{$\kappa$-台積}（$\kappa$-support product；あるいは $<\kappa$-台積）という。
+  特に $\kappa = \omega$ のとき、すなわち $|\supp(p)| < \omega$（有限集合）なる条件の全体を\textbf{有限台積}（finite-support product）と呼ぶ。
+\end{enumerate}
+\end{definition}
+
+2 つの強制半順序の積 $\Pbb_1 \times \Pbb_2$ による同時強制が、「まず $\Pbb_1$ で強制し、次にその拡大宇宙 $M[G_1]$ において $\Pbb_2$ で強制する」という 2 段階の手続きと完全に一致し、しかも順序を入れ替えても結果が同じになることを保証するのが次の\textbf{積補題}である。
+
+\begin{lemma}[積補題（Product Lemma）]\label{lem:ch13_product_lemma}
+\index{せきほだい@積補題 (Product Lemma)}
+$M$ を $\ZFC$ の推移モデル、$\Pbb_1, \Pbb_2 \in M$ を強制半順序とする。部分集合 $G_1 \subseteq \Pbb_1$ および $G_2 \subseteq \Pbb_2$ に対して、次の 3 条件は同値である：
+\begin{enumerate}
+  \item $G_1 \times G_2$ は $\Pbb_1 \times \Pbb_2$ 上の $M$-ジェネリックフィルターである。
+  \item $G_1$ は $\Pbb_1$ 上の $M$-ジェネリックフィルターであり、かつ $G_2$ は $\Pbb_2$ 上の $M[G_1]$-ジェネリックフィルターである。
+  \item $G_2$ は $\Pbb_2$ 上の $M$-ジェネリックフィルターであり、かつ $G_1$ は $\Pbb_1$ 上の $M[G_2]$-ジェネリックフィルターである。
+\end{enumerate}
+さらに、これらが成り立つとき、
+\[
+  M[G_1 \times G_2] = M[G_1][G_2] = M[G_2][G_1]
+\]
+である（このような $G_1, G_2$ を\textbf{相互ジェネリック}（mutually generic）という）。
+\end{lemma}
+
+\begin{proof}
+$G_1 \times G_2$ が $\Pbb_1 \times \Pbb_2$ のフィルターであることと、$G_1, G_2$ がそれぞれ $\Pbb_1, \Pbb_2$ のフィルターであることは成分ごとの順序の定義から同値である（$G_1, G_2$ がフィルターなら $G_1 \times G_2$ は空でなく上方閉かつ下方有向であり、逆に $G_1 \times G_2$ がフィルターなら第 1・第 2 射影により $G_1, G_2$ がフィルターとなる）。
+また、(1)$\iff$(3) は (1)$\iff$(2) において $\Pbb_1$ と $\Pbb_2$ の役割を対称に入れ替えることで得られる。したがって (1)$\iff$(2) およびモデルの等式を示せばよい。
+
+\textbf{(1)$\implies$(2)}：$G_1 \times G_2$ が $\Pbb_1 \times \Pbb_2$ 上の $M$-ジェネリックフィルターであると仮定する。
+まず、$D_1 \in M$ を $\Pbb_1$ の稠密集合とすると、$D_1 \times \Pbb_2 \in M$ は $\Pbb_1 \times \Pbb_2$ の稠密集合である。
+したがって $(G_1 \times G_2) \cap (D_1 \times \Pbb_2) \neq \emptyset$ となり、$G_1 \cap D_1 \neq \emptyset$ を得る。よって $G_1$ は $M$-ジェネリックである。
+
+次に、$D \in M[G_1]$ を $\Pbb_2$ の稠密集合とする。$\val{\name{D}}{G_1} = D$ なる名前 $\name{D} \in M^{\Pbb_1}$ をとる。
+真理補題（\cref{thm:ch11_fundamental_forcing}(2)）により、ある $p_0 \in G_1$ が存在して
+\[
+  p_0 \forces_{\Pbb_1} \text{「}\name{D} \text{ は } \checkname{\Pbb_2} \text{ の稠密部分集合である」}
+\]
+となる。$M$ の内部において、集合
+\[
+  E = \bigl\{ (p, q) \in \Pbb_1 \times \Pbb_2 \mid (p \le_1 p_0 \land p \forces_{\Pbb_1} \checkname{q} \in \name{D}) \lor p \incompat_1 p_0 \bigr\}
+\]
+を定義する（強制関係の定義可能性 \cref{thm:ch11_fundamental_forcing}(1) より $E \in M$）。
+$E$ が $\Pbb_1 \times \Pbb_2$ で稠密であることを示す。任意の $(p, q) \in \Pbb_1 \times \Pbb_2$ をとる。
+もし $p \incompat_1 p_0$ ならば $(p, q) \in E$ である。
+もし $p \compat_1 p_0$ ならば、共通の拡張 $p' \le_1 p, p_0$ をとる。$p' \le_1 p_0$ より $p' \forces_{\Pbb_1} \exists y \in \name{D}\,(y \le_2 \checkname{q})$ であるから、真理補題よりある $p'' \le_1 p'$ とある $q'' \le_2 q$ が存在して $p'' \forces_{\Pbb_1} \checkname{q''} \in \name{D}$ となる。
+すると $(p'', q'') \le (p, q)$ かつ $(p'', q'') \in E$ である。よって $E$ は稠密である。
+
+$G_1 \times G_2$ は $M$-ジェネリックなので、ある $(p, q) \in (G_1 \times G_2) \cap E$ が存在する。
+$p, p_0 \in G_1$ は両立するため $p \incompat_1 p_0$ は起こり得ず、ゆえに $p \forces_{\Pbb_1} \checkname{q} \in \name{D}$ である。
+真理補題から $q \in \val{\name{D}}{G_1} = D$ となり、$q \in G_2 \cap D \neq \emptyset$ を得る。したがって $G_2$ は $M[G_1]$-ジェネリックである。
+
+\textbf{(2)$\implies$(1)}：$G_1$ が $M$-ジェネリックかつ $G_2$ が $M[G_1]$-ジェネリックであると仮定する。
+$E \in M$ を $\Pbb_1 \times \Pbb_2$ の任意の稠密集合とし、$M[G_1]$ において
+\[
+  D = \{ q \in \Pbb_2 \mid \exists p \in G_1\,((p, q) \in E) \}
+\]
+とおく。$D$ が $\Pbb_2$ で稠密であることを示すため、任意の $q_0 \in \Pbb_2$ をとる。
+$M$ の集合
+\[
+  E_{q_0} = \{ p \in \Pbb_1 \mid \exists q \le_2 q_0\,((p, q) \in E) \}
+\]
+を考える。任意の $p_0 \in \Pbb_1$ に対し、$E$ の稠密性から $(p, q) \le (p_0, q_0)$ なる $(p, q) \in E$ が存在し、このとき $p \le_1 p_0$ かつ $p \in E_{q_0}$ である。ゆえに $E_{q_0}$ は $\Pbb_1$ の稠密集合である。
+$G_1$ は $M$-ジェネリックなので、ある $p \in G_1 \cap E_{q_0}$ が存在し、対応する $q \le_2 q_0$ は $(p, q) \in E$ すなわち $q \in D$ を満たす。
+よって $D \in M[G_1]$ は $\Pbb_2$ の稠密集合である。
+$G_2$ は $M[G_1]$-ジェネリックなので $G_2 \cap D \neq \emptyset$ であり、$q \in G_2 \cap D$ と対応する $p \in G_1$ をとれば $(p, q) \in (G_1 \times G_2) \cap E$ となる。したがって $G_1 \times G_2$ は $M$-ジェネリックである。
+
+最後に等式 $M[G_1 \times G_2] = M[G_1][G_2]$ を示す。
+$G_1 = \{p \in \Pbb_1 \mid (p, 1_{\Pbb_2}) \in G_1 \times G_2\} \in M[G_1 \times G_2]$ および $G_2 = \{q \in \Pbb_2 \mid (1_{\Pbb_1}, q) \in G_1 \times G_2\} \in M[G_1 \times G_2]$ である。
+強制拡大の最小性（\cref{prop:ch11_MG_basics}(5)）を 2 回適用すると、$M \subseteq M[G_1 \times G_2]$ かつ $G_1 \in M[G_1 \times G_2]$ より $M[G_1] \subseteq M[G_1 \times G_2]$、さらに $G_2 \in M[G_1 \times G_2]$ より $M[G_1][G_2] \subseteq M[G_1 \times G_2]$ である。
+逆に $M \subseteq M[G_1][G_2]$ かつ $G_1, G_2 \in M[G_1][G_2]$ より $G_1 \times G_2 \in M[G_1][G_2]$ であるから、再び \cref{prop:ch11_MG_basics}(5) より $M[G_1 \times G_2] \subseteq M[G_1][G_2]$ を得る。
+\end{proof}
+
+% ==============================================================================
+\section{Easton の補題と Easton の定理}\label{sec:ch13_easton}
+
+複数の基数上で同時に Cohen 強制を並べるとき、小さな基数での強制 $\Pbb$ と大きな基数での強制 $\Qbb$ の積 $\Pbb \times \Qbb$ が登場する。
+ここで重要な現象が生じる：$\Qbb$ は $M$ において $\kappa$-閉であっても、いったん $\Pbb$ で拡大した宇宙 $M[G]$ の中では（新しい長さ $< \kappa$ の降下列が追加され得るため）$\Qbb$ はもはや $\kappa$-閉とは限らない。
+にもかかわらず、$\Pbb$ が $\kappa$-c.c. を満たしていれば、$\Qbb$ は $M[G]$ の上でも\textbf{$\kappa$-分配性}（したがって長さ $< \kappa$ の新しい列を追加しない性質）を完全に保ち続ける。
+
+\begin{definition}[$\kappa$-分配的強制半順序]\label{def:ch13_kappa_distributive}
+\index{ぶんぱいてき@$\kappa$-分配的 ($\kappa$-distributive)}
+強制半順序 $(\Qbb, \le, 1_{\Qbb})$ と無限基数 $\kappa$ に対し、$\Qbb$ が\textbf{$\kappa$-分配的}（$\kappa$-distributive）であるとは、任意の $\gamma < \kappa$ と $\Qbb$ の開稠密部分集合の任意の族 $\langle D_\xi \mid \xi < \gamma \rangle$ に対し、共通部分 $\bigcap_{\xi < \gamma} D_\xi$ が再び $\Qbb$ の稠密集合であることをいう。
+\end{definition}
+
+\begin{proposition}[$\kappa$-分配性による $< \kappa$ 列の非追加]\label{prop:ch13_distributive_no_new_seq}
+$M$ を $\ZFC$ の推移モデル、$\kappa \in M$ を $M$ の無限基数、$\Qbb \in M$ を $M$ において $\kappa$-分配的な強制半順序、$H$ を $\Qbb$ 上の $M$-ジェネリックフィルターとする。
+このとき、任意の $\gamma < \kappa$ と任意の $A \in M$ に対して $({}^\gamma A)^{M[H]} = ({}^\gamma A)^M$ が成り立つ。
+\end{proposition}
+
+\begin{proof}
+$f \in ({}^\gamma A)^{M[H]}$ とし、$\val{\name{f}}{H} = f$ なる名前 $\name{f} \in M^{\Qbb}$ と、$\name{f} \colon \checkname{\gamma} \to \checkname{A}$ を強制する条件 $q_0 \in H$ をとる。
+$M$ の内部で、各 $\xi < \gamma$ に対して
+\[
+  D_\xi = \bigl\{ q \in \Qbb \mid (q \le q_0 \land \exists a \in A\,(q \forces_{\Qbb} \name{f}(\checkname{\xi}) = \checkname{a})) \lor q \incompat q_0 \bigr\}
+\]
+とおく。各 $D_\xi$ は拡張保存（\cref{lem:ch11_forcing_basic_props}）より下に閉じており、かつ任意の $q \in \Qbb$ に対し $q \incompat q_0$ なら $q \in D_\xi$、$q \compat q_0$ なら共通拡張 $r \le q, q_0$ の下に $\name{f}(\checkname{\xi})$ の値を決める拡張が存在するため、$D_\xi$ は開稠密である。
+$\Qbb$ は $M$ で $\kappa$-分配的なので $D = \bigcap_{\xi < \gamma} D_\xi \in M$ は稠密である。
+$H$ は $M$-ジェネリックかつ $q_0 \in H$ なので、ある $q^* \in H \cap D$ が存在し、$q^* \compat q_0$ より $q^* \le q_0$ かつすべての $\xi < \gamma$ に対して $q^* \forces_{\Qbb} \name{f}(\checkname{\xi}) = \checkname{a_\xi}$ となる一意の $a_\xi \in A$ が定まる。
+強制関係の定義可能性より写像 $g \colon \xi \mapsto a_\xi$ は $M$ に属し、真理補題より $f = g \in M$ である。
+\end{proof}
+
+\begin{lemma}[Easton の補題]\label{lem:ch13_easton_lemma}
+\index{いーすとんのほだい@Easton の補題 (Easton's Lemma)}
+$M$ を $\ZFC$ の推移モデル、$\kappa \in M$ を $M$ の無限正則基数とする。
+$\Pbb \in M$ が $M$ で $\kappa$-c.c. を満たし、$\Qbb \in M$ が $M$ で $\kappa$-閉であるとする。
+$G$ を $\Pbb$ 上の $M$-ジェネリックフィルターとするとき、$\Qbb$ は $M[G]$ において $\kappa$-分配的である。
+特に、$H$ が $\Qbb$ 上の $M[G]$-ジェネリックフィルターであれば、任意の $\gamma < \kappa$ と任意の $A \in M[G]$ に対して
+\[
+  ({}^\gamma A)^{M[G][H]} = ({}^\gamma A)^{M[G]}
+\]
+であり、$\power(\gamma)^{M[G][H]} = \power(\gamma)^{M[G]}$ が成り立つ。
+\end{lemma}
+
+\begin{proof}
+後半は前半と \cref{prop:ch13_distributive_no_new_seq} を $M[G]$ に適用することから直ちに従う。したがって前半を示す。
+$M[G]$ において $\gamma < \kappa$ と $\Qbb$ の開稠密部分集合の列 $\langle D_\xi \mid \xi < \gamma \rangle \in M[G]$ および任意の条件 $q \in \Qbb$ が与えられたとする。
+$\val{\name{D}}{G} = \langle D_\xi \mid \xi < \gamma \rangle$ なる名前 $\name{D} \in M^{\Pbb}$ をとり、真理補題より $p_0 \in G$ を
+\[
+  p_0 \forces_{\Pbb} \text{「}\name{D} \text{ は } \checkname{\gamma} \text{ で添字付けられた } \checkname{\Qbb} \text{ の開稠密部分集合の列である」}
+\]
+となるように選ぶ。
+
+$M$ の内部において $\Pbb$ と $\Qbb$ の整列順序を固定し、超限再帰（\cref{thm:ch05_transfinite_recursion}）により $\Qbb$ の降下列 $\langle \bar{q}_\xi \mid \xi \le \gamma \rangle$ を以下のように構成する。
+\begin{itemize}
+  \item $\bar{q}_0 = q$ とする。
+  \item $\xi < \gamma$ に対し $\bar{q}_\xi \le q$ が定まったとする。内部の超限再帰で、降下列 $\langle r_\eta \mid \eta < \delta \rangle$（$r_\eta \le \bar{q}_\xi$）および $p_0$ 以下の $\Pbb$ の互いに非両立な元 $\langle p_\eta \mid \eta < \delta \rangle$ を構成する：
+  段階 $\eta$ において、$\{p_\zeta \mid \zeta < \eta\}$ が $p_0$ の下で極大反鎖（すなわち任意の $p \le p_0$ がいずれかの $p_\zeta$ と両立する）であれば構成を終了し $\delta = \eta$ とおく。
+  そうでなければ、すべての $\zeta < \eta$ に対し $p' \incompat p_\zeta$ となる $p' \le p_0$ が存在する。
+  $\{p_\zeta \mid \zeta < \eta\}$ は $\Pbb$ の反鎖なので、$\Pbb$ の $\kappa$-c.c. 性より $\eta < \kappa$ である。
+  よって $\Qbb$ の $\kappa$-閉性から、$\langle r_\zeta \mid \zeta < \eta \rangle$ の下界 $r'_\eta \le \bar{q}_\xi$ が存在する（$\eta = 0$ のときは $r'_0 = \bar{q}_\xi$）。
+  $p' \le p_0$ は「$\name{D}(\checkname{\xi})$ が $\checkname{\Qbb}$ で稠密である」ことを強制するので、真理補題よりある $p_\eta \le p'$ とある $r_\eta \le r'_\eta$ が存在して $p_\eta \forces_{\Pbb} \checkname{r_\eta} \in \name{D}(\checkname{\xi})$ となる（整列順序で最小の対を選ぶ）。
+  $\Pbb$ の $\kappa$-c.c. 性によりこの構成は必ずある $\delta < \kappa$ で終了する。
+  すると $\langle r_\eta \mid \eta < \delta \rangle$ は長さ $\delta < \kappa$ の降下列なので、$\Qbb$ の $\kappa$-閉性により下界 $\bar{q}_{\xi+1} \in \Qbb$（整列順序最小元）が存在する。
+  ここで各 $\eta < \delta$ に対し $\bar{q}_{\xi+1} \le r_\eta$ かつ $p_\eta \forces_{\Pbb} \text{「}\name{D}(\checkname{\xi}) \text{ は下に閉じている」}$ なので、$p_\eta \forces_{\Pbb} \checkname{\bar{q}_{\xi+1}} \in \name{D}(\checkname{\xi})$ である。
+  $\{p_\eta \mid \eta < \delta\}$ は $p_0$ の下で極大反鎖（ゆえに前稠密）であるから、\cref{lem:ch11_forcing_basic_props}（稠密性原理）により $p_0 \forces_{\Pbb} \checkname{\bar{q}_{\xi+1}} \in \name{D}(\checkname{\xi})$ を得る。
+  \item 極限順序数 $\lambda \le \gamma$ に対しては、$\lambda \le \gamma < \kappa$ かつ $\Qbb$ の $\kappa$-閉性により、$\langle \bar{q}_\xi \mid \xi < \lambda \rangle$ の下界 $\bar{q}_\lambda \in \Qbb$ をとる。
+\end{itemize}
+こうして得られた $q^* = \bar{q}_\gamma \in \Qbb$ は $q^* \le q$ を満たし、任意の $\xi < \gamma$ に対し $q^* \le \bar{q}_{\xi+1}$ である。
+$\name{D}(\checkname{\xi})$ が下に閉じていることが $p_0$ で強制されているため、すべての $\xi < \gamma$ に対し $p_0 \forces_{\Pbb} \checkname{q^*} \in \name{D}(\checkname{\xi})$ である。
+$p_0 \in G$ より $M[G]$ において $q^* \in \bigcap_{\xi < \gamma} D_\xi$ となり、$\bigcap_{\xi < \gamma} D_\xi$ の稠密性が証明された。
+\end{proof}
+
+いよいよ、正則基数上の連続体関数を自在に実現する \textbf{Easton 強制法}を定義する。
+第 6 章で確認した通り、連続体関数 $\kappa \mapsto 2^\kappa$ は必ず次の 2 条件を満たす：
+\begin{enumerate}
+  \item \textbf{単調性}：$\kappa \le \lambda \implies 2^\kappa \le 2^\lambda$。
+  \item \textbf{König の制約}（\cref{cor:ch06_konig_cor}）：$\cf(2^\kappa) > \kappa$。
+\end{enumerate}
+Easton の定理は、正則基数上ではこの 2 条件以外に $\ZFC$ の制約が一切存在しないことを示す。
+
+\begin{definition}[Easton 関数と Easton 台積強制]\label{def:ch13_easton_function_and_poset}
+\index{いーすとんかんすう@Easton 関数 (Easton function)}
+\index{いーすとんだいせき@Easton 台積 (Easton-support product)}
+\begin{enumerate}
+  \item 無限正則基数の集合 $R \subseteq \Reg$ を定義域とする基数値関数 $F \colon R \to \Card$ が\textbf{Easton 関数}（Easton function）であるとは、すべての $\kappa, \lambda \in R$ に対して
+  \begin{enumerate}
+    \item $\kappa \le \lambda \implies F(\kappa) \le F(\lambda)$（単調性）、
+    \item $\cf(F(\kappa)) > \kappa$（König 条件）
+  \end{enumerate}
+  が成り立つことをいう。
+  \item Easton 関数 $F \colon R \to \Card$ に対し、\textbf{Easton 台積強制} $\Pbb_F$ とは、直積 $\prod_{\kappa \in R} \Add(\kappa, F(\kappa))$ の部分半順序であって、
+  \[
+    \Pbb_F = \Bigl\{ p \in \prod_{\kappa \in R} \Add(\kappa, F(\kappa)) \;\Big|\; \forall \lambda \in \Reg\,\bigl(|\supp(p) \cap \lambda| < \lambda\bigr) \Bigr\}
+  \]
+  に成分ごとの順序（$p \le q \iff \forall \kappa \in R\,(p(\kappa) \supseteq q(\kappa))$）を入れたものをいう。
+\end{enumerate}
+\end{definition}
+
+$\Pbb_F$ の核心は、任意の無限正則基数 $\nu$ において $\Pbb_F$ を「$\nu$ 以下の部分」と「$\nu$ より大きい部分」の直積へ分解できる点にある。
+すなわち、$R_{\le \nu} = \{\kappa \in R \mid \kappa \le \nu\}$、$R_{> \nu} = \{\kappa \in R \mid \kappa > \nu\}$ とし、
+\[
+  \Pbb_{\le \nu} = \bigl\{ p \restr R_{\le \nu} \mid p \in \Pbb_F \bigr\}, \qquad
+  \Pbb_{> \nu} = \bigl\{ p \restr R_{> \nu} \mid p \in \Pbb_F \bigr\}
+\]
+とおくと、$\Pbb_F \cong \Pbb_{\le \nu} \times \Pbb_{> \nu}$ である（実際、$p_1 \in \Pbb_{\le \nu}$ と $p_2 \in \Pbb_{> \nu}$ に対し $p_1 \cup p_2$ の台は $\supp(p_1) \cup \supp(p_2)$ であり、任意の正則基数 $\lambda$ に対して $|\supp(p_1 \cup p_2) \cap \lambda| \le |\supp(p_1) \cap \lambda| + |\supp(p_2) \cap \lambda| < \lambda$ なので $p_1 \cup p_2 \in \Pbb_F$ である）。
+
+\begin{theorem}[Easton の定理（集合強制版）]\label{thm:ch13_easton_theorem}
+\index{いーすとんのていり@Easton の定理 (Easton's Theorem)}
+$M$ を $\ZFC + \GCH$ の可算推移モデルとし、$R \in M$ を $M$ の無限正則基数の集合、$F \colon R \to \Card^M$ を $M$ に属する Easton 関数とする。
+$\Pbb_F \in M$ を Easton 台積強制とし、$G$ を $\Pbb_F$ 上の $M$-ジェネリックフィルターとする。
+このとき以下が成り立つ：
+\begin{enumerate}
+  \item $M[G]$ は $\ZFC$ の推移モデルであり、$M$ とまったく同じ共終数、同じ基数、および同じ正則基数をもつ。
+  \item すべての $\kappa \in R$ に対して $(2^\kappa)^{M[G]} = F(\kappa)$ である。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+まず、$M$ の任意の無限正則基数 $\nu \in \Reg^M$ に対する分解 $\Pbb_F \cong \Pbb_{\le \nu} \times \Pbb_{> \nu}$ の基本性質を 2 つ検証する。
+
+\textbf{主張 1：$\Pbb_{> \nu}$ は $M$ で $\nu^+$-閉である。}
+$M$ において $\gamma < \nu^+$ と降下列 $\langle p_\xi \mid \xi < \gamma \rangle$ in $\Pbb_{> \nu}$ をとる。
+各 $\kappa \in R_{> \nu}$ に対し $q(\kappa) = \bigcup_{\xi < \gamma} p_\xi(\kappa)$ と定める。
+$\kappa > \nu$ より $\gamma < \nu^+ \le \kappa$ かつ $\kappa$ は正則基数なので、$|q(\kappa)| \le \sum_{\xi < \gamma} |p_\xi(\kappa)| < \kappa$ であり、$q(\kappa) \in \Add(\kappa, F(\kappa))$ である。
+次に任意の正則基数 $\lambda \in \Reg^M$ について $\supp(q) \cap \lambda$ を調べる。
+$\lambda \le \nu$ ならば $\supp(q) \subseteq R_{> \nu}$ より $\supp(q) \cap \lambda = \emptyset$ なので $|\supp(q) \cap \lambda| = 0 < \lambda$ である。
+$\lambda \ge \nu^+$ ならば $\gamma < \nu^+ \le \lambda$ かつ $\lambda$ は正則基数であり、各 $\xi < \gamma$ に対し $|\supp(p_\xi) \cap \lambda| < \lambda$ なので、
+\[
+  |\supp(q) \cap \lambda| = \Bigl| \bigcup_{\xi < \gamma} (\supp(p_\xi) \cap \lambda) \Bigr| < \lambda
+\]
+である。よって $q \in \Pbb_{> \nu}$ は下界であり、$\Pbb_{> \nu}$ は $\nu^+$-閉である。
+
+\textbf{主張 2：$\Pbb_{\le \nu}$ は $M$ で $\nu^+$-c.c. を満たす。}
+$M$ において $I_{\le \nu} = \bigcup_{\kappa \in R_{\le \nu}} (\{\kappa\} \times F(\kappa) \times \kappa)$ とおく。
+各 $p \in \Pbb_{\le \nu}$ に対し、部分関数 $\tilde{p} \colon I_{\le \nu} \rightharpoonup 2$ を
+\[
+  \dom(\tilde{p}) = \{ (\kappa, \alpha, \beta) \mid \kappa \in \supp(p) \land (\alpha, \beta) \in \dom(p(\kappa)) \}, \quad \tilde{p}(\kappa, \alpha, \beta) = p(\kappa)(\alpha, \beta)
+\]
+と対応させる。$\nu$ は正則基数であり、Easton 台条件より $|\supp(p) \cap \nu| < \nu$ であるから、$|\supp(p)| < \nu$（$\nu \in \supp(p)$ でも $+1$ は影響しない）かつ各 $\kappa \in \supp(p)$ に対し $|p(\kappa)| < \kappa \le \nu$ である。
+したがって $|\tilde{p}| = \sum_{\kappa \in \supp(p)} |p(\kappa)| < \nu$ であり、$\tilde{p} \in \Fn(I_{\le \nu}, 2, \nu)$ である。
+しかも $p_1, p_2 \in \Pbb_{\le \nu}$ に対して、$\tilde{p}_1 \cup \tilde{p}_2$ が関数であることと $p_1 \compat p_2$（in $\Pbb_{\le \nu}$）は同値である（実際、$\tilde{p}_1 \cup \tilde{p}_2$ が関数なら $r(\kappa) = p_1(\kappa) \cup p_2(\kappa)$ は $|r(\kappa)| < \kappa$ と $\supp(r) = \supp(p_1) \cup \supp(p_2)$ の Easton 台条件を満たし $r \in \Pbb_{\le \nu}$ となる）。
+したがって $\Pbb_{\le \nu}$ の反鎖は $\Fn(I_{\le \nu}, 2, \nu)$ の反鎖に移る。
+$M \Models \GCH$ より $(2^{<\nu})^M = \nu$ であるから、\cref{lem:ch12_fn_cc_and_closed}(3)(b) により $\Fn(I_{\le \nu}, 2, \nu)$ は $\nu^+$-c.c. を満たす。よって $\Pbb_{\le \nu}$ も $\nu^+$-c.c. を満たす。
+
+\textbf{(1) の証明（共終数・基数保存）}：
+$M$ のすべての無限正則基数 $\lambda \in \Reg^M$ が $M[G]$ でも正則基数であることを示せば十分である（実際、そうであれば $M$ のすべての後続基数が $M[G]$ でも基数なので極限基数も保存され、任意の極限順序数 $\alpha \in M$ に対し $\cf^M(\alpha) \in \Reg^M$ が $M[G]$ でも正則ゆえ $\cf^{M[G]}(\alpha) = \cf^{M[G]}(\cf^M(\alpha)) = \cf^M(\alpha)$ となる）。
+$\lambda = \omega$ は絶対的に正則なので、$\lambda > \omega$ を $M$ の非可算正則基数とする。
+背理法により $\gamma = \cf^{M[G]}(\lambda) < \lambda$ と仮定し、$M[G]$ における共終写像 $f \colon \gamma \to \lambda$ をとる。
+ここで $M$ の無限正則基数 $\nu \in \Reg^M$ であって $\gamma < \nu^+ \le \lambda$ を満たすものを次のように選ぶ：
+\begin{itemize}
+  \item $\lambda = \mu^+$ かつ $\mu \in \Reg^M$ のとき：$\nu = \mu$ とおけば $\nu \in \Reg^M$ かつ $\gamma < \lambda = \nu^+$ である。
+  \item それ以外のとき（すなわち $\lambda$ が極限基数であるか、あるいは $\lambda = \mu^+$ かつ $\mu$ が $M$ の特異基数であるとき）：後者の場合、$\mu$ は $M$ で特異なので $M \subseteq M[G]$ より $M[G]$ でも特異であり、一方 $\gamma = \cf^{M[G]}(\lambda)$ は $M[G]$ で正則なので $\gamma \neq \mu$、ゆえに $\gamma < \mu$ である。いずれの場合も $\nu = (\max\{\gamma, \omega\})^{+M}$ とおけば、$\nu \in \Reg^M$ かつ $\gamma < \nu^+ < \lambda$（特に $\gamma < \nu^+ \le \lambda$）を満たす。
+\end{itemize}
+分解 $\Pbb_F \cong \Pbb_{\le \nu} \times \Pbb_{> \nu}$ に応じて、積補題（\cref{lem:ch13_product_lemma}）より $G \cong G_{\le \nu} \times G_{> \nu}$ かつ $M[G] = M[G_{\le \nu}][G_{> \nu}]$ である。
+主張 1・主張 2 より $\Pbb_{\le \nu}$ は $\nu^+$-c.c.、$\Pbb_{> \nu}$ は $\nu^+$-閉なので、Easton の補題（\cref{lem:ch13_easton_lemma}）を正則基数 $\nu^+$ に適用すると、$\gamma < \nu^+$ より $f \in M[G_{\le \nu}]$ である。
+一方、$\Pbb_{\le \nu}$ は $\nu^+$-c.c. を満たし $\lambda \ge \nu^+$ なので、\cref{thm:ch12_cc_preserves_cardinals}(1) により $\cf^{M[G_{\le \nu}]}(\lambda) = \cf^M(\lambda) = \lambda > \gamma$ となり、$f \in M[G_{\le \nu}]$ が $\lambda$ で共終であることに矛盾する。
+よってすべての正則基数・基数・共終数が保存される。
+
+\textbf{(2) の証明（$(2^\kappa)^{M[G]} = F(\kappa)$）}：
+$\kappa \in R$ を任意にとり、分解 $\Pbb_F \cong \Pbb_{\le \kappa} \times \Pbb_{> \kappa}$ と $M[G] = M[G_{\le \kappa}][G_{> \kappa}]$ を考える。
+Easton の補題（\cref{lem:ch13_easton_lemma}）を正則基数 $\kappa^+$ に適用すると、$\kappa < \kappa^+$ より $\power(\kappa)^{M[G]} = \power(\kappa)^{M[G_{\le \kappa}]}$ である。
+
+まず下界 $(2^\kappa)^{M[G_{\le \kappa}]} \ge F(\kappa)$ を示す。
+$\Pbb_{\le \kappa} \cong \Pbb_{< \kappa} \times \Add(\kappa, F(\kappa))$ であり、積補題より $G_{\le \kappa}$ の第 2 成分 $G_\kappa$ は $\Add(\kappa, F(\kappa))$ 上の $M$-ジェネリックフィルターである。
+$F_{G_\kappa} = \bigcup G_\kappa \colon F(\kappa) \times \kappa \to 2$ に対して、\cref{thm:ch12_cohen_neg_CH} と同様の稠密性論法（任意の相異なる $\alpha, \beta < F(\kappa)$ と任意の $p \in \Add(\kappa, F(\kappa))$ に対し、$|p| < \kappa$ よりある $\xi < \kappa$ が存在して $(\alpha, \xi), (\beta, \xi) \notin \dom(p)$ となるため、$p \cup \{((\alpha, \xi), 0), ((\beta, \xi), 1)\}$ と拡張できる）により、$\alpha \mapsto \{\xi < \kappa \mid F_{G_\kappa}(\alpha, \xi) = 1\}$ は $F(\kappa)$ から $\power(\kappa)^{M[G_{\le \kappa}]}$ への単射を与える。
+よって $(2^\kappa)^{M[G]} = (2^\kappa)^{M[G_{\le \kappa}]} \ge F(\kappa)$ である。
+
+次に上界 $(2^\kappa)^{M[G_{\le \kappa}]} \le F(\kappa)$ を示す。
+まず $M$ 内で $F(\kappa)^\kappa = F(\kappa)$ であることを確認する。
+König 条件 $\cf^M(F(\kappa)) > \kappa$ より $F(\kappa) > \kappa$ であり、任意の関数 $h \colon \kappa \to F(\kappa)$ はある $\alpha < F(\kappa)$ の下に有界である。
+ゆえに $F(\kappa)^\kappa = \sum_{\alpha < F(\kappa)} |\alpha|^\kappa$ である。
+各 $\alpha < F(\kappa)$ に対し $\theta = \max\{|\alpha|, \kappa\} < F(\kappa)$ とおくと、$M \Models \GCH$ より $|\alpha|^\kappa \le \theta^\theta = 2^\theta = \theta^+ \le F(\kappa)$ である。
+したがって $F(\kappa)^\kappa \le F(\kappa) \cdot F(\kappa) = F(\kappa)$ である。
+
+これを用いて $|\Pbb_{\le \kappa}|^M$ を評価する。単調性より任意の $\mu \in R_{\le \kappa}$ に対し $F(\mu) \le F(\kappa)$ なので、主張 2 の集合 $I_{\le \kappa}$ の濃度は
+\[
+  |I_{\le \kappa}|^M = \sum_{\mu \in R_{\le \kappa}} (F(\mu) \cdot \mu) \le \kappa \cdot F(\kappa) = F(\kappa)
+\]
+である。各 $p \in \Pbb_{\le \kappa}$ は $I_{\le \kappa}$ から $2$ への濃度 $< \kappa$ の部分関数 $\tilde{p}$ と一対一に対応するから、
+\[
+  |\Pbb_{\le \kappa}|^M \le \sum_{\delta < \kappa} (F(\kappa) \cdot 2)^\delta \le \kappa \cdot F(\kappa)^\kappa = F(\kappa)
+\]
+である。
+主張 2 より $\Pbb_{\le \kappa}$ は $\kappa^+$-c.c. を満たすので、よい名前による上界評価（\cref{prop:ch12_counting_nice_names}）を $\lambda = F(\kappa), \theta = \kappa^+$ として適用すると、
+\[
+  (2^\kappa)^{M[G]} = (2^\kappa)^{M[G_{\le \kappa}]} \le \bigl((F(\kappa)^{<\kappa^+})^\kappa\bigr)^M = (F(\kappa)^\kappa)^M = F(\kappa)
+\]
+を得る。Cantor--Bernstein の定理（\cref{thm:ch06_cantor_bernstein}）より $(2^\kappa)^{M[G]} = F(\kappa)$ が成立する。
+\end{proof}
+
+\begin{remark}[真のクラスに対する Easton の定理]\label{rem:ch13_class_easton}
+\cref{thm:ch13_easton_theorem} は任意の集合 $R \subseteq \Reg^M$（たとえばある与えられた基数 $\theta$ 未満のすべての正則基数）に対する純粋な集合強制定理であるが、Easton の原論文（1970）では定義域が $\Reg$ 全体である真のクラス関数 $F \colon \Reg \to \Card$ に対するクラス強制 $\Pbb_F$ を扱っている。
+その場合も、任意の正則基数 $\nu$ における分解 $\Pbb_F \cong \Pbb_{\le \nu} \times \Pbb_{> \nu}$ において「前半 $\Pbb_{\le \nu}$ が集合であり $\nu^+$-c.c. を満たし、後半 $\Pbb_{> \nu}$ が $\nu^+$-閉である」という構造がまったく同じように機能し、置換公理とべき集合公理を含む $\ZFC$ 全体が $M[G]$ で保存されることが証明される。
+一方、特異基数における連続体関数 $\kappa \mapsto 2^\kappa$ は Easton の定理の範囲外であり、そこでは Silver の定理や Shelah の PCF 理論など、$\ZFC$ 自体から課される深い制約が現れる。
+\end{remark}
+
+% ==============================================================================
+\section{Lévy 崩壊 \texorpdfstring{$\Col(\kappa, < \lambda)$}{Col(kappa, < lambda)}}\label{sec:ch13_levy_collapse}
+
+これまでの強制法はいずれも「基数を壊さない（保存する）」ことを目標としていた。
+しかし集合論では、意図的にある範囲の基数をすべて崩壊させ、巨大な基数 $\lambda$ を新しい $\omega_1$ や $\kappa^+$ へと引き下げる技法——\textbf{崩壊強制}（collapse forcing）——が不可欠な役割を果たす。
+まず 1 つの順序数 $\alpha$ を $\kappa$ へ崩壊させる単一崩壊 $\Col(\kappa, \alpha) = \Fn(\kappa, \alpha, \kappa)$ を考え、さらに $\lambda$ 未満のすべての順序数 $\alpha$ を同時に $\kappa$ へ崩壊させる \textbf{Lévy 崩壊}を定義する。
+
+\begin{definition}[Lévy 崩壊 $\Col(\kappa, \alpha)$ と $\Col(\kappa, < \lambda)$]\label{def:ch13_levy_collapse}
+\index{れヴぃほうかい@Lévy 崩壊 ($\Col(\kappa, < \lambda)$)}
+\index{ほうかいきょうせい@崩壊強制 ($\Col(\kappa, \alpha)$)}
+$\kappa$ を無限正則基数、$\alpha > 0$ および $\lambda > \kappa$ を順序数とする。
+\begin{enumerate}
+  \item \textbf{単一崩壊強制} $\Col(\kappa, \alpha)$ を $\Col(\kappa, \alpha) := \Fn(\kappa, \alpha, \kappa)$ と定義する。
+  \item \textbf{Lévy 崩壊} $\Col(\kappa, < \lambda)$ とは、次の部分関数の全体
+  \[
+    \Col(\kappa, < \lambda) = \bigl\{ p \mid p \text{ は } (\lambda \setminus \{0\}) \times \kappa \text{ 上の部分関数},\; |p| < \kappa,\; \forall (\alpha, \xi) \in \dom(p)\,(p(\alpha, \xi) \in \alpha) \bigr\}
+  \]
+  に逆包含順序 $p \le q \iff p \supseteq q$ と最大元 $\oneP = \emptyset$ を入れた強制半順序をいう。
+\end{enumerate}
+\end{definition}
+
+$\Col(\kappa, < \lambda)$ は定義から直ちに、単一崩壊の族 $\langle \Col(\kappa, \alpha) \mid 0 < \alpha < \lambda \rangle$ の $\kappa$-台積 $\prod_{0 < \alpha < \lambda}^{<\kappa} \Col(\kappa, \alpha)$ と同型であることがわかる。
+次の定理は、$\lambda$ が十分な閉性（正則性および $\forall \mu < \lambda\,(\mu^{<\kappa} < \lambda)$）をもつとき、$\Col(\kappa, < \lambda)$ が $\kappa$ 以下と $\lambda$ 以上のすべての基数を守りつつ、間の基数だけをきれいに一掃して $\lambda = \kappa^+$ を実現することを示す。
+
+\begin{theorem}[Lévy 崩壊の基本性質]\label{thm:ch13_levy_collapse_properties}
+$M$ を $\ZFC$ の可算推移モデル、$\kappa \in M$ を $M$ の無限正則基数、$\lambda \in M$ を $\lambda > \kappa$ なる $M$ の正則基数であって
+\[
+  M \Models \forall \mu < \lambda\,\bigl(\mu^{<\kappa} < \lambda\bigr)
+\]
+を満たすものとする。$\Pbb = \Col(\kappa, < \lambda)^M$ とし、$G$ を $\Pbb$ 上の $M$-ジェネリックフィルターとする。
+このとき以下が成り立つ：
+\begin{enumerate}
+  \item $\Pbb$ は $M$ で $\kappa$-閉である。ゆえに $M[G]$ は $M$ の元の長さ $< \kappa$ の新しい列を追加せず、$M$ のすべての基数・共終数 $\le \kappa$ を保存する。
+  \item $\Pbb$ は $M$ で $\lambda$-c.c. を満たす。ゆえに $M$ のすべての基数・共終数 $\ge \lambda$ は $M[G]$ でも保存される。
+  \item 任意の順序数 $\alpha$（$\kappa \le \alpha < \lambda$）に対し、$M[G] \Models |\alpha| = \kappa$ である。
+  \item したがって、$M[G] \Models \lambda = \kappa^+$ である（特に $\kappa = \omega$ のとき $\lambda = \omega_1^{M[G]}$ となる）。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) $M$ において $\gamma < \kappa$ と $\Pbb$ の降下列 $\langle p_\xi \mid \xi < \gamma \rangle$ をとる。
+$q = \bigcup_{\xi < \gamma} p_\xi$ とおくと、包含に関して線形に並んでいるので $q$ は $(\lambda \setminus \{0\}) \times \kappa$ 上の部分関数であり、各 $(\alpha, \xi) \in \dom(q)$ に対し $q(\alpha, \xi) \in \alpha$ を満たす。
+$\kappa$ の正則性より $|q| \le \sum_{\xi < \gamma} |p_\xi| < \kappa$ なので $q \in \Pbb$ であり、すべての $\xi < \gamma$ に対し $q \le p_\xi$ である。
+よって $\Pbb$ は $\kappa$-閉であり、後半は \cref{thm:ch12_closed_no_new_seq} と \cref{cor:ch12_closed_preserves_cardinals} から従う。
+
+(2) $M$ の内部で、背理法により $\Pbb$ に濃度 $\lambda$ の反鎖 $A = \{p_\beta \mid \beta < \lambda\}$ が存在すると仮定する。
+各 $\beta < \lambda$ に対し $d_\beta = \dom(p_\beta) \subseteq (\lambda \setminus \{0\}) \times \kappa$ は $|d_\beta| < \kappa$ を満たす。
+まず、同じ定義域 $d$ をもつ $p_\beta$ の個数を評価する。
+$|d| < \kappa < \lambda$ かつ $\lambda$ は正則基数なので、$\gamma_d = \sup\{\alpha + 1 \mid \exists \xi\,((\alpha, \xi) \in d)\} < \lambda$ である。
+定義域 $d$ をもつ条件 $p \in \Pbb$ はすべて $d$ から $\gamma_d$ への関数なので、その個数は高々 $|\gamma_d|^{|d|} \le |\gamma_d|^{<\kappa} < \lambda$ である（仮定より）。
+ゆえに $\lambda$ の正則性から $\mathcal{F} = \{d_\beta \mid \beta < \lambda\}$ の濃度は $\lambda$ である。
+
+仮定 $\forall \mu < \lambda\,(\mu^{<\kappa} < \lambda)$ と $\lambda$ の正則性により、一般正則基数版の $\Delta$-システム補題（\cref{thm:ch07_delta_system}）を $\mathcal{F}$ に適用できる。
+すると濃度 $\lambda$ の部分集合 $S \subseteq \lambda$ と根 $r$（$|r| < \kappa$）が存在して、相異なる $\beta_1, \beta_2 \in S$ に対して $d_{\beta_1} \cap d_{\beta_2} = r$ となる。
+上と同様に $\gamma_r = \sup\{\alpha + 1 \mid \exists \xi\,((\alpha, \xi) \in r)\} < \lambda$ とおくと、各 $\beta \in S$ に対し $p_\beta \restr r$ は $r$ から $\gamma_r$ への関数であり、そのような関数の総数は $|\gamma_r|^{|r|} \le |\gamma_r|^{<\kappa} < \lambda$ である。
+$|S| = \lambda$ かつ $\lambda$ が正則なので、鳩の巣原理より相異なる $\beta_1, \beta_2 \in S$ が存在して $p_{\beta_1} \restr r = p_{\beta_2} \restr r$ となる。
+すると $\dom(p_{\beta_1}) \cap \dom(p_{\beta_2}) = r$ 上で $p_{\beta_1}$ と $p_{\beta_2}$ が一致するから、$p_{\beta_1} \cup p_{\beta_2}$ は部分関数であり、$|p_{\beta_1} \cup p_{\beta_2}| < \kappa$ かつ値域条件を満たすため $p_{\beta_1} \cup p_{\beta_2} \in \Pbb$ である。
+これは $p_{\beta_1} \compat p_{\beta_2}$ を意味し、$A$ が反鎖であることに矛盾する。
+よって $\Pbb$ は $\lambda$-c.c. を満たし、基数・共終数 $\ge \lambda$ の保存は \cref{thm:ch12_cc_preserves_cardinals}(1)(2) から従う。
+
+(3) $\kappa \le \alpha < \lambda$ とし、$F_G = \bigcup G$ とおく。
+各 $\xi < \kappa$ に対する $D_{\alpha, \xi} = \{p \in \Pbb \mid (\alpha, \xi) \in \dom(p)\}$ および各 $\eta < \alpha$ に対する $E_{\alpha, \eta} = \{p \in \Pbb \mid \exists \xi < \kappa\,((\alpha, \xi) \in \dom(p) \land p(\alpha, \xi) = \eta)\}$ はいずれも $M$ に属する稠密集合である（任意の $p \in \Pbb$ に対し $|p| < \kappa$ なので、$(\alpha, \xi) \notin \dom(p)$ なる $\xi < \kappa$ を選んで $p \cup \{((\alpha, \xi), \eta)\} \in E_{\alpha, \eta}$ と拡張できる）。
+したがって $G$ のジェネリック性により、写像 $g_\alpha \colon \kappa \to \alpha$（$\xi \mapsto F_G(\alpha, \xi)$）は $M[G]$ に属する全射である。
+よって $M[G] \Models |\alpha| \le \kappa$ であり、(1) より $\kappa$ は $M[G]$ でも基数なので $M[G] \Models |\alpha| = \kappa$ である。
+
+(4) (1) より $\kappa$ は $M[G]$ の基数、(2) より $\lambda$ は $M[G]$ の基数であり、(3) より $\kappa < \alpha < \lambda$ を満たす順序数 $\alpha$ はいずれも $M[G]$ で基数になり得ない。
+したがって $\lambda$ は $M[G]$ における $\kappa$ の直後の基数、すなわち $M[G] \Models \lambda = \kappa^+$ である。
+\end{proof}
+
+\begin{outlookbox}{第 V 部および第 VI 部への展望}
+以上で第 IV 部（強制法基礎）が完了した。強制半順序の設計原理（鎖条件・閉性・分配性・積・崩壊）を自在に操れるようになった今、次なる第 V 部（第 14 章〜第 18 章）では、強制法を「並列（積）」ではなく「直列（超限長）」に積み上げる\textbf{反復強制法}（有限台・可算台・改訂可算台）、Shelah の\textbf{固有強制法・半固有強制法}、\textbf{側条件法}、\textbf{Prikry 型強制法}、そして現代集合論の頂点の一つである\textbf{強制法公理}（$\PFA, \MM, \MMpp$ および Woodin の公理 $(*)$）へと進む。
+また、\cref{thm:ch13_levy_collapse_properties} の仮定「$\lambda$ が正則かつ $\forall \mu < \lambda\,(\mu^{<\kappa} < \lambda)$」は、第 VI 部（第 19 章）で導入する\textbf{強到達不能基数}（strongly inaccessible cardinal）において自動的に満たされ、Solovay モデルや巨大基数の反射性質の証明で決定的な役割を果たす。
+\end{outlookbox}

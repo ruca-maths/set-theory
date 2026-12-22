@@ -1,0 +1,217 @@
+\chapter{到達不能基数・Mahlo・弱コンパクト・可測基数}\label{ch:ch19}
+
+第 I 部〜第 V 部では、$\ZFC$ の公理系から出発して構成可能宇宙 $L$ と現代強制法理論の体系を築き上げた。しかし第17章（Prikry 強制法）の $\kappa$-完備正規超フィルターや第18章（$\PFA, \MM, \MMpp$）の無矛盾性証明が示唆するように、$\ZFC$ 自身の内部では存在を証明できない巨大な無限基数——\textbf{巨大基数}（large cardinals）——を導入することで、集合論的宇宙 $V$ の構造と相対無矛盾性強度の階層が一気に姿を現す\cite{kanamori2003higher,jech2003set,fujita_lc,karagila2025lc}。
+
+本章では、巨大基数階層の土台をなす 4 つの代表的基数（到達不能基数・Mahlo 基数・弱コンパクト基数・可測基数）を順に導入する。特に可測基数において初めて「宇宙全体 $V$ から推移的内部モデル $M$ への非自明初等埋め込み $\jmap$」が登場し、Scott の定理（$V \neq L$）によって構成可能宇宙 $L$ の限界が劇的に示される。
+
+\section{到達不能基数と Mahlo 基数}
+
+集合論の通常操作（後続基数 $\lambda \mapsto \lambda^+$ とべき乗 $\lambda \mapsto 2^\lambda$、およびより小さい濃度の和集合）を繰り返しても決して到達できない非可算基数が、\textbf{強到達不能基数}である。
+
+\begin{definition}[強到達不能基数・Mahlo 基数]\label{def:ch19_inaccessible_mahlo}
+$\kappa$ を非可算基数とする。
+\begin{enumerate}
+  \item $\kappa$ が正則であり、かつすべての基数 $\lambda < \kappa$ に対して $2^\lambda < \kappa$（\textbf{強極限基数}\index{きょうきょくげんきすう@強極限基数}）を満たすとき、$\kappa$ を\textbf{強到達不能基数}\index{きょうとうたつふのうきすう@強到達不能基数}（strongly inaccessible cardinal、本章以下では単に\textbf{到達不能基数}と呼ぶ）という。
+  \item $\kappa$ が強到達不能基数であり、かつ $\kappa$ 未満の正則基数全体の集合 $\Reg \cap \kappa$ が $\kappa$ で定常であるとき、$\kappa$ を\textbf{Mahlo 基数}\index{まーろきすう@Mahlo 基数}（Mahlo cardinal）という。
+\end{enumerate}
+\end{definition}
+
+強到達不能基数 $\kappa$ が存在すると、累積階層の切片 $V_\kappa$ 自身が $\ZFC$ の完全なモデルになる。
+
+\begin{theorem}[到達不能基数と $V_\kappa \Models \ZFC$]\label{thm:ch19_V_kappa_models_ZFC}
+$\kappa$ が強到達不能基数ならば、次が成り立つ：
+\begin{enumerate}
+  \item すべての $\alpha < \kappa$ に対して $|V_\alpha| < \kappa$ であり、$|V_\kappa| = \kappa$ である。
+  \item $(V_\kappa, \in) \Models \ZFC$ である。
+  \item $\ZFC$ が無矛盾ならば、$\ZFC$ から「強到達不能基数が存在する」ことは証明できない。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) $\alpha < \kappa$ に関する超限帰納法（\cref{thm:ch05_transfinite_induction_ord}）で $|V_\alpha| < \kappa$ を示す。$\alpha = 0$ のとき $|V_0| = 0 < \kappa$。$\alpha = \beta + 1$ のとき帰納法の仮定より $|V_\beta| < \kappa$ であり、$\kappa$ の強極限性より $|V_{\beta+1}| = 2^{|V_\beta|} < \kappa$ である。$\alpha < \kappa$ が極限順序数のとき、$V_\alpha = \bigcup_{\xi < \alpha} V_\xi$ であり、各 $\xi < \alpha$ で $|V_\xi| < \kappa$ であるから、$\kappa$ の正則性より $|V_\alpha| \le \sum_{\xi < \alpha} |V_\xi| < \kappa$ である。よって $\kappa \subseteq V_\kappa = \bigcup_{\alpha < \kappa} V_\alpha$ より $\kappa \le |V_\kappa| \le \sum_{\alpha < \kappa} |V_\alpha| \le \kappa \cdot \kappa = \kappa$（\cref{cor:ch06_card_add_mul}）を得る。
+
+(2) $V_\kappa$ は推移集合かつ $\omega < \kappa$ であるから、外延性・空集合・対・和集合・無限・基礎・べき集合・分出・選択の各公理は $V_\kappa$ の階数閉性（$x \in V_\alpha \implies \power(x) \in V_{\alpha+2} \subseteq V_\kappa$ 等）から直ちに成り立つ。置換公理を検証する：$a \in V_\kappa$ と $V_\kappa$ 内の定義可能関数 $F \colon a \to V_\kappa$ が与えられたとする。$a \in V_\alpha$（$\alpha < \kappa$）ゆえ (1) より $|a| \le |V_\alpha| < \kappa$ である。各 $x \in a$ に対し $\rk(F(x)) < \kappa$ であるから、$\kappa$ の正則性より $\beta = \sup\{\rk(F(x)) + 1 \mid x \in a\} < \kappa$ となる。よって $\{F(x) \mid x \in a\} \subseteq V_\beta$ であり、$\{F(x) \mid x \in a\} \in V_{\beta+1} \subseteq V_\kappa$ が従う。ゆえに $(V_\kappa, \in) \Models \ZFC$ である。
+
+(3) もし $\ZFC$ から「強到達不能基数 $\kappa$ が存在する」ことが証明できるならば、(2) により $\ZFC$ は「$\ZFC$ の集合モデル $(V_\kappa, \in)$ が存在する」ことを証明し、健全性定理（\cref{thm:ch01_soundness}）を介して $\ZFC \Proves \Con(\ZFC)$ となる。これは Gödel の第二不完全性定理（\cref{thm:ch03_godel_second}）により $\ZFC$ の無矛盾性に矛盾する。
+\end{proof}
+
+Mahlo 基数 $\kappa$ においては、$\kappa$ 未満の\textbf{強到達不能基数}の集合もまた定常集合になる。実際、強極限基数全体の集合 $C = \{\alpha < \kappa \mid \alpha \in \Lim \land \forall \lambda < \alpha\,(2^\lambda < \alpha)\}$ は $\kappa$ のクラブ集合である（任意の $\beta_0 < \kappa$ に対し $\beta_{n+1} = 2^{\beta_n} < \kappa$ とおけば $\sup_{n<\omega} \beta_n \in C$ より非有界、極限で閉）。よって $\Reg \cap \kappa$ が定常ならば $(\Reg \cap \kappa) \cap C$（すなわち $\kappa$ 未満の強到達不能基数全体）も定常である。この操作を超限反復することで、$\alpha$-到達不能基数および $\alpha$-Mahlo 基数の階層が定義される。
+
+\begin{transfinitedef}[label={rec:ch19_inacc_mahlo_hierarchy}]{$\alpha$-到達不能基数および $\alpha$-Mahlo 基数の階層}
+任意の強到達不能基数 $\kappa$ に対し、各順序数 $\alpha$ について部分集合 $I_\alpha(\kappa), M_\alpha(\kappa) \subseteq \kappa + 1$ を超限再帰で定義し、$\kappa \in I_\alpha(\kappa)$ のとき $\kappa$ を\textbf{$\alpha$-到達不能基数}\index{あるふぁとうたつふのうきすう@$\alpha$-到達不能基数}、$\kappa \in M_\alpha(\kappa)$ のとき $\kappa$ を\textbf{$\alpha$-Mahlo 基数}\index{あるふぁまーろきすう@$\alpha$-Mahlo 基数}と呼ぶ。
+\recbasis{\cref{thm:ch05_transfinite_recursion}（順序数上の超限再帰定理）を用いる。}
+\recclassfn{強到達不能基数 $\kappa$ を固定し、順序数 $\alpha$ と関数 $s \colon \alpha \to \power(\kappa + 1) \times \power(\kappa + 1)$（$s(\xi) = (I_\xi, M_\xi)$ と書く）に対し、$G(s) = (I_\alpha, M_\alpha)$ を次で定める：
+\begin{itemize}
+  \item $\alpha = 0$ のとき：$I_0 = \{\mu \le \kappa \mid \mu \text{ は強到達不能基数}\}$、$M_0 = I_0$。
+  \item $\alpha = \beta + 1$ のとき：
+  \begin{align*}
+    I_{\beta+1} &= \bigl\{\mu \in I_\beta \bigm| I_\beta \cap \mu \text{ は } \mu \text{ で非有界}\bigr\}, \\
+    M_{\beta+1} &= \bigl\{\mu \in M_\beta \bigm| M_\beta \cap \mu \text{ は } \mu \text{ で定常}\bigr\}。
+  \end{align*}
+  \item $\alpha$ が極限順序数のとき：$I_\alpha = \bigcap_{\xi < \alpha} I_\xi$、$M_\alpha = \bigcap_{\xi < \alpha} M_\xi$。
+\end{itemize}}
+\recwelldef{固定された $\kappa$ に対し値域は集合 $\power(\kappa+1) \times \power(\kappa+1)$ に収まるため、分出公理と置換公理により $G$ は明確なクラス関数となり、\cref{thm:ch05_transfinite_recursion} により一意な列 $\langle (I_\alpha(\kappa), M_\alpha(\kappa)) \mid \alpha \in \Ord \rangle$ が定まる。}
+\end{transfinitedef}
+
+\section{弱コンパクト基数：木性質と分割性質}
+
+第7章（\cref{thm:ch07_aronszajn_exists}）で、$\omega_1$ 上には共終枝をもたない $\omega_1$-木（$\omega_1$-Aronszajn 木）が $\ZFC$ だけで存在することを証明した。これに対し、より高い正則基数 $\kappa$ 上で「すべての $\kappa$-木が長さ $\kappa$ の枝をもつ」という性質（König の補題の $\kappa$-版）が成り立つとき、$\kappa$ は強到達不能性のもとで極めて強い組合せ論的対称性をもつ。
+
+\begin{definition}[木性質・弱コンパクト基数]\label{def:ch19_weakly_compact}
+$\kappa$ を非可算正則基数とする。
+\begin{enumerate}
+  \item すべての $\kappa$-木（高さ $\kappa$ かつ各レベル $T_\alpha$ の濃度が $<\kappa$ である木、\cref{def:ch07_trees}）が長さ $\kappa$ の枝をもつとき（すなわち $\kappa$-Aronszajn 木が存在しないとき）、$\kappa$ は\textbf{木性質}\index{きせいしつ@木性質（tree property）}（tree property）を満たすという。
+  \item $\kappa$ が強到達不能基数であり、かつ木性質を満たすとき、$\kappa$ を\textbf{弱コンパクト基数}\index{じゃくこんぱくときすう@弱コンパクト基数}（weakly compact cardinal）と呼ぶ。
+\end{enumerate}
+\end{definition}
+
+強到達不能基数 $\kappa$ において、木性質は Ramsey 型分割関係 $\kappa \to (\kappa)^2_2$（\cref{def:ch07_partition_arrow}）と厳密に同値である。
+
+\begin{theorem}[弱コンパクト性の同値特徴づけ：木性質 $\iff \kappa \to (\kappa)^2_2$]\label{thm:ch19_wc_ramsey_equiv}
+$\kappa$ を強到達不能基数とする。このとき次の 2 条件は同値である：
+\begin{enumerate}
+  \item $\kappa$ は木性質を満たす（すなわち $\kappa$ は弱コンパクト基数である）。
+  \item 分割関係 $\kappa \to (\kappa)^2_2$ が成り立つ（すなわち任意の彩色 $c \colon [\kappa]^2 \to 2$ に対し、$|H| = \kappa$ かつ $c \restr [H]^2$ が定値となる均質集合 $H \subseteq \kappa$ が存在する）。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) $\Rightarrow$ (2)：$c \colon [\kappa]^2 \to 2$ を任意の彩色とする。$\alpha < \kappa$ に関する超限再帰（\cref{thm:ch05_transfinite_recursion}）により、単射な列 $\langle t_\alpha \mid \alpha < \kappa \rangle$（各 $t_\alpha \in {}^{<\kappa} 2$）を次のように構成する。$\alpha < \kappa$ に対し $\langle t_\beta \mid \beta < \alpha \rangle$ が定まったとする。順序数 $\xi < \kappa$ に関する再帰で $t_\alpha(\xi) \in \{0, 1\}$ を順に決定する：$t_\alpha \restr \xi$ がすでに確定したとき、もしある $\beta < \alpha$ で $t_\beta = t_\alpha \restr \xi$ となるものが存在すれば（単射性によりそのような $\beta$ は高々 1 つである）、$t_\alpha(\xi) = c(\{\beta, \alpha\})$ と定めて次の $\xi + 1$ へ進む。そのような $\beta < \alpha$ が存在しなくなった最初の $\xi$ で停止し、$\dom(t_\alpha) = \xi$ とする（各ステップで高々 1 個の $\beta < \alpha$ が対応するため、必ず $\xi \le |\alpha| < \kappa$ で停止する）。
+
+$T = \{t_\alpha \mid \alpha < \kappa\} \subseteq {}^{<\kappa} 2$ を包含関係 $\subseteq$ で順序づけると、構成より $T$ は始切片閉（すなわち木）であり、$|T| = \kappa$ である。任意のレベル $\xi < \kappa$ について $T_\xi \subseteq {}^\xi 2$ であり、$\kappa$ の強極限性から $|T_\xi| \le 2^{|\xi|} < \kappa$ である。よって $\kappa$ の正則性から $T$ の高さは $\kappa$ となり、$T$ は $\kappa$-木である。
+
+木性質により、$T$ は長さ $\kappa$ の共終枝 $b \in {}^\kappa 2$ をもつ。各 $\xi < \kappa$ に対し $t_{\alpha_\xi} = b \restr \xi$ となる一意の $\alpha_\xi < \kappa$ を取る。任意の $\xi < \eta < \kappa$ に対し $t_{\alpha_\xi} = b \restr \xi = t_{\alpha_\eta} \restr \xi$ であるから、$t_{\alpha_\eta}$ の構成法より $\alpha_\xi < \alpha_\eta$ かつ $c(\{\alpha_\xi, \alpha_\eta\}) = t_{\alpha_\eta}(\xi) = b(\xi)$ が成り立つ。ここで $S_0 = \{\xi < \kappa \mid b(\xi) = 0\}$、$S_1 = \{\xi < \kappa \mid b(\xi) = 1\}$ とおくと $S_0 \cup S_1 = \kappa$ であるから、ある $i \in \{0, 1\}$ で $|S_i| = \kappa$ となる。$H = \{\alpha_\xi \mid \xi \in S_i\}$ とおけば $|H| = \kappa$ であり、任意の $\xi < \eta$（$\xi, \eta \in S_i$）に対し $c(\{\alpha_\xi, \alpha_\eta\}) = b(\xi) = i$ となる。ゆえに $H$ は $c$ の均質集合である。
+
+(2) $\Rightarrow$ (1)：$(T, <_T)$ を任意の $\kappa$-木とする。各レベルの濃度は $<\kappa$ かつ高さは $\kappa$ であるから $|T| = \kappa$ であり、一般性を失わず $T$ の台集合を $\kappa$ と同一視できる（各要素は順序数 $\alpha < \kappa$）。$T$ 上の全順序 $\prec$ を次のように定義する：異なる $x, y \in T$ に対し、
+\begin{itemize}
+  \item $x <_T y$ ならば $x \prec y$（$y <_T x$ ならば $y \prec x$）。
+  \item $x$ と $y$ が $<_T$ で比較不能ならば、$x, y$ の共通祖先でない最小レベル $\alpha < \kappa$ における $x, y$ の祖先（高さ $\alpha$ の元）をそれぞれ $x_\alpha, y_\alpha \in T_\alpha$ とし、順序数の大小 $x_\alpha < y_\alpha$ のとき $x \prec y$ と定める。
+\end{itemize}
+この $\prec$ は $T$ 上の厳密全順序であり、特に比較不能な 2 元 $x \prec y$ に対して、$x$ の任意の子孫 $x' \ge_T x$ と $y$ の任意の子孫 $y' \ge_T y$ も同じ分岐レベル $\alpha$ で $x_\alpha < y_\alpha$ を保つため $x' \prec y'$ が成り立つ。
+
+彩色 $c \colon [\kappa]^2 \to 2$ を、$\alpha < \beta$ に対し $\alpha \prec \beta$ ならば $c(\{\alpha, \beta\}) = 0$、$\beta \prec \alpha$ ならば $c(\{\alpha, \beta\}) = 1$ と定める。(2) より $|H| = \kappa$ の均質集合 $H \subseteq \kappa$ が存在する。
+
+各レベル $\xi < \kappa$ に対し、$H$ の元を $\kappa$ 個子孫にもつ元 $x \in T_\xi$（すなわち $|\{y \in H \mid x \le_T y\}| = \kappa$）が\textbf{ちょうど 1 つ}存在することを示す。まず存在性：$\bigcup_{\eta < \xi} T_\eta$ の濃度は $\kappa$ の正則性より $<\kappa$ であり、$H \setminus \bigcup_{\eta < \xi} T_\eta$ の各元はレベル $\xi$ に祖先をもつ。$|T_\xi| < \kappa$ かつ $\kappa$ は正則であるから、ある $x \in T_\xi$ は $\kappa$ 個の元を $H$ 内にもつ。
+
+次に一意性：背理法により、異なる $x_1, x_2 \in T_\xi$（$x_1 \prec x_2$）がともに $H$ 内に $\kappa$ 個の子孫をもつと仮定する。$x_1, x_2$ は同レベルで異なるので $<_T$-比較不能であり、したがって $x_1$ の任意の子孫 $u$ と $x_2$ の任意の子孫 $v$ について常に $u \prec v$ である。もし $H$ が色 $0$ で均質ならば、$x_2$ の子孫 $v \in H$ を 1 つ取り、次に $x_1$ の子孫 $u \in H$ を順序数として $v < u$ となるように取れる（$x_1$ の子孫は $\kappa$ 個あるので非有界）。すると $v < u$ かつ $u \prec v$ より $c(\{v, u\}) = 1$ となり矛盾する。逆に $H$ が色 $1$ で均質ならば、$x_1$ の子孫 $u \in H$ を 1 つ取り、次に $x_2$ の子孫 $v \in H$ を $u < v$ となるように取ると、$u < v$ かつ $u \prec v$ より $c(\{u, v\}) = 0$ となり矛盾する。
+
+ゆえに各 $\xi < \kappa$ ごとに一意の $b_\xi \in T_\xi$ が定まる。任意の $\xi < \eta < \kappa$ に対し、$b_\eta$ の高さ $\xi$ の祖先は $b_\eta$ の子孫をすべて含むため $H$ 内に $\kappa$ 個の子孫をもち、一意性より $b_\xi <_T b_\eta$ である。よって $\{b_\xi \mid \xi < \kappa\}$ は $T$ の長さ $\kappa$ の枝を与える。
+\end{proof}
+
+\section{可測基数・クラス超冪・初等埋め込みと Scott の定理}
+
+第17章で Prikry 強制法の仮定として用いた「非単項 $\kappa$-完備超フィルターをもつ非可算基数」こそが、巨大基数論の転換点となる\textbf{可測基数}である。
+
+\begin{definition}[可測基数]\label{def:ch19_measurable}
+非可算基数 $\kappa$ 上に非単項 $\kappa$-完備超フィルター $U$（\cref{def:ch17_normal_ultrafilter}）が存在するとき、$\kappa$ を\textbf{可測基数}\index{かそくきすう@可測基数}（measurable cardinal）という。また $\kappa$ 上の非単項 $\kappa$-完備超フィルターを $\kappa$ 上の\textbf{測度}\index{そくど@測度（超フィルター）}、正規であるものを\textbf{正規測度}\index{せいきそくど@正規測度}（normal measure）と呼ぶ。
+\end{definition}
+
+まず、可測基数が自動的に強到達不能基数であり、さらに弱コンパクト基数であることを確認する。
+
+\begin{proposition}[可測基数は強到達不能かつ弱コンパクト]\label{prop:ch19_measurable_wc}
+すべての可測基数 $\kappa$ は強到達不能基数であり、かつ弱コンパクト基数である。
+\end{proposition}
+\begin{proof}
+$U$ を $\kappa$ 上の非単項 $\kappa$-完備超フィルターとする。まず $\kappa$ の正則性を示す：もし $\cf(\kappa) = \lambda < \kappa$ ならば、$\kappa = \bigcup_{\xi < \lambda} A_\xi$（各 $A_\xi$ は有界、$|A_\xi| < \kappa$）と書ける。非単項性と $\kappa$-完備性より、任意の単元集合 $\{\alpha\} \notin U$、ゆえに任意の $A_\xi$ について $\kappa \setminus A_\xi = \bigcap_{\alpha \in A_\xi} (\kappa \setminus \{\alpha\}) \in U$ となる。さらに $\lambda < \kappa$ と $\kappa$-完備性から $\emptyset = \bigcap_{\xi < \lambda} (\kappa \setminus A_\xi) \in U$ となり矛盾する。よって $\kappa$ は正則である。強極限性を示す：もしある $\lambda < \kappa$ で $2^\lambda \ge \kappa$ ならば、単射 $f \colon \kappa \to {}^\lambda 2$ をとり、各 $\xi < \lambda$ に対して $A_\xi = \{\alpha < \kappa \mid f(\alpha)(\xi) = i_\xi\} \in U$ となる一意の $i_\xi \in \{0, 1\}$ を選ぶと、$\kappa$-完備性より $\bigcap_{\xi < \lambda} A_\xi \in U$ となるが、$f$ の単射性からこの共通部分は高々 1 元しか含まず非単項性に矛盾する。したがって $\kappa$ は強到達不能基数である。
+
+次に $\kappa \to (\kappa)^2_2$ を示す。任意の彩色 $c \colon [\kappa]^2 \to 2$ を取る。各 $\alpha < \kappa$ に対し、$X_{\alpha, i} = \{\beta \in \kappa \setminus (\alpha + 1) \mid c(\{\alpha, \beta\}) = i\}$（$i = 0, 1$）とおくと $X_{\alpha, 0} \cup X_{\alpha, 1} = \kappa \setminus (\alpha + 1) \in U$ なので、\cref{lem:ch02_ultrafilter_char} より一意の $i_\alpha \in \{0, 1\}$ で $X_{\alpha, i_\alpha} \in U$ となる。さらに $Y_i = \{\alpha < \kappa \mid i_\alpha = i\}$（$i = 0, 1$）のうち一方（$i^*$ とする）が $Y_{i^*} \in U$ である。ここで超限再帰（\cref{thm:ch05_transfinite_recursion}）により厳密増加列 $\langle \alpha_\xi \mid \xi < \kappa \rangle$ を、各 $\xi < \kappa$ について
+\[
+  \alpha_\xi = \min\Bigl( Y_{i^*} \cap \bigcap_{\eta < \xi} X_{\alpha_\eta, i^*} \Bigr)
+\]
+と定める（$\xi < \kappa$ と $\kappa$-完備性より右辺は $U$ に属し空でない）。任意の $\eta < \xi < \kappa$ に対し $\alpha_\xi \in X_{\alpha_\eta, i^*}$ より $c(\{\alpha_\eta, \alpha_\xi\}) = i^*$ であるから、$H = \{\alpha_\xi \mid \xi < \kappa\}$ は濃度 $\kappa$ の均質集合である。ゆえに \cref{thm:ch19_wc_ramsey_equiv} より $\kappa$ は弱コンパクト基数である。
+\end{proof}
+
+可測基数の真の力は、第2章（\cref{def:ch02_ultraproduct}）の超冪構成を集合論的宇宙全体 $V$ へ適用した\textbf{クラス超冪} $\Ult(V, U)$ にある。ただし $V$ は真のクラスであるため、通常の同値類 $\{g \in {}^\kappa V \mid g \sim_U f\}$ も真のクラスになってしまい、同値類のクラスを直接作れない。これを回避する標準技法が \textbf{Scott のトリック}\index{すこっとのとりっく@Scott のトリック}（Scott's trick）である：各 $f \in {}^\kappa V$ に対し、同値類の中で\textbf{最小階数}（\cref{rec:ch05_rank}）をもつ代表元のみを集めた集合
+\[
+  [f]_U = \bigl\{ g \in {}^\kappa V \bigm| g \sim_U f \land \forall h \in {}^\kappa V\,(h \sim_U f \to \rk(g) \le \rk(h)) \bigr\}
+\]
+を代表同値類と定義する。これは $V_{\alpha + 1}$（$\alpha = \min\{\rk(h) \mid h \sim_U f\}$）の部分集合として確実に\textbf{集合}となる。
+
+\begin{definition}[クラス超冪 $\Ult(V, U)$ と臨界点 $\crit(j)$]\label{def:ch19_class_ultrapower}
+\leavevmode
+\begin{enumerate}
+  \item 集合 $I$ 上の超フィルター $U$ に対し、クラス ${}^I V = \{f \mid f \colon I \to V\}$ 上の関係 $f \sim_U g \iff \{i \in I \mid f(i) = g(i)\} \in U$ と Scott のトリックによる同値類 $[f]_U$、および二項関係
+  \[
+    [f]_U \mathrel{E_U} [g]_U \iff \{i \in I \mid f(i) \in g(i)\} \in U
+  \]
+  によって定まるクラス構造 $(\Ult(V, U), E_U)$ を、$V$ の $U$ による\textbf{クラス超冪}\index{くらすちょうべき@クラス超冪（$\Ult(V, U)$）}という。
+  \item $M$ を推移的クラスとし、$\jmap$ を $(V, \in)$ から $(M, \in)$ への非自明な（恒等写像でない）初等埋め込みとする。$j(\alpha) > \alpha$ となる最小の順序数 $\alpha$ を $j$ の\textbf{臨界点}\index{りんかいてん@臨界点（$\crit(j)$）}（critical point）と呼び、$\crit(j)$ と記す。
+\end{enumerate}
+\end{definition}
+
+次の定理は、可測基数の組合せ論的定義と初等埋め込みによるモデル理論的特徴づけを完全に結びつけ、同時に正規測度の存在をも一挙に導く。
+
+\begin{theorem}[可測基数と初等埋め込みの同値性]\label{thm:ch19_measurable_iff_embedding}
+非可算基数 $\kappa$ に対し、次の 2 条件は同値である：
+\begin{enumerate}
+  \item $\kappa$ は可測基数である（$\kappa$ 上に非単項 $\kappa$-完備超フィルター $U$ が存在する）。
+  \item ある推移的クラス $M$ と初等埋め込み $\jmap$ が存在して $\crit(j) = \kappa$ となる。
+\end{enumerate}
+さらに (1) から得られる超冪埋め込み $j_U \colon V \to M \cong \Ult(V, U)$ は、$\kappa$-閉性 ${}^\kappa M \subseteq M$（すなわち任意の $s \colon \kappa \to M$ について $s \in M$）を満たす。
+\end{theorem}
+\begin{proof}
+(1) $\Rightarrow$ (2)：$U$ を $\kappa$ 上の非単項 $\kappa$-完備超フィルターとする。まず $(\Ult(V, U), E_U)$ において、\cref{thm:ch02_los}（Łoś の定理）の証明と同様に論理式の複雑度に関する帰納法（原子論理式は定義より、$\neg, \land$ は超フィルターの性質より、$\exists$ は選択公理を用いて証人関数 $h \colon \kappa \to V$ を選び Scott のトリックで代表元の階数を抑える）を行うことで、任意の $\LangSet$-論理式 $\varphi(v_1, \dots, v_n)$ と $f_1, \dots, f_n \in {}^\kappa V$ に対し
+\[
+  (\Ult(V, U), E_U) \Models \varphi([f_1]_U, \dots, [f_n]_U)
+  \iff \{\alpha < \kappa \mid \varphi(f_1(\alpha), \dots, f_n(\alpha))\} \in U
+\]
+が成り立つ。
+
+次に $E_U$ が整礎的かつ集合的（\cref{def:ch05_wellfounded_setlike}）であることを示す。もし整礎的でないならば、選択公理（\cref{prop:ch06_ac_implies_dc} の $\DC$）により無限下降列 $\cdots \mathrel{E_U} [f_2]_U \mathrel{E_U} [f_1]_U \mathrel{E_U} [f_0]_U$ が存在する。各 $n < \omega$ で $A_n = \{\alpha < \kappa \mid f_{n+1}(\alpha) \in f_n(\alpha)\} \in U$ である。$\omega < \kappa$ と $U$ の $\kappa$-完備性より $A = \bigcap_{n < \omega} A_n \in U$ ゆえ $A \neq \emptyset$ であり、$\alpha \in A$ を取ると $\cdots \in f_2(\alpha) \in f_1(\alpha) \in f_0(\alpha)$ となり基礎の公理（\cref{prop:ch04_foundation_conseq}）に矛盾する。集合性については、任意の $[g]_U$ に対し $[f]_U \mathrel{E_U} [g]_U$ ならば $f$ を $\{\alpha < \kappa \mid f(\alpha) \in g(\alpha)\} \in U$ の外で $\emptyset$ に書き換えても同値類は変わらず、そのような関数全体は集合 $\prod_{\alpha < \kappa} (g(\alpha) \cup \{\emptyset\})$ に収まるため $\{[f]_U \mid [f]_U \mathrel{E_U} [g]_U\}$ は集合である。さらに外延性の公理は Łoś の定理から $(\Ult(V, U), E_U)$ で成り立つ。
+
+ゆえに Mostowski 崩壊補題（\cref{thm:ch05_mostowski}）により、一意な推移的クラス $M$ と同型写像 $\pi \colon (\Ult(V, U), E_U) \xrightarrow{\sim} (M, \in)$ が存在する。各 $x \in V$ に定数関数 $c_x \colon \kappa \to \{x\}$ の像 $j_U(x) = \pi([c_x]_U)$ を対応させると、Łoś の定理より $j_U \colon V \to M$ は初等埋め込みである。
+
+$\crit(j_U) = \kappa$ を検証する。任意の $\gamma < \kappa$ に対し、$[f]_U \mathrel{E_U} [c_\gamma]_U$ ならば $\{\alpha < \kappa \mid f(\alpha) \in \gamma\} = \bigcup_{\xi < \gamma} \{\alpha < \kappa \mid f(\alpha) = \xi\} \in U$ である。$\gamma < \kappa$ と $\kappa$-完備性より一意の $\xi < \gamma$ で $\{\alpha < \kappa \mid f(\alpha) = \xi\} \in U$ すなわち $[f]_U = [c_\xi]_U$ となる。超限帰納法によりすべての $\gamma < \kappa$ で $j_U(\gamma) = \gamma$ である。一方、恒等写像 $\id_\kappa \colon \kappa \to \kappa$ に対し、任意の $\gamma < \kappa$ で $\{\alpha < \kappa \mid \gamma < \alpha\} = \kappa \setminus (\gamma + 1) \in U$（非単項性と $\kappa$-完備性）かつ $\{\alpha < \kappa \mid \alpha < \kappa\} = \kappa \in U$ であるから、$\gamma = j_U(\gamma) < \pi([\id_\kappa]_U) < j_U(\kappa)$ となる。よって $\kappa \le \pi([\id_\kappa]_U) < j_U(\kappa)$ であり、$\crit(j_U) = \kappa$ が確定する。
+
+さらに ${}^\kappa M \subseteq M$ を確認する。任意の列 $\langle x_\xi \mid \xi < \kappa \rangle$（各 $x_\xi = \pi([f_\xi]_U) \in M$）に対し、関数 $F \colon \kappa \to V$ を $F(\alpha) = \langle f_\xi(\alpha) \mid \xi < \alpha \rangle$ と定める。各 $\xi < \kappa$ に対し $\{\alpha < \kappa \mid \xi < \alpha \land F(\alpha)(\xi) = f_\xi(\alpha)\} = \kappa \setminus (\xi + 1) \in U$ であるから、Łoś の定理より $\pi([F]_U)$ は $M$ 内の関数であって $\xi < \kappa$ における値が $\pi([f_\xi]_U) = x_\xi$ である。よって $\langle x_\xi \mid \xi < \kappa \rangle = \pi([F]_U) \restr \kappa \in M$ となる。
+
+(2) $\Rightarrow$ (1)：$\jmap$ を非自明初等埋め込み、$\kappa = \crit(j)$ とする（まず $j$ が順序数を動かすことを確認する：もしすべての $\alpha \in \Ord$ で $j(\alpha) = \alpha$ ならば、階数 $\rk(x)$ に関する整礎帰納法で $j(x) = x$ がすべての $x \in V$ で従い非自明性に矛盾するため、$\crit(j)$ は必ず存在する）。また $j(n) = n$ がすべての $n < \omega$ で帰納法により成り立つので $\kappa \ge \omega$、さらに $\omega$ は定義可能ゆえ $j(\omega) = \omega$ となり $\kappa > \omega$ である。
+
+集合族 $U_j \subseteq \power(\kappa)$ を
+\[
+  U_j = \bigl\{ A \subseteq \kappa \bigm| \kappa \in j(A) \bigr\}
+\]
+と定義する。$\kappa < j(\kappa)$ より $\kappa \in j(\kappa)$（$\kappa \in U_j$）、$\kappa \notin \emptyset = j(\emptyset)$（$\emptyset \notin U_j$）。$A \subseteq B$ なら $j(A) \subseteq j(B)$ より上方閉。$A \subseteq \kappa$ に対し $\kappa \in j(A) \cup j(\kappa \setminus A) = j(\kappa)$ より超フィルター。任意の $\alpha < \kappa$ に対し $j(\{\alpha\}) = \{j(\alpha)\} = \{\alpha\} \not\ni \kappa$ ゆえ非単項である。
+
+$\kappa$-完備性と正規性を示す。任意の $\gamma < \kappa$ と族 $\vec{A} = \langle A_\xi \mid \xi < \gamma \rangle$（各 $A_\xi \in U_j$）に対し、$j(\gamma) = \gamma$ かつ各 $\xi < \gamma$ で $j(\vec{A})(\xi) = j(A_\xi) \ni \kappa$ であるから、初等性より $\kappa \in \bigcap_{\xi < \gamma} j(A_\xi) = j(\bigcap_{\xi < \gamma} A_\xi)$、すなわち $\bigcap_{\xi < \gamma} A_\xi \in U_j$ である。さらに任意の族 $\vec{A} = \langle A_\alpha \mid \alpha < \kappa \rangle$（各 $A_\alpha \in U_j$）に対し、$j(\triangle_{\alpha < \kappa} A_\alpha) = \triangle_{\alpha < j(\kappa)} j(\vec{A})_\alpha$ である。任意の $\alpha < \kappa$ に対し $j(\vec{A})_\alpha = j(A_\alpha) \ni \kappa$ であるから $\kappa \in j(\triangle_{\alpha < \kappa} A_\alpha)$、すなわち $\triangle_{\alpha < \kappa} A_\alpha \in U_j$ となる。よって $U_j$ は $\kappa$ 上の非単項 $\kappa$-完備正規超フィルターであり、$\kappa$ は可測基数である。
+\end{proof}
+
+\cref{thm:ch19_measurable_iff_embedding} の証明後半から、任意の可測基数が自動的に\textbf{正規測度}をもつという重要な系が直ちに従う。
+
+\begin{corollary}[可測基数上の正規測度の存在]\label{cor:ch19_normal_measure_exists}
+任意の可測基数 $\kappa$ 上には、非単項 $\kappa$-完備\textbf{正規}超フィルター（正規測度）が存在する。特に、第17章の Prikry 強制法は任意の可測基数に対して適用可能である。
+\end{corollary}
+\begin{proof}
+$\kappa$ 上の任意の非単項 $\kappa$-完備超フィルター $U$ から \cref{thm:ch19_measurable_iff_embedding} により超冪埋め込み $j_U \colon V \to M$（$\crit(j_U) = \kappa$）を構成し、同じ定理の後半で構成した $U_{j_U} = \{A \subseteq \kappa \mid \kappa \in j_U(A)\}$ を取れば、$U_{j_U}$ は $\kappa$ 上の正規測度である。
+\end{proof}
+
+この初等埋め込みの特徴づけを用いると、可測基数が構成可能宇宙 $L$（第9章）と決定的に相容れないことを示す \textbf{Scott の定理}（1961）が驚くほど簡潔に証明される\cite{kanamori2003higher,jech2003set}。
+
+\begin{theorem}[Scott の定理：$V \neq L$]\label{thm:ch19_scott_V_neq_L}
+可測基数が存在するならば、$V \neq L$ である。
+\end{theorem}
+\begin{proof}
+背理法により、$V = L$ が成り立ち、かつ可測基数が存在すると仮定する。最小元原理（\cref{thm:ch05_transfinite_induction_ord}）により、最小の可測基数 $\kappa$ を取る。\cref{thm:ch19_measurable_iff_embedding} により、ある推移的クラス $M$ と初等埋め込み $\jmap$ で $\crit(j) = \kappa$ となるものが存在する。
+
+$V = L$ と $j$ の初等性より、$M \Models (V = L)$ である。他方、$M$ はすべての順序数を含む推移的クラスであるから（任意の $\alpha \in \Ord$ に対し $\alpha \le j(\alpha) \in M$ かつ $M$ は推移的なので $\alpha \in M$）、$L_\alpha$ の絶対性（\cref{thm:ch09_L_absoluteness}）より $M = L^M = L = V$ となる。したがって $j \colon L \to L$ である。
+
+ここで $\kappa$ は $L$ において「最小の可測基数」としてパラメータなしの 1 階論理式で一意に定義される。よって $j \colon L \to L$ の初等性により、$j(\kappa)$ もまた $L$ における「最小の可測基数」でなければならない。したがって $j(\kappa) = \kappa$ となり、$\crit(j) = \kappa$（すなわち $j(\kappa) > \kappa$）に矛盾する。ゆえに $V \neq L$ である。
+\end{proof}
+
+\section{反復超冪と Kunen の内部モデル \texorpdfstring{$L[U]$}{L[U]}}
+
+可測基数 $\kappa$ 上の正規測度 $U$ による超冪 $j_U \colon V \to M_1$ を構成すると、$M_1$ の中では $j_U(U)$ が $j_U(\kappa)$ 上の正規測度になっている。そこで $M_1$ の内部でさらに $j_U(U)$ による超冪を取り、極限段階では直極限（direct limit）を取ることで、任意の順序数長の\textbf{反復超冪}が構成される\cite{kanamori2003higher,jech2003set}。
+
+\begin{transfinitedef}[label={rec:ch19_iterated_ultrapower}]{可測基数の反復超冪列 $\langle M_\alpha, j_{\alpha,\beta} \rangle$}
+$\kappa$ を可測基数、$U$ を $\kappa$ 上の正規測度とする。すべての順序数 $\alpha \le \beta$ に対し、推移的クラス $M_\alpha$（ただし整礎性が保たれる限り、実際 Gaifman の定理によりすべての $\alpha \in \Ord$ で整礎的である）と初等埋め込みの可換系 $j_{\alpha,\beta} \colon M_\alpha \to M_\beta$（$j_{\alpha,\alpha} = \id_{M_\alpha}$、$j_{\beta,\gamma} \circ j_{\alpha,\beta} = j_{\alpha,\gamma}$）を、初期値 $M_0 = V$ から超限再帰で定義する。
+\recbasis{\cref{thm:ch05_transfinite_recursion}（順序数上の超限再帰定理）を用いる（各段階のクラス構造は $U$ と順序数パラメータからの定義可能クラスとして一様にコード化される）。}
+\recclassfn{各段階 $\alpha$ で $U_\alpha := j_{0,\alpha}(U) \in M_\alpha$（$M_\alpha$ 内の $j_{0,\alpha}(\kappa)$ 上の正規測度）とおく：
+\begin{itemize}
+  \item $\alpha = 0$ のとき：$M_0 = V$、$j_{0,0} = \id_V$。
+  \item $\alpha = \beta + 1$ のとき：$M_{\beta+1} = \Ult(M_\beta, U_\beta)$ の Mostowski 崩壊とし、$j_{\beta, \beta+1} \colon M_\beta \to M_{\beta+1}$ を $M_\beta$ 内で定義された超冪埋め込みとする。すべての $\xi \le \beta$ に対して $j_{\xi, \beta+1} = j_{\beta, \beta+1} \circ j_{\xi, \beta}$ と定める。
+  \item $\alpha$ が極限順序数のとき：有向系 $\langle M_\xi, j_{\xi,\eta} \mid \xi \le \eta < \alpha \rangle$ の直極限構造（直和 $\bigsqcup_{\xi < \alpha} M_\xi$ を同値関係 $(\xi, x) \sim (\eta, y) \iff \exists \zeta \in [\max(\xi,\eta), \alpha)\,(j_{\xi,\zeta}(x) = j_{\eta,\zeta}(y))$ と Scott のトリックで割ったクラス構造）を取り、その Mostowski 崩壊を $M_\alpha$、標準埋め込みを $j_{\xi,\alpha} \colon M_\xi \to M_\alpha$ と定める。
+\end{itemize}}
+\recwelldef{各後続段階では \cref{thm:ch19_measurable_iff_embedding} を $M_\beta \Models \ZFC$ 内で適用して整礎性と Mostowski 崩壊が一意に定まる。極限段階の直極限は、有限個の元を共有する $\kappa$-完備測度列の組合せ論（Gaifman の定理）により常に整礎的かつ集合的であるため、\cref{thm:ch05_mostowski} により一意な推移的クラス $M_\alpha$ へ崩壊する。}
+\end{transfinitedef}
+
+\begin{remark}[{Kunen の内部モデル $L[U]$ の剛性}]\label{rem:ch19_kunen_LU}
+Scott の定理（\cref{thm:ch19_scott_V_neq_L}）により $L$ は可測基数を含み得ないが、正規測度 $U$ を述語として相対化した構成可能宇宙 $L[U]$（\cref{rec:ch09_rel_L}）では $U \cap L[U]$ が依然として $\kappa$ 上の正規測度となり、$L[U] \Models \ZFC + \text{「}\kappa \text{ は可測基数」}$ が成り立つ。Kunen は反復超冪（\cref{rec:ch19_iterated_ultrapower}）の比較理論（comparison）を創始し、$L[U]$ においては $\GCH$ が成立すること、$U \cap L[U]$ が $L[U]$ 内の\textbf{唯一の}正規測度であること、および異なる正規測度 $U, W$ から作られる $L[U]$ と $L[W]$ が常に同じクラスになることを証明した\cite{kanamori2003higher,jech2003set}。この「比較可能性」という発想は、第22章で扱う現代の超冪公理 $\UA$ へと直結する。
+\end{remark}

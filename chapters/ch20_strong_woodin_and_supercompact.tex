@@ -1,0 +1,169 @@
+\chapter{強基数・Woodin 基数・超コンパクト基数}\label{ch:ch20}
+
+第19章で導入した可測基数 $\kappa$ は、非自明初等埋め込み $\jmap$（$\crit(j) = \kappa$）の臨界点として特徴づけられた。正規測度 $U$ から構成される超冪埋め込み $j_U \colon V \to M$ は ${}^\kappa M \subseteq M$（したがって $V_{\kappa + 1} \subseteq M$）を満たすが、単一の超フィルターだけでは $M$ と $V$ の一致を $V_\lambda$（$\lambda > \kappa + 1$）まで引き上げることはできない。
+
+本章では、埋め込みの像 $M$ が宇宙 $V$ にどれだけ強く似ているか——すなわち\textbf{閉性}（$V_\lambda \subseteq M$ あるいは ${}^\lambda M \subseteq M$）の強さ——によって定義される 3 つの中心的巨大基数（\textbf{強基数}・\textbf{Woodin 基数}・\textbf{超コンパクト基数}）を導入する\cite{kanamori2003higher,jech2003set,foremankanamori2010}。さらに、超コンパクト基数と $\Pkappa{\kappa}{\lambda}$ 上の正規細超フィルターの同値性を完全に証明し、第23章における $\PFA$・$\MM$ の無矛盾性証明の要となる \textbf{Laver 関数の存在定理}を確立する。
+
+\section{Extender・強基数・Woodin 基数}
+
+任意の初等埋め込み $\jmap$（$\crit(j) = \kappa$）が生成する大きな切片 $V_\lambda \subseteq M$ を「集合サイズの測度族」で忠実に表現するための道具が \textbf{extender} である。
+
+\begin{definition}[$(\kappa, \lambda)$-extender と超冪 $\Ult(V, E)$]\label{def:ch20_extender}
+$\jmap$ を推移的クラス $M$ への初等埋め込み、$\kappa = \crit(j)$、$\lambda$ を $\kappa < \lambda \le j(\kappa)$ なる順序数とする。各有限集合 $a \in [\lambda]^{<\omega}$ に対し、$[\kappa]^{|a|}$ 上の $\kappa$-完備超フィルター $E_a$ を
+\[
+  E_a = \bigl\{ X \subseteq [\kappa]^{|a|} \bigm| a \in j(X) \bigr\}
+\]
+で定める。族 $E = \langle E_a \mid a \in [\lambda]^{<\omega} \rangle$ を $j$ から導かれる\textbf{$(\kappa, \lambda)$-extender}\index{えくすてんだー@$(\kappa, \lambda)$-extender}と呼ぶ。
+
+$a \subseteq b \in [\lambda]^{<\omega}$ に対して、順序を保つ自然な射影 $\pi_{b,a} \colon [\kappa]^{|b|} \to [\kappa]^{|a|}$（$b$ における $a$ の位置に対応する座標を取り出す写像）は、超冪間の初等埋め込み $i_{a,b} \colon \Ult(V, E_a) \to \Ult(V, E_b)$（$[f]_{E_a} \mapsto [f \circ \pi_{b,a}]_{E_b}$）を誘導する。この有向系 $\langle \Ult(V, E_a), i_{a,b} \mid a \subseteq b \in [\lambda]^{<\omega} \rangle$ の直極限の Mostowski 崩壊を\textbf{extender 超冪}\index{えくすてんだーちょうべき@extender 超冪（$\Ult(V, E)$）} $M_E = \Ult(V, E)$ と書き、誘導される初等埋め込みを $j_E \colon V \to M_E$ と記す。なお、写像 $k([f]_{E_a}) = j(f)(a)$ は $k \colon M_E \to M$ の初等埋め込みを与え、$k \circ j_E = j$ かつ $k \restr \lambda = \id_\lambda$ を満たす。
+\end{definition}
+
+Extender により、クラス埋め込み $\jmap$ の存在条件 $V_\lambda \subseteq M$ は集合サイズの対象 $E \in V_{\lambda + 2}$ の存在（1階集合論の論理式）として完全に記述可能になる。これに基づき、強基数と Woodin 基数を定義する。
+
+\begin{definition}[強基数と Woodin 基数]\label{def:ch20_strong_woodin}
+\leavevmode
+\begin{enumerate}
+  \item $\kappa$ を非可算基数、$\lambda$ を順序数とする。ある推移的クラス $M$ と初等埋め込み $\jmap$ が存在して $\crit(j) = \kappa$、$j(\kappa) > \lambda$、かつ $V_\lambda \subseteq M$ を満たすとき、$\kappa$ は\textbf{$\lambda$-強}\index{らむだきょう@$\lambda$-強}（$\lambda$-strong）であるという。すべての順序数 $\lambda$ に対して $\lambda$-強である基数 $\kappa$ を\textbf{強基数}\index{きょうきすう@強基数（strong cardinal）}（strong cardinal）と呼ぶ。
+  \item $\delta$ を非可算基数、$A \subseteq V_\delta$、$\kappa < \eta < \delta$ とする。ある推移的クラス $M$ と初等埋め込み $\jmap$ が存在して $\crit(j) = \kappa$、$j(\kappa) > \eta$、$V_\eta \subseteq M$、かつ
+  \[
+    j(A) \cap V_\eta = A \cap V_\eta
+  \]
+  を満たすとき、$\kappa$ は\textbf{$\eta$-$A$-強}であるという。すべての $\eta < \delta$ に対して $\eta$-$A$-強であるとき $\kappa$ は\textbf{${<}\delta$-$A$-強}であるという。
+  \item 非可算基数 $\delta$ が、任意の $A \subseteq V_\delta$ に対して ${<}\delta$-$A$-強な基数 $\kappa < \delta$ をもつとき、$\delta$ を\textbf{Woodin 基数}\index{うっでぃんきすう@Woodin 基数}（Woodin cardinal）と呼ぶ。
+\end{enumerate}
+\end{definition}
+
+Woodin 基数自身は可測基数である必要はない（最小の Woodin 基数は弱コンパクトですらない）が、$\delta$ 未満に可測基数を非有界にもち、強到達不能基数であることは $\ZFC$ で直接証明できる。
+
+\begin{proposition}[Woodin 基数の強到達不能性と可測基数極限性]\label{prop:ch20_woodin_inaccessible}
+すべての Woodin 基数 $\delta$ は強到達不能基数であり、かつ $\delta$ 未満の可測基数の極限である。
+\end{proposition}
+\begin{proof}
+まず任意の $\beta < \delta$ に対し、$\beta < \kappa < \delta$ なる可測基数 $\kappa$ が存在することを示す。集合 $A = \{\beta\} \subseteq V_\delta$ を取る。$\delta$ が Woodin 基数であるから、ある $\kappa < \delta$ が ${<}\delta$-$A$-強である。$\delta$ は非可算基数なので極限順序数であり、$\eta = \beta + 2 < \delta$ とおける。$\kappa$ の $\eta$-$A$-強性を証する初等埋め込み $\jmap$（$\crit(j) = \kappa$、$j(\kappa) > \eta$）を取る。まず $\crit(j) = \kappa$ より \cref{thm:ch19_measurable_iff_embedding} から $\kappa$ は可測基数である。また $\beta \in V_\eta$ かつ $j(A) = \{j(\beta)\}$ より
+\[
+  \{\beta\} = A \cap V_\eta = j(A) \cap V_\eta = \{j(\beta)\} \cap V_\eta
+\]
+となるため $j(\beta) = \beta$ である。もし $\kappa \le \beta$ ならば $j$ の順序保存性より $j(\beta) \ge j(\kappa) > \eta = \beta + 2 > \beta$ となり矛盾する。よって $\beta < \kappa < \delta$ である。
+
+各可測基数は強極限基数（\cref{prop:ch19_measurable_wc}）であるから、$\delta$ は強極限基数の極限として強極限基数である。
+
+次に $\delta$ の正則性を示す。背理法により $\lambda = \cf(\delta) < \delta$ と仮定し、$\delta$ への厳密増加共終列 $\langle \gamma_\xi \mid \xi < \lambda \rangle$ を取る。集合
+\[
+  A = \bigl\{ \langle 0, \lambda \rangle \bigr\} \cup \bigl\{ \langle 1, \xi, \gamma_\xi \rangle \bigm| \xi < \lambda \bigr\} \subseteq V_\delta
+\]
+に対し、${<}\delta$-$A$-強な基数 $\kappa < \delta$ を取る。まず $\eta_1 = \lambda + 5 < \delta$ に対する $\eta_1$-$A$-強性の埋め込み $j_1$ を取ると、$\langle 0, \lambda \rangle \in A \cap V_{\eta_1} = j_1(A) \cap V_{\eta_1}$ より $j_1(\lambda) = \lambda$ であり、上と同じ理由（$\kappa \le \lambda \implies j_1(\lambda) \ge j_1(\kappa) > \lambda$）から $\kappa > \lambda$ が従う。
+
+いま共終性より $\gamma_{\xi_0} > \kappa$ となる $\xi_0 < \lambda$ を選び、$\eta_2 = \gamma_{\xi_0} + 5 < \delta$ に対する $\eta_2$-$A$-強性の埋め込み $j_2 \colon V \to M_2$（$\crit(j_2) = \kappa$、$j_2(\kappa) > \eta_2$）を取る。$\kappa > \lambda$ ゆえ $j_2(\xi_0) = \xi_0$ である。また $A$ の定義より $j_2(A)$ の第 1 成分が $1$ で第 2 成分が $\xi_0 = j_2(\xi_0)$ である唯一の元は $\langle 1, \xi_0, j_2(\gamma_{\xi_0}) \rangle$ である。他方 $\langle 1, \xi_0, \gamma_{\xi_0} \rangle \in A \cap V_{\eta_2} = j_2(A) \cap V_{\eta_2}$ ゆえ $j_2(\gamma_{\xi_0}) = \gamma_{\xi_0}$ となる。しかし $\gamma_{\xi_0} > \kappa$ より $j_2(\gamma_{\xi_0}) \ge j_2(\kappa) > \eta_2 > \gamma_{\xi_0}$ であり矛盾する。ゆえに $\delta$ は正則であり、強到達不能基数である。
+\end{proof}
+
+\section{超コンパクト基数と \texorpdfstring{$\Pkappa{\kappa}{\lambda}$}{P\_κ(λ)} 上の正規細超フィルター}
+
+強基数が「任意の $V_\lambda$ を含む」という階数方向の閉性を課すのに対し、\textbf{超コンパクト基数}は「任意の $\lambda$-列を含む（${}^\lambda M \subseteq M$）」という極めて強力な閉性を課す。この概念は、$\Pkappa{\kappa}{\lambda} = \{x \subseteq \lambda \mid |x| < \kappa\}$ 上の正規細超フィルターの存在によって完全に特徴づけられる\cite{kanamori2003higher,jech2003set}。
+
+\begin{definition}[超コンパクト基数・強コンパクト基数・正規細超フィルター]\label{def:ch20_supercompact_strongly_compact}
+$\kappa \le \lambda$ を非可算基数とする。
+\begin{enumerate}
+  \item ある推移的クラス $M$ と初等埋め込み $\jmap$ が存在して $\crit(j) = \kappa$、$j(\kappa) > \lambda$、かつ ${}^\lambda M \subseteq M$ を満たすとき、$\kappa$ は\textbf{$\lambda$-超コンパクト}\index{らむだちょうこんぱくと@$\lambda$-超コンパクト}（$\lambda$-supercompact）であるという。すべての基数 $\lambda \ge \kappa$ に対して $\lambda$-超コンパクトであるとき、$\kappa$ を\textbf{超コンパクト基数}\index{ちょうこんぱくときすう@超コンパクト基数（supercompact cardinal）}（supercompact cardinal）という。
+  \item $\Pkappa{\kappa}{\lambda} = \{x \subseteq \lambda \mid |x| < \kappa\}$ 上の $\kappa$-完備超フィルター $U$ が
+  \begin{itemize}
+    \item すべての $\alpha < \lambda$ に対して $\{x \in \Pkappa{\kappa}{\lambda} \mid \alpha \in x\} \in U$ を満たすとき\textbf{細}\index{さいちょうふぃるたー@細超フィルター（fine ultrafilter）}（fine）といい、
+    \item $\{x \in \Pkappa{\kappa}{\lambda} \mid f(x) \in x\} \in U$ を満たす任意の関数 $f \colon \Pkappa{\kappa}{\lambda} \to \lambda$ に対し、ある $\alpha < \lambda$ で $\{x \in \Pkappa{\kappa}{\lambda} \mid f(x) = \alpha\} \in U$ となるとき\textbf{正規}\index{せいきさいちょうふぃるたー@正規細超フィルター}（normal）という。
+  \end{itemize}
+  \item $\Pkappa{\kappa}{\lambda}$ 上に $\kappa$-完備な細超フィルターが存在するとき $\kappa$ は\textbf{$\lambda$-強コンパクト}であるといい、すべての $\lambda \ge \kappa$ に対して $\lambda$-強コンパクトであるとき $\kappa$ を\textbf{強コンパクト基数}\index{きょうこんぱくときすう@強コンパクト基数（strongly compact cardinal）}（strongly compact cardinal）という。
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[超コンパクト性の正規細超フィルターによる特徴づけ]\label{thm:ch20_supercompact_equiv}
+非可算基数 $\kappa \le \lambda$ に対し、次の 2 条件は同値である：
+\begin{enumerate}
+  \item $\kappa$ は $\lambda$-超コンパクトである。
+  \item $\Pkappa{\kappa}{\lambda}$ 上に $\kappa$-完備な正規細超フィルター $U$ が存在する。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) $\Rightarrow$ (2)：$\jmap$ を $\crit(j) = \kappa$、$j(\kappa) > \lambda$、${}^\lambda M \subseteq M$ を満たす初等埋め込みとする。写像 $\alpha \mapsto j(\alpha)$（$\alpha < \lambda$）は $M$ への $\lambda$-列であるから ${}^\lambda M \subseteq M$ より像 $j''\lambda = \{j(\alpha) \mid \alpha < \lambda\}$ は $M$ に属する。さらに $M$ 内で $|j''\lambda| \le \lambda < j(\kappa)$ であるから $j''\lambda \in \Pkappa{j(\kappa)}{j(\lambda)}^M = j(\Pkappa{\kappa}{\lambda})$ である。ここで
+\[
+  U = \bigl\{ X \subseteq \Pkappa{\kappa}{\lambda} \bigm| j''\lambda \in j(X) \bigr\}
+\]
+と定義する。$\kappa$-完備超フィルターであることは \cref{thm:ch19_measurable_iff_embedding} と同様に $\crit(j) = \kappa$ から直ちに従う。任意の $\alpha < \lambda$ に対し $j(\alpha) \in j''\lambda$ であるから $j''\lambda \in j(\{x \in \Pkappa{\kappa}{\lambda} \mid \alpha \in x\})$ となり $U$ は細である。さらに $f \colon \Pkappa{\kappa}{\lambda} \to \lambda$ が $\{x \mid f(x) \in x\} \in U$ を満たすならば、$j(f)(j''\lambda) \in j''\lambda$ であるから、ある $\alpha < \lambda$ に対して $j(f)(j''\lambda) = j(\alpha)$ となる。ゆえに $j''\lambda \in j(\{x \mid f(x) = \alpha\})$ すなわち $\{x \mid f(x) = \alpha\} \in U$ であり、$U$ は正規である。
+
+(2) $\Rightarrow$ (1)：$U$ を $\Pkappa{\kappa}{\lambda}$ 上の $\kappa$-完備正規細超フィルターとする。$U$ は $\kappa$-完備（特に $\omega_1$-完備）であるから、\cref{thm:ch19_measurable_iff_embedding} と同様にクラス超冪 $\Ult(V, U)$ は整礎的・集合的であり、Mostowski 崩壊により推移的クラス $M$、同型 $\pi \colon \Ult(V, U) \xrightarrow{\sim} M$、および初等埋め込み $j_U \colon V \to M$ が得られる。
+
+まず $\crit(j_U) \ge \kappa$ は $U$ の $\kappa$-完備性から \cref{thm:ch19_measurable_iff_embedding} と同様に成り立つ。次に恒等写像 $\id \colon \Pkappa{\kappa}{\lambda} \to \Pkappa{\kappa}{\lambda}$ の代表元 $d = \pi([\id]_U) \in M$ を調べる。任意の $\alpha < \lambda$ に対し、$U$ の細性より $\{x \mid \alpha \in x\} \in U$ であるから Łoś の定理より $j_U(\alpha) \in d$ である。逆に $z = \pi([f]_U) \in d$ ならば $\{x \mid f(x) \in x\} \in U$ であり、$U$ の正規性よりある $\alpha < \lambda$ で $\{x \mid f(x) = \alpha\} \in U$ すなわち $z = j_U(\alpha)$ となる。したがって
+\[
+  d = \pi([\id]_U) = j_U''\lambda \in M
+\]
+が成り立つ。
+
+ここで ${}^\lambda M \subseteq M$ を示す。任意の列 $\langle \pi([f_\alpha]_U) \mid \alpha < \lambda \rangle$ を取り、各 $x \in \Pkappa{\kappa}{\lambda}$ に対し関数 $F(x)$ を定義域 $x$ 上で $F(x)(\alpha) = f_\alpha(x)$ と定める。任意の $\alpha < \lambda$ に対し $\{x \mid \alpha \in x \land F(x)(\alpha) = f_\alpha(x)\} = \{x \mid \alpha \in x\} \in U$ であるから、Łoś の定理より $\pi([F]_U) \in M$ は定義域 $d = j_U''\lambda$ の関数であって各 $\alpha < \lambda$ で $\pi([F]_U)(j_U(\alpha)) = \pi([f_\alpha]_U)$ を満たす。他方 $d = j_U''\lambda \in M$ は順序数の集合ゆえ $M$ 内でその順序型は $\lambda$ であり、唯一の順序同型 $\sigma \colon \lambda \xrightarrow{\sim} d$（すなわち $\sigma(\alpha) = j_U(\alpha)$）は $M$ に属する。ゆえに合成 $\pi([F]_U) \circ \sigma = \langle \pi([f_\alpha]_U) \mid \alpha < \lambda \rangle$ は $M$ に属し、${}^\lambda M \subseteq M$ である。
+
+最後に、すべての $x \in \Pkappa{\kappa}{\lambda}$ について $|x| < \kappa$ であるから、Łoś の定理より $M \Models |d| < j_U(\kappa)$ である。しかるに $M$ 内で $d$ は $\lambda$ と順序同型（特に全単射）であるため $\lambda = |d|^M < j_U(\kappa)$ となる。よって $j_U(\kappa) > \lambda \ge \kappa$ であり、$\crit(j_U) = \kappa$ が確定する。ゆえに $\kappa$ は $\lambda$-超コンパクトである。
+\end{proof}
+
+\begin{proposition}[超コンパクト基数・強コンパクト基数・強基数・可測基数の階層]\label{prop:ch20_hierarchy}
+すべての超コンパクト基数 $\kappa$ は強コンパクト基数であり、強基数であり、かつ可測基数である。また、すべての強基数および強コンパクト基数は可測基数である。
+\end{proposition}
+\begin{proof}
+$\kappa$ が超コンパクト基数ならば、\cref{thm:ch20_supercompact_equiv} より任意の $\lambda \ge \kappa$ に対し $\Pkappa{\kappa}{\lambda}$ 上に $\kappa$-完備正規細超フィルターが存在するから強コンパクト基数であり、特に $\kappa$-超コンパクト埋め込みの臨界点として可測基数である。また任意の順序数 $\eta$ に対し $\lambda = \max(\kappa, |V_\eta|)$ を取り、$\lambda$-超コンパクト埋め込み $\jmap$（${}^\lambda M \subseteq M$）を取る。$\alpha \le \eta$ に関する超限帰納法で $V_\alpha \subseteq M$ を示す：極限段階は和集合ゆえ和集合の定義より直ちに閉じ、$V_\alpha \subseteq M$ ならば任意の $X \subseteq V_\alpha$ は $|V_\alpha| \le \lambda$ より $M$ の元の $\lambda$-列（あるいは $\lambda$ 未満の列）の値域として表現でき、${}^\lambda M \subseteq M$ から $X \in M$ となるため $V_{\alpha+1} \subseteq M$ である。よって $V_\eta \subseteq M$ かつ $j(\kappa) > \lambda \ge \eta$ となり、$\kappa$ は強基数である。強基数は定義より臨界点 $\kappa$ の初等埋め込みをもつので可測基数である。強コンパクト基数 $\kappa$ については $\Pkappa{\kappa}{\kappa}$ 上の $\kappa$-完備細超フィルター $U$ に対し $W = \{A \subseteq \kappa \mid \{x \in \Pkappa{\kappa}{\kappa} \mid \sup(x) \in A\} \in U\}$ を取れば $\kappa$ 上の非単項 $\kappa$-完備超フィルターとなり可測基数である（実際、各 $\alpha < \kappa$ に対し細性より $\{x \mid \alpha \in x\} \in U$ ゆえ $\{x \mid \sup(x) \ge \alpha\} \in U$ であり非単項性が保証される）。
+\end{proof}
+
+\begin{remark}[Solovay の定理：強コンパクト基数上での $\mathrm{SCH}$]\label{rem:ch20_solovay_sch}
+強コンパクト基数 $\kappa$ は基数算術に対して極めて強い制約を課す。Solovay（1974）は、$\kappa$ が強コンパクト基数ならば $\kappa$ 以上の任意の特異強極限基数 $\lambda$ に対して $2^\lambda = \lambda^+$（すなわち特異基数仮説 $\mathrm{SCH}$）が成り立つことを証明した\cite{kanamori2003higher,jech2003set}。他方、第23章で見るように、可測基数の段階では Prikry 強制法と組み合わせることで $\mathrm{SCH}$ を破るモデルを構成できる。
+\end{remark}
+
+\section{超コンパクト基数上の Laver 関数の存在定理}
+
+第23章で超コンパクト基数から $\PFA$ や $\MM$ の相対無矛盾性を証明する際、宇宙の任意の集合 $x$ を初等埋め込み $j(f)(\kappa) = x$ によって予言する「万能予測関数」 $f \colon \kappa \to V_\kappa$ が決定的な役割を果たす。Richard Laver（1978）は、任意の超コンパクト基数上にこのような関数が必然的に存在することを、最小反例による超限再帰で証明した\cite{kanamori2003higher,jech2003set}。
+
+\begin{transfinitedef}[label={rec:ch20_laver_function}]{超コンパクト基数 $\kappa$ 上の Laver 関数の候補 $f \colon \kappa \to V_\kappa$}
+$\kappa$ を超コンパクト基数とし、$V_\kappa$ 上の整列順序 $\lhd$ を 1 つ固定する。任意の基数 $\alpha \le \lambda < \kappa$、関数 $g \colon \alpha \to V_\alpha$、および $x \in H(\lambda^+)$ に対して、論理式 $\Phi(\alpha, g, \lambda, x)$ を
+\[
+  \Phi(\alpha, g, \lambda, x) \iff
+  \text{「}\Pkappa{\alpha}{\lambda} \text{ 上のどの } \alpha\text{-完備正規細超フィルター } U \text{ に対しても } j_U(g)(\alpha) \neq x\text{」}
+\]
+と定める（ここで $j_U \colon V \to M_U \cong \Ult(V, U)$ であり、$g \in V_\alpha$ ゆえ $j_U(g)(\alpha)$ は $U \in V_{\lambda+3} \subseteq V_\kappa$ のみから $V_\kappa$ 内で一意に計算される）。超限再帰により $f \colon \kappa \to V_\kappa$ を定義する。
+\recbasis{\cref{thm:ch05_transfinite_recursion}（順序数上の超限再帰定理）を用いる。}
+\recclassfn{各 $\alpha < \kappa$ と関数 $g = f \restr \alpha \colon \alpha \to V_\kappa$ に対し：
+\begin{itemize}
+  \item $\alpha$ が非可算基数かつ $g \colon \alpha \to V_\alpha$ であり、さらに $\Phi(\alpha, g, \lambda, x)$ を満たす組 $(\lambda, x)$（$\alpha \le \lambda < \kappa$、$x \in H(\lambda^+)$）が存在するとき、そのような $\lambda$ の最小値を $\lambda_\alpha$ とおき、$\Phi(\alpha, g, \lambda_\alpha, x)$ を満たす $x \in H(\lambda_\alpha^+)$ のうち $\lhd$-最小のものを $f(\alpha)$ と定める。
+  \item それ以外のときは $f(\alpha) = \emptyset$ と定める。
+\end{itemize}}
+\recwelldef{$\kappa$ は強到達不能基数であるから、任意の $\lambda < \kappa$ に対し $H(\lambda^+) \subseteq V_\kappa$ かつ $\power(\Pkappa{\alpha}{\lambda}) \subseteq V_\kappa$ であり、$\Phi(\alpha, g, \lambda, x)$ は $V_\kappa$ 内の有界な集合論的述語となる。整列順序 $\lhd$ により各 $\alpha < \kappa$ で値 $f(\alpha) \in V_\kappa$ が一意に定まるため、\cref{thm:ch05_transfinite_recursion} により関数 $f \colon \kappa \to V_\kappa$ が正当に定義される。}
+\end{transfinitedef}
+
+\begin{theorem}[Laver 関数の存在定理（Laver, 1978）]\label{thm:ch20_laver_function}
+$\kappa$ を超コンパクト基数とする。このとき \cref{rec:ch20_laver_function} で定義された関数 $f \colon \kappa \to V_\kappa$ は\textbf{Laver 関数}\index{れーばーかんすう@Laver 関数}である：すなわち、任意の集合 $x$ と任意の基数 $\lambda \ge \max(\kappa, |\tc(\{x\})|)$ に対して、ある $\lambda$-超コンパクト埋め込み $\jmap$ が存在し、$j(f)(\kappa) = x$ が成り立つ。
+\end{theorem}
+\begin{proof}
+背理法により $f$ が Laver 関数でないと仮定する。すると、ある基数 $\lambda \ge \kappa$ とある集合 $x$（$|\tc(\{x\})| \le \lambda$、すなわち $x \in H(\lambda^+)$）が存在して、どの $\lambda$-超コンパクト埋め込み $\jmap$ に対しても $j(f)(\kappa) \neq x$ となる（\cref{thm:ch20_supercompact_equiv} より、これは $\Pkappa{\kappa}{\lambda}$ 上のどの $\kappa$-完備正規細超フィルター $U$ に対しても $j_U(f)(\kappa) \neq x$ であることと同値である）。
+
+そのような基数 $\lambda \ge \kappa$ の最小値を $\lambda_0$ とし、対応する反例 $x_0 \in H(\lambda_0^+)$ を 1 つ固定する。次に $\mu = |V_{\lambda_0 + 5}|$ とおき、$\mu$-超コンパクト埋め込み $\jmap$（$\crit(j) = \kappa$、$j(\kappa) > \mu$、${}^\mu M \subseteq M$）を取る。
+
+\cref{prop:ch20_hierarchy} の証明と同様に ${}^\mu M \subseteq M$ と $\mu = |V_{\lambda_0 + 5}|$ から $V_{\lambda_0 + 5} \subseteq M$ である。特に $H(\lambda_0^+) \subseteq V_{\lambda_0 + 2} \subseteq M$ かつ $\power(\Pkappa{\kappa}{\gamma}) \subseteq V_{\lambda_0 + 3} \subseteq M$（すべての $\gamma \in [\kappa, \lambda_0]$）である。また $\kappa < \lambda_0 < \mu < j(\kappa)$ である。
+
+任意の $\gamma \in [\kappa, \lambda_0]$ と $x \in H(\gamma^+)$ に対し、$\Pkappa{\kappa}{\gamma}$ 上のすべての $\kappa$-完備正規細超フィルター $U$ は $V_{\lambda_0 + 3} \subseteq M$ に属し、さらに ${}^{\gamma} M \subseteq M$ により超冪 $j_U^M(f)(\kappa)$ は $V$ での超冪 $j_U(f)(\kappa)$ と一致する。したがって、$\Phi^M(\kappa, f, \gamma, x) \iff \Phi^V(\kappa, f, \gamma, x)$ がすべての $\gamma \in [\kappa, \lambda_0]$ と $x \in H(\gamma^+)$ で成り立つ。
+
+いま $j$ の初等性により、$j(f) \colon j(\kappa) \to V_{j(\kappa)}^M$ は $M$ 内で \cref{rec:ch20_laver_function} の再帰規則に従う関数である。$\crit(j) = \kappa$ かつ $f \colon \kappa \to V_\kappa$ より $j(f) \restr \kappa = f$ である。段階 $\alpha = \kappa < j(\kappa)$ において、$\lambda_0 \in [\kappa, j(\kappa))$ は $M$ 内で $\exists x \in H(\lambda^+)\,\Phi^M(\kappa, f, \lambda, x)$ を満たす\textbf{最小の}基数 $\lambda$ である（$\lambda_0$ の最小性と $\Phi^M \iff \Phi^V$ による）。したがって、$y := j(f)(\kappa) \in H(\lambda_0^+)^M = H(\lambda_0^+)$ は $\Phi^M(\kappa, f, \lambda_0, y)$ すなわち
+\begin{equation}\label{eq:ch20_laver_contra}
+  \forall U \in M\,\Bigl(U \text{ は } \Pkappa{\kappa}{\lambda_0} \text{ 上の } \kappa\text{-完備正規細超フィルター} \implies j_U^M(f)(\kappa) \neq y\Bigr)
+\end{equation}
+を満たす。
+
+ここで $j$ 自身から誘導される $\Pkappa{\kappa}{\lambda_0}$ 上の $\kappa$-完備正規細超フィルター
+\[
+  U_0 = \bigl\{ X \subseteq \Pkappa{\kappa}{\lambda_0} \bigm| j''\lambda_0 \in j(X) \bigr\}
+\]
+を考える（\cref{thm:ch20_supercompact_equiv} の証明より確かに $\kappa$-完備正規細超フィルターである）。$U_0 \in V_{\lambda_0 + 3} \subseteq M$ である。$j_{U_0} \colon V \to M_0 \cong \Ult(V, U_0)$ をその超冪埋め込みとし、因子埋め込み $k \colon M_0 \to M$ を
+\[
+  k\bigl(\pi([g]_{U_0})\bigr) = j(g)(j''\lambda_0)
+\]
+で定める。Łoś の定理と $U_0$ の定義により $k$ は初等埋め込みであり、$k \circ j_{U_0} = j$ が成り立つ。
+
+$k$ が $H(\lambda_0^+)$ 上で恒等写像であることを示す。任意の $\alpha < \lambda_0$ に対し、定数関数 $c_\alpha$ と $\id$ の関係から $k(j_{U_0}(\alpha)) = j(\alpha)$ であり、$k(j_{U_0}''\lambda_0) = k(\pi([\id]_{U_0})) = j(\id)(j''\lambda_0) = j''\lambda_0$ である。$j_{U_0}''\lambda_0$ の $M_0$ における順序型と $j''\lambda_0$ の $M$ における順序型はともに $\lambda_0$ であるから、初等性より $k(\lambda_0) = \lambda_0$ であり、任意の $\alpha < \lambda_0$ で $k(\alpha) = \alpha$ である。ゆえに任意の $A \subseteq \lambda_0$（$A \in M_0$）に対して $\alpha \in k(A) \iff k(\alpha) \in k(A) \iff \alpha \in A$ かつ $k(A) \subseteq k(\lambda_0) = \lambda_0$ なので $k(A) = A$ となる。任意の $z \in H(\lambda_0^+)$ は $|\tc(\{z\})| \le \lambda_0$ より $\lambda_0$ 上の整礎外延的関係（$\lambda_0 \times \lambda_0$ の部分集合、したがって $\lambda_0$ の部分集合）の Mostowski 崩壊としてコード化されるため、$k(z) = z$ を得る。特に $k(\kappa) = \kappa$ かつ $k(y) = y$ である。
+
+したがって
+\[
+  k\bigl(j_{U_0}(f)(\kappa)\bigr) = k(j_{U_0}(f))\bigl(k(\kappa)\bigr) = j(f)(\kappa) = y = k(y)
+\]
+となり、$k$ の単射性から $j_{U_0}(f)(\kappa) = y$ を得る。$U_0 \in M$ かつ $j_{U_0}^M(f)(\kappa) = j_{U_0}(f)(\kappa) = y$ であるから、これは \eqref{eq:ch20_laver_contra} に矛盾する。以上により $f$ は Laver 関数である。
+\end{proof}

@@ -1,0 +1,239 @@
+\chapter{強制法公理（\texorpdfstring{$\MA, \PFA, \MM, \MMpp$}{MA, PFA, MM, MM++} と Woodin の公理 \texorpdfstring{$(*)$}{(*)}）}\label{ch:ch18}
+
+第12章で導入した Martin の公理 $\MA(\omega_1)$ は、「c.c.c. を満たす任意の強制半順序と高々 $\aleph_1$ 個の稠密集合族に対し、それらすべてと交わるフィルターが宇宙 $V$ の中に実在する」という飽和原理であった。しかし第15章・第16章で見たように、$\omega_1$ や定常集合を破壊しない穏やかな強制法のクラスは c.c.c. よりもはるかに広く、固有強制法・半固有強制法・さらには定常集合保存強制法へと段階的に広がる。
+
+本章では、これらの強制法クラスに対応する強大な強制法公理の階層
+\[
+  \MMpp \implies \MM \implies \SPFA \implies \PFA \implies \MA(\omega_1)
+\]
+を厳密に定式化し、次の 3 つの頂点を確立する\cite{jech2003set,foremankanamori2010,viale2012martins,aspero2021martins}：
+\begin{enumerate}
+  \item \textbf{マーティンの最大公理 $\MM$ の最大性定理（Foreman--Magidor--Shelah）}：定常集合を 1 つでも破壊する強制法に対して $\aleph_1$ 個の稠密集合の強制法公理を課すことは $\ZFC$ と矛盾する。すなわち $\MM$ は文字通り「最大の」強制法公理である。
+  \item \textbf{強制法公理の組合せ論的帰結}：$\MA(\omega_1)$（したがって $\PFA$）から境界数 $\mathfrak{b} \ge \aleph_2$ が従い、さらに $\MM$ から $\omega_2 \cap \mathrm{cof}(\omega)$ 上の\textbf{定常集合反映定理}（任意の定常集合 $S \subseteq \omega_2 \cap \mathrm{cof}(\omega)$ が共終数 $\omega_1$ のある順序数 $\lambda < \omega_2$ で反映する）が完全に証明される。
+  \item \textbf{Woodin の $\Pmax$・公理 $(*)$ と Asperó--Schindler の定理（2021）}：強制法公理の頂点 $\MMpp$ と、決定性公理 $\AD^{L(\mathbb{R})}$ に基づく標準的強制モデル $L(\mathbb{R})^{\Pmax}$ の公理 $(*)$ が $\MMpp \implies (*)$ によって統一される構造を解説する。
+\end{enumerate}
+
+\begin{outlookbox}[強制法公理の相対無矛盾性と巨大基数]
+第14章（\cref{thm:ch14_solovay_tennenbaum}）で証明した通り、$\MA + \neg\CH$ の相対無矛盾性は $\ZFC$ だけで証明できる。これに対し、$\PFA$・$\SPFA$・$\MM$・$\MMpp$ の相対無矛盾性を証明するには、第20章で導入する\textbf{超コンパクト基数}（supercompact cardinal）とその上の Laver 関数が用いられる（完全な証明は第23章で行う）。本章では前方参照を一切使わず、$\ZFC$ における強制法公理の定義・最大性・帰結を厳密に展開する。
+\end{outlookbox}
+
+\section{定常集合保存強制法と強制法公理の階層}
+
+まず、強制法公理を統一的に記述するための一般記法と、$\omega_1$ の定常集合を保存する強制法のクラスを導入する。
+
+\begin{definition}[定常集合保存強制法・一般強制法公理・$\PFA, \SPFA, \MM, \MMpp$]\label{def:ch18_forcing_axioms}
+\leavevmode
+\begin{enumerate}
+  \item 強制半順序 $\Pbb$ が\textbf{定常集合保存}\index{ていじょうしゅうごうほぞんきょうせいほう@定常集合保存強制法}（stationary-set-preserving, SSP）であるとは、$\omega_1$ の任意の定常部分集合 $S \in \Stat(\omega_1)$ に対して
+  \[
+    \oneP \forces_{\Pbb} \bigl(\checkname{\omega_1} = \omega_1 \land \checkname{S} \in \Stat(\omega_1)\bigr)
+  \]
+  が成り立つことをいう。
+  \item 強制半順序 $\Pbb$ と無限基数 $\kappa$ に対し、\textbf{強制法公理}\index{きょうせいほうこうり@強制法公理} $\mathrm{FA}_\kappa(\Pbb)$ とは、「任意の条件 $p_0 \in \Pbb$ と $\Pbb$ の稠密部分集合からなる任意の族 $\mathcal{D}$（$|\mathcal{D}| \le \kappa$）に対して、$p_0 \in G$ かつすべての $D \in \mathcal{D}$ について $G \cap D \neq \emptyset$ となるフィルター $G \subseteq \Pbb$ が存在する」という主張である。強制半順序のクラス $\mathcal{C}$ に対し、$\mathrm{FA}_\kappa(\mathcal{C})$ は「すべての $\Pbb \in \mathcal{C}$ について $\mathrm{FA}_\kappa(\Pbb)$ が成り立つ」ことを意味する。
+  \item 主要な強制法公理を次で定義する：
+  \begin{itemize}
+    \item \textbf{固有強制法公理}\index{こゆうきょうせいほうこうり@固有強制法公理（$\PFA$）} $\PFA$（Proper Forcing Axiom）：$\mathrm{FA}_{\omega_1}(\text{固有強制法})$。
+    \item \textbf{半固有強制法公理}\index{はんこゆうきょうせいほうこうり@半固有強制法公理（$\SPFA$）} $\SPFA$（Semi-Proper Forcing Axiom）：$\mathrm{FA}_{\omega_1}(\text{半固有強制法})$。
+    \item \textbf{マーティンの最大公理}\index{まーてぃんのさいだいこうり@マーティンの最大公理（$\MM$）} $\MM$（Martin's Maximum）：$\mathrm{FA}_{\omega_1}(\text{定常集合保存強制法})$。
+  \end{itemize}
+  \item \textbf{$\MMpp$}\index{えむえむぷらすぷらす@$\MMpp$}とは、任意の定常集合保存強制半順序 $\Pbb$、任意の条件 $p_0 \in \Pbb$、$\Pbb$ の稠密部分集合からなる任意の族 $\mathcal{D}$（$|\mathcal{D}| \le \aleph_1$）、および $\oneP \forces_{\Pbb} \name{S}_\xi \in \Stat(\omega_1)$ を満たす $\Pbb$-名前の任意の族 $\langle \name{S}_\xi \mid \xi < \omega_1 \rangle$ に対して、$p_0 \in G$ かつすべての $D \in \mathcal{D}$ と交わるフィルター $G \subseteq \Pbb$ であって、すべての $\xi < \omega_1$ について
+  \[
+    \val{\name{S}_\xi}{G} := \bigl\{ \alpha < \omega_1 \bigm| \exists q \in G\,(q \forces_{\Pbb} \checkname{\alpha} \in \name{S}_\xi) \bigr\}
+  \]
+  が $\omega_1$ の定常集合となるものが存在する、という公理である。
+\end{enumerate}
+\end{definition}
+
+第15章で確立した固有性・半固有性の包含関係から、これら 5 つの強制法公理の間の厳密な含意階層が直ちに従う。
+
+\begin{proposition}[強制法公理の階層]\label{prop:ch18_hierarchy}
+$\ZFC$ において次の含意が成り立つ：
+\[
+  \MMpp \implies \MM \implies \SPFA \implies \PFA \implies \MA(\omega_1).
+\]
+\end{proposition}
+\begin{proof}
+$\MMpp \implies \MM$：$\MMpp$ において $\Pbb$-名前の族として定数名 $\name{S}_\xi = \checkname{\omega_1}$（$\xi < \omega_1$）を取れば $\MM$ を得る。
+
+$\MM \implies \SPFA$：\cref{prop:ch15_semiproper_basics}(2) より、任意の半固有強制半順序は $\omega_1$ のすべての定常部分集合（および $\omega_1$ 自身）を保存するため定常集合保存である。ゆえに $\MM$ から $\SPFA$ が従う。
+
+$\SPFA \implies \PFA$：\cref{prop:ch15_semiproper_basics}(1) より、任意の固有強制半順序は半固有である。ゆえに $\SPFA$ から $\PFA$ が従う。
+
+$\PFA \implies \MA(\omega_1)$：\cref{prop:ch15_ccc_closed_proper}(1) より、c.c.c. を満たす任意の強制半順序は固有である。よって $\PFA$ から $\MA(\omega_1)$（\cref{def:ch12_MA}）が従う。
+\end{proof}
+
+\section{マーティンの最大公理 \texorpdfstring{$\MM$}{MM} の最大性定理}
+
+なぜ $\MM$ は「最大（Maximum）」と呼ばれるのか。Foreman--Magidor--Shelah（1988）は、$\omega_1$ の定常集合を 1 つでも破壊する強制半順序 $\Pbb$ に対しては $\mathrm{FA}_{\omega_1}(\Pbb)$ が $\ZFC$ の中で必然的に偽となることを証明した\cite{jech2003set,foremankanamori2010}。
+
+\begin{theorem}[$\MM$ の最大性定理（Foreman--Magidor--Shelah）]\label{thm:ch18_MM_maximality}
+$\ZFC$ において、強制半順序 $\Pbb$ が $\mathrm{FA}_{\omega_1}(\Pbb)$ を満たすならば、$\Pbb$ は定常集合保存である。したがって、$\mathrm{FA}_{\omega_1}(\mathcal{C})$ が $\ZFC$ と無矛盾となり得る強制半順序のクラス $\mathcal{C}$ の中で、定常集合保存強制法のクラスは包含関係に関して最大である。
+\end{theorem}
+\begin{proof}
+背理法により、$\mathrm{FA}_{\omega_1}(\Pbb)$ が成り立つにもかかわらず $\Pbb$ は定常集合保存でないと仮定する。すると、ある定常集合 $S \in \Stat(\omega_1)$ とある条件 $p_0 \in \Pbb$ が存在して、次のいずれか一方が成り立つ：
+\begin{enumerate}
+  \item[(a)] $p_0 \forces_{\Pbb} \text{「}\checkname{\omega_1} \text{ は可算である」}$。
+  \item[(b)] $p_0 \forces_{\Pbb} \bigl(\checkname{\omega_1} = \omega_1 \land \checkname{S} \notin \Stat(\omega_1)\bigr)$。
+\end{enumerate}
+
+\textbf{場合 (a)}：極大原理（\cref{lem:ch11_max_principle}）により、$p_0 \forces_{\Pbb} \text{「}\name{f} \colon \checkname{\omega} \to \checkname{\omega_1} \text{ は全射である」}$ となる $\Pbb$-名前 $\name{f}$ を取る。各 $\alpha < \omega_1$ に対し
+\[
+  D_\alpha = \bigl\{ q \in \Pbb \bigm| q \incompat p_0 \lor \bigl(q \le p_0 \land \exists n < \omega\,(q \forces_{\Pbb} \name{f}(\checkname{n}) = \checkname{\alpha})\bigr) \bigr\}
+\]
+とおく。任意の $r \in \Pbb$ に対し、$r \incompat p_0$ ならば $r \in D_\alpha$ であり、$r \compat p_0$ ならば共通拡張 $r' \le r, p_0$ は $r' \forces \exists n < \checkname{\omega}\,(\name{f}(n) = \checkname{\alpha})$ を満たすので、ある $q \le r'$ と $n < \omega$ で $q \forces \name{f}(\checkname{n}) = \checkname{\alpha}$ すなわち $q \in D_\alpha$ となる。よって各 $D_\alpha$ は $\Pbb$ で稠密である。
+
+$\mathrm{FA}_{\omega_1}(\Pbb)$ を $p_0$ と族 $\{D_\alpha \mid \alpha < \omega_1\}$ に適用すると、$p_0 \in G$ かつすべての $\alpha < \omega_1$ で $G \cap D_\alpha \neq \emptyset$ となるフィルター $G \subseteq \Pbb$ が存在する。各 $\alpha < \omega_1$ について $q_\alpha \in G \cap D_\alpha$ を選ぶ。$p_0, q_\alpha \in G$ より $q_\alpha \compat p_0$ であるから $q_\alpha \le p_0$ であり、ある $n_\alpha < \omega$ に対し $q_\alpha \forces \name{f}(\checkname{n_\alpha}) = \checkname{\alpha}$ となる。もし $\alpha \neq \beta$ で $n_\alpha = n_\beta = n$ ならば、$q_\alpha, q_\beta \in G$ の共通拡張 $r \in G$ は $r \forces \checkname{\alpha} = \name{f}(\checkname{n}) = \checkname{\beta}$ を強制することになり矛盾する。ゆえに写像 $\alpha \mapsto n_\alpha$ は $\omega_1$ から $\omega$ への単射を与え、$\omega_1$ の非可算性に矛盾する。
+
+\textbf{場合 (b)}：極大原理（\cref{lem:ch11_max_principle}）により、
+\[
+  p_0 \forces_{\Pbb} \text{「}\name{C} \text{ は } \checkname{\omega_1} \text{ のクラブ集合であり、かつ } \name{C} \cap \checkname{S} = \emptyset\text{」}
+\]
+となる $\Pbb$-名前 $\name{C}$ を取る。各 $\alpha < \omega_1$ および各極限順序数 $\delta \in \omega_1 \cap \Lim$ に対して、次の 2 種類の部分集合を定める：
+\begin{align*}
+  E_\alpha &= \bigl\{ q \in \Pbb \bigm| q \incompat p_0 \lor \bigl(q \le p_0 \land \exists \beta > \alpha\,(q \forces_{\Pbb} \checkname{\beta} \in \name{C})\bigr) \bigr\}, \\
+  F_\delta &= \bigl\{ q \in \Pbb \bigm| q \incompat p_0 \lor (q \le p_0 \land q \forces_{\Pbb} \checkname{\delta} \in \name{C}) \\
+  &\qquad\qquad\quad \lor \bigl(q \le p_0 \land \exists \gamma < \delta\,(q \forces_{\Pbb} \name{C} \cap \checkname{\delta} \subseteq \checkname{\gamma})\bigr) \bigr\}.
+\end{align*}
+各 $E_\alpha$ が稠密であることは、任意の $r \le p_0$ に対し $p_0 \forces \text{「}\name{C} \text{ は } \checkname{\omega_1} \text{ で非有界」}$ より $r \forces \exists \beta > \checkname{\alpha}\,(\beta \in \name{C})$ となることから従う。また各 $F_\delta$ が稠密であることを確認する：任意の $r \in \Pbb$ に対し $r \incompat p_0$ ならば $r \in F_\delta$ である。$r \compat p_0$ ならば共通拡張 $r' \le r, p_0$ を取る。\cref{lem:ch11_forcing_basic_props} により $r'' \le r'$ が存在して $\checkname{\delta} \in \name{C}$ を決定する。$r'' \forces \checkname{\delta} \in \name{C}$ ならば $r'' \in F_\delta$ である。$r'' \forces \checkname{\delta} \notin \name{C}$ ならば、$r'' \le p_0 \forces \text{「}\name{C} \text{ は閉集合」}$ より $r'' \forces \exists \gamma < \checkname{\delta}\,(\name{C} \cap \checkname{\delta} \subseteq \gamma)$ となるため、ある $q \le r''$ と $\gamma < \delta$ で $q \forces \name{C} \cap \checkname{\delta} \subseteq \checkname{\gamma}$ すなわち $q \in F_\delta$ となる。
+
+族 $\mathcal{D} = \{E_\alpha \mid \alpha < \omega_1\} \cup \{F_\delta \mid \delta \in \omega_1 \cap \Lim\}$ の濃度は $\aleph_1$ であるから、$\mathrm{FA}_{\omega_1}(\Pbb)$ により $p_0 \in G$ かつすべての $D \in \mathcal{D}$ と交わるフィルター $G \subseteq \Pbb$ が存在する。ここで集合
+\[
+  C = \bigl\{ \alpha < \omega_1 \bigm| \exists q \in G\,(q \forces_{\Pbb} \checkname{\alpha} \in \name{C}) \bigr\} \subseteq \omega_1
+\]
+を定義する。
+\begin{itemize}
+  \item \textbf{非有界性}：任意の $\alpha < \omega_1$ に対し $q \in G \cap E_\alpha$ を取ると、$p_0 \in G$ より $q \le p_0$ であり、ある $\beta > \alpha$ で $q \forces \checkname{\beta} \in \name{C}$ すなわち $\beta \in C$ である。
+  \item \textbf{閉性}：$\delta \in \omega_1 \cap \Lim$ が $\sup(C \cap \delta) = \delta$ を満たすとする。$q \in G \cap F_\delta$ を取ると $q \le p_0$ である。もし $q \forces \checkname{\delta} \in \name{C}$ でなければ、$F_\delta$ の定義よりある $\gamma < \delta$ に対し $q \forces \name{C} \cap \checkname{\delta} \subseteq \checkname{\gamma}$ である。他方 $\sup(C \cap \delta) = \delta$ より $\gamma < \beta < \delta$ なる $\beta \in C$ が存在し、ある $q' \in G$ が $q' \forces \checkname{\beta} \in \name{C}$ を満たす。$q, q' \in G$ の共通拡張 $r \in G$ を取れば $r \forces (\checkname{\beta} \in \name{C} \cap \checkname{\delta} \land \name{C} \cap \checkname{\delta} \subseteq \checkname{\gamma})$ となり $\beta > \gamma$ に矛盾する。ゆえに $q \forces \checkname{\delta} \in \name{C}$ であり $\delta \in C$ を得る。
+  \item \textbf{$S$ との無交性}：もし $\alpha \in C \cap S$ ならば、ある $q \in G$ が $q \forces \checkname{\alpha} \in \name{C}$ を満たす。$q$ と $p_0$ の共通拡張 $r \in G$ は $r \forces \checkname{\alpha} \in \name{C} \cap \checkname{S} = \emptyset$ を強制し矛盾する。
+\end{itemize}
+以上により $C$ は $\omega_1$ のクラブ集合であって $C \cap S = \emptyset$ を満たし、$S \in \Stat(\omega_1)$ に矛盾する。したがって $\Pbb$ は定常集合保存である。
+\end{proof}
+
+\section{強制法公理の組合せ論的帰結：境界数と定常集合反映定理}
+
+本節では、強制法公理の威力を具体的に示す 2 つの定理を完全に証明する。第 1 に $\MA(\omega_1)$（特に $\PFA$）から境界数 $\mathfrak{b} \ge \aleph_2$ を導き、第 2 に定常集合保存強制法に固有の現象として $\MM$ から $\omega_2 \cap \mathrm{cof}(\omega)$ 上の\textbf{定常集合反映定理}を証明する。
+
+\begin{definition}[終極支配順序と境界数 $\mathfrak{b}$]\label{def:ch18_bounding_number}
+${}^\omega \omega$ 上の\textbf{終極支配関係}\index{しゅうきょくしはいかんけい@終極支配関係（$<^*$）} $<^*$ を
+\[
+  f <^* g \iff \exists m < \omega\,\forall n \ge m\,\bigl(f(n) < g(n)\bigr)
+\]
+で定める。族 $\mathcal{F} \subseteq {}^\omega \omega$ に対し、すべての $f \in \mathcal{F}$ で $f <^* g$ となる $g \in {}^\omega \omega$ が存在しないとき $\mathcal{F}$ は\textbf{非有界}\index{ひゆうかいぞく@非有界族（${}^\omega\omega$）}（unbounded）であるという。非有界族の最小濃度を\textbf{境界数}\index{きょうかいすう@境界数（$\mathfrak{b}$）}（bounding number）と呼び、
+\[
+  \mathfrak{b} = \min\bigl\{ |\mathcal{F}| \bigm| \mathcal{F} \subseteq {}^\omega\omega \text{ は非有界} \bigr\}
+\]
+と記す。
+\end{definition}
+
+\begin{theorem}[$\MA(\omega_1)$ からの $\mathfrak{b} \ge \aleph_2$]\label{thm:ch18_MA_implies_b_ge_omega2}
+$\ZFC + \MA(\omega_1)$（特に $\ZFC + \PFA$）において $\mathfrak{b} \ge \aleph_2$ である。
+\end{theorem}
+\begin{proof}
+\textbf{Hechler 強制半順序}\index{へっひらーきょうせいはんじゅんじょ@Hechler 強制半順序} $\mathbb{D}$ を、台集合 ${}^{<\omega}\omega \times {}^\omega\omega$、順序（Kunen 流）
+\[
+  (t, g) \le (s, f) \iff s \subseteq t \land \forall n \in \dom(t) \setminus \dom(s)\,\bigl(t(n) > f(n)\bigr) \land \forall n < \omega\,\bigl(g(n) \ge f(n)\bigr)
+\]
+で定義する（最弱条件は $(\emptyset, \mathbf{0})$、ただし $\mathbf{0}$ は恒等的に $0$ の関数）。
+
+まず $\mathbb{D}$ が c.c.c. を満たすことを示す。同じ第 1 成分 $s \in {}^{<\omega}\omega$ をもつ任意の 2 条件 $(s, f), (s, g) \in \mathbb{D}$ に対し、$h(n) = \max(f(n), g(n))$ とおけば $(s, h) \in \mathbb{D}$ は両者の共通拡張である。よって反鎖 $\mathcal{A} \subseteq \mathbb{D}$ の異なる 2 元は必ず異なる第 1 成分をもち、$|{}^{<\omega}\omega| = \aleph_0$ ゆえ $|\mathcal{A}| \le \aleph_0$ である。
+
+いま任意の族 $\mathcal{F} \subseteq {}^\omega \omega$（$|\mathcal{F}| \le \aleph_1$）を取る。各 $f \in \mathcal{F}$ および各 $k < \omega$ に対し、
+\[
+  D_f = \bigl\{ (s, g) \in \mathbb{D} \bigm| \forall n < \omega\,(g(n) \ge f(n)) \bigr\}, \qquad
+  E_k = \bigl\{ (s, g) \in \mathbb{D} \bigm| k \in \dom(s) \bigr\}
+\]
+とおく。任意の $(s, g) \in \mathbb{D}$ に対し、$h(n) = \max(g(n), f(n))$ とおけば $(s, h) \le (s, g)$ かつ $(s, h) \in D_f$ である。また $k \notin \dom(s)$ ならば $s$ を $n \in \{|s|, \dots, k\}$ 上で $t(n) = g(n) + 1$ と延長すれば $(t, g) \le (s, g)$ かつ $(t, g) \in E_k$ である。ゆえに $D_f, E_k$ はすべて稠密である。
+
+$\mathcal{D} = \{D_f \mid f \in \mathcal{F}\} \cup \{E_k \mid k < \omega\}$ は $|\mathcal{D}| \le \aleph_1$ を満たすから、$\MA(\omega_1)$ によりすべての $D \in \mathcal{D}$ と交わるフィルター $G \subseteq \mathbb{D}$ が存在する。$d = \bigcup \{ s \mid \exists g\,((s, g) \in G) \}$ とおくと、$G$ のフィルター性と $G \cap E_k \neq \emptyset$（すべての $k < \omega$）より $d \in {}^\omega\omega$ である。任意の $f \in \mathcal{F}$ に対して $(s_0, g_0) \in G \cap D_f$ を取り、$m = \dom(s_0)$ とおく。任意の $n \ge m$ に対し $(s_1, g_1) \in G \cap E_n$ を取り、$(s_0, g_0)$ と $(s_1, g_1)$ の共通拡張 $(t, h) \in G$ を取ると、$(t, h) \le (s_0, g_0)$ かつ $n \in \dom(t) \setminus \dom(s_0)$ より $d(n) = t(n) > g_0(n) \ge f(n)$ が成り立つ。したがってすべての $f \in \mathcal{F}$ に対して $f <^* d$ となり、$\mathcal{F}$ は非有界でない。ゆえに $\mathfrak{b} \ge \aleph_2$ である。
+\end{proof}
+
+次に、c.c.c. や固有強制法を超えて\textbf{定常集合保存強制法}に本質的に依存する $\MM$ の代表的帰結として、$\omega_2 \cap \mathrm{cof}(\omega)$ 上の定常集合反映定理を証明する。ここで $\mathrm{cof}(\omega) = \{\alpha \in \Ord \mid \cf(\alpha) = \omega\}$ と記し、順序数 $\lambda$ の部分集合 $S \subseteq \lambda$ に対して $S \cap \alpha$ が $\alpha$ で定常となるとき「$S$ は $\alpha$ で\textbf{反映する}\index{はんえいする@反映する（定常集合）}（reflect）」という。
+
+まず準備として、定常集合 $S \subseteq \omega_2 \cap \mathrm{cof}(\omega)$ に順序型 $\omega_1$ のクラブ集合を撃ち込む強制半順序 $\Pbb_S$ における $\omega$-降鎖の構成を再帰定義で明示する。
+
+\begin{transfinitedef}[label={rec:ch18_stationary_reflection_chain}]{クラブ撃ち込み強制 $\Pbb_S$ における初等部分モデル内の $\omega$-降鎖}
+$S \subseteq \omega_2 \cap \mathrm{cof}(\omega)$ を $\omega_2$ の定常集合とし、$\Pbb_S$ を $S$ の有界閉部分集合全体のなす強制半順序（順序は終延長 $d \le c \iff c = \emptyset \lor c = d \cap (\max(c) + 1)$、最弱条件は $\emptyset$）とする。十分な正則基数 $\theta$ と可算初等部分構造 $N \elem H(\theta)$（$\Pbb_S, S, p_0, \name{E} \in N$）、$N \cap \omega_1 = \delta \in \Lim$ への厳密増加共終列 $\langle \xi_n \mid n < \omega \rangle$、および $\gamma = \sup(N \cap \omega_2) \in S$ への厳密増加共終列 $\langle \gamma_n \mid n < \omega \rangle$（各 $\gamma_n \in N \cap \omega_2$）が与えられたとする。ただし $p_0 \forces_{\Pbb_S} \text{「}\name{E} \text{ は } \checkname{\omega_1} \text{ のクラブ集合」}$ とする。さらに $H(\theta)$ 上の整列順序 $\lhd$ を 1 つ固定する。$\omega$ 上の再帰により降鎖 $\langle p_n \mid n < \omega \rangle$（各 $p_n \in \Pbb_S \cap N$）を定義する。
+\recbasis{\cref{thm:ch04_omega_recursion}（$\omega$ 上の再帰定理）を用いる。}
+\recclassfn{集合 $X = \Pbb_S \cap N$ 上で、初期値を $p_0 \in X$ とし、ステップ $n < \omega$ での遷移関数 $G(n, p)$ を次のように定める：$p \in X$ に対し、条件
+\[
+  q \in \Pbb_S \cap N,\quad q \le p,\quad \max(q) > \gamma_n,\quad
+  \exists \eta \in (\xi_n, \delta)\,(q \forces_{\Pbb_S} \checkname{\eta} \in \name{E})
+\]
+を満たす $q$ が存在するとき、そのような $q$ のうち $\lhd$-最小のものを $G(n, p)$ と定め、存在しないときは $G(n, p) = p$ と定める。}
+\recwelldef{$X = \Pbb_S \cap N$ は集合であり、$\lhd$ により各ステップで一意に $p_{n+1} = G(n, p_n)$ が定まる。さらに任意の $p \in \Pbb_S \cap N$ に対し、まず $p \le p_0 \forces \text{「}\name{E} \text{ は非有界」}$ と $N \elem H(\theta)$ より、ある $q' \in \Pbb_S \cap N$（$q' \le p$）と $\eta \in (\xi_n, \delta)$ で $q' \forces \checkname{\eta} \in \name{E}$ が成り立つ。次に $S$ は $\omega_2$ で非有界かつ $\gamma_n, q' \in N$ ゆえ、$N \elem H(\theta)$ より $\beta \in S \cap N$ を $\beta > \max(\max(q'), \gamma_n)$ となるように取れ、$q = q' \cup \{\beta\} \in \Pbb_S \cap N$ は $q \le q' \le p$、$\max(q) > \gamma_n$、$q \forces \checkname{\eta} \in \name{E}$ を満たす。よってすべての $n < \omega$ で非自明分岐が成立する。}
+\end{transfinitedef}
+
+\begin{theorem}[$\MM$ からの定常集合反映定理]\label{thm:ch18_MM_stationary_reflection}
+$\ZFC + \MM$ において、$\omega_2 \cap \mathrm{cof}(\omega)$ の任意の定常部分集合 $S$ は、共終数 $\omega_1$ をもつある順序数 $\lambda < \omega_2$ で反映する（実際、$S \cap \lambda$ は $\lambda$ のクラブ集合を含む）。
+\end{theorem}
+\begin{proof}
+$S \subseteq \omega_2 \cap \mathrm{cof}(\omega)$ を $\omega_2$ の定常集合とし、\cref{rec:ch18_stationary_reflection_chain} の強制半順序 $\Pbb_S$ を考える。なお、任意の $c \in \Pbb_S$ は $S$ の有界閉部分集合であり、$S$ は共終数 $\omega_1$ の順序数を含まないため、$c$ の順序型は必ず $\omega_1$ 未満（すなわち $c$ は可算集合）である。
+
+\textbf{第 1 段階（$\Pbb_S$ の定常集合保存性）}：$T \in \Stat(\omega_1)$、$p_0 \in \Pbb_S$、および $p_0 \forces_{\Pbb_S} \text{「}\name{E} \text{ は } \checkname{\omega_1} \text{ のクラブ集合」}$ とする（もし $p_0$ が $\checkname{\omega_1}$ を崩壊させるならば $\checkname{\omega_1}$ のクラブ集合の代わりに任意の非有界集合を考えればよく、以下で $T \cap \Lim$ に属する $\delta$ が $\name{E}$ に入ることを示す議論から、任意の $\Pbb_S$-名前 $\name{f} \colon \checkname{\omega} \to \checkname{\omega_1}$ の値域も $\delta$ 未満に抑えられることが同時に分かるため、まず $\checkname{\omega_1}$ 保存を含めて $\Pbb_S$ が定常集合保存であることを示す）。
+
+$T' = T \cap \Lim \in \Stat(\omega_1)$ とおく。十分な正則基数 $\theta$（$\Pbb_S \in H(\theta)$）を取り、$H(\theta)$ の濃度 $\aleph_1$ の初等部分構造の連続 $\in$-増大列 $\langle M_\alpha \mid \alpha < \omega_2 \rangle$ を、$\omega_1 \cup \{S, \Pbb_S, p_0, T', \name{E}\} \subseteq M_0$ かつ各 $\alpha < \omega_2$ で $M_\alpha \cap \omega_2 \in \omega_2$ となるように構成する。集合 $C_0 = \{\alpha < \omega_2 \mid M_\alpha \cap \omega_2 = \alpha\}$ は $\omega_2$ のクラブ集合であるから、$S$ の定常性により $\gamma \in S \cap C_0$ を 1 つ選べる。$\gamma \in S \subseteq \mathrm{cof}(\omega)$ ゆえ $\cf(\gamma) = \omega$ であり、厳密増加共終列 $\langle \gamma_n \mid n < \omega \rangle$（各 $\gamma_n < \gamma = M_\gamma \cap \omega_2$）を固定する。
+
+次に $M_\gamma$ の可算初等部分構造の連続増大列 $\langle N_\xi \mid \xi < \omega_1 \rangle$ を、$\{S, \Pbb_S, p_0, T', \name{E}\} \cup \{\gamma_n \mid n < \omega\} \subseteq N_0$ となるように取る。集合 $\{\xi < \omega_1 \mid N_\xi \cap \omega_1 = \xi\}$ は $\omega_1$ のクラブ集合であるから、$T'$ の定常性により $\delta \in T'$ を $N_\delta \cap \omega_1 = \delta$ となるように選べる。$N = N_\delta$ とおくと、$N \elem M_\gamma \elem H(\theta)$、$N \cap \omega_1 = \delta \in T \cap \Lim$、かつ $\sup(N \cap \omega_2) = \sup_{n < \omega} \gamma_n = \gamma \in S$ である。
+
+$\delta$ への厳密増加共終列 $\langle \xi_n \mid n < \omega \rangle$ を取り、\cref{rec:ch18_stationary_reflection_chain} により降鎖 $\langle p_n \mid n < \omega \rangle$（各 $p_n \in \Pbb_S \cap N$）を構成する。ここで
+\[
+  q = \Bigl(\bigcup_{n < \omega} p_n\Bigr) \cup \{\gamma\}
+\]
+とおく。各 $p_n$ は $S \cap \gamma$ の有界閉部分集合で $p_{n+1}$ は $p_n$ の終延長であり、$\sup(\bigcup_{n<\omega} p_n) = \sup_{n<\omega} \gamma_n = \gamma \in S$ であるから、$q$ は $S$ の有界閉部分集合すなわち $q \in \Pbb_S$ である。しかもすべての $n < \omega$ に対して $q \le p_n$ である。各 $n < \omega$ で $p_{n+1} \forces \checkname{\eta_n} \in \name{E}$（$\xi_n < \eta_n < \delta$）であるから $q \forces \text{「}\name{E} \cap \checkname{\delta} \text{ は } \checkname{\delta} \text{ で非有界」}$ であり、$q \le p_0 \forces \text{「}\name{E} \text{ は閉集合」}$ より $q \forces \checkname{\delta} \in \name{E} \cap \checkname{T}$ を得る。
+
+なお、$\omega_1$ 保存も同一のモデル $N$ を使って直ちに得られる：任意の $\Pbb_S$-名前 $\name{f}$ が $p_0 \forces (\name{f} \colon \checkname{\omega} \to \checkname{\omega_1})$ を満たすとき、上の再帰で第 $n$ ステップに「ある $\eta_n \in N \cap \omega_1$ で $p_{n+1} \forces \name{f}(\checkname{n}) = \checkname{\eta_n}$」を課せば、$q = (\bigcup_{n<\omega} p_n) \cup \{\gamma\} \in \Pbb_S$ は $q \forces \ran(\name{f}) \subseteq \checkname{\delta}$ を強制し、$\name{f}$ は全射にならない。以上により $\Pbb_S$ は定常集合保存である。
+
+\textbf{第 2 段階（稠密集合の族）}：各 $\alpha < \omega_1$ に対して
+\[
+  D_\alpha = \bigl\{ c \in \Pbb_S \bigm| \otp(c) \ge \alpha \bigr\}
+\]
+が $\Pbb_S$ で稠密であることを $\alpha < \omega_1$ に関する超限帰納法で示す。$\alpha = 0$ のときは $D_0 = \Pbb_S$ で成り立つ。$\alpha = \beta + 1$ のときは、任意の $c \in \Pbb_S$ に対し帰納法の仮定から $c' \le c$ を $\otp(c') \ge \beta$ となるように取り、$\eta \in S$ を $\eta > \max(c')$ となるように選べば $c' \cup \{\eta\} \in D_{\beta+1}$ である。$\alpha < \omega_1$ が極限順序数のときは、$\alpha$ への厳密増加共終列 $\langle \alpha_n \mid n < \omega \rangle$ を取り、第 1 段階と同様に構成した連続列 $\langle M_\xi \mid \xi < \omega_2 \rangle$（$c, S, \langle \alpha_n \rangle \in M_0$）から $\gamma \in S$（$M_\gamma \cap \omega_2 = \gamma$）と共終列 $\gamma_n \uparrow \gamma$ を選ぶ。帰納法の仮定と $M_\gamma \elem H(\theta)$ により、$\omega$ 上の再帰で $c_0 = c$ から始め各 $n < \omega$ で $c_{n+1} \le c_n$ を満たす降鎖 $\langle c_n \mid n < \omega \rangle$（各 $c_n \in \Pbb_S \cap M_\gamma$）を $\otp(c_{n+1}) \ge \alpha_n$ かつ $\max(c_{n+1}) > \gamma_n$ となるように作れば、$c^* = (\bigcup_{n<\omega} c_n) \cup \{\gamma\} \in \Pbb_S$ は $c^* \le c$ かつ $\otp(c^*) \ge \alpha$ を満たす。
+
+\textbf{第 3 段階（$\MM$ の適用）}：族 $\mathcal{D} = \{D_\alpha \mid \alpha < \omega_1\}$ は $|\mathcal{D}| = \aleph_1$ かつ $\Pbb_S$ は定常集合保存であるから、$\MM$ によりすべての $D_\alpha$ と交わるフィルター $G \subseteq \Pbb_S$ が存在する。$C = \bigcup G \subseteq S$ とおく。$G$ の任意の 2 元は共通終延長をもつため、$C$ の順序型は $\sup_{c \in G} \otp(c) = \omega_1$ であり、$|C| = \aleph_1$ である。$\omega_2$ の正則性より $\lambda = \sup(C) < \omega_2$ であり、$C$ は順序型 $\omega_1$ の共終列ゆえ $\cf(\lambda) = \omega_1$ である。さらに任意の極限順序数 $\eta < \lambda$ で $\sup(C \cap \eta) = \eta$ ならば、$\max(c) > \eta$ なる $c \in G$ について $C \cap \eta = c \cap \eta$ であり、$c$ の閉性から $\eta \in c \subseteq C$ となる。したがって $C \subseteq S \cap \lambda$ は $\lambda$ のクラブ集合であり、特に $S \cap \lambda$ は $\lambda$ で定常である。
+\end{proof}
+
+\begin{remark}[$\PFA$・$\MM$ 下での連続体濃度 $2^{\aleph_0} = \aleph_2$]\label{rem:ch18_PFA_continuum}
+\cref{thm:ch18_MA_implies_b_ge_omega2} により $\PFA \implies \mathfrak{b} \ge \aleph_2$（したがって $2^{\aleph_0} \ge \aleph_2$）が得られるが、さらに Todorcevic と Veličković は $\PFA$（ひいては $\MM$）のもとで連続体濃度が正確に $2^{\aleph_0} = \aleph_2$ に決定されることを証明した\cite{jech2003set,foremankanamori2010}。これは $\ZFC$ において独立であった連続体問題（第12章）に対し、強い強制法公理が $\CH$ ではなく「$2^{\aleph_0} = \aleph_2$」という明確な解を与えることを意味している。
+\end{remark}
+
+\section{Woodin の \texorpdfstring{$\Pmax$}{Pmax}、公理 \texorpdfstring{$(*)$}{(*)}、および Asperó--Schindler の定理}
+
+20世紀末から21世紀にかけて、$H(\omega_2)$ の構造を完全に決定する原理として、強制法公理（$\PFA, \MM, \MMpp$）とは全く異なる起源をもつ第 2 の候補が登場した。それが W.\ Hugh Woodin による\textbf{強制半順序 $\Pmax$} と\textbf{公理 $(*)$} である\cite{viale2012martins,aspero2021martins}。
+
+まず、公理 $(*)$ の前提となる\textbf{決定性公理}（Axiom of Determinacy, $\AD$）の定義を簡潔に導入しておく。
+
+\begin{definition}[無限ゲームと決定性公理 $\AD$]\label{def:ch18_AD}
+部分集合 $A \subseteq {}^\omega \omega$ に対し、2 人の競技者 I と II が交互に自然数 $n_0, n_1, n_2, \dots \in \omega$ を選び合い、得られた列 $x = \langle n_k \mid k < \omega \rangle \in {}^\omega\omega$ が $x \in A$ ならば競技者 I の勝ち、$x \notin A$ ならば競技者 II の勝ちとする 2 人完全情報無限ゲームを $G_A$ と記す。
+\begin{itemize}
+  \item 競技者 I（または II）の\textbf{戦略}\index{せんりゃく@戦略（無限ゲーム）}とは、偶数長（または奇数長）の有限列 $s \in {}^{<\omega}\omega$ に次の手 $\sigma(s) \in \omega$ を割り当てる関数 $\sigma$ であり、相手がどのような手を指しても結果の列 $x$ が自分の勝ちとなる戦略を\textbf{必勝戦略}\index{ひっしょうせんりゃく@必勝戦略}と呼ぶ。
+  \item すべての $A \subseteq {}^\omega\omega$ に対してゲーム $G_A$ に競技者 I または II の必勝戦略が存在するとき、\textbf{決定性公理}\index{けっていせいこうり@決定性公理（$\AD$）} $\AD$ が成り立つという。
+\end{itemize}
+\end{definition}
+
+$\ZFC$ 全体では選択公理により非決定的な $A \subseteq {}^\omega\omega$ が構成できるため $\AD$ は $\AC$ と両立しないが、実数全体 $\mathbb{R}$（または ${}^\omega\omega$）をパラメータとして生成される最小の推移 $\ZF$ モデル $L(\mathbb{R})$ においては $\AD^{L(\mathbb{R})}$ が $\ZFC$（巨大基数仮定下）と整合的に成立する。Woodin の $\Pmax$ は、この $L(\mathbb{R}) \Models \ZF + \AD$ の上で定義される極大な $\omega$-閉類似の強制半順序である。
+
+\begin{definition}[Woodin の $\Pmax$ と公理 $(*)$ の枠組み]\label{def:ch18_pmax_star}
+$L(\mathbb{R}) \Models \AD$ が成り立つ状況のもとで、\textbf{Woodin の $\Pmax$ 強制半順序}\index{ぴーまっくす@$\Pmax$ 強制半順序} $\Pmax \in L(\mathbb{R})$ は次のように特徴づけられる\cite{viale2012martins,aspero2021martins}：
+\begin{enumerate}
+  \item 条件は組 $\langle (M, I), a \rangle$ である。ここで $M$ は $\ZFC$ の十分大きな有限部分理論を満たす可算推移モデル、$I \in M$ は $M$ 内で $\omega_1^M$ 上の正規イデアルであって任意の超限長のジェネリック反復（generic iteration）を許容するもの（iterable）、$a \in \power(\omega_1^M) \cap M$ は「$M$ 内で $\omega_1$ が $L[a]$ の $\omega_1$ と一致する」などの標準的コード条件を満たす集合である。
+  \item 順序（Kunen 流）は、$\langle (N, J), b \rangle \le \langle (M, I), a \rangle$ であるのは、$N$ 内に $(M, I)$ の長さ $\omega_1^N + 1$ のジェネリック反復 $j \colon (M, I) \to (M^*, I^*)$ が存在し、$j(a) = b$ かつ $I^* = J \cap M^*$ が成り立つときと定める。
+  \item \textbf{Woodin の公理 $(*)$}\index{こうりあすたりすく@公理 $(*)$（Woodin）}とは、次の 2 条件の連言である：
+  \[
+    (*) \iff \AD^{L(\mathbb{R})} \ \land\ \text{「} L(\power(\omega_1)) \text{ は } L(\mathbb{R}) \text{ の } \Pmax\text{-ジェネリック拡大である」}.
+  \]
+\end{enumerate}
+\end{definition}
+
+Woodin は $(*)$ が $H(\omega_2)$ における $\Pi_2$-文の最大性を与え、特に $2^{\aleph_0} = \aleph_2$ を導くことを示したが、長年にわたり「$\MMpp$ と $(*)$ は互いに独立なのか、それとも一方が他方を導くのか」は現代集合論の最重要未解決問題であった。2021年、David Asperó と Ralf Schindler は第16章で導入した側条件法を精巧に発展させることで、この大問題を決定的に解決した\cite{aspero2021martins}。
+
+\begin{remark}[Asperó--Schindler の定理（2021）：$\MMpp \implies (*)$]\label{rem:ch18_aspero_schindler}
+David Asperó と Ralf Schindler は次の画期的定理を証明した\cite{aspero2021martins}：
+\begin{quote}
+  \textbf{定理（Asperó--Schindler, 2021）}：$\ZFC + \MMpp$（および $\AD^{L(\mathbb{R})}$ と標準的イデアル反復可能性を保証する大基数仮定の下）において、Woodin の公理 $(*)$ が成り立つ。
+\end{quote}
+その証明の核心は、与えられた $\Pmax$-条件 $p \in \Pmax$ と稠密集合 $D \subseteq \Pmax$ に対し、第16章の\textbf{可算初等部分モデルによる側条件法}を応用して「$D$ に属する $\Pmax$-条件のジェネリック反復列を直接組み立てる定常集合保存強制半順序 $\Qbb$」を構成する点にある。この $\Qbb$ に $\MMpp$ を適用すると、$V$ の内部に所望の $\Pmax$-ジェネリックフィルター $G \subseteq \Pmax$ が抽出され、$L(\power(\omega_1)) = L(\mathbb{R})[G]$ が確立される。こうして、強制法公理（$\MMpp$）の路線と記述集合論的標準モデル（$L(\mathbb{R})^{\Pmax}$）の路線は、現代集合論において見事に 1 本の理論へと合流した。
+\end{remark}
+
+\begin{outlookbox}[第 V 部のまとめと第 VI 部への接続]
+第 V 部（第14章〜第18章）を通じて、我々は反復強制法（FS・CS・RCS）、Shelah の固有・半固有強制法、側条件法、Prikry 型強制法、そして $\PFA, \MM, \MMpp, (*)$ に至る現代強制法理論の全体像を、前方参照ゼロの完全厳密な $\ZFC$ 体系として築き上げた。しかし、Prikry 強制法の仮定（非単項 $\kappa$-完備正規超フィルター）、$\PFA$・$\MM$ の無矛盾性、および $\AD^{L(\mathbb{R})}$ の成立はいずれも $\ZFC$ を超える\textbf{巨大基数公理}を源泉としている。次部（第 VI 部：第19章〜第22章）では、到達不能基数・可測基数から Woodin 基数・超コンパクト基数・$I_0$・超冪公理 $\UA$・exacting 基数に至る巨大基数論の壮大な階層をゼロから構築する。
+\end{outlookbox}

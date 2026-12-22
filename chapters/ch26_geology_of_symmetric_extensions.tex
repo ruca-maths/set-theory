@@ -1,0 +1,198 @@
+\chapter{対称拡大の地質学（\texorpdfstring{$\ZF$}{ZF} における集合論的地質学）}
+\label{ch:ch26_symmetric_geology}
+
+\section{選択公理のない宇宙と対称拡大の着想}
+\label{sec:ch26_intro}
+
+第~\ref{ch:ch11}~章の \cref{thm:ch11_MG_models_ZFC} で証明したように、$\ZFC$ のモデル $M$ の強制拡大 $M[G]$ は常に選択公理 $\AC$ を保存する。では、選択公理が成り立たない $\ZF$ のモデル——たとえば Cohen による $\neg\AC$ の相対無矛盾性証明（1963）——はどのように構成するのだろうか。
+
+その核心的なアイデアは、強制拡大 $M[G]$ 全体をとるのではなく、強制半順序 $\Pbb$ の自己同型群 $\mathcal{G} \le \Aut(\Pbb)$ によって「十分な対称性を持つ名前」だけを選び出し、その解釈からなる中間モデル $M \subseteq M(\mathcal{G}) \subseteq M[G]$ を構成することにある。これが\textbf{対称拡大}（symmetric extension）である~\cite{jech2003set,karagila2017ast,karagila2023forcing}。
+
+そして、選択公理 $\AC$ を外した $\ZF$ の世界で集合論的地質学を展開しようとするとき、通常の集合強制拡大に代わって自然な拡大概念となるのが、まさにこの対称拡大である。本章では、対称系と遺伝的対称名前 $\mathrm{HS}$ を整礎再帰で厳密に定義し、対称拡大 $M(\mathcal{G})$ が $\ZF$ の推移モデルとなること、および Cohen の第一モデルによる $\Con(\ZF) \implies \Con(\ZF + \neg\AC)$ を完全証明する。最後に、Usuba（2021）による対称基盤の定義可能性と対称 $\DDG$ 定理を展望し、本書全26章の歩みを締めくくる。
+
+\section{対称系と遺伝的対称名前 \texorpdfstring{$\mathrm{HS}$}{HS}}
+\label{sec:ch26_symmetric_system}
+
+\begin{definition}[強制半順序の自己同型・正規フィルター・対称系]
+\label{def:ch26_symmetric_system}
+$(\Pbb, \le, \oneP)$ を強制半順序とする。
+\begin{enumerate}
+  \item 全単射 $\pi \colon \Pbb \to \Pbb$ が $\Pbb$ の\textbf{自己同型}\index{じこどうけい@自己同型（強制半順序の）}（automorphism）であるとは、すべての $p, q \in \Pbb$ に対し $p \le q \iff \pi(p) \le \pi(q)$ が成り立つことをいう（このとき自動的に $\pi(\oneP) = \oneP$ である）。$\Pbb$ の自己同型全体が写像の合成に関してなす群を $\Aut(\Pbb)$ と記す。
+  \item $\mathcal{G}$ を $\Aut(\Pbb)$ の部分群とする。$\mathcal{G}$ の部分群からなる非空集合族 $\mathcal{F}$ が $\mathcal{G}$ 上の\textbf{正規フィルター}\index{せいきふぃるたー@正規フィルター（部分群の）}（normal filter of subgroups）であるとは、以下の3条件を満たすことをいう：
+  \begin{enumerate}
+    \item （上閉性）$H \in \mathcal{F}$ かつ $H \le K \le \mathcal{G}$ ならば $K \in \mathcal{F}$。
+    \item （有限交叉閉性）$H_1, H_2 \in \mathcal{F}$ ならば $H_1 \cap H_2 \in \mathcal{F}$。
+    \item （共役不変性・正規性）任意の $\pi \in \mathcal{G}$ と $H \in \mathcal{F}$ に対し、$\pi H \pi^{-1} = \{\pi \circ \sigma \circ \pi^{-1} \mid \sigma \in H\} \in \mathcal{F}$。
+  \end{enumerate}
+  \item 三つ組 $(\Pbb, \mathcal{G}, \mathcal{F})$ を\textbf{対称系}\index{たいしょうけい@対称系}（symmetric system）と呼ぶ。
+\end{enumerate}
+\end{definition}
+
+各自己同型 $\pi \in \Aut(\Pbb)$ の $\Pbb$-名前への作用は、名前上の整礎関係 $\sigma \prec_{\mathrm{name}} \tau \iff \exists p \in \Pbb\,((\sigma, p) \in \tau)$ に関する整礎再帰（\cref{thm:ch05_wf_recursion}）によって
+\[
+  \pi(\tau) = \{\, (\pi(\sigma), \pi(p)) \mid (\sigma, p) \in \tau \,\}
+\]
+と一意に定義される。任意の $\pi, \rho \in \Aut(\Pbb)$ と $\tau \in V^{\Pbb}$ に対して $\id(\tau) = \tau$ かつ $(\pi \circ \rho)(\tau) = \pi(\rho(\tau))$ が整礎帰納法で直ちに確かめられ、また任意の集合 $x$ の標準名前 $\checkname{x}$ に対して $\pi(\checkname{x}) = \checkname{x}$ である。各 $\Pbb$-名前 $\tau$ の\textbf{対称群}\index{たいしょうぐん@対称群（名前の）}（symmetry group）を
+\[
+  \Sym_{\mathcal{G}}(\tau) = \{\, \pi \in \mathcal{G} \mid \pi(\tau) = \tau \,\}
+\]
+と定義すると、$\Sym_{\mathcal{G}}(\tau)$ は $\mathcal{G}$ の部分群であり、任意の $\pi \in \mathcal{G}$ に対して $\Sym_{\mathcal{G}}(\pi(\tau)) = \pi \Sym_{\mathcal{G}}(\tau) \pi^{-1}$ が成り立つ（$\rho \in \Sym_{\mathcal{G}}(\pi(\tau)) \iff \rho(\pi(\tau)) = \pi(\tau) \iff (\pi^{-1} \circ \rho \circ \pi)(\tau) = \tau \iff \rho \in \pi \Sym_{\mathcal{G}}(\tau) \pi^{-1}$）。
+
+これを用いて、対称拡大の素材となる\textbf{遺伝的対称名前}のクラス $\mathrm{HS}$ を整礎再帰により定義する。
+
+\begin{transfinitedef}[label={rec:ch26_hs_names}]{遺伝的対称名前 $\mathrm{HS}$ の整礎再帰定義}
+対称系 $(\Pbb, \mathcal{G}, \mathcal{F})$ に対し、$\Pbb$-名前のクラス $V^{\Pbb}$ 上の2項関係 $\prec_{\mathrm{name}}$ を $\sigma \prec_{\mathrm{name}} \tau \iff \exists p \in \Pbb\,((\sigma, p) \in \tau)$ で定める。各 $\tau \in V^{\Pbb}$ が\textbf{遺伝的対称名前}\index{いでんてきたいしょうなまえ@遺伝的対称名前（$\mathrm{HS}$）}（hereditarily symmetric name）であるか否かを判定する特性クラス関数 $F \colon V^{\Pbb} \to \{0, 1\}$ を次のように定義し、$\mathrm{HS} = \{\tau \in V^{\Pbb} \mid F(\tau) = 1\}$ とおく。
+\recbasis{\cref{thm:ch05_wf_recursion}（整礎再帰定理；関係 $\prec_{\mathrm{name}}$ は $\sigma \prec_{\mathrm{name}} \tau \implies \rk(\sigma) < \rk(\tau)$ を満たすため整礎かつ集合的である）。}
+  \recclassfn{単一のクラス関数 $G(\tau, h)$ を、$\tau \in V^{\Pbb}$ と $\dom(h) = \{\sigma \in V^{\Pbb} \mid \sigma \prec_{\mathrm{name}} \tau\}$ なる関数 $h$ に対して
+  \[
+    G(\tau, h) =
+    \begin{cases}
+      1 & \bigl(\Sym_{\mathcal{G}}(\tau) \in \mathcal{F} \;\land\; \forall (\sigma, p) \in \tau\,(h(\sigma) = 1)\bigr), \\
+      0 & (\text{それ以外のとき})
+    \end{cases}
+  \]
+  と定める。すなわち $\tau \in \mathrm{HS} \iff \Sym_{\mathcal{G}}(\tau) \in \mathcal{F} \land \forall (\sigma, p) \in \tau\,(\sigma \in \mathrm{HS})$ である。}
+  \recwelldef{$\prec_{\mathrm{name}}$ は整礎かつ集合的（前者の集合は $\tc(\tau)$ に含まれる）なので、\cref{thm:ch05_wf_recursion} により $F$ は一意に存在する。さらに、$\tau \in \mathrm{HS}$ かつ $\pi \in \mathcal{G}$ ならば $\pi(\tau) \in \mathrm{HS}$ であることが $\prec_{\mathrm{name}}$ に関する整礎帰納法で従う：$\Sym_{\mathcal{G}}(\pi(\tau)) = \pi \Sym_{\mathcal{G}}(\tau) \pi^{-1} \in \mathcal{F}$（$\mathcal{F}$ の正規性）かつ、任意の $(\pi(\sigma), \pi(p)) \in \pi(\tau)$ に対し帰納法の仮定から $\pi(\sigma) \in \mathrm{HS}$ となるためである。また任意の集合 $x$ に対し $\Sym_{\mathcal{G}}(\checkname{x}) = \mathcal{G} \in \mathcal{F}$ なので、$\checkname{x} \in \mathrm{HS}$ である。}
+\end{transfinitedef}
+
+\begin{definition}[対称拡大 $M(\mathcal{G})$]
+\label{def:ch26_symmetric_extension}
+$M$ を $\ZF$ の可算推移モデル、$(\Pbb, \mathcal{G}, \mathcal{F}) \in M$ を対称系、$G \subseteq \Pbb$ を $M$-ジェネリックフィルターとする。$M$ 内で定義された遺伝的対称名前のクラスを $\mathrm{HS}$ とするとき、
+\[
+  M(\mathcal{G}) = \{\, \val{\tau}{G} \mid \tau \in \mathrm{HS} \,\}
+\]
+を対称系 $(\Pbb, \mathcal{G}, \mathcal{F})$ と $G$ による\textbf{対称拡大}\index{たいしょうかくだい@対称拡大}（symmetric extension）と呼ぶ。
+\end{definition}
+
+\section{対称性補題と対称拡大の \texorpdfstring{$\ZF$}{ZF} 定理}
+\label{sec:ch26_symmetric_zf}
+
+対称拡大 $M(\mathcal{G})$ において分出公理や置換公理を検証するための基本道具が、自己同型による強制関係の不変性を述べる対称性補題である。
+
+\begin{lemma}[対称性補題（Symmetry Lemma）]
+\label{lem:ch26_symmetry_lemma}
+強制半順序 $\Pbb$ の任意の自己同型 $\pi \in \Aut(\Pbb)$、任意の $\LangSet$-論理式 $\varphi(v_1, \dots, v_n)$、任意の $\Pbb$-名前 $\tau_1, \dots, \tau_n$、および任意の条件 $p \in \Pbb$ に対し、
+\[
+  p \forces_{\Pbb} \varphi(\tau_1, \dots, \tau_n) \iff \pi(p) \forces_{\Pbb} \varphi(\pi(\tau_1), \dots, \pi(\tau_n))
+\]
+が成り立つ。さらに、$\mathrm{HS}$ に属する名前に対する相対化強制関係 $p \forces_{\Pbb}^{\mathrm{HS}} \varphi(\tau_1, \dots, \tau_n)$（量化子を $\mathrm{HS}$ 上に制限したもの）についても、任意の $\pi \in \mathcal{G}$ に対して同じ同値性が成り立つ。
+\end{lemma}
+
+\begin{proof}
+$\pi \in \Aut(\Pbb)$ は逆写像 $\pi^{-1} \in \Aut(\Pbb)$ を持つので、左辺から右辺への含意をすべての $\pi \in \Aut(\Pbb)$ に対して示せば逆向きも $\pi^{-1}$ から従う。
+
+まず原子論理式 $\tau_1 = \tau_2$ および $\tau_1 \in \tau_2$ について、$(\rk(\tau_1), \rk(\tau_2))$ に関する整礎帰納法で示す（構文論的強制関係 \cref{rec:ch11_atomic_forcing} を用いる）：
+\begin{itemize}
+  \item $p \forces_{\Pbb} \tau_1 = \tau_2$ は、任意の $(\sigma, s) \in \tau_1$ に対し $\{r \le p \mid r \le s \to \exists (\rho, t) \in \tau_2\,(r \le t \land r \forces_{\Pbb} \sigma = \rho)\}$ が $p$ 以下で稠密であり、かつ $\tau_1, \tau_2$ を入れ替えた条件も成り立つことである。$\pi$ は $\Pbb$ の順序同型なので稠密性と $\le$ を保存し、$(\sigma, s) \in \tau_1 \iff (\pi(\sigma), \pi(s)) \in \pi(\tau_1)$ かつ帰納法の仮定より $r \forces_{\Pbb} \sigma = \rho \iff \pi(r) \forces_{\Pbb} \pi(\sigma) = \pi(\rho)$ である。よって $\pi(p) \forces_{\Pbb} \pi(\tau_1) = \pi(\tau_2)$ を得る。
+  \item $p \forces_{\Pbb} \tau_1 \in \tau_2$ は $\{r \le p \mid \exists (\sigma, s) \in \tau_2\,(r \le s \land r \forces_{\Pbb} \tau_1 = \sigma)\}$ が $p$ 以下で稠密であることなので、等号の場合と $\pi$ の順序同型性より $\pi(p) \forces_{\Pbb} \pi(\tau_1) \in \pi(\tau_2)$ を得る。
+\end{itemize}
+次に論理式の構造に関する帰納法（\cref{def:ch11_syntactic_forcing}）を進める。連言 $\land$ と否定 $\neg$（$q \le p$ に対する $\neg(q \forces_{\Pbb} \varphi)$ の保存）は $\pi$ の順序同型性から直ちに保存される。存在量化 $\exists x\,\psi(x, \vec{\tau})$ については、$p \forces_{\Pbb} \exists x\,\psi(x, \vec{\tau})$ は $\{r \le p \mid \exists \sigma \in V^{\Pbb}\,(r \forces_{\Pbb} \psi(\sigma, \vec{\tau}))\}$ が $p$ 以下で稠密であることと同値であり、$\pi$ が $V^{\Pbb}$ 上の全単射を誘導することと帰納法の仮定から $\pi(p) \forces_{\Pbb} \exists x\,\psi(x, \pi(\vec{\tau}))$ が従う。相対化強制関係 $\forces_{\Pbb}^{\mathrm{HS}}$ についても、$\pi \in \mathcal{G}$ が $\mathrm{HS}$ 上の全単射を誘導する（\cref{rec:ch26_hs_names}）ので、存在量化のステップがそのまま $\mathrm{HS}$ 内で閉じる。
+\end{proof}
+
+\begin{theorem}[対称拡大の $\ZF$ 定理]
+\label{thm:ch26_symmetric_models_zf}
+$M$ を $\ZF$ の可算推移モデル、$(\Pbb, \mathcal{G}, \mathcal{F}) \in M$ を対称系、$G \subseteq \Pbb$ を $M$-ジェネリックフィルターとする。このとき対称拡大 $M(\mathcal{G})$ は $\ZF$ の推移モデルであり、$M \subseteq M(\mathcal{G}) \subseteq M[G]$ を満たす。
+\end{theorem}
+
+\begin{proof}
+$M \subseteq M(\mathcal{G})$ は任意の $x \in M$ に対し $\checkname{x} \in \mathrm{HS}$ かつ $\val{\checkname{x}}{G} = x$ であることから従い、$M(\mathcal{G}) \subseteq M[G]$ は $\mathrm{HS} \subseteq M^{\Pbb}$ から従う。
+
+\textbf{(推移性)} $y \in x \in M(\mathcal{G})$ とする。$x = \val{\tau}{G}$（$\tau \in \mathrm{HS}$）と書けば、\cref{rec:ch11_val} よりある $(\sigma, p) \in \tau$ で $p \in G$ かつ $y = \val{\sigma}{G}$ となるものが存在する。$\tau \in \mathrm{HS}$ の定義より $\sigma \in \mathrm{HS}$ なので $y = \val{\sigma}{G} \in M(\mathcal{G})$ である。
+
+推移性より外延性の公理（\cref{prop:ch08_trans_extensionality}）と基礎の公理（$M[G] \Models \ZF$ の部分クラス）が成り立つ。また $\emptyset, \omega \in M \subseteq M(\mathcal{G})$ より空集合の公理と無限公理が成り立つ。
+
+\textbf{(対の公理)} $\tau_1, \tau_2 \in \mathrm{HS}$ に対し $\sigma = \{(\tau_1, \oneP), (\tau_2, \oneP)\}$ とおく。$\Sym_{\mathcal{G}}(\sigma) \supseteq \Sym_{\mathcal{G}}(\tau_1) \cap \Sym_{\mathcal{G}}(\tau_2) \in \mathcal{F}$ なので上閉性より $\Sym_{\mathcal{G}}(\sigma) \in \mathcal{F}$ であり、$\sigma \in \mathrm{HS}$ かつ $\val{\sigma}{G} = \{\val{\tau_1}{G}, \val{\tau_2}{G}\}$ である。
+
+\textbf{(和集合の公理)} $\tau \in \mathrm{HS}$ に対し、$\sigma = \{(\rho, p) \mid \exists (\mu, q) \in \tau\,\exists r \in \Pbb\,((\rho, r) \in \mu \land p \le q \land p \le r)\}$ とおく。任意の $\pi \in \Sym_{\mathcal{G}}(\tau)$ に対して $\pi(\tau) = \tau$ であり、$\sigma$ の定義は $\tau$ と $\Pbb$ の順序のみから一意に定まるので $\pi(\sigma) = \sigma$ である。よって $\Sym_{\mathcal{G}}(\sigma) \supseteq \Sym_{\mathcal{G}}(\tau) \in \mathcal{F}$、また現れるすべての $\rho$ は $\rho \prec_{\mathrm{name}} \mu \prec_{\mathrm{name}} \tau$ より $\rho \in \mathrm{HS}$ なので $\sigma \in \mathrm{HS}$ である。さらに $\val{\sigma}{G} = \bigcup \val{\tau}{G}$ が直ちに確かめられる。
+
+\textbf{(分出公理図式)} $\tau, \vec{\tau} \in \mathrm{HS}$ および論理式 $\varphi(v, \vec{v})$ に対し、$A = \{y \in \val{\tau}{G} \mid M(\mathcal{G}) \Models \varphi(y, \val{\vec{\tau}}{G})\}$ が $M(\mathcal{G})$ に属することを示す。$M$ 内で
+\[
+  \sigma = \{\, (\rho, p) \in \dom(\tau) \times \Pbb \mid p \forces_{\Pbb}^{\mathrm{HS}} (\rho \in \tau \land \varphi(\rho, \vec{\tau})) \,\}
+\]
+とおく（ここで $\dom(\tau) = \{\rho \mid \exists q\,((\rho, q) \in \tau)\} \subseteq \mathrm{HS}$）。任意の $\pi \in \Sym_{\mathcal{G}}(\tau) \cap \bigcap_i \Sym_{\mathcal{G}}(\tau_i) \in \mathcal{F}$ に対し、$\pi(\dom(\tau)) = \dom(\pi(\tau)) = \dom(\tau)$ かつ \cref{lem:ch26_symmetry_lemma} より
+\[
+  p \forces_{\Pbb}^{\mathrm{HS}} (\rho \in \tau \land \varphi(\rho, \vec{\tau})) \iff \pi(p) \forces_{\Pbb}^{\mathrm{HS}} (\pi(\rho) \in \tau \land \varphi(\pi(\rho), \vec{\tau}))
+\]
+なので $\pi(\sigma) = \sigma$ である。ゆえに $\sigma \in \mathrm{HS}$ であり、真理補題（\cref{thm:ch11_fundamental_forcing} の $\mathrm{HS}$ 版）により $\val{\sigma}{G} = A \in M(\mathcal{G})$ を得る。
+
+\textbf{(冪集合の公理)} $\tau \in \mathrm{HS}$ に対し、$B = \{\sigma \in \mathrm{HS} \mid \dom(\sigma) \subseteq \dom(\tau)\}$ とおく（$B \subseteq \power(\dom(\tau) \times \Pbb)$ なので $M$ の冪集合公理と分出公理により $B \in M$）。$\mu = B \times \{\oneP\}$ とおくと、任意の $\pi \in \Sym_{\mathcal{G}}(\tau)$ に対して $\pi''B = B$（$\pi$ が $\mathrm{HS}$ と $\dom(\tau)$ を保存するため）なので $\pi(\mu) = \mu$ となり、$\mu \in \mathrm{HS}$ である。さらに任意の $x \in M(\mathcal{G})$ で $x \subseteq \val{\tau}{G}$ なるものをとり $x = \val{\eta}{G}$（$\eta \in \mathrm{HS}$）とおけば、$\sigma_\eta = \{(\rho, p) \in \dom(\tau) \times \Pbb \mid p \forces_{\Pbb}^{\mathrm{HS}} \rho \in \eta\} \in B$ に対して $\val{\sigma_\eta}{G} = x$ となる。よって $\power(\val{\tau}{G}) \cap M(\mathcal{G}) \subseteq \val{\mu}{G}$ であり、分出公理と合わせて $\power(\val{\tau}{G}) \cap M(\mathcal{G}) \in M(\mathcal{G})$ である。
+
+\textbf{(置換公理図式)} $\tau, \vec{\tau} \in \mathrm{HS}$ と論理式 $\varphi(u, v, \vec{v})$ に対し、$M(\mathcal{G}) \Models \forall u \in \val{\tau}{G}\,\exists! v\,\varphi(u, v, \val{\vec{\tau}}{G})$ と仮定する。$M$ 内で、各 $(\rho, p) \in \dom(\tau) \times \Pbb$ に対し、もしある $\eta \in \mathrm{HS}$ が存在して $p \forces_{\Pbb}^{\mathrm{HS}} \varphi(\rho, \eta, \vec{\tau})$ となるならば、そのような $\eta \in \mathrm{HS}$ の最小階数 $\alpha(\rho, p)$ をとる。$M$ の置換公理より $\alpha^* = \sup\{\alpha(\rho, p) + 1\}$ が存在する。$D = \{\eta \in \mathrm{HS} \mid \rk(\eta) < \alpha^*\} \in M$ とおき、$\mu = D \times \{\oneP\}$ とおく。任意の $\pi \in \mathcal{G}$ は $\mathrm{HS}$ と名前の階数を保存するので $\pi''D = D$ であり、$\Sym_{\mathcal{G}}(\mu) = \mathcal{G} \in \mathcal{F}$ より $\mu \in \mathrm{HS}$ である。任意の $u \in \val{\tau}{G}$ に対する唯一の像 $v \in M(\mathcal{G})$ はある $p \in G$ と $\rho \in \dom(\tau)$、および最小階数 $\alpha(\rho, p) < \alpha^*$ を持つ $\eta \in D$ に対して $v = \val{\eta}{G} \in \val{\mu}{G}$ となる。したがって像の集合は $\val{\mu}{G}$ の部分集合であり、分出公理により $M(\mathcal{G})$ に属する。以上ですべての $\ZF$ 公理が検証された。
+\end{proof}
+
+\section{Cohen の第一モデルと選択公理の独立性}
+\label{sec:ch26_cohen_first_model}
+
+対称拡大の最も象徴的な応用として、$\ZF$ から選択公理 $\AC$ が証明できないこと（Cohen, 1963）を完全に証明する。
+
+\begin{theorem}[Cohen の第一モデル：$\Con(\ZF) \implies \Con(\ZF + \neg\AC)$]
+\label{thm:ch26_cohen_first_model}
+$M$ を $\ZFC$ の可算推移モデルとする。このとき $M$ の対称拡大 $M(\mathcal{G}) \Models \ZF$ が存在し、$M(\mathcal{G})$ 内には整列不可能な無限集合（さらには Dedekind 有限な無限集合）$A \subseteq \power(\omega)$ が存在する。したがって $\Con(\ZF) \implies \Con(\ZF + \neg\AC)$ が成り立つ。
+\end{theorem}
+
+\begin{proof}
+$M$ 内で以下の対称系 $(\Pbb, \mathcal{G}, \mathcal{F})$ を構成する：
+\begin{itemize}
+  \item 強制半順序 $\Pbb = \Fn(\omega \times \omega, 2, \omega)$（$\omega \times \omega$ から $2 = \{0, 1\}$ への有限部分関数の集合を逆包含 $p \le q \iff p \supseteq q$ で順序づけたもの、\cref{def:ch12_cohen_general}）。
+  \item $\mathcal{G}$ を $\omega$ の\textbf{有限台置換群}（有限個を除くすべての $n < \omega$ を固定する全単射 $\pi \colon \omega \to \omega$ のなす群）とする。各 $\pi \in \mathcal{G}$ は $\Pbb$ 上の自己同型を
+  \[
+    \dom(\pi(p)) = \{(\pi(n), k) \mid (n, k) \in \dom(p)\}, \quad \pi(p)(\pi(n), k) = p(n, k)
+  \]
+  によって誘導する。
+  \item 各有限集合 $E \subseteq \omega$ に対し、固定化部分群 $\mathrm{fix}(E) = \{\pi \in \mathcal{G} \mid \forall n \in E\,(\pi(n) = n)\}$ を定め、
+  \[
+    \mathcal{F} = \{\, H \le \mathcal{G} \mid \exists E \in [\omega]^{<\omega}\,(\mathrm{fix}(E) \le H) \,\}
+  \]
+  とおく。$\mathrm{fix}(E_1) \cap \mathrm{fix}(E_2) = \mathrm{fix}(E_1 \cup E_2)$ および $\pi\,\mathrm{fix}(E)\,\pi^{-1} = \mathrm{fix}(\pi''E)$ なので、$\mathcal{F}$ は $\mathcal{G}$ 上の正規フィルターである。
+\end{itemize}
+
+$G \subseteq \Pbb$ を $M$-ジェネリックフィルターとし、$f = \bigcup G \colon \omega \times \omega \to 2$ とおく。各 $n < \omega$ に対し $n$ 番目の Cohen 実数 $a_n = \{k < \omega \mid f(n, k) = 1\} \subseteq \omega$ の標準的な $\Pbb$-名前を
+\[
+  \name{a}_n = \{\, (\checkname{k}, p) \mid k < \omega,\, p \in \Pbb,\, p(n, k) = 1 \,\}
+\]
+とおく。定義より任意の $\pi \in \mathcal{G}$ に対して $\pi(\name{a}_n) = \name{a}_{\pi(n)}$ なので、$\Sym_{\mathcal{G}}(\name{a}_n) = \mathrm{fix}(\{n\}) \in \mathcal{F}$ であり、よって $\name{a}_n \in \mathrm{HS}$ である。次に
+\[
+  \name{A} = \{\, (\name{a}_n, \oneP) \mid n < \omega \,\}
+\]
+とおくと、任意の $\pi \in \mathcal{G}$ に対して $\pi(\name{A}) = \{(\name{a}_{\pi(n)}, \oneP) \mid n < \omega\} = \name{A}$ となるので $\Sym_{\mathcal{G}}(\name{A}) = \mathcal{G} \in \mathcal{F}$ であり、$\name{A} \in \mathrm{HS}$ である。したがって $A = \val{\name{A}}{G} = \{a_n \mid n < \omega\} \in M(\mathcal{G})$ である。
+
+また、異なる $n \neq m < \omega$ に対し、集合 $D_{n,m} = \{p \in \Pbb \mid \exists k < \omega\,((n, k), (m, k) \in \dom(p) \land p(n, k) \neq p(m, k))\}$ は $\Pbb$ で稠密なので、$\oneP \forces_{\Pbb} \name{a}_n \neq \name{a}_m$ が成り立ち、$A$ は無限集合である。
+
+ここで $M(\mathcal{G})$ において $A$ が Dedekind 有限であること（すなわち単射 $h \colon \omega \to A$ が $M(\mathcal{G})$ に存在しないこと）を示す。背理法により、ある $\name{h} \in \mathrm{HS}$ と $p_0 \in G$ が存在して
+\[
+  p_0 \forces_{\Pbb}^{\mathrm{HS}} \text{「}\name{h} \colon \checkname{\omega} \to \name{A}\text{ は単射である」}
+\]
+が成り立つと仮定する。$\name{h} \in \mathrm{HS}$ より、ある有限集合 $E \subseteq \omega$ に対して $\mathrm{fix}(E) \le \Sym_{\mathcal{G}}(\name{h})$ である。$h = \val{\name{h}}{G} \colon \omega \to A$ は単射であり $E$ は有限なので、ある $k_0 < \omega$ と $m \in \omega \setminus E$ が存在して $h(k_0) = a_m$ となる。真理補題（\cref{thm:ch11_fundamental_forcing}）により、$q \le p_0$ なる条件 $q \in G$ をとって
+\[
+  q \forces_{\Pbb}^{\mathrm{HS}} \name{h}(\checkname{k_0}) = \name{a}_m
+\]
+を満たすようにできる。
+
+$q$ の定義域は有限なので、第1座標の台 $S = \{n < \omega \mid \exists k < \omega\,((n, k) \in \dom(q))\}$ は有限集合である。したがって $m' \in \omega \setminus (E \cup S \cup \{m\})$ を1つ選ぶことができる。$m$ と $m'$ だけを入れ替え他のすべての元を固定する互換 $\pi = (m\; m') \in \mathcal{G}$ をとる。$m, m' \notin E$ なので $\pi \in \mathrm{fix}(E) \le \Sym_{\mathcal{G}}(\name{h})$ であり、よって $\pi(\name{h}) = \name{h}$、$\pi(\checkname{k_0}) = \checkname{k_0}$、$\pi(\name{a}_m) = \name{a}_{m'}$ である。
+
+\cref{lem:ch26_symmetry_lemma} を $q \forces_{\Pbb}^{\mathrm{HS}} \name{h}(\checkname{k_0}) = \name{a}_m$ に適用すれば、
+\[
+  \pi(q) \forces_{\Pbb}^{\mathrm{HS}} \name{h}(\checkname{k_0}) = \name{a}_{m'}
+\]
+を得る。ところが $m' \notin S$ なので、$\dom(q)$ と $\dom(\pi(q))$ が共有する対 $(n, k)$ は必ず $n \notin \{m, m'\}$ を満たし、そのような座標では $\pi(q)(n, k) = q(n, k)$ である。ゆえに $r = q \cup \pi(q)$ は矛盾のない有限部分関数、すなわち $r \in \Pbb$ であり、$r \le q$ かつ $r \le \pi(q)$ を満たす。すると
+\[
+  r \forces_{\Pbb}^{\mathrm{HS}} \name{a}_m = \name{h}(\checkname{k_0}) = \name{a}_{m'}
+\]
+となるが、$m \neq m'$ より $\oneP \forces_{\Pbb} \name{a}_m \neq \name{a}_{m'}$ なので矛盾する。
+
+以上により、$A$ には $M(\mathcal{G})$ 内で $\omega$ からの単射が存在せず、特に $A$ は整列不可能である。\cref{thm:ch06_ac_equivalents} および \cref{thm:ch26_symmetric_models_zf} より $M(\mathcal{G}) \Models \ZF + \neg\AC$ である。さらに \cref{cor:ch09_rel_con_ac_gch}（$\Con(\ZF) \implies \Con(\ZFC)$）と \cref{thm:ch11_rel_con_forcing} を合わせることで $\Con(\ZF) \implies \Con(\ZF + \neg\AC)$ が確立された。
+\end{proof}
+
+\section{対称基盤と \texorpdfstring{$\ZF$}{ZF} における集合論的地質学の展望}
+\label{sec:ch26_symmetric_geology_outlook}
+
+選択公理 $\AC$ を仮定しない $\ZF$ の宇宙 $V$ において、$W \subseteq V$ が $V$ の\textbf{対称基盤}\index{たいしょうきばん@対称基盤（symmetric ground）}（symmetric ground）であるとは、$W \Models \ZF$ であり、ある対称系 $(\Pbb, \mathcal{G}, \mathcal{F}) \in W$ と $W$-ジェネリックフィルター $G \subseteq \Pbb$ に対して $V = W(\mathcal{G})$ が成り立つことをいう。すべての対称基盤の共通部分は\textbf{対称マントル}\index{たいしょうまんとる@対称マントル}（symmetric mantle）と呼ばれる。
+
+\begin{remark}[Usuba（2021）の対称地質学定理と現代的展開]
+\label{rem:ch26_usuba_symmetric_geology}
+$\ZFC$ の地質学（第~\ref{ch:ch24_grounds}・\ref{ch:ch25_mantle_ddg}~章）で不可欠であった $\delta$-被覆性質・$\delta$-近似性質の証明は選択公理を強く用いていたため、$\ZF$ における対称基盤の定義可能性と下方有向性は長年未解明であった。Usuba~\cite{usuba2021symgrounds} は、$\AC$ が集合強制によって回復可能な $\ZF$ モデル（$\AC$ is forceable）において、すべての $\ZFC$ 対称基盤（さらには適切な仮定下の対称基盤）がパラメータ付き一階論理式で一様に定義可能であり、かつ\textbf{対称 $\DDG$}（Symmetric $\DDG$）が成立することを証明した。さらに Karagila~\cite{karagila2017ast,karagila2023forcing} による反復対称拡大の枠組みとも合流し、選択公理の有無を超えた統一的な集合論的地質学が現在も活発に研究されている。
+\end{remark}
+
+\begin{outlookbox}[全26章の歩みの総括]
+第~I~部の命題論理・一階述語論理・完全性定理・不完全性定理から出発した本書の旅は、第~II~部で $\ZFC$ 公理系・超限再帰・基数算術・組合せ論的集合論の礎を築き、第~III~部で構成可能宇宙 $L$ と $\HOD$ の内部モデル理論を確立した。第~IV~部・第~V~部では強制法の基礎から反復強制法・固有強制法・側条件法・Prikry 型強制法・強制法公理（$\PFA, \MM, \MMpp$）へと登りつめ、第~VI~部・第~VII~部では到達不能基数から超コンパクト基数・拡張可能基数・$I_0$・超冪公理 $\UA$・exacting 基数、そして初等埋め込みの持ち上げと Laver 不滅性によって巨大基数と強制法の深い共鳴を見届けた。そして最終第~VIII~部では、宇宙を外へ広げる強制法と内へ掘る集合論的地質学、さらに $\AC$ を超えた対称拡大の風景を一望する地点に到達した。公理的集合論は、有限の記号列からなる形式体系の内部から無限宇宙の多様な可能性と普遍的構造を同時に照らし出す、生きた数学のフロンティアであり続けている。
+\end{outlookbox}

@@ -1,0 +1,133 @@
+\chapter{拡張可能基数・巨大基数・階数から階数への埋め込み（\texorpdfstring{$I_3$〜$I_0$}{I3-I0}）}\label{ch:ch21}
+
+第20章では、埋め込みの像 $M$ の閉性（$V_\lambda \subseteq M$ や ${}^\lambda M \subseteq M$）を強めることで強基数・Woodin 基数・超コンパクト基数へと登り詰めた。では、この閉性の要求を極限まで推し進め、「宇宙全体から宇宙全体への非自明初等埋め込み $j \colon V \to V$」を要求したらどうなるであろうか。
+
+1971年、Kenneth Kunen は $\ZFC$（特に選択公理 $\AC$）のもとでは\textbf{非自明初等埋め込み $j \colon V \to V$ は存在しない}という劇的な限界（\textbf{Kunen の不整合定理}）を証明した\cite{kanamori2003higher,jech2003set,dimonte2017i0}。本章では、超コンパクト基数とこの「天井」の間に位置する\textbf{拡張可能基数}・\textbf{Vopěnka の原理}・\textbf{巨大基数（huge cardinal）}および\textbf{階数から階数への公理 $I_3, I_2, I_1, I_0$} を厳密に定義し、$I_0 \implies I_1 \implies I_2 \implies I_3$ の階層と Kunen の不整合定理を完全に証明する。
+
+\section{拡張可能基数・Vopěnka の原理・巨大基数}
+
+超コンパクト基数が $\Pkappa{\kappa}{\lambda}$ 上の測度（クラス埋め込み $\jmap$）で定式化されるのに対し、\textbf{拡張可能基数}は累積階層の切片 $V_{\kappa + \eta}$ 間の初等埋め込みによって定義される。また、$\lambda$-超コンパクト性の閉性条件 ${}^\lambda M \subseteq M$ を「$\lambda$ ではなく $j(\kappa)$ 自身に対する閉性 ${}^{j(\kappa)} M \subseteq M$」へ強めたものが\textbf{巨大基数（huge cardinal）}である。
+
+\begin{definition}[拡張可能基数・Vopěnka の原理・巨大基数]\label{def:ch21_extendible_vopenka_huge}
+\leavevmode
+\begin{enumerate}
+  \item 非可算基数 $\kappa$ と順序数 $\eta > 0$ に対し、ある順序数 $\zeta$ と非自明初等埋め込み $j \colon V_{\kappa + \eta} \to V_\zeta$ が存在して $\crit(j) = \kappa$ かつ $\kappa + \eta < j(\kappa)$ を満たすとき、$\kappa$ は\textbf{$\eta$-拡張可能}\index{いーたかくちょうかのう@$\eta$-拡張可能}（$\eta$-extendible）であるという。すべての順序数 $\eta > 0$ に対して $\eta$-拡張可能であるとき、$\kappa$ を\textbf{拡張可能基数}\index{かくちょうかのうきすう@拡張可能基数（extendible cardinal）}（extendible cardinal）と呼ぶ。
+  \item \textbf{Vopěnka の原理}\index{うぉぺんかのげんり@Vopěnka の原理}（Vopěnka's Principle）とは、同一の有限語彙をもつ構造からなる任意の真のクラス $\mathcal{C}$ に対して、相異なる 2 つの構造 $\Afrak, \Bfrak \in \mathcal{C}$ と初等埋め込み $e \colon \Afrak \to \Bfrak$ が存在する、という公理図式である。
+  \item 非可算基数 $\kappa$ に対し、ある推移的クラス $M$ と初等埋め込み $\jmap$ が存在して $\crit(j) = \kappa$ かつ ${}^{j(\kappa)} M \subseteq M$ を満たすとき、$\kappa$ を\textbf{巨大基数}\index{きょだいきすう@巨大基数（huge cardinal）}（huge cardinal）と呼ぶ。さらに任意の自然数 $n \ge 1$ に対し ${}^{j^n(\kappa)} M \subseteq M$ を満たすとき\textbf{$n$-巨大基数}（$n$-huge cardinal）という。
+\end{enumerate}
+\end{definition}
+
+拡張可能基数は、第20章で導入した超コンパクト基数を真に上回る強さをもつ。
+
+\begin{theorem}[拡張可能基数は超コンパクト基数である]\label{thm:ch21_extendible_implies_supercompact}
+すべての拡張可能基数 $\kappa$ は超コンパクト基数である。
+\end{theorem}
+\begin{proof}
+任意の基数 $\lambda \ge \kappa$ を固定し、$\eta > 0$ を $\kappa + \eta > \lambda + 4$ となるように選ぶ。$\kappa$ の $\eta$-拡張可能性により、ある順序数 $\zeta$ と初等埋め込み $j \colon V_{\kappa + \eta} \to V_\zeta$ であって $\crit(j) = \kappa$ かつ $j(\kappa) > \kappa + \eta > \lambda + 4$ を満たすものが存在する。
+
+$\Pkappa{\kappa}{\lambda}$ および $\power(\Pkappa{\kappa}{\lambda})$ はともに $V_{\lambda + 4} \subseteq V_{\kappa + \eta}$ の元である。また $j''\lambda = \{j(\alpha) \mid \alpha < \lambda\} \subseteq j(\lambda) < \zeta$ であるから $j''\lambda \in V_\zeta$ であり、$V_\zeta$ の中で $|j''\lambda| \le \lambda < j(\kappa)$ ゆえ $j''\lambda \in \Pkappa{j(\kappa)}{j(\lambda)}^{V_\zeta} = j(\Pkappa{\kappa}{\lambda})$ である。ここで
+\[
+  U = \bigl\{ X \subseteq \Pkappa{\kappa}{\lambda} \bigm| j''\lambda \in j(X) \bigr\}
+\]
+と定義する。
+\begin{itemize}
+  \item $U$ が $\Pkappa{\kappa}{\lambda}$ 上の超フィルターであることは、$j \colon V_{\kappa+\eta} \to V_\zeta$ がブール演算を保存することから従う。
+  \item $\gamma < \kappa$ と族 $\vec{X} = \langle X_\xi \mid \xi < \gamma \rangle$（各 $X_\xi \in U$）は $V_{\lambda + 4} \subseteq V_{\kappa + \eta}$ に属するから、$\crit(j) = \kappa > \gamma$ より $j(\bigcap_{\xi < \gamma} X_\xi) = \bigcap_{\xi < \gamma} j(X_\xi) \ni j''\lambda$ となり、$U$ は $\kappa$-完備である。
+  \item 任意の $\alpha < \lambda$ に対し $j(\alpha) \in j''\lambda$ ゆえ $\{x \in \Pkappa{\kappa}{\lambda} \mid \alpha \in x\} \in U$（細性）。
+  \item 任意の関数 $f \colon \Pkappa{\kappa}{\lambda} \to \lambda$ は $V_{\lambda + 4} \subseteq V_{\kappa + \eta}$ に属する。$\{x \mid f(x) \in x\} \in U$ ならば $j(f)(j''\lambda) \in j''\lambda$ であるから、ある $\alpha < \lambda$ で $j(f)(j''\lambda) = j(\alpha)$ すなわち $\{x \mid f(x) = \alpha\} \in U$ となる（正規性）。
+\end{itemize}
+したがって $U$ は $\Pkappa{\kappa}{\lambda}$ 上の $\kappa$-完備正規細超フィルターであり、\cref{thm:ch20_supercompact_equiv} より $\kappa$ は $\lambda$-超コンパクトである。$\lambda \ge \kappa$ は任意であったから、$\kappa$ は超コンパクト基数である。
+\end{proof}
+
+\section{臨界列と階数から階数への公理（\texorpdfstring{$I_3$〜$I_0$}{I3-I0}）}
+
+階数 $V_\delta$ から自分自身への非自明初等埋め込み $j \colon V_\delta \to V_\delta$（あるいは推移的クラスへの埋め込み $\jmap$）が与えられたとき、臨界点 $\kappa_0 = \crit(j)$ に $j$ を反復適用して得られる順序数上昇列が\textbf{臨界列}であり、その上限 $\lambda$ は $j$ の最小不動点となる。
+
+\begin{transfinitedef}[label={rec:ch21_critical_sequence}]{初等埋め込み $j$ の臨界列 $\langle \kappa_n \mid n < \omega \rangle$ と上限 $\lambda$}
+非自明初等埋め込み $j \colon V_\delta \to V_\delta$（または $\jmap$、ここで $\delta > \crit(j)$ は極限順序数であって各 $n < \omega$ で $j^n(\crit(j)) < \delta$ とする）に対し、順序数の列 $\langle \kappa_n \mid n < \omega \rangle$ とその上限 $\lambda = \sup_{n < \omega} \kappa_n$ を $\omega$ 上の再帰で定義する。
+\recbasis{\cref{thm:ch04_omega_recursion}（$\omega$ 上の再帰定理）を用いる。}
+\recclassfn{初期値を $\kappa_0 = \crit(j)$ とし、遷移規則を $\kappa_{n+1} = j(\kappa_n)$ と定める。}
+\recwelldef{$j \colon V_\delta \to V_\delta$（または $\jmap$）は $\delta$ 未満（または $\Ord$）の順序数上で定まる厳密単調増加写像である。$\kappa_0 < j(\kappa_0) = \kappa_1$ より帰納法で $\kappa_n < \kappa_{n+1}$ がすべての $n < \omega$ で成り立ち、$\lambda = \sup_{n < \omega} \kappa_n$ は共終数 $\cf(\lambda) = \omega$ の強極限基数（各 $\kappa_n$ が強到達不能基数であるため）であり、かつ $j(\lambda) = \sup_{n < \omega} j(\kappa_n) = \sup_{n < \omega} \kappa_{n+1} = \lambda$ を満たす。}
+\end{transfinitedef}
+
+臨界列の上限 $\lambda$ における構造 $V_\lambda, V_{\lambda+1}, L(V_{\lambda+1})$ を舞台として、巨大基数階層の最上層をなす\textbf{階数から階数への公理}（rank-into-rank axioms）が定式化される\cite{kanamori2003higher,dimonte2017i0}。
+
+\begin{definition}[階数から階数への公理 $I_3, I_2, I_1, I_0$]\label{def:ch21_rank_into_rank}
+\leavevmode
+\begin{enumerate}
+  \item \textbf{$I_3$}\index{あいすりー@$I_3$}：ある極限順序数 $\lambda$ と非自明初等埋め込み $j \colon V_\lambda \to V_\lambda$ が存在する。
+  \item \textbf{$I_2$}\index{あいつー@$I_2$}：ある推移的クラス $M$ と非自明初等埋め込み $\jmap$ が存在して $V_\lambda \subseteq M$ となる。ただし $\lambda = \sup_{n < \omega} \kappa_n$ は $j$ の臨界列（\cref{rec:ch21_critical_sequence}）の上限である。
+  \item \textbf{$I_1$}\index{あいわん@$I_1$}：ある極限順序数 $\lambda$ と非自明初等埋め込み $j \colon V_{\lambda + 1} \to V_{\lambda + 1}$ が存在する。
+  \item \textbf{$I_0$}\index{あいぜろ@$I_0$}：ある極限順序数 $\lambda$ と非自明初等埋め込み $j \colon L(V_{\lambda + 1}) \to L(V_{\lambda + 1})$ が存在して $\crit(j) < \lambda$ となる。
+\end{enumerate}
+\end{definition}
+
+これら 4 つの公理は厳密な直線階層をなす。
+
+\begin{theorem}[階数から階数への公理の階層：$I_0 \implies I_1 \implies I_2 \implies I_3$]\label{thm:ch21_I_hierarchy}
+$\ZFC$ において次の含意が成り立つ：
+\[
+  I_0 \implies I_1 \implies I_2 \implies I_3.
+\]
+\end{theorem}
+\begin{proof}
+$I_0 \implies I_1$：$j \colon L(V_{\lambda+1}) \to L(V_{\lambda+1})$ を $\crit(j) < \lambda$ なる初等埋め込みとする。臨界列 $\langle \kappa_n \mid n < \omega \rangle$（\cref{rec:ch21_critical_sequence}）の上限を $\lambda' = \sup_{n < \omega} \kappa_n$ とおく。$\crit(j) < \lambda$ かつ $j(\lambda) = \lambda$（なぜなら $j(V_{\lambda+1}) = V_{\lambda+1}$ であり、$\lambda$ は $V_{\lambda+1}$ 内の順序数の上限として一意に定義されるから）より、帰納法で各 $\kappa_n < \lambda$、したがって $\lambda' \le \lambda$ である。また $j(\lambda') = \lambda'$ ゆえ $j(V_{\lambda'+1}) = V_{\lambda'+1}$ であり、制限 $j \restr V_{\lambda'+1} \colon V_{\lambda'+1} \to V_{\lambda'+1}$ は非自明初等埋め込みである。よって $I_1$ が成り立つ。
+
+$I_1 \implies I_2$：$j \colon V_{\lambda+1} \to V_{\lambda+1}$ を非自明初等埋め込みとし、臨界列 $\langle \kappa_n \mid n < \omega \rangle$ について $\lambda = \sup_{n < \omega} \kappa_n$ とする（もし $\sup_{n<\omega} \kappa_n < \lambda$ ならば $\lambda$ を $\sup_{n<\omega} \kappa_n$ に置き換えて制限してよい）。任意の $x \in V_\lambda$ に対して、$x \in V_{\kappa_{n+1}} = j(V_{\kappa_n})$ となる最小の $n = n(x) < \omega$ を取り、$V_{\kappa_{n(x)}}$ 上の超フィルター
+\[
+  U_x = \bigl\{ A \subseteq V_{\kappa_{n(x)}} \bigm| x \in j(A) \bigr\}
+\]
+を定める（各 $A \subseteq V_{\kappa_{n(x)}}$ は $V_{\lambda+1}$ の元ゆえ $j(A)$ が定まる）。$x, y \in V_\lambda$ に対して対 $\langle x, y \rangle \in V_\lambda$ を考え、射影写像 $\pi_1, \pi_2$ によって誘導される超冪間の初等埋め込み $\Ult(V, U_x) \to \Ult(V, U_{\langle x, y \rangle})$ の有向系 $\langle \Ult(V, U_x) \mid x \in V_\lambda \rangle$ を作り、その直極限構造 $(\mathcal{N}, E)$ を取る（Scott のトリックによるクラス構造）。
+
+$(\mathcal{N}, E)$ が整礎的であることを示す。背理法により無限下降列 $\cdots \mathrel{E} [f_2]_{U_{x_2}} \mathrel{E} [f_1]_{U_{x_1}} \mathrel{E} [f_0]_{U_{x_0}}$ が存在すると仮定する。各 $k < \omega$ で $n_k = n(x_k)$ とおき、集合
+\[
+  A_k = \bigl\{ (u, v) \in V_{\kappa_{n_k}} \times V_{\kappa_{n_{k+1}}} \bigm| f_{k+1}(v) \in f_k(u) \bigr\} \in V_{\lambda+1}
+\]
+を定める。直極限における $E$ の定義よりすべての $k < \omega$ で $(x_k, x_{k+1}) \in j(A_k)$ が成り立つ。したがって、列 $\vec{x} = \langle x_k \mid k < \omega \rangle \in {}^\omega V_\lambda \subseteq V_{\lambda+1}$ は $V_{\lambda+1}$ において論理式
+\[
+  \exists \vec{y} \in {}^\omega V_\lambda\,\forall k < \omega\,\bigl((y_k, y_{k+1}) \in j(A_k)\bigr)
+\]
+を証する。$\langle A_k \mid k < \omega \rangle \in V_{\lambda+1}$ と $j \colon V_{\lambda+1} \to V_{\lambda+1}$ の初等性（および $j(\omega) = \omega$）より、$V_{\lambda+1}$ 内にある列 $\langle y_k \mid k < \omega \rangle \in {}^\omega V_\lambda$ が存在してすべての $k < \omega$ で $(y_k, y_{k+1}) \in A_k$、すなわち $\cdots \in f_2(y_2) \in f_1(y_1) \in f_0(y_0)$ となり基礎の公理に矛盾する。
+
+集合性と外延性も直ちに成り立つため、Mostowski 崩壊補題（\cref{thm:ch05_mostowski}）により $(\mathcal{N}, E) \cong (M, \in)$ なる推移的クラス $M$ と初等埋め込み $k \colon V \to M$ が得られる。各 $x \in V_\lambda$ について恒等写像 $\id_{V_{\kappa_{n(x)}}}$ の代表元 $[\id]_{U_x}$ の崩壊像は帰納法により $x$ 自身と一致するため $V_\lambda \subseteq M$ であり、かつ $k \restr V_\lambda = j \restr V_\lambda$ より $k$ の臨界列の上限は $\lambda$ である。ゆえに $I_2$ が成り立つ。
+
+$I_2 \implies I_3$：$\jmap$ が $V_\lambda \subseteq M$（$\lambda = \sup_{n<\omega} \kappa_n$）を満たすとき、$j(\lambda) = \lambda$ かつ $V_\lambda^M = V_\lambda$ であるから、制限 $j \restr V_\lambda \colon V_\lambda \to V_\lambda$ は非自明初等埋め込みを与え、$I_3$ が成り立つ。
+\end{proof}
+
+\section{Kunen の不整合定理（1971）}
+
+いよいよ本章の頂点である\textbf{Kunen の不整合定理}を証明する。第7章で証明した Solovay の定常集合分割定理（\cref{thm:ch07_solovay_splitting}）を用いることで、$\ZFC$ において非自明初等埋め込み $j \colon V \to V$ が存在し得ないことが驚くほど透明かつ完全に証明される\cite{kanamori2003higher,jech2003set}。
+
+\begin{theorem}[Kunen の不整合定理（Kunen, 1971）]\label{thm:ch21_kunen_inconsistency}
+$\ZFC$ において、宇宙全体から宇宙全体への非自明初等埋め込み $j \colon V \to V$ は存在しない。
+\end{theorem}
+\begin{proof}
+背理法により、非自明初等埋め込み $j \colon V \to V$ が存在すると仮定する。$\kappa_0 = \crit(j)$ とし、\cref{rec:ch21_critical_sequence} により臨界列 $\langle \kappa_n \mid n < \omega \rangle$ とその上限 $\lambda = \sup_{n < \omega} \kappa_n$ を定める。このとき $j(\lambda) = \lambda$ であり、したがって初等性から後続基数 $\lambda^+$ についても $j(\lambda^+) = \lambda^+$ が成り立つ。
+
+$\lambda^+$ は非可算正則基数（\cref{cor:ch06_succ_regular}）である。集合
+\[
+  S = \bigl\{ \alpha < \lambda^+ \bigm| \cf(\alpha) = \omega \bigr\}
+\]
+は $\lambda^+$ の定常部分集合である（任意のクラブ集合 $C \subseteq \lambda^+$ に対し、$C$ の元の厳密増加 $\omega$-列の上限は $C \cap S$ に属する）。Solovay の定常集合分割定理（\cref{thm:ch07_solovay_splitting}）により、$S$ を $\lambda^+$ 個（したがって特に $\lambda$ 個）の互いに素な定常部分集合に分割できる。すなわち、族 $\vec{S} = \langle S_\alpha \mid \alpha < \lambda \rangle$ であって、各 $S_\alpha \subseteq S$ は $\lambda^+$ の定常集合、$\alpha \neq \alpha'$ なら $S_\alpha \cap S_{\alpha'} = \emptyset$、かつ $\bigcup_{\alpha < \lambda} S_\alpha = S$ を満たすものが存在する。
+
+$\vec{T} = \langle T_\alpha \mid \alpha < \lambda \rangle := j(\vec{S})$ とおく。$j(\lambda) = \lambda$、$j(\lambda^+) = \lambda^+$、$j(S) = S$ と初等性により、$\vec{T}$ もまた $S$ の $\lambda$ 個の互いに素な定常部分集合への分割であり、各 $\alpha < \lambda$ に対して $T_{j(\alpha)} = j(S_\alpha)$ が成り立つ。
+
+いま像集合 $E = j''\lambda^+ = \{j(\beta) \mid \beta < \lambda^+\} \subseteq \lambda^+$ を考える。
+\begin{itemize}
+  \item \textbf{非有界性}：任意の $\gamma < \lambda^+$ に対し $\gamma \le j(\gamma) \in E$ であるから、$E$ は $\lambda^+$ で非有界である。
+  \item \textbf{$\omega$-閉性}：$\langle j(\beta_n) \mid n < \omega \rangle$ を $E$ の厳密増加 $\omega$-列とする。$\beta = \sup_{n < \omega} \beta_n < \lambda^+$ とおき、関数 $g \colon \omega \to \beta$ を $g(n) = \beta_n$ で定める。$j(\omega) = \omega$ かつすべての $n < \omega$ で $j(g)(n) = j(g(n)) = j(\beta_n)$ であるから、初等性より $\sup_{n < \omega} j(\beta_n) = \sup_{n < \omega} j(g)(n) = j(\sup_{n < \omega} g(n)) = j(\beta) \in E$ である。
+\end{itemize}
+$E$ の $\lambda^+$ における順序位相の閉包 $\overline{E} = E \cup \{\gamma < \lambda^+ \mid \sup(E \cap \gamma) = \gamma\}$ は $\lambda^+$ のクラブ集合であり、上の $\omega$-閉性により $\overline{E} \cap S \subseteq E$ が成り立つ。
+
+ここで定常集合 $T_{\kappa_0} \subseteq S$ とクラブ集合 $\overline{E}$ の交わりから元 $\gamma \in T_{\kappa_0} \cap \overline{E}$ を 1 つ選ぶ。$\gamma \in \overline{E} \cap S \subseteq E = j''\lambda^+$ であるから、ある $\beta < \lambda^+$ が存在して $\gamma = j(\beta)$ である。$j(\beta) = \gamma \in S = j(S)$ より初等性から $\beta \in S = \bigcup_{\alpha < \lambda} S_\alpha$ であり、ある $\alpha < \lambda$ で $\beta \in S_\alpha$ となる。よって
+\[
+  \gamma = j(\beta) \in j(S_\alpha) = T_{j(\alpha)}
+\]
+を得る。したがって $\gamma \in T_{\kappa_0} \cap T_{j(\alpha)}$ であり、$\vec{T}$ の互いに素性から $j(\alpha) = \kappa_0$ が導かれる。
+
+しかし $\kappa_0 = \crit(j)$ は $j$ の値域に属さない（$\alpha < \kappa_0$ ならば $j(\alpha) = \alpha < \kappa_0$、$\alpha \ge \kappa_0$ ならば $j(\alpha) \ge j(\kappa_0) > \kappa_0$）。これは矛盾である。ゆえに非自明初等埋め込み $j \colon V \to V$ は存在しない。
+\end{proof}
+
+\begin{remark}[$V_{\lambda+2}$ での不整合限界と $I_0$ の意義]\label{rem:ch21_kunen_sharp}
+Kunen（1971）および Woodin・Harada による $\omega$-Jónsson 関数を用いた精緻化により、上の不整合定理はさらに鋭く「$\ZFC$ において非自明初等埋め込み $j \colon V_{\lambda+2} \to V_{\lambda+2}$ は存在しない」という形に強化される\cite{kanamori2003higher,dimonte2017i0}。したがって、公理 $I_1$（$j \colon V_{\lambda+1} \to V_{\lambda+1}$）および $I_0$（$j \colon L(V_{\lambda+1}) \to L(V_{\lambda+1})$）は $\ZFC$ と両立し得る巨大基数階層の文字通りの最上限に位置している。なお、$L(V_{\lambda+1})$ は選択公理を一般には満たさないため $I_0$ は Kunen の不整合定理を巧みに回避し、$L(\mathbb{R})$ における決定性公理 $\AD$ との驚くべき構造的類似性を示す。
+\end{remark}

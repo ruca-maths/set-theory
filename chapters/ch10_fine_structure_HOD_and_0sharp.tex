@@ -1,0 +1,375 @@
+% ==============================================================================
+% 第10章：微細構造・HOD・0# への導入
+% ==============================================================================
+\chapter{微細構造・\texorpdfstring{$\HOD$}{HOD}・\texorpdfstring{$\zeroSharp$}{0\#} への導入}\label{ch:ch10}
+
+第9章では、構成可能宇宙 $L$ が $\ZF$ の最小の内部モデルであり、$\AC$・$\GCH$・$\diamondsuit$ を満たすことを証明した。
+しかし現代の集合論では、$L$ は「小さすぎる」内部モデルでもあり、たとえば可測基数などの巨大基数が存在すると $V \neq L$ となる。
+では、$L$ と宇宙全体 $V$ のあいだにはどのような構造が広がっているのだろうか。
+
+本章では、第III部の締めくくりとして、現代の内部モデル理論・巨大基数論・集合論的地質学へ直結する 3 つの核心概念を導入する。
+第一に、$L$ と $V$ の中間に位置する「順序数だけから定義可能な骨格」である\textbf{遺伝的順序数定義可能集合}のクラス $\HOD$ を構成し、Myhill--Scott の定理（$\HOD \Models \ZFC$ かつ $L \subseteq \HOD \subseteq V$）を証明する。
+第二に、Gödel の $L_\alpha$ 階層を基礎的関数（rudimentary functions）によって精密化した Jensen の\textbf{$J_\alpha$-階層}と\textbf{微細構造}（$\Sigma_n$-射影 $\rho_n$・$\Sigma_1$-一様化）の基礎を確立する。
+第三に、宇宙 $V$ が $L$ を決定的に超越することを示す最初の超越的対象\textbf{$\zeroSharp$（ゼロ・シャープ）}と Silver 識別不可能集合を導入し、$\zeroSharp$ の存在から非自明な初等埋め込み $j \colon L \to L$ が生まれるメカニズムを証明する（参考文献：\cite{kunen1980set, kunen2011set, jech2003set, devlin1984constructibility, kanamori2003higher, steel2006outline}）。
+
+% ------------------------------------------------------------------------------
+\section{順序数定義可能集合 \texorpdfstring{$\OD$}{OD} と \texorpdfstring{$\HOD$}{HOD}}\label{sec:ch10_OD_and_HOD}
+% ------------------------------------------------------------------------------
+
+直観的には、集合 $x$ が「順序数定義可能」であるとは、何らかの $\LangSet$-論理式 $\psi(v_0, v_1, \dots, v_k)$ と順序数 $\gamma_1, \dots, \gamma_k \in \Ord$ によって $x$ が宇宙 $V$ 内で一意に特徴づけられることをいう。
+ところが第3章の Tarski の真理定義不可能性定理（\cref{thm:ch03_tarski_undefinability}）により、「ある論理式 $\psi$ が宇宙 $V$ 全体で成り立つ」という関係そのものは単一の $\LangSet$-論理式では書けない。
+この困難を一挙に解決するのが、第8章の Lévy--Montague の反映定理（\cref{thm:ch08_reflection}）である。すなわち、「$V$ 全体で順序数から定義可能」という条件を「ある累積階層 $V_\alpha$ の内部で順序数から定義可能」と置き換え、第9章で構築した集合論内の充足関係 $\Sat(V_\alpha, \varphi, s)$（\cref{rec:ch09_internal_sat}）によって単一の $\LangSet$-論理式として定義する。
+
+\begin{definition}[順序数定義可能集合 $\OD$ と遺伝的順序数定義可能集合 $\HOD$]\label{def:ch10_OD_HOD}
+\index{じゅんじょすうていぎかのうしゅうごう@順序数定義可能集合 ($\OD$)}
+\index{いでんてきじゅんじょすうていぎかのうしゅうごう@遺伝的順序数定義可能集合 ($\HOD$)}
+\begin{enumerate}
+  \item 集合 $x$ が\textbf{順序数定義可能}（ordinal definable、$x \in \OD$ と記す）であるとは、ある順序数 $\alpha \in \Ord$、論理式コード $\varphi \in \mathrm{Form}_{\in}$、および有限順序数列 $s \in {}^{<\omega} \alpha$（$1 + \dom(s) \ge \mathrm{arity}(\varphi)$）が存在して、$x \in V_\alpha$ かつ
+  \[
+    \forall y \in V_\alpha\,\bigl(y = x \iff \Sat(V_\alpha, \varphi, \langle y \rangle \concat s)\bigr)
+  \]
+  が成り立つことをいう。
+  \item 集合 $x$ が\textbf{遺伝的順序数定義可能}（hereditarily ordinal definable、$x \in \HOD$ と記す）であるとは、$x \in \OD$ かつ $\tc(x) \subseteq \OD$ が成り立つことをいう。
+\end{enumerate}
+\end{definition}
+
+まず、この集合論内の定義が我々の直観（メタ言語での任意の $\LangSet$-論理式による順序数定義可能性）と完全に合致することを確認する。
+
+\begin{proposition}[メタ定義可能性の $\OD$ への包含]\label{prop:ch10_OD_reflection_equiv}
+任意の（メタ言語の）$\LangSet$-論理式 $\psi(v_0, v_1, \dots, v_k)$ に対し、$\ZF$ は次を証明する：
+任意の順序数 $\gamma_1, \dots, \gamma_k \in \Ord$ について、もし一意な集合 $x$ が存在して $\psi(x, \gamma_1, \dots, \gamma_k)$ が成り立つならば、$x \in \OD$ である。
+\end{proposition}
+
+\begin{proof}
+$x$ が $\psi(x, \gamma_1, \dots, \gamma_k)$ を満たす唯一の集合であるとする。
+$x, \gamma_1, \dots, \gamma_k \in V_{\alpha_0}$ となる順序数 $\alpha_0 \in \Ord$ をとる。
+累積クラス階層 $\langle V_\alpha \mid \alpha \in \Ord \rangle$ と単一の論理式 $\psi(v_0, v_1, \dots, v_k)$ に反映定理（\cref{thm:ch08_reflection}）を適用すると、ある $\alpha > \alpha_0$ が存在して、すべての $y, z_1, \dots, z_k \in V_\alpha$ に対し
+\[
+  \psi^{V_\alpha}(y, z_1, \dots, z_k) \iff \psi(y, z_1, \dots, z_k)
+\]
+が成り立つ。
+特に $\gamma_1, \dots, \gamma_k \in V_{\alpha_0} \subseteq V_\alpha$ かつ $\gamma_1, \dots, \gamma_k < \alpha$（$\alpha_0 \ge \max_i(\gamma_i)+1$ にとれる）であり、$x \in V_\alpha$ である。
+したがって任意の $y \in V_\alpha$ に対し
+\[
+  y = x \iff \psi(y, \gamma_1, \dots, \gamma_k) \iff \psi^{V_\alpha}(y, \gamma_1, \dots, \gamma_k) \iff \Sat(V_\alpha, \gn{\psi}, \langle y, \gamma_1, \dots, \gamma_k \rangle)
+\]
+が成り立つ。ゆえに \cref{def:ch10_OD_HOD}(1) により $x \in \OD$ である。
+\end{proof}
+
+\begin{lemma}[$\OD$ の標準整列順序と切片の $\HOD$ 帰属]\label{lem:ch10_OD_wellorder}
+$\ZF$ において以下が成り立つ：
+\begin{enumerate}
+  \item $\OD$ 上にはパラメータなしの $\LangSet$-論理式で定義可能なクラス整列順序 $<_{\OD}$ が存在する。
+  \item 任意の順序数 $\alpha \in \Ord$ に対し、集合 $\OD \cap V_\alpha$ および $\HOD \cap V_\alpha$ はいずれも $\OD$ に属する。さらに $\HOD \cap V_\alpha \in \HOD$ である。
+  \item 任意の $x \in \HOD$ に対し、$<_{\OD} \cap (x \times x) \in \HOD$ である。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) 各 $x \in \OD$ に対し、\cref{def:ch10_OD_HOD}(1) を証人する 3 組 $(\alpha, \varphi, s) \in \Ord \times \mathrm{Form}_{\in} \times {}^{<\omega}\Ord$（ただし $s \in {}^{<\omega} \alpha$）のうち、次の辞書式順序で最小のものを $\mathrm{ocode}(x)$ とおく：
+第1成分は $\alpha \in \Ord$ の通常順序、第2成分は \cref{rec:ch09_L_wellorder} で固定した $\mathrm{Form}_{\in}$ 上の整列順序 $\prec_{\mathrm{Form}}$、第3成分は ${}^{<\omega}\Ord$ 上の長さ優先辞書式整列順序とする。
+この 3 組の順序は $\Ord \times \mathrm{Form}_{\in} \times {}^{<\omega}\Ord$ 上のクラス整列順序であり、$x \mapsto \mathrm{ocode}(x)$ は単射である（同じ $(\alpha, \varphi, s)$ は $V_\alpha$ 内で一意な元しか定義しない）。
+よって $x <_{\OD} y \iff \mathrm{ocode}(x) < \mathrm{ocode}(y)$ によって $\OD$ 上の定義可能なクラス整列順序 $<_{\OD}$ が得られる。
+
+(2) 順序数 $\alpha \in \Ord$ を固定する。集合 $A = \OD \cap V_\alpha$ は「$\forall y\,(y \in A \leftrightarrow y \in V_\alpha \land y \in \OD)$」という、順序数 $\alpha$ のみをパラメータとする $\LangSet$-論理式で一意に定義される。よって \cref{prop:ch10_OD_reflection_equiv} により $A \in \OD$ である。
+同様に $B = \HOD \cap V_\alpha$ も $\alpha$ のみから一意に定義されるため $B \in \OD$ である。さらに任意の $y \in B$ は $y \in \HOD$ ゆえ $y \in \OD$ かつ $\tc(y) \subseteq \OD$ であるから、$\tc(B) = B \cup \bigcup_{y \in B} \tc(y) \subseteq \OD$ となる。したがって $B = \HOD \cap V_\alpha \in \HOD$ である。
+
+(3) $x \in \HOD$ とする。$x \in \OD$ なので、$x$ はある $\alpha, \varphi, s$ によって順序数のみから一意に定義される。
+すると集合 $R = <_{\OD} \cap (x \times x)$ も「$x$ の定義式」と「$<_{\OD}$ のパラメータなし定義式」の合成によって同じ順序数パラメータから一意に定義されるため、\cref{prop:ch10_OD_reflection_equiv} により $R \in \OD$ である。
+さらに $R$ の各元は $(a, b) = \{\{a\}, \{a, b\}\}$（$a, b \in x$）であり、$a, b \in x \subseteq \HOD$ より $a, b \in \OD$ かつ $\tc(a), \tc(b) \subseteq \OD$ である。
+また 2 元集合 $\{a, b\}$ は $a, b$ の順序数コードから一意に定義できるので $\{a, b\} \in \OD$ であり、同様に $\{a\}, (a, b) \in \OD$ となる。
+よって $\tc(R) \subseteq R \cup \{(a,b), \{a\}, \{a,b\} \mid a, b \in x\} \cup \tc(x) \subseteq \OD$ となり、$R \in \HOD$ を得る。
+\end{proof}
+
+以上の準備のもとで、Myhill--Scott の定理を完全に証明できる。
+
+\begin{theorem}[Myhill--Scott の定理：$\HOD$ は $\ZFC$ の内部モデル]\label{thm:ch10_HOD_models_ZFC}
+\index{まいひるすこっとのていり@Myhill--Scott の定理 ($\HOD \Models \ZFC$)}
+$\ZF$ において、$\HOD$ は $\ZFC$ の内部モデルであり、
+\[
+  L \subseteq \HOD \subseteq V
+\]
+が成り立つ。
+\end{theorem}
+
+\begin{proof}
+まず $\HOD$ が推移クラスであることを確認する：$x \in \HOD$ かつ $y \in x$ とすると、$y \in \tc(x) \subseteq \OD$ かつ $\tc(y) \subseteq \tc(x) \subseteq \OD$ であるから $y \in \HOD$ である。
+次に任意の順序数 $\gamma \in \Ord$ に対し、$\gamma$ 自身は $V_{\gamma+1}$ 内でパラメータ $\gamma$ により $y = \gamma$ と定義可能ゆえ $\gamma \in \OD$ であり、$\tc(\gamma) = \gamma \subseteq \Ord \subseteq \OD$ なので $\Ord \subseteq \HOD$ である。
+
+以下、$\ZFC$ の各公理が $\HOD$ で成り立つことを順に検証する。
+\begin{itemize}
+  \item \textbf{外延性・空集合・無限・基礎の公理}：$\HOD$ は推移クラスなので外延性（\cref{prop:ch08_trans_extensionality}）と基礎の公理が成り立つ。$\emptyset$ と $\omega$ は順序数ゆえ $\HOD$ に属し、空集合・無限公理も $\Delta_0$-絶対性より成り立つ。
+  \item \textbf{対・和集合の公理}：$a, b \in \HOD$ とする。$a, b$ がそれぞれ順序数パラメータ $\vec{\gamma}_a, \vec{\gamma}_b$ から一意に定義されるならば、$\{a, b\}$ および $\bigcup a$ も同じ順序数パラメータから一意に定義されるので \cref{prop:ch10_OD_reflection_equiv} より $\OD$ に属する。さらに $\tc(\{a, b\}) = \{a, b\} \cup \tc(a) \cup \tc(b) \subseteq \OD$ および $\tc(\bigcup a) \subseteq \tc(a) \subseteq \OD$ より $\{a, b\}, \bigcup a \in \HOD$ である。
+  \item \textbf{分出公理図式}：$a \in \HOD$、パラメータ $p_1, \dots, p_m \in \HOD$、および $\LangSet$-論理式 $\varphi(x, p_1, \dots, p_m)$ に対し、$b = \{x \in a \mid \varphi^{\HOD}(x, p_1, \dots, p_m)\}$ を考える。
+  クラス $\HOD$ はパラメータなしの $\LangSet$-論理式で定義されており、$a, p_1, \dots, p_m \in \OD$ はそれぞれ順序数パラメータから一意に定義されるため、$b$ もそれらの順序数パラメータを合わせた有限個の順序数から一意に定義される。よって \cref{prop:ch10_OD_reflection_equiv} より $b \in \OD$ である。
+  さらに $b \subseteq a \subseteq \HOD$ ゆえ $\tc(b) \subseteq \tc(a) \subseteq \OD$ となり、$b \in \HOD$ を得る。
+  \item \textbf{冪集合公理}：$a \in \HOD$ とする。$a \in V_\alpha$ なる順序数 $\alpha$ をとれば、$\power(a) \cap \HOD \subseteq \HOD \cap V_{\alpha+1}$ である。
+  \cref{lem:ch10_OD_wellorder}(2) より $\HOD \cap V_{\alpha+1} \in \HOD$ であるから、すでに示した $\HOD$ における分出公理により $\power(a) \cap \HOD = \{y \in \HOD \cap V_{\alpha+1} \mid y \subseteq a\} \in \HOD$ である。
+  \item \textbf{置換公理図式}：$a, \vec{p} \in \HOD$ とし、$\varphi^{\HOD}(x, y, \vec{p})$ が $a$ 上で関数関係を満たすとする。
+  $V$ の置換公理により像 $b = \{y \in \HOD \mid \exists x \in a\,\varphi^{\HOD}(x, y, \vec{p})\}$ は集合であり、ある $\alpha \in \Ord$ で $b \subseteq V_\alpha$、すなわち $b \subseteq \HOD \cap V_\alpha \in \HOD$ である。
+  よって $\HOD$ における分出公理を集合 $\HOD \cap V_\alpha \in \HOD$ に適用して $b \in \HOD$ を得る。
+  \item \textbf{選択公理}：任意の $x \in \HOD$ に対し、\cref{lem:ch10_OD_wellorder}(3) より $<_{\OD} \cap (x \times x) \in \HOD$ は $\HOD$ における $x$ の整列順序である。よって整列可能定理が $\HOD$ で成り立ち、\cref{thm:ch06_ac_equivalents} より $\HOD \Models \AC$ である。
+\end{itemize}
+最後に、$\HOD$ は $\ZF$ の内部モデルであるから、$L$ の最小性（\cref{thm:ch09_L_absoluteness}(3)）により $L \subseteq \HOD \subseteq V$ が直ちに従う。
+\end{proof}
+
+\begin{remark}[$\HOD$ の非絶対性]\label{rem:ch10_HOD_non_abs}
+$L$ については常に $L^L = L$ が成り立つ（\cref{thm:ch09_L_absoluteness}(4)）のに対し、$\HOD$ の定義には宇宙全体の累積階層 $V_\alpha$ が現れるため、一般には $\HOD^{\HOD} \subsetneq \HOD$ となり得る（$\HOD$ は一般には $\HOD$ 自身に対して絶対ではない）。
+\end{remark}
+
+% ------------------------------------------------------------------------------
+\section{基礎的関数・Jensen の \texorpdfstring{$J_\alpha$}{J\_α}-階層・微細構造の基礎}\label{sec:ch10_fine_structure}
+% ------------------------------------------------------------------------------
+
+第9章で構築した Gödel の階層 $L_\alpha$ は、$\GCH$ や $\diamondsuit$ の証明には極めて有効であったが、後続順序数段階 $L_{\alpha+1} = \Def(L_\alpha)$ では順序対や基本集合演算に関して閉じておらず、また一挙に任意の量化子複雑度の定義可能部分集合を取り込んでしまうため、$L_\alpha$ の内部における $\Sigma_n$-定義可能性を精密に制御しにくいという弱点がある。
+Ronald Jensen（1972）は、一階定義可能性 $\Def$ の代わりに\textbf{基礎的関数}（rudimentary functions）による閉包を用いることで、どの段階 $J_\alpha$ も推移的かつ基礎的関数で閉じた階層 $J_\alpha$ を構成し、\textbf{微細構造理論}（fine structure theory）を切り開いた。
+
+\begin{definition}[基礎的関数（Rudimentary Functions）]\label{def:ch10_rudimentary}
+\index{きそてきかんすう@基礎的関数 (rudimentary function)}
+各自然数 $n \ge 1$ に対するクラス関数 $f \colon V^n \to V$ の集まりの中で、以下の初期関数を含み、合成と有界和集合の 2 演算で閉じた最小のクラスに属する関数を\textbf{基礎的関数}（rudimentary function）という：
+\begin{enumerate}
+  \item \textbf{射影}：$f(x_1, \dots, x_n) = x_i$（$1 \le i \le n$）。
+  \item \textbf{差集合}：$f(x_1, \dots, x_n) = x_i \setminus x_j$（$1 \le i, j \le n$）。
+  \item \textbf{非順序対}：$f(x_1, \dots, x_n) = \{x_i, x_j\}$（$1 \le i, j \le n$）。
+  \item \textbf{合成}：$h \colon V^k \to V$ と $g_1, \dots, g_k \colon V^n \to V$ が基礎的関数ならば、$f(\vec{x}) = h(g_1(\vec{x}), \dots, g_k(\vec{x}))$ も基礎的関数。
+  \item \textbf{有界和集合}：$g \colon V^{n+1} \to V$ が基礎的関数ならば、$f(y, x_1, \dots, x_n) = \bigcup_{z \in y} g(z, x_1, \dots, x_n)$ も基礎的関数。
+\end{enumerate}
+空でない推移集合 $M$ がすべての基礎的関数の値に関して閉じているとき、$M$ は\textbf{基礎的に閉じている}（rudimentarily closed）という。
+\end{definition}
+
+\begin{proposition}[基礎的関数の基本閉包性質と $\Delta_0$-分出]\label{prop:ch10_rud_basics}
+以下はいずれも基礎的関数（または基礎的関数で閉じた操作）である：
+\begin{enumerate}
+  \item 空集合 $\emptyset$（$x \setminus x$）、単元集合 $\{x\} = \{x, x\}$、二項和集合 $x \cup y = \bigcup_{z \in \{x, y\}} z$、一般和集合 $\bigcup x = \bigcup_{z \in x} z$、共通部分 $x \cap y = x \setminus (x \setminus y)$、後者 $x^+ = x \cup \{x\}$。
+  \item Kuratowski 順序対 $(x, y) = \{\{x\}, \{x, y\}\}$、直積 $A \times B = \bigcup_{a \in A} \bigcup_{b \in B} \{(a, b)\}$、定義域 $\dom(R)$・値域 $\ran(R)$・制限 $f \restr A$。
+  \item 任意の $\Delta_0$-論理式 $\varphi(z, x_1, \dots, x_n)$ に対し、分出関数 $f(y, \vec{x}) = \{z \in y \mid \varphi(z, \vec{x})\}$ は基礎的関数である。
+  \item すべての基礎的関数 $f$ は、任意の基礎的に閉じた推移集合 $M$ と $V$ の間で絶対である。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) および (2) の順序対・直積は \cref{def:ch10_rudimentary} の 5 規則の直接の合成で得られる。
+$\dom(R)$ については、$R$ の各元 $p \in R$ に対し $p = (a, b)$ なる第1成分を取り出す操作を、(3) の $\Delta_0$-分出を用いて示すことができる。よって先に (3) を証明する。
+
+(3) 関係 $P(x_1, \dots, x_n)$ が基礎的であるとは、その特性関数 $\chi_P(\vec{x})$（$P(\vec{x})$ なら $\{ \emptyset \} = 1$、偽なら $\emptyset = 0$）が基礎的関数であることをいう。
+まず $\chi_P$ が基礎的ならば、$f_P(y, \vec{x}) = \{z \in y \mid P(z, \vec{x})\} = \bigcup_{z \in y} \bigcup_{u \in \chi_P(z, \vec{x})} \{z\}$（$P(z, \vec{x})$ が真なら $\{z\}$、偽なら $\emptyset$ の和集合）も基礎的関数である。
+ここですべての $\Delta_0$-論理式 $\varphi(\vec{x})$ が基礎的関係であることを $\varphi$ の構造帰納法で示す：
+\begin{itemize}
+  \item $x \in y$ については、$g(z, x) = \{0 \mid z = x\}$ を先に作るのではなく、まず $x \setminus y = \emptyset \iff x \subseteq y$ に着目する。$t(u) = \bigcup_{v \in u} \{0\}$ とおけば、$u \neq \emptyset \implies t(u) = 1$、$u = \emptyset \implies t(u) = 0$ である。すると $\chi_{\subseteq}(x, y) = 1 \setminus t(x \setminus y)$ は基礎的である。よって $\chi_{=}(x, y) = \chi_{\subseteq}(x, y) \cap \chi_{\subseteq}(y, x)$ も基礎的であり、$\chi_{\in}(x, y) = \chi_{\subseteq}(\{x\}, y)$ も基礎的である。
+  \item $\neg \varphi$ については $\chi_{\neg \varphi} = 1 \setminus \chi_\varphi$、$\varphi \land \psi$ については $\chi_{\varphi \land \psi} = \chi_\varphi \cap \chi_\psi$ なので基礎的である。
+  \item $\exists z \in y\,\varphi(z, \vec{x})$ については、$\chi_{\exists z \in y\,\varphi}(y, \vec{x}) = \bigcup_{z \in y} \chi_\varphi(z, \vec{x})$（証人が存在すれば $1$、存在しなければ $0$）なので有界和集合により基礎的である。
+\end{itemize}
+よってすべての $\Delta_0$-論理式 $\varphi$ に対し $\{z \in y \mid \varphi(z, \vec{x})\}$ は基礎的関数である。
+(2) の残り $\dom(R), \ran(R), f \restr A$ は、$\bigcup\bigcup R$ からの $\Delta_0$-分出（\cref{prop:ch08_delta0_concepts}(3)）として表せるので基礎的である。
+
+(4) 基礎的関数の定義に現れる 5 規則のグラフはすべて $\Delta_0$-論理式で書ける（合成と有界和集合は有界量化子のみで表現可能）ため、基礎的に閉じた推移集合 $M$ と $V$ の間で \cref{thm:ch08_delta0_absoluteness}(1) により絶対である。
+\end{proof}
+
+任意の推移集合 $X$ に対し、$X \cup \{X\}$ から有限個の基礎的関数の生成基底の適用を $\omega$ 回繰り返して得られる最小の基礎的に閉じた推移集合を $\rud(X)$ と記す。
+具体的には、$B(Y)$ を「$Y$ の元たちに \cref{def:ch10_rudimentary} の 9 個の有限基底関数（射影・差・対・直積・像・逆像など、任意の基礎的関数がそれらの合成で表せる有限基底；Jensen の有限基底定理）を 1 回適用して得られる集合」として $R_0 = X \cup \{X\}, R_{n+1} = R_n \cup B(R_n)$ とおき $\rud(X) = \bigcup_{n \in \omega} R_n$ と定義する（より直接には、基礎的関数の有限構文コード集合 $\mathrm{RudCode} \subseteq V_\omega$ を定め、$\rud(X) = \{f(\vec{a}) \mid f \in \mathrm{RudCode},\; \vec{a} \in {}^{<\omega}(X \cup \{X\})\}$ としても一致する）。
+
+\begin{transfinitedef}[label={rec:ch10_J_hierarchy}]{Jensen の $J_\alpha$-階層}
+\index{じぇんせんのJかいそう@Jensen の $J_\alpha$-階層}
+\recbasis{順序数上の超限再帰定理（\cref{thm:ch05_transfinite_recursion}）を用いる。}
+\recclassfn{規定クラス関数 $G(\alpha, s)$ を
+\[
+  G(\alpha, s) = \begin{cases}
+    \emptyset & (\alpha = 0), \\
+    \rud(s(\beta)) & (\alpha = \beta + 1 \in \Succ), \\
+    \bigcup \ran(s) & (\alpha \in \Lim)
+  \end{cases}
+\]
+と定める。これにより一意に定まる階層 $J_0 = \emptyset$, $J_{\beta+1} = \rud(J_\beta)$, $J_\lambda = \bigcup_{\xi < \lambda} J_\xi$ を\textbf{Jensen の $J_\alpha$-階層}という。}
+\recwelldef{基礎的関数の有限コード族 $\mathrm{RudCode}$ は可算集合であり、各コードに対する関数値は $\omega$ 上の再帰で一意に定まる。置換公理と和集合公理により $\rud(X)$ は $\ZF^-$ 内で全域的なクラス関数であるから、超限再帰定理により各 $\alpha \in \Ord$ に対して $J_\alpha$ が一意に存在する。}
+\end{transfinitedef}
+
+\begin{proposition}[$J_\alpha$-階層の基本性質と $L$ との一致]\label{prop:ch10_J_hierarchy_basics}
+$\ZF$ において、すべての順序数 $\alpha \in \Ord$ に対し以下が成り立つ：
+\begin{enumerate}
+  \item $J_\alpha$ は推移集合かつ基礎的に閉じており、$\alpha < \beta \implies J_\alpha \in J_\beta$ かつ $J_\alpha \subseteq J_\beta$ である。
+  \item 任意の推移集合 $X$ に対し $\Def(X) \subseteq \rud(X)$ である。
+  \item $L_\alpha \subseteq J_\alpha \subseteq L_{\omega \cdot \alpha}$ が成り立ち、特に $\bigcup_{\alpha \in \Ord} J_\alpha = L$ である。
+  \item $J_\alpha \cap \Ord = \omega \cdot \alpha$ である。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $\rud(X)$ は $X \cup \{X\}$ を含む最小の基礎的に閉じた集合であり、推移集合 $X$ に対して $X \cup \{X\}$ は推移的、さらに基礎的関数（差・対・有界和集合）は推移集合の族を保存する（$z \in x \setminus y \implies z \in x$、$z \in \{x,y\} \implies z \in \{x,y\}$、$z \in \bigcup_{u \in y} g(u, \vec{x}) \implies \exists u \in y\,(z \in g(u,\vec{x}))$ なので $R_n$ が推移的なら $R_{n+1}$ も推移的）。よって超限帰納法によりすべての $J_\alpha$ は推移的かつ基礎的に閉じている。
+
+(2) 推移集合 $X$ と任意の $Y \in \Def(X)$ をとる。するとあるメタ論理式 $\varphi(v_0, v_1, \dots, v_k)$ とパラメータ $p_1, \dots, p_k \in X$ に対し $Y = \{a \in X \mid \varphi^X(a, p_1, \dots, p_k)\}$ である。
+$\varphi$ の構造に関する帰納法で「任意の $m$-変数論理式 $\psi(u_1, \dots, u_m)$ に対し集合 $E_\psi = \{(a_1, \dots, a_m) \in X^m \mid \psi^X(a_1, \dots, a_m)\}$ が $\rud(X)$ に属する」ことを示す：
+\begin{itemize}
+  \item 原子論理式 $u_i \in u_j$, $u_i = u_j$ は $\Delta_0$-論理式であり、$X \in \rud(X)$ から直積 $X^m \in \rud(X)$ を作り、\cref{prop:ch10_rud_basics}(3) の $\Delta_0$-分出を適用することで $E_\psi \in \rud(X)$ を得る。
+  \item 否定 $\neg \psi$ は $E_{\neg \psi} = X^m \setminus E_\psi \in \rud(X)$、含意 $\psi \to \chi$ は $(X^m \setminus E_\psi) \cup E_\chi \in \rud(X)$ である。
+  \item 存在量化 $\exists w\,\psi(w, u_1, \dots, u_m)$ は、$E_\psi \subseteq X \times X^m$ の第 2 成分への射影 $\ran(E_\psi) \in \rud(X)$（\cref{prop:ch10_rud_basics}(2)）である。
+\end{itemize}
+最後に $Y = \{a \in X \mid (a, p_1, \dots, p_k) \in E_\varphi\}$ は $X, E_\varphi, p_1, \dots, p_k \in \rud(X)$ からの $\Delta_0$-分出ゆえ $Y \in \rud(X)$ である。ゆえに $\Def(X) \subseteq \rud(X)$ を得る。
+
+(3) まず $J_\alpha \subseteq L_{\omega \cdot \alpha}$ を $\alpha$ に関する超限帰納法で示す。$\alpha = 0$ では $J_0 = \emptyset = L_0$ である。
+任意の推移集合 $X \subseteq L_\gamma$（$\gamma \in \Lim$ または $\gamma = 0$）に対し、\cref{def:ch10_rudimentary} の基本基礎的関数（差・対・有界和集合）はいずれも $L_\xi$ から $L_{\xi+k}$（ある有限の $k \in \omega$）の中へ値を写すため、有限回合成で生成される $\rud(X)$ は $L_{\gamma + \omega}$ に含まれる。
+よって $J_\beta \subseteq L_{\omega \cdot \beta}$ を仮定すれば $J_{\beta+1} = \rud(J_\beta) \subseteq L_{\omega \cdot \beta + \omega} = L_{\omega \cdot (\beta+1)}$ であり、極限段階も和集合から従う。特に $J_1 = \rud(\emptyset) = V_\omega = L_\omega$ である。
+
+次に「任意の $\alpha \ge 1$ に対し $L_\alpha \subseteq J_\alpha$ かつすべての $\xi < \alpha$ で $L_\xi \in J_\alpha$」を $\alpha$ に関する超限帰納法で示す（$\alpha = 0$ では $L_0 = \emptyset = J_0$）：
+\begin{itemize}
+  \item $\alpha = 1$ のとき：$L_0 = \emptyset \in V_\omega = J_1$ かつ $L_1 = \{\emptyset\} \subseteq J_1$ である。
+  \item 後続 $\alpha = \beta + 1$（$\beta \ge 1$）のとき：帰納法の仮定より $L_\beta \subseteq J_\beta$ かつすべての $\xi < \beta$ に対し $L_\xi \in J_\beta$ である。
+  ここで $J_\beta$ は基礎的に閉じた推移集合であるため、$\mathrm{Form}_{\in}, {}^{<\omega} X, \Sat_X, \Def(X)$ および階層 $\xi \mapsto L_\xi$（$\xi < \beta$）の計算は $J_\beta$ 上で一階定義可能であり、したがって $L_\beta \in \Def(J_\beta) \subseteq \rud(J_\beta) = J_{\beta+1}$ を得る（(2) を用いた）。
+  すると $L_\beta \in J_{\beta+1}$ かつ $J_{\beta+1}$ は基礎的に閉じているため $\rud(L_\beta) \subseteq J_{\beta+1}$ であり、再び (2) より $L_{\beta+1} = \Def(L_\beta) \subseteq \rud(L_\beta) \subseteq J_{\beta+1}$ を得る。
+  \item 極限 $\alpha \in \Lim$ のとき：任意の $\xi < \alpha$ に対し $\xi + 1 < \alpha$ ゆえ $L_\xi \in J_{\xi+1} \subseteq J_\alpha$ であり、$L_\alpha = \bigcup_{\xi < \alpha} L_\xi \subseteq \bigcup_{\xi < \alpha} J_\xi = J_\alpha$ である。
+\end{itemize}
+以上により $L_\alpha \subseteq J_\alpha \subseteq L_{\omega \cdot \alpha}$、ゆえに $\bigcup_{\alpha \in \Ord} J_\alpha = L$ を得る。
+
+(4) $J_\alpha \subseteq L_{\omega \cdot \alpha} \subseteq V_{\omega \cdot \alpha}$ より $J_\alpha \cap \Ord \subseteq \omega \cdot \alpha$ である。
+逆の包含 $\omega \cdot \alpha \subseteq J_\alpha$ を $\alpha$ に関する超限帰納法で示す：$\alpha = 0$ では $\emptyset \subseteq J_0$。$\omega \cdot \beta \subseteq J_\beta$ を仮定すると、$\omega \cdot \beta = J_\beta \cap \Ord \in \Def(J_\beta) \subseteq J_{\beta+1}$ である。$J_{\beta+1}$ は基礎的に閉じているので後者演算 $x \mapsto x^+$ で閉じており、任意の $n \in \omega$ に対し $\omega \cdot \beta + n \in J_{\beta+1}$ となる。ゆえに $\omega \cdot (\beta + 1) = \omega \cdot \beta + \omega \subseteq J_{\beta+1}$ である。極限段階は和集合から従う。
+\end{proof}
+
+$J_\alpha$-階層の上には、$L_\alpha$ の標準整列順序 $<_\alpha$ と同様に、基礎的関数のコードと生成段階による標準整列順序 $<_{J_\alpha}$ が定まり、その重要な特徴として「すべての $x \in J_\alpha$ に対し、初期切片 $\{y \in J_\alpha \mid y <_{J_\alpha} x\}$ が $J_\alpha$ の元であり、しかも $x \mapsto \{y \in J_\alpha \mid y <_{J_\alpha} x\}$ が $J_\alpha$ 上で一様に $\Sigma_1$-定義可能である」（\textbf{許容的整列性}）ことが成り立つ（詳細な構成は \cite{devlin1984constructibility} に譲り、ここではこの性質から直ちに導かれる微細構造の核心定理を証明する）。
+
+\begin{definition}[$\Sigma_n$-射影 $\rho_n$ と $\Sigma_1$-一様化]\label{def:ch10_projectum}
+\index{しぐまnしゃえい@$\Sigma_n$-射影 ($\rho_n$)}
+\index{しぐま1いちようか@$\Sigma_1$-一様化}
+順序数 $\alpha \ge 1$ と自然数 $n \ge 1$ に対し：
+\begin{enumerate}
+  \item $J_\alpha$ の\textbf{$\Sigma_n$-射影}（$\Sigma_n$-projectum）$\rho_n(J_\alpha)$ とは、$J_\alpha$ 上のパラメータ付き $\Sigma_n$-論理式で定義可能な部分集合 $A \subseteq \omega \cdot \rho$ で $A \notin J_\alpha$ となるものが存在する最小の順序数 $\rho \le \alpha$ をいう（このとき $\omega \cdot \rho$ の代わりに順序数 $\gamma \le \omega \cdot \alpha$ で直接測る流儀もある）。
+  \item 構造 $M = (J_\alpha, \in)$ が\textbf{$\Sigma_1$-一様化性質}（$\Sigma_1$-uniformization）を満たすとは、任意のパラメータ付き $\Sigma_1(J_\alpha)$-定義可能二項関係 $R \subseteq J_\alpha \times J_\alpha$ に対し、$R$ を一様化する $\Sigma_1(J_\alpha)$-定義可能な部分関数 $f \subseteq R$（すなわち $\dom(f) = \dom(R)$ かつ $\forall x \in \dom(R)\,((x, f(x)) \in R)$）が存在することをいう。
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[$J_\alpha$ の $\Sigma_1$-一様化定理]\label{thm:ch10_sigma1_uniformization}
+任意の順序数 $\alpha \ge 1$ に対し、$J_\alpha$ が上で述べた標準整列順序 $<_{J_\alpha}$（初期切片が $J_\alpha$ の元かつ一様に $\Sigma_1(J_\alpha)$-定義可能）を備えることから、$J_\alpha$ は $\Sigma_1$-一様化性質を満たす。
+\end{theorem}
+
+\begin{proof}
+$R \subseteq J_\alpha \times J_\alpha$ をパラメータ $p \in J_\alpha$ を持つ $\Sigma_1(J_\alpha)$-定義可能関係とする。
+すなわち、ある $\Delta_0$-論理式 $\varphi_0(x, y, w, p)$ が存在して、任意の $x, y \in J_\alpha$ に対し
+\[
+  (x, y) \in R \iff \exists w \in J_\alpha\,\varphi_0(x, y, w, p)
+\]
+が成り立つ（複数の存在量化子は $J_\alpha$ が順序対で閉じているため単一の $w \in J_\alpha$ に束ねられる）。
+各 $x \in \dom(R)$ に対し、$\varphi_0(x, y, w, p)$ を満たす順序対 $z = (y, w) \in J_\alpha$ のうち $<_{J_\alpha}$-最小のものを $z_x = (y_x, w_x)$ とし、$f(x) = y_x$ と定める。
+すると $f \subseteq R$ かつ $\dom(f) = \dom(R)$ である。
+この部分関数 $f$ のグラフが $\Sigma_1(J_\alpha)$ であることを確認しよう。
+任意の $x, y \in J_\alpha$ に対し、$f(x) = y$ は次と同値である：
+\begin{align*}
+  \exists w \in J_\alpha\,\exists I \in J_\alpha\,\Bigl(&
+    I = \{u \in J_\alpha \mid u <_{J_\alpha} (y, w)\} \;\land\; \varphi_0(x, y, w, p) \\
+    &\land\; \forall u \in I\,\forall y' \in \bigcup u\,\forall w' \in \bigcup u\,\bigl(u = (y', w') \to \neg \varphi_0(x, y', w', p)\bigr)
+  \Bigr).
+\end{align*}
+ここで「$I = \{u \in J_\alpha \mid u <_{J_\alpha} (y, w)\}$」は標準整列順序の許容性により $\Sigma_1(J_\alpha)$-論理式で表され、後半の条件は $u \in I$ および $y', w' \in \bigcup u$ に関する有界量化子（$\Delta_0$-論理式）のみからなる。
+したがって全体は $\Sigma_1(J_\alpha)$-論理式であり、$f$ は $R$ を一様化する $\Sigma_1(J_\alpha)$ 部分関数である。
+\end{proof}
+
+この $\Sigma_1$-一様化定理を $\Sigma_1$ の万能述語（充足関係）に適用すると、$J_\alpha$ 上の $\Sigma_1$-Skolem 関数 $h_{J_\alpha}$ が得られ、任意の部分集合 $X \subseteq J_\alpha$ の $\Sigma_1$-初等閉包 $\Hull_1^{J_\alpha}(X)$ の解析や、より高次の $\Sigma_n$-微細構造（標準パラメータ $p_n$ とマスターコード）へと発展する。
+
+% ------------------------------------------------------------------------------
+\section{識別不可能集合と \texorpdfstring{$\zeroSharp$}{0\#} への導入}\label{sec:ch10_zero_sharp}
+% ------------------------------------------------------------------------------
+
+本章の最後に、構成可能宇宙 $L$ の限界を劇的に示す超越的対象 $\zeroSharp$（ゼロ・シャープ）を導入する。
+第2章のモデル理論の道具である\textbf{識別不可能集合}（indiscernibles）を $L_\lambda$ に適用することで、「$L$ の内部からは決して見えない対称性」を捉えることができる。
+
+\begin{definition}[順序識別不可能集合]\label{def:ch10_indiscernibles}
+\index{じゅんじょしきべつふかのうしゅうごう@順序識別不可能集合 (order indiscernibles)}
+$\Lang$-構造 $\Mfrak$ の台集合 $M$ の部分集合 $I \subseteq M$ が狭義全順序 $(I, <)$ を備えるとする。
+任意の $\Lang$-論理式 $\varphi(v_1, \dots, v_n)$ と、任意の 2 つの狭義増大 $n$ 組 $i_1 < \dots < i_n$ および $j_1 < \dots < j_n$（$i_k, j_k \in I$）に対して
+\[
+  \Mfrak \Models \varphi[i_1, \dots, i_n] \iff \Mfrak \Models \varphi[j_1, \dots, j_n]
+\]
+が成り立つとき、$(I, <)$ を $\Mfrak$ の\textbf{順序識別不可能集合}（set of order indiscernibles）という。
+\end{definition}
+
+任意の構造 $L_\lambda$ に対して、標準整列順序 $<_L$ を用いて Skolem 関数を定義できるため、部分集合 $A \subseteq L_\lambda$ に対して $A$ から生成される最小の初等部分構造（\textbf{定義可能 Skolem 閉包}）$\Hull^{L_\lambda}(A) \elem L_\lambda$ が一意に定まる（\cref{thm:ch09_L_models_GCH} の証明と同じ構成である）。
+このとき、$x \in \Hull^{L_\lambda}(A)$ であることと、ある $\LangSet$-論理式 $\varphi(v_0, v_1, \dots, v_n)$ と $a_1, \dots, a_n \in A$ が存在して $x$ が $L_\lambda$ において $\varphi(v_0, a_1, \dots, a_n)$ を満たす唯一の元であることは同値である（実際、$<_L$-最小の証人をとる操作自身が $L_\lambda$ 内で一階定義可能であるため、すべての Skolem 項は一階定義可能な元として表せる）。
+
+\begin{definition}[Silver 識別不可能類と $\zeroSharp$]\label{def:ch10_zero_sharp}
+\index{しるヴぁーしきべつふかのうしゅうごう@Silver 識別不可能集合}
+\index{ぜろしゃーぷ@$\zeroSharp$（ゼロ・シャープ）}
+順序数の真のクラス $I \subseteq \Ord$ が次の 4 条件を満たすとき、$I$ を $L$ の\textbf{Silver 識別不可能類}（class of Silver indiscernibles）という：
+\begin{enumerate}
+  \item すべての非可算基数 $\lambda$ について、$I \cap \lambda$ は $\lambda$ における順序型 $\lambda$ のクラブ集合（閉かつ非有界な部分集合）であり、特にすべての非可算基数 $\lambda$ は $I$ に属する。
+  \item 任意の非可算基数 $\lambda$ に対し、$(I \cap \lambda, <)$ は構造 $(L_\lambda, \in)$ の順序識別不可能集合である。
+  \item 任意の非可算基数 $\lambda$ に対し、$L_\lambda = \Hull^{L_\lambda}(I \cap \lambda)$ が成り立つ（すなわち $L_\lambda$ のすべての元は $I \cap \lambda$ の有限個の元から $L_\lambda$ 内で定義可能である）。
+  \item $I$ に属する任意の $\lambda < \mu$ に対し、$(L_\lambda, \in) \elem (L_\mu, \in)$ である。
+\end{enumerate}
+このような Silver 識別不可能類 $I$ が存在するとき、「\textbf{$\zeroSharp$ が存在する}」といい、自然数の集合（論理式コードの集合）
+\[
+  \zeroSharp = \bigl\{ \varphi \in \mathrm{Form}_{\in} \;\big|\; \mathrm{arity}(\varphi) = n \land \Sat(L_{\aleph_\omega}, \varphi, \langle \aleph_1, \dots, \aleph_n \rangle) \bigr\}
+\]
+を\textbf{$\zeroSharp$}（ゼロ・シャープ）と定義する（$\mathrm{arity}(\varphi) = 0$ すなわち文の場合は $\Sat(L_{\aleph_\omega}, \varphi, \emptyset)$ を意味する）。
+\end{definition}
+
+まず Silver 識別不可能類 $I$ の各元 $\lambda \in I$ に対し $L_\lambda$ が $L$ 全体の初等部分構造となることを確認し、その上で $\zeroSharp$ の存在から $L$ の非自明な初等埋め込みと $V \neq L$ を導出する。
+
+\begin{lemma}[$I$ の元における $L_\lambda \elem L$]\label{lem:ch10_silver_elem_chain}
+$I \subseteq \Ord$ を Silver 識別不可能類（\cref{def:ch10_zero_sharp}）とする。このとき、任意の $\lambda \in I$、任意の $\LangSet$-論理式 $\varphi(v_1, \dots, v_n)$、および任意の $a_1, \dots, a_n \in L_\lambda$ に対して
+\[
+  L_\lambda \Models \varphi[a_1, \dots, a_n] \iff \varphi^L(a_1, \dots, a_n)
+\]
+が成り立つ（すなわち $L_\lambda \elem L$ である）。
+\end{lemma}
+
+\begin{proof}
+任意の $\lambda \in I$、$\LangSet$-論理式 $\varphi(v_1, \dots, v_n)$、および $a_1, \dots, a_n \in L_\lambda$ をとる。
+\cref{def:ch10_zero_sharp}(1) により $I$ は $\Ord$ 上で非有界であるから、累積クラス階層 $\langle L_\alpha \mid \alpha \in \Ord \rangle$ と単一の論理式 $\varphi$ に対して反映定理（\cref{thm:ch08_reflection}）を適用して得られる $\beta > \lambda$ をさらに大きくとり、ある $\mu \in I$（$\mu > \lambda$）であって
+\[
+  \varphi^{L_\mu}(a_1, \dots, a_n) \iff \varphi^L(a_1, \dots, a_n)
+\]
+を満たすものを選ぶことができる（あるいはより直接に、$I$ の元 $\mu > \lambda$ の列挙上で $\varphi$ に対する Tarski--Vaught テスト \cref{thm:ch02_tarski_vaught} を適用してもよい：\cref{def:ch10_zero_sharp}(4) より任意の $\lambda < \mu$ in $I$ について $L_\lambda \elem L_\mu$ なので、$L = \bigcup_{\mu \in I} L_\mu$ において論理式の構造帰納法で直ちに $L_\lambda \elem L$ が従う）。
+ここでは後者の構造帰納法を明示する：原子論理式は推移包含 $L_\lambda \subseteq L$ より一致し、$\neg, \to$ は帰納仮定から保存される。$\varphi \equiv \exists v_0\,\psi(v_0, v_1, \dots, v_n)$ のとき、もし $\varphi^{L_\lambda}(\vec{a})$ なら証人 $b \in L_\lambda \subseteq L$ に対し帰納仮定より $\psi^L(b, \vec{a})$ ゆえ $\varphi^L(\vec{a})$ である。逆に $\varphi^L(\vec{a})$ ならある $b \in L$ で $\psi^L(b, \vec{a})$ が成り立つ。$I$ の非有界性より $b \in L_\mu$ かつ $\mu > \lambda$ なる $\mu \in I$ をとれば、帰納仮定を $\mu$ に適用して $\psi^{L_\mu}(b, \vec{a})$、ゆえに $L_\mu \Models \exists v_0\,\psi[v_0, \vec{a}]$ である。\cref{def:ch10_zero_sharp}(4) より $L_\lambda \elem L_\mu$ なので $L_\lambda \Models \exists v_0\,\psi[v_0, \vec{a}]$ を得る。
+\end{proof}
+
+\begin{theorem}[$\zeroSharp$ の存在から非自明初等埋め込み $j \colon L \to L$ と $V \neq L$]\label{thm:ch10_zero_sharp_embedding}
+\index{しょとううめこみ@$j \colon L \to L$（非自明初等埋め込み）}
+$\ZFC$ において $\zeroSharp$ が存在する（すなわち Silver 識別不可能類 $I \subseteq \Ord$ が存在する）と仮定する。このとき以下が成り立つ：
+\begin{enumerate}
+  \item $L$ から $L$ 自身への非自明な初等埋め込み $j \colon L \to L$（すなわち $j \neq \id_L$ であって、任意の $\LangSet$-論理式 $\varphi(v_1, \dots, v_n)$ と任意の $a_1, \dots, a_n \in L$ に対し $\varphi^L(a_1, \dots, a_n) \iff \varphi^L(j(a_1), \dots, j(a_n))$ を満たすクラス関数）が存在する。
+  \item $\zeroSharp \notin L$ である。特に $V \neq L$ である。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) $I \subseteq \Ord$ は順序数の非有界なクラスであるから、その狭義単調増大列挙 $\langle \iota_\alpha \mid \alpha \in \Ord \rangle$ が一意に定まる（超限再帰による最小元の列挙）。
+任意の $x \in L$ をとる。非可算基数 $\lambda \in I$ を $x \in L_\lambda$ となるようにとれば、\cref{def:ch10_zero_sharp}(3) より $x \in L_\lambda = \Hull^{L_\lambda}(I \cap \lambda)$ である。
+したがって、ある論理式コード $\tau \in \mathrm{Form}_{\in}$ と順序数 $\alpha_1 < \dots < \alpha_n$（$\iota_{\alpha_n} < \lambda$）が存在して、$L_\lambda$ において $x$ は $\tau(v_0, \iota_{\alpha_1}, \dots, \iota_{\alpha_n})$ を満たす唯一の元である。
+このとき、$\iota_{\alpha_n + 1} < \mu$ かつ $\lambda \le \mu$ を満たす非可算基数 $\mu \in I$ をとり、$L_\mu$ において $\tau(v_0, \iota_{\alpha_1 + 1}, \dots, \iota_{\alpha_n + 1})$ を満たす唯一の元を $j(x)$ と定義する。
+
+まず $j(x)$ が一意に存在し、表示 $(\lambda, \tau, \alpha_1, \dots, \alpha_n)$ および $\mu$ の選び方に依存しない（Well-defined である）ことを確認する。
+\cref{lem:ch10_silver_elem_chain} より $L_\lambda \elem L_\mu$ なので、$L_\mu$ においても「$\exists! v_0\,\tau(v_0, \iota_{\alpha_1}, \dots, \iota_{\alpha_n})$」が成り立つ。
+$\iota_{\alpha_1} < \dots < \iota_{\alpha_n}$ と $\iota_{\alpha_1+1} < \dots < \iota_{\alpha_n+1}$ はともに $I \cap \mu$ の狭義増大 $n$ 組であるから、$L_\mu$ における順序識別不可能性（\cref{def:ch10_zero_sharp}(2)）により、$L_\mu$ で「$\exists! v_0\,\tau(v_0, \iota_{\alpha_1+1}, \dots, \iota_{\alpha_n+1})$」が成り立つ。よって $j(x) \in L_\mu$ が一意に存在する。
+また、同じ $x \in L$ に別の表示 $(\lambda', \tau', \beta_1, \dots, \beta_m)$ を与えたとする。
+すべての添字 $\alpha_r + 1, \beta_s + 1$ の像より大きい非可算基数 $\nu \in I$（$\nu \ge \max(\lambda, \lambda', \mu, \mu')$）をとり、$\{\alpha_1, \dots, \alpha_n\} \cup \{\beta_1, \dots, \beta_m\}$ を昇順に並べて $\gamma_1 < \dots < \gamma_k$ とおく。
+$L_\lambda \elem L_\nu$ かつ $L_{\lambda'} \elem L_\nu$ より、$L_\nu$ において「$\tau(v_0, \iota_{\alpha_1}, \dots, \iota_{\alpha_n})$ の唯一の解と $\tau'(v_0, \iota_{\beta_1}, \dots, \iota_{\beta_m})$ の唯一の解は一致する（ともに $x$）」という $\iota_{\gamma_1} < \dots < \iota_{\gamma_k}$ に関する論理式が成り立つ。
+識別不可能性により $\iota_{\gamma_r}$ を一斉に $\iota_{\gamma_r + 1}$ にずらしても $L_\nu$ で同じ論理式が成り立つため、2 つの表示から定まる $j(x)$ は完全に一致する。
+
+次に $j \colon L \to L$ の初等性を確認する。
+任意の $\LangSet$-論理式 $\varphi(v_1, \dots, v_r)$ と $a_1, \dots, a_r \in L$ をとる。
+各 $a_s$ を表示する添字をすべて含む共通の増大列 $\gamma_1 < \dots < \gamma_k$ と、十分大きな非可算基数 $\nu \in I$（$\iota_{\gamma_k + 1} < \nu$）をとれば、\cref{lem:ch10_silver_elem_chain} により $L_\nu \elem L$ であり、
+\begin{align*}
+  \varphi^L(a_1, \dots, a_r)
+  &\iff L_\nu \Models \varphi[a_1, \dots, a_r] \\
+  &\iff L_\nu \Models \varphi[j(a_1), \dots, j(a_r)] \\
+  &\iff \varphi^L(j(a_1), \dots, j(a_r))
+\end{align*}
+が成り立つ（中央の同値性が $L_\nu$ における $\iota_{\gamma_1} < \dots < \iota_{\gamma_k}$ と $\iota_{\gamma_1+1} < \dots < \iota_{\gamma_k+1}$ の識別不可能性による）。
+さらに $\iota_0 \in I$ に対しては、論理式 $v_0 = v_1$ にパラメータ $\iota_0$ を入れることで $j(\iota_0) = \iota_1 > \iota_0$ となるため、$j$ は非自明である。
+
+(2) 背理法により $\zeroSharp \in L$ と仮定する。
+任意の文 $\sigma \in \Sent(\LangSet)$（すなわち $\mathrm{arity}(\gn{\sigma}) = 0$）に対し、\cref{lem:ch10_silver_elem_chain} より $L_{\aleph_\omega} \elem L$ であるから、
+\[
+  \sigma^L \iff L_{\aleph_\omega} \Models \sigma \iff \Sat(L_{\aleph_\omega}, \gn{\sigma}, \emptyset) \iff \gn{\sigma} \in \zeroSharp
+\]
+が成り立つ。
+もし $\zeroSharp \in L$ ならば、$\zeroSharp$ をパラメータとする $\LangSet$-論理式 $T(x) \equiv (x \in \zeroSharp)$ が内部モデル $L$ におけるすべての $\LangSet$-文の真理述語を与えてしまう（ここで $L \Models \ZF$ なので $L$ 内部で Robinson 算術 $Q$ と Gödel 数化が解釈でき、対角線補題 \cref{thm:ch03_diagonal_lemma} が適用できる）。
+すなわち、$T(x)$ に対して対角線補題により $L \Models (\delta \leftrightarrow \neg T(\gn{\delta}))$ となる文 $\delta \in \Sent(\LangSet)$ が存在し、$\delta^L \iff \gn{\delta} \in \zeroSharp \iff \neg \delta^L$ という矛盾に至る（Tarski の真理定義不可能性定理 \cref{thm:ch03_tarski_undefinability}）。
+よって $\zeroSharp \notin L$ であり、$\zeroSharp \in V$ ゆえ $V \neq L$ である。
+\end{proof}
+
+\begin{outlookbox}{第IV部〜第VIII部への架け橋：$L$・$\HOD$・$\zeroSharp$ の行方}
+第III部で構築したモデル理論的道具立ては、以後の全章を貫く背骨となる：
+\begin{itemize}
+  \item \textbf{第IV–V部（強制法）}：第8章の可算推移モデル・絶対性と第9章の $L$ によって、「$L$ は最小モデルだが強制法によって外へ拡張できる」という構図が完成する。
+  \item \textbf{第VI部（巨大基数論）}：可測基数の存在（第19章）は $\zeroSharp$ の存在（したがって非自明初等埋め込み $j \colon L \to L$ と $V \neq L$）を導く。さらに第22章の超冪公理 $\UA$・Woodin の $\HOD$ 予想・exacting 基数では、本章の $\HOD$ が宇宙全体 $V$ にどれだけ近いかが最大の焦点となる。
+  \item \textbf{第VIII部（集合論的地質学）}：マントル $\Mantle$ と $\gHOD$（ジェネリック $\HOD$）の関係を通じて、$\HOD$ はすべての強制拡大の交差点としての幾何学的意味を帯びる。
+\end{itemize}
+\end{outlookbox}

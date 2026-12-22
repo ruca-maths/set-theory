@@ -1,0 +1,558 @@
+% ==============================================================================
+% 第9章：Gödel の構成可能宇宙 L と GCH, AC の相対無矛盾性
+% ==============================================================================
+\chapter{Gödel の構成可能宇宙 \texorpdfstring{$L$}{L} と \texorpdfstring{$\GCH, \AC$}{GCH, AC} の相対無矛盾性}\label{ch:ch09}
+
+第5章で定義した von Neumann 累積階層 $V_\alpha$（\cref{rec:ch05_V_alpha}）では、各後続段階において $V_{\alpha+1} = \power(V_\alpha)$ と「可能な部分集合をすべて無制限に」取り込んでいた。
+そのため、$V$ の内部では冪集合の大きさ（連続体仮説 $\CH$ や一般連続体仮説 $\GCH$）も、任意の集合を整列可能とする選択公理 $\AC$ の成否も、$\ZF$ の公理だけでは決まらない余地が残る。
+
+1938 年に Kurt Gödel が導入した\textbf{構成可能宇宙}（constructible universe）$L$ は、この「無制限な冪集合 $\power(V_\alpha)$」を「すでに構成された階層 $L_\alpha$ の上で\emph{一階論理式によって定義可能な部分集合全体} $\Def(L_\alpha)$」へと置き換えて得られる階層 $L = \bigcup_{\alpha \in \Ord} L_\alpha$ である。
+各段階で取り込まれる部分集合を「論理式と既知のパラメータで明示的に記述できるもの」だけに絞り込むことで、$L$ は $\ZF$ のすべての公理を満たす最小の内部モデルとなり、さらにその厳格な構成規則ゆえに標準的な整列順序 $<_L$（したがって $\AC$）および $\GCH$、さらには組合せ原理 $\diamondsuit$ までをも自動的に満たす。
+
+本章では、まず集合論の内部で一階論理の構文・充足関係・定義可能性演算 $\Def(X)$ を厳密に定式化し、その絶対性を確立する。
+その上で $L_\alpha$ と $L$ を超限再帰で定義し、$L \Models \ZF + (V = L) + \AC$、Gödel の\textbf{凝縮補題}（Condensation Lemma）、$L \Models \GCH$、相対無矛盾性定理 $\Con(\ZF) \implies \Con(\ZFC + \GCH)$、Jensen の\textbf{ダイヤモンド原理} $\diamondsuit$ と Suslin 木の存在、および相対構成可能宇宙 $L[A], L(A)$ を完全証明付きで展開する（参考文献：\cite{kunen1980set, kunen2011set, jech2003set, devlin1984constructibility}）。
+
+% ------------------------------------------------------------------------------
+\section{集合論内での充足関係と定義可能部分集合族 \texorpdfstring{$\Def(X)$}{Def(X)}}\label{sec:ch09_internal_def}
+% ------------------------------------------------------------------------------
+
+$L_{\alpha+1} = \Def(L_\alpha)$ を $\ZF$ の内部で超限再帰により定義するためには、「集合 $X$ 上の一階 $\LangSet$-論理式の充足」をメタ言語ではなく\emph{集合論の対象（集合）として}定式化する必要がある。
+ここでは $\ZF^-$ の内部で完結するよう、$\LangSet$-論理式を自然数と順序対からなる遺伝的有限集合（$V_\omega = H(\omega)$ の元）として符号化する。
+
+\begin{transfinitedef}[label={rec:ch09_internal_form}]{集合論内の $\LangSet$-論理式コード $\mathrm{Form}_{\in}$}
+\recbasis{$\omega$ 上の再帰定理（\cref{thm:ch04_omega_recursion}）を用いる。}
+\recclassfn{集合列 $\langle F_n \mid n \in \omega \rangle$ を次で定める（ここで順序 $3$ 組 $(a, b, c)$ は $((a, b), c)$ の略記とする）：
+\begin{align*}
+  F_0 &= \{(0, i, j) \mid i, j \in \omega\} \cup \{(1, i, j) \mid i, j \in \omega\}, \\
+  F_{n+1} &= F_n \cup \{(2, \varphi) \mid \varphi \in F_n\} \cup \{(3, \varphi, \psi) \mid \varphi, \psi \in F_n\} \cup \{(4, i, \varphi) \mid i \in \omega,\; \varphi \in F_n\}.
+\end{align*}
+ここで $(0, i, j)$ は $v_i \in v_j$、$(1, i, j)$ は $v_i = v_j$、$(2, \varphi)$ は $\neg \varphi$、$(3, \varphi, \psi)$ は $\varphi \to \psi$、$(4, i, \varphi)$ は $\exists v_i\,\varphi$ をそれぞれ表現する。そして $\mathrm{Form}_{\in} = \bigcup_{n \in \omega} F_n$ とおく。}
+\recwelldef{無限公理・対の公理・和集合公理・置換公理（$\ZF^-$）により、各 $F_n \subseteq V_\omega$ は集合として一意に定まり、$\mathrm{Form}_{\in} = \bigcup_{n \in \omega} F_n \subseteq V_\omega$ も集合として一意に存在する。}
+\end{transfinitedef}
+
+各 $\varphi \in \mathrm{Form}_{\in}$ に対し、$\varphi \in F_n$ となる最小の $n \in \omega$ を $\varphi$ の\textbf{複雑度} $\mathrm{comp}(\varphi)$ と呼び、また $\varphi$ に現れる変数番号 $i \in \omega$ の最大値に $1$ を加えた自然数を $\mathrm{arity}(\varphi) \in \omega$ とおく（これも $n$ に関する再帰で一意に定まる）。
+任意の集合 $X$ と $n \in \omega$ に対し、有限列の集合 ${}^n X = \{s \mid s \colon n \to X\}$（および ${}^{<\omega} X = \bigcup_{n \in \omega} {}^n X$）は $\ZF^-$ の中で構成できる（各 $n \in \omega$ に対し ${}^n X$ は直積の反復と置換公理で集合となり、$\bigcup_{n \in \omega} {}^n X$ も置換・和集合公理で集合となる）。
+
+\begin{transfinitedef}[label={rec:ch09_internal_sat}]{集合 $X$ 上の内部充足関係 $\Sat(X, \varphi, s)$}
+\recbasis{$\omega$ 上の再帰定理（\cref{thm:ch04_omega_recursion}）を用いる。}
+\recclassfn{空でない集合 $X$ を固定する。各 $n \in \omega$ に対し、集合 $S_n \subseteq F_n \times {}^{<\omega} X$ を次の漸化式で定める（ここで $s \in {}^{<\omega} X$ と $i \in \dom(s)$ かつ $a \in X$ に対し、$s[i \mapsto a] = (s \setminus \{(i, s(i))\}) \cup \{(i, a)\}$ と記す）：
+\begin{itemize}
+  \item $S_0$ は、$\dom(s) \ge \mathrm{arity}(\varphi)$ を満たす $(\varphi, s) \in F_0 \times {}^{<\omega} X$ のうち、$\varphi = (0, i, j)$ かつ $s(i) \in s(j)$ であるか、または $\varphi = (1, i, j)$ かつ $s(i) = s(j)$ であるもの全体とする。
+  \item $S_{n+1}$ は、$S_n$ に加えて $\dom(s) \ge \mathrm{arity}(\varphi)$ を満たす $(\varphi, s) \in (F_{n+1} \setminus F_n) \times {}^{<\omega} X$ のうち次のいずれかを満たすもの全体とする：
+  \begin{enumerate}
+    \item $\varphi = (2, \psi)$ かつ $(\psi, s) \notin S_n$；
+    \item $\varphi = (3, \psi, \chi)$ かつ「$(\psi, s) \notin S_n$ または $(\chi, s) \in S_n$」；
+    \item $\varphi = (4, i, \psi)$ かつ「ある $a \in X$ が存在して $(\psi, s[i \mapsto a]) \in S_n$」。
+  \end{enumerate}
+\end{itemize}
+そして $\Sat_X = \bigcup_{n \in \omega} S_n$ とおき、$(\varphi, s) \in \Sat_X$ を $\Sat(X, \varphi, s)$ と記す。また $X = \emptyset$ のときは $\Sat_\emptyset = \emptyset$ と規約する。}
+\recwelldef{各段階 $S_n$ は固定された集合 $F_n \times {}^{<\omega} X$ から $\Delta_0$-条件（分出公理）で切り出される集合である。置換公理と和集合公理により列 $\langle S_n \mid n \in \omega \rangle$ および $\Sat_X = \bigcup_{n \in \omega} S_n$ が $\ZF^-$ 内で一意に定まる。}
+\end{transfinitedef}
+
+メタ言語の各 $\LangSet$-論理式 $\varphi(v_0, v_1, \dots, v_k)$ に対して、その内部コード $\gn{\varphi} \in \mathrm{Form}_{\in}$ が自然に対応し、メタレベルの構造帰納法により、任意の集合 $X$ と $a_0, a_1, \dots, a_k \in X$ に対して
+\[
+  \Sat(X, \gn{\varphi}, \langle a_0, a_1, \dots, a_k \rangle) \iff \varphi^X(a_0, a_1, \dots, a_k)
+\]
+が成り立つ。これを用いて定義可能部分集合族 $\Def(X)$ を正式に定義する。
+
+\begin{definition}[定義可能部分集合族 $\Def(X)$]\label{def:ch09_def_operator}
+\index{ていぎかのうぶぶんしゅうごうぞく@定義可能部分集合族 ($\Def(X)$)}
+任意の集合 $X$ に対し、$X$ の\textbf{一階定義可能部分集合族} $\Def(X)$ を
+\[
+  \Def(X) = \Bigl\{ \{a \in X \mid \Sat(X, \varphi, \langle a \rangle \concat s)\} \;\Big|\; \varphi \in \mathrm{Form}_{\in},\; s \in {}^{<\omega} X,\; 1 + \dom(s) \ge \mathrm{arity}(\varphi) \Bigr\}
+\]
+と定義する。ここで $\langle a \rangle \concat s$ は $0 \mapsto a$、$j+1 \mapsto s(j)$（$j \in \dom(s)$）で定まる長さ $1 + \dom(s)$ の有限列を表す（$X = \emptyset$ のときは $\Def(\emptyset) = \{\emptyset\}$ となる）。
+\end{definition}
+
+$\Def(X)$ が冪集合公理を用いずに $\ZF^-$ 内で集合として存在し、しかも推移モデル間で絶対であることが、構成可能宇宙 $L$ の理論全体の要となる。
+
+\begin{proposition}[$\Def(X)$ の集合性・基本性質・絶対性]\label{prop:ch09_def_basics_and_abs}
+$\ZF^-$ において以下が成り立つ：
+\begin{enumerate}
+  \item 任意の集合 $X$ に対し $\Def(X)$ は集合であり、$X \subseteq \Def(X) \subseteq \power(X)$（$X$ が推移的ならばさらに $X \in \Def(X)$）を満たす。
+  \item $X$ が推移集合ならば、$\Def(X)$ も推移集合である。
+  \item $M \subseteq N$ を $\ZF^-$ の推移モデルとするとき、集合 $\mathrm{Form}_{\in}$、関係 $\Sat(X, \varphi, s)$、および関数 $X \mapsto \Def(X)$ は $M$ と $N$ の間で絶対である。特に、任意の $X \in M$ に対し $\Def^M(X) = \Def^N(X) \in M$ である。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $P = \{(\varphi, s) \in \mathrm{Form}_{\in} \times {}^{<\omega} X \mid 1 + \dom(s) \ge \mathrm{arity}(\varphi)\}$ は $\ZF^-$ 内で集合である。各 $(\varphi, s) \in P$ に対し、$D_X(\varphi, s) = \{a \in X \mid \Sat(X, \varphi, \langle a \rangle \concat s)\}$ は分出公理により一意な集合であるから、置換公理（\cref{ax:ch04_replacement}）により像 $\Def(X) = \{D_X(\varphi, s) \mid (\varphi, s) \in P\}$ も集合となる。
+$X$ が推移的であるとき、任意の $b \in X$ に対し $b = \{a \in X \mid a \in b\} = D_X((0, 0, 1), \langle b \rangle) \in \Def(X)$ なので $X \subseteq \Def(X)$ である（一般の集合 $X$ に対しても $X = \{a \in X \mid a = a\} = D_X((1, 0, 0), \emptyset) \in \Def(X)$ であるが、$X \subseteq \Def(X)$ は $X$ の推移性により $b \subseteq X$ となることから保証される）。また任意の $Y \in \Def(X)$ は $X$ の部分集合ゆえ $\Def(X) \subseteq \power(X)$ である。
+
+(2) $X$ が推移集合のとき、任意の $Y \in \Def(X)$ は $Y \subseteq X$ を満たす。(1) より $X \subseteq \Def(X)$ であるから $Y \subseteq \Def(X)$ となり、$\Def(X)$ は推移集合である。
+
+(3) \cref{rec:ch09_internal_form} における $F_n$ の漸化式および \cref{rec:ch09_internal_sat} における $S_n$ の漸化式は、いずれも $\Delta_0$-絶対な基本集合演算（順序対、和集合、直積、有限列 ${}^{<\omega} X$）のみから構成されている（任意の $X \in M$ に対し $({}^{<\omega} X)^M = ({}^{<\omega} X)^N$ であることは、\cref{thm:ch08_wf_and_recursion_abs}(1) の有限関数の絶対性と同一の $n$ に関する帰納法で直ちに従う）。
+したがって \cref{thm:ch08_wf_and_recursion_abs}(3) により $\mathrm{Form}_{\in}$ および $\Sat_X$ は $M$ と $N$ の間で絶対である。
+すると $X \in M$ に対し、$P^M = P^N$ かつ各 $(\varphi, s) \in P$ について $D_X^M(\varphi, s) = \{a \in X \mid \Sat^M(X, \varphi, \langle a \rangle \concat s)\} = \{a \in X \mid \Sat^N(X, \varphi, \langle a \rangle \concat s)\} = D_X^N(\varphi, s)$ となる（$X \subseteq M$ より）。
+よって $\Def^M(X) = \{D_X^M(\varphi, s) \mid (\varphi, s) \in P^M\} = \{D_X^N(\varphi, s) \mid (\varphi, s) \in P^N\} = \Def^N(X)$ を得る。
+\end{proof}
+
+% ------------------------------------------------------------------------------
+\section{構成可能階層 \texorpdfstring{$L_\alpha$}{L\_α} と構成可能宇宙 \texorpdfstring{$L$}{L}}\label{sec:ch09_L_hierarchy}
+% ------------------------------------------------------------------------------
+
+演算 $\Def$ を順序数全体にわたって超限再帰で反復し、構成可能宇宙 $L$ を定義する。
+
+\begin{transfinitedef}[label={rec:ch09_L_hierarchy}]{構成可能階層 $L_\alpha$ と構成可能宇宙 $L$}
+\index{こうせいかのうかいそう@構成可能階層 ($L_\alpha$)}
+\index{こうせいかのううちゅう@構成可能宇宙 ($L$)}
+\recbasis{順序数上の超限再帰定理（\cref{thm:ch05_transfinite_recursion}）を用いる。}
+\recclassfn{規定クラス関数 $G(\alpha, s)$ を次のように定める：
+\[
+  G(\alpha, s) = \begin{cases}
+    \emptyset & (\alpha = 0), \\
+    \Def(s(\beta)) & (\alpha = \beta + 1 \in \Succ), \\
+    \bigcup \ran(s) & (\alpha \in \Lim).
+  \end{cases}
+\]
+これにより一意に定まるクラス関数 $\alpha \mapsto L_\alpha$（すなわち $L_0 = \emptyset$, $L_{\beta+1} = \Def(L_\beta)$, $L_\lambda = \bigcup_{\xi < \lambda} L_\xi$）を\textbf{構成可能階層}（constructible hierarchy）と呼び、その合併クラス
+\[
+  L = \bigcup_{\alpha \in \Ord} L_\alpha
+\]
+を\textbf{Gödel の構成可能宇宙}（Gödel's constructible universe）と呼ぶ。$x \in L$ である集合を\textbf{構成可能集合}（constructible set）という。}
+\recwelldef{\cref{prop:ch09_def_basics_and_abs}(1) により $\Def$ は $\ZF^-$ 内で全域的なクラス関数であり、和集合・置換公理により極限段階も集合となる。よって超限再帰定理により各 $\alpha \in \Ord$ に対して集合 $L_\alpha$ が一意に存在する。}
+\end{transfinitedef}
+
+\begin{proposition}[$L_\alpha$ の基本性質]\label{prop:ch09_L_alpha_basics}
+$\ZF$（実際には $\ZF^-$）において、すべての順序数 $\alpha, \beta \in \Ord$ に対し以下が成り立つ：
+\begin{enumerate}
+  \item $L_\alpha$ は推移集合であり、$\alpha \le \beta \implies L_\alpha \subseteq L_\beta$、さらに $\alpha < \beta \implies L_\alpha \in L_\beta$ である。
+  \item $L_\alpha \subseteq V_\alpha$ かつ $L_\alpha \cap \Ord = \alpha$ である。特に $\Ord \subseteq L$ である。
+  \item すべての $n \in \omega$ に対し $L_n = V_n$ であり、したがって $L_\omega = V_\omega = H(\omega)$ である。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) まず「$L_\alpha$ が推移的である」ことを $\alpha$ に関する超限帰納法（\cref{thm:ch05_transfinite_induction_ord}）で示す。$L_0 = \emptyset$ は推移的であり、$L_\beta$ が推移的なら \cref{prop:ch09_def_basics_and_abs}(2) より $L_{\beta+1} = \Def(L_\beta)$ も推移的である。極限順序数 $\lambda$ では推移集合の和集合 $L_\lambda = \bigcup_{\xi < \lambda} L_\xi$ は推移的である。
+次に $\alpha < \beta \implies L_\alpha \in L_\beta$ および $L_\alpha \subseteq L_\beta$ を $\beta$ に関する超限帰納法で示す。$\beta = 0$ では空虚に成立する。$\beta = \gamma + 1$ のとき、$\alpha = \gamma$ ならば \cref{prop:ch09_def_basics_and_abs}(1) より $L_\gamma \in \Def(L_\gamma) = L_{\gamma+1}$ かつ $L_\gamma \subseteq L_{\gamma+1}$ である。$\alpha < \gamma$ ならば帰納法の仮定より $L_\alpha \in L_\gamma \subseteq L_{\gamma+1}$ かつ $L_\alpha \subseteq L_\gamma \subseteq L_{\gamma+1}$ である。$\beta \in \Lim$ のとき、$\alpha < \beta$ ならば $\alpha + 1 < \beta$ なので帰納法の仮定より $L_\alpha \in L_{\alpha+1} \subseteq L_\beta$ および $L_\alpha \subseteq L_{\alpha+1} \subseteq L_\beta$ を得る。
+
+(2) $L_\alpha \subseteq V_\alpha$ は $L_0 = \emptyset = V_0$、$L_{\beta+1} = \Def(L_\beta) \subseteq \power(L_\beta) \subseteq \power(V_\beta) = V_{\beta+1}$、および極限での和集合の単調性から $\alpha$ に関する超限帰納法で従う。
+よって任意の順序数 $\gamma \in L_\alpha \subseteq V_\alpha$ は $\gamma = \rk(\gamma) < \alpha$（\cref{prop:ch05_V_alpha_props}）を満たすので $L_\alpha \cap \Ord \subseteq \alpha$ である。
+逆の包含 $\alpha \subseteq L_\alpha$ を $\alpha$ に関する超限帰納法で示す：$\alpha = 0$ では空集合の包含 $0 = \emptyset \subseteq L_0$ より成り立つ。$\beta \subseteq L_\beta$ を仮定すると、$L_\beta \cap \Ord = \beta$ となる。ここで「$x$ は順序数である」ことは $\Delta_0$-論理式 $\theta_{\Ord}(x)$ で表せる（\cref{prop:ch08_delta0_concepts}(4)）ため、推移集合 $L_\beta$ 上での充足と絶対性により
+\[
+  \beta = \{x \in L_\beta \mid \theta_{\Ord}^{L_\beta}(x)\} \in \Def(L_\beta) = L_{\beta+1}
+\]
+を得る。$L_{\beta+1}$ は推移的かつ $\beta \subseteq L_\beta \subseteq L_{\beta+1}$ なので $\beta + 1 = \beta \cup \{\beta\} \subseteq L_{\beta+1}$ である。極限段階は和集合から直ちに従う。
+
+(3) $L_0 = \emptyset = V_0$ である。$L_n = V_n$（$n \in \omega$）を仮定する。$V_n$ は有限集合なので、任意の $Y \subseteq V_n$ は有限集合 $Y = \{b_1, \dots, b_k\}$（$b_j \in V_n$）として書ける。このとき $Y = \{a \in V_n \mid a = b_1 \lor \dots \lor a = b_k\} \in \Def(V_n) = L_{n+1}$（$Y = \emptyset$ なら $\{a \in V_n \mid a \neq a\} \in \Def(V_n)$）である。したがって $V_{n+1} = \power(V_n) \subseteq \Def(V_n) = L_{n+1} \subseteq V_{n+1}$ より $L_{n+1} = V_{n+1}$ となる。ゆえに $L_\omega = \bigcup_{n \in \omega} L_n = \bigcup_{n \in \omega} V_n = V_\omega = H(\omega)$（\cref{prop:ch08_H_theta_basics}(4)）である。
+\end{proof}
+
+% ------------------------------------------------------------------------------
+\section{\texorpdfstring{$L$}{L} は \texorpdfstring{$\ZF$}{ZF} の内部モデルである}\label{sec:ch09_L_models_ZF}
+% ------------------------------------------------------------------------------
+
+\begin{theorem}[$L$ は $\ZF$ の内部モデル]\label{thm:ch09_L_models_ZF}
+\index{LはZFのないぶもでる@$L \Models \ZF$}
+$\ZF$ において、$L$ は $\ZF$ の内部モデル（\cref{def:ch08_transitive_inner_model}）である。すなわち、$L$ は $\Ord \subseteq L$ を満たす推移クラスであり、$\ZF$ のすべての公理の $L$ への相対化が成り立つ。
+\end{theorem}
+
+\begin{proof}
+$L = \bigcup_{\alpha \in \Ord} L_\alpha$ は推移集合の合併なので推移クラスであり、\cref{prop:ch09_L_alpha_basics}(2) より $\Ord \subseteq L$ である。$\ZF$ の各公理の $L$ への相対化を順に検証する。
+\begin{itemize}
+  \item \textbf{外延性の公理}：$L$ は推移クラスなので \cref{prop:ch08_trans_extensionality} より成り立つ。
+  \item \textbf{空集合の公理}：$\emptyset = L_0 \in L_1 \subseteq L$ であり、$x = \emptyset$ は $\Delta_0$-絶対である。
+  \item \textbf{対の公理}：$a, b \in L$ とする。ある $\alpha, \beta \in \Ord$ が存在して $a \in L_\alpha, b \in L_\beta$ である。$\gamma = \max(\alpha, \beta)$ とおくと $a, b \in L_\gamma$ であり、
+  \[
+    \{a, b\} = \{x \in L_\gamma \mid x = a \lor x = b\} \in \Def(L_\gamma) = L_{\gamma+1} \subseteq L
+  \]
+  となる。$z = \{a, b\}$ は $\Delta_0$-絶対なので対の公理が $L$ で成り立つ。
+  \item \textbf{和集合の公理}：$a \in L$ とし $a \in L_\gamma$ とする。$L_\gamma$ は推移的なので $\bigcup a \subseteq L_\gamma$ である。よって
+  \[
+    \bigcup a = \{x \in L_\gamma \mid \exists y \in L_\gamma\,(y \in a \land x \in y)\} \in \Def(L_\gamma) = L_{\gamma+1} \subseteq L
+  \]
+  となり、$z = \bigcup a$ の $\Delta_0$-絶対性より和集合の公理が $L$ で成り立つ。
+  \item \textbf{無限公理}：$\omega \in L_{\omega+1} \subseteq L$ であり（\cref{prop:ch09_L_alpha_basics}(2) より $\omega \in L_{\omega+1}$）、帰納的集合性は $\Delta_0$-絶対なので無限公理が $L$ で成り立つ。
+  \item \textbf{基礎の公理}：空でない $a \in L$ は $V$ で $\in$-極小元 $b \in a$ を持ち、$L$ の推移性より $b \in L$ かつ $b \cap a = \emptyset$ である。
+  \item \textbf{分出公理図式}：$a \in L$、$\LangSet$-論理式 $\varphi(x, \vec{p})$、およびパラメータ $\vec{p} \in L$ を任意にとる。
+  $b = \{x \in a \mid \varphi^L(x, \vec{p})\}$ が $L$ に属することを示せばよい。
+  まず $a, \vec{p} \in L_{\alpha_0}$ となる順序数 $\alpha_0$ をとる。
+  階層 $\langle L_\alpha \mid \alpha \in \Ord \rangle$ は累積クラス階層（\cref{def:ch08_cumulative_class_hierarchy}）であるから、Lévy--Montague の反映定理（\cref{thm:ch08_reflection}）を論理式 $\varphi$ と $\alpha_0$ に適用すると、ある $\beta > \alpha_0$ が存在して、すべての $x, \vec{q} \in L_\beta$ について
+  \[
+    \varphi^{L_\beta}(x, \vec{q}) \iff \varphi^L(x, \vec{q})
+  \]
+  が成り立つ。$a \in L_{\alpha_0} \subseteq L_\beta$ かつ $L_\beta$ は推移的なので $a \subseteq L_\beta$ であり、$\vec{p} \in L_\beta$ である。したがって
+  \[
+    b = \{x \in L_\beta \mid x \in a \land \varphi^{L_\beta}(x, \vec{p})\} \in \Def(L_\beta) = L_{\beta+1} \subseteq L
+  \]
+  を得る。
+  \item \textbf{冪集合公理}：$a \in L$ とする。$c = \power(a) \cap L$ が $L$ に属することを示せば、\cref{prop:ch08_non_absoluteness}(1) により $c = \power^L(a)$ となり冪集合公理が成り立つ。
+  各 $y \in c$ に対し、$y \in L_\alpha$ となる最小の順序数 $\alpha_y \in \Ord$ が一意に定まる。
+  $c$ は $V$ において $\power(a)$ の部分集合（ゆえに集合）であるから、$V$ の置換公理（\cref{ax:ch04_replacement}）と和集合公理により、$\beta = \sup\{\alpha_y \mid y \in c\}$ は順序数となる（必要なら $a \in L_\beta$ となるよう大きくとる）。
+  するとすべての $y \in c$ に対し $y \in L_{\alpha_y} \subseteq L_\beta$ なので $c \subseteq L_\beta$ である。
+  よって $x \subseteq a$ が $\Delta_0$-論理式であることより、
+  \[
+    c = \{y \in L_\beta \mid y \subseteq a\} \in \Def(L_\beta) = L_{\beta+1} \subseteq L
+  \]
+  を得る。
+  \item \textbf{置換公理図式}：$a \in L$、$\vec{p} \in L$、および $\LangSet$-論理式 $\varphi(x, y, \vec{p})$ が $L$ において「すべての $x \in a$ に対し一意な $y \in L$ が存在して $\varphi^L(x, y, \vec{p})$」を満たすとする。
+  $V$ において置換公理を用いると、各 $x \in a$ に対応する一意の $y_x \in L$ が初めて現れる最小の順序数 $\alpha_x$ の像は集合であり、$\gamma = \sup\{\alpha_x \mid x \in a\}$ は順序数となる。
+  さらに $a, \vec{p} \in L_\gamma$ となるように $\gamma$ を大きくとれば、像 $b = \{y_x \mid x \in a\}$ は $b \subseteq L_\gamma$ を満たす。
+  すなわち $b = \{y \in L_\gamma \mid \exists x \in a\,\varphi^L(x, y, \vec{p})\}$ であるから、すでに示した $L$ における分出公理図式を集合 $L_\gamma \in L$ に適用することで $b \in L$ を得る。
+\end{itemize}
+以上で $\ZF$ のすべての公理が $L$ で成り立つことが証明された。
+\end{proof}
+
+% ------------------------------------------------------------------------------
+\section{\texorpdfstring{$L_\alpha$}{L\_α} の絶対性、構成可能性公理 \texorpdfstring{$V = L$}{V = L}、および \texorpdfstring{$L \Models \AC$}{L |= AC}}\label{sec:ch09_V_eq_L_and_AC}
+% ------------------------------------------------------------------------------
+
+\begin{definition}[構成可能性公理 $V = L$]\label{def:ch09_axiom_V_eq_L}
+\index{こうせいかのうせいこうり@構成可能性公理 ($V = L$)}
+「すべての集合は構成可能である」という $\LangSet$-文
+\[
+  \forall x\,\exists \alpha \in \Ord\,(x \in L_\alpha)
+\]
+を\textbf{構成可能性公理}（Axiom of Constructibility）といい、慣例に従い $V = L$ と略記する。
+\end{definition}
+
+\begin{theorem}[$L_\alpha$ の絶対性と $L \Models (V = L)$]\label{thm:ch09_L_absoluteness}
+\index{Lのぜったいせい@$L_\alpha$ の絶対性}
+$M$ を $\ZF^-$ の推移モデルとする（$M$ は集合でも真のクラスでもよい）。このとき：
+\begin{enumerate}
+  \item 関数 $\alpha \mapsto L_\alpha$ は $M$ と $V$ の間で絶対である。すなわち、任意の $\alpha \in \Ord \cap M$ に対し $(L_\alpha)^M = L_\alpha \in M$ である。
+  \item $L^M = \bigcup_{\alpha \in \Ord \cap M} L_\alpha \subseteq L \cap M$ が成り立つ。特に $\Ord \subseteq M$ ならば $L^M = L$ であり、$M$ が集合モデルで $\alpha = M \cap \Ord$ ならば $L^M = L_\alpha$ である。
+  \item 特に $M$ が $\ZF$ の内部モデルならば $L \subseteq M$ である（$L$ は $\ZF$ の最小の内部モデルである）。
+  \item $L^L = L$、すなわち $L \Models (V = L)$ が成り立つ。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) \cref{rec:ch09_L_hierarchy} で $L_\alpha$ を規定するクラス関数 $G(\alpha, s)$ は、$\alpha = 0$・後続・極限の判定（$\Delta_0$-絶対）、和集合（$\Delta_0$-絶対）、および $\Def$（\cref{prop:ch09_def_basics_and_abs}(3) により $\ZF^-$ の推移モデル間で絶対）のみからなる。
+したがって \cref{thm:ch08_wf_and_recursion_abs}(3) により、$\alpha \mapsto L_\alpha$ は $M$ と $V$ の間で絶対である。
+
+(2) $x \in L^M \iff \exists \alpha \in \Ord \cap M\,(x \in (L_\alpha)^M) \iff \exists \alpha \in \Ord \cap M\,(x \in L_\alpha)$ である。各 $L_\alpha \in M$（$\alpha \in \Ord \cap M$）は推移的かつ $M$ に属するので $L_\alpha \subseteq M$ であり、ゆえに $L^M \subseteq L \cap M$ である。
+特に $\Ord \subseteq M$ のときは $\Ord \cap M = \Ord$ より $L^M = \bigcup_{\alpha \in \Ord} L_\alpha = L$ であり、$M$ が集合モデルで $\alpha = M \cap \Ord$ のときは $\alpha$ が極限順序数（$M \Models \ZF^-$ より $\xi \in M \implies \xi + 1 \in M$）であるため $L^M = \bigcup_{\xi < \alpha} L_\xi = L_\alpha$ となる。
+
+(3) $M$ が $\ZF$ の内部モデルならば $\Ord \subseteq M$ なので、(1) よりすべての $\alpha \in \Ord$ について $L_\alpha = (L_\alpha)^M \in M$ であり、$M$ の推移性から $L_\alpha \subseteq M$、ゆえに $L = \bigcup_{\alpha \in \Ord} L_\alpha \subseteq M$ である。
+
+(4) \cref{thm:ch09_L_models_ZF} より $L$ は $\ZF$ の内部モデルであるから、(1) によりすべての $\alpha \in \Ord$ に対し $(L_\alpha)^L = L_\alpha$ である。よって任意の $x \in L$ に対しある $\alpha \in \Ord \subseteq L$ が存在して $x \in L_\alpha = (L_\alpha)^L$ となり、$(V = L)^L$ が成り立つ。
+\end{proof}
+
+なお、上の (2) の証明で注意したとおり、一般の集合モデル $M \Models \ZF^-$ に対しては $L^M = L_{M \cap \Ord} \subseteq L \cap M$ が成り立つ（もし $M \Models (V = L)$ ならば $M = L^M = L_{M \cap \Ord}$ となる。これが次節の凝縮補題の心臓部である）。
+
+次に、$L$ の各階層 $L_\alpha$ の上に\emph{選択公理を一切使わずに}標準整列順序 $<_\alpha$ を超限再帰で定義し、$L \Models \AC$ を証明する。
+
+\begin{transfinitedef}[label={rec:ch09_L_wellorder}]{構成可能階層上の標準整列順序 $<_\alpha$ および $<_L$}
+\index{ひょうじゅんせいれつじゅんじょ@標準整列順序 ($<_L$)}
+\recbasis{順序数上の超限再帰定理（\cref{thm:ch05_transfinite_recursion}）を用いる。}
+\recclassfn{まず $\mathrm{Form}_{\in} \subseteq V_\omega$ に固定された $\Delta_0$-定義可能な整列順序 $\prec_{\mathrm{Form}}$ を定める（たとえば $F_n$ ごとの帰納的な辞書式順序）。
+各順序数 $\alpha \in \Ord$ に対し、$L_\alpha$ 上の狭義整列順序 $<_\alpha$ を超限再帰で次のように定める：
+\begin{itemize}
+  \item $\alpha = 0$ のとき、$<_0 = \emptyset$。
+  \item $\alpha = \beta + 1$ のとき、$L_\beta$ 上の既定義の整列順序 $<_\beta$ を用いて、直積 $\mathrm{Form}_{\in} \times {}^{<\omega} L_\beta$ 上に標準整列順序 $\prec^*_\beta$ を定める：$(\varphi_1, s_1) \prec^*_\beta (\varphi_2, s_2)$ とは、(i) $\varphi_1 \prec_{\mathrm{Form}} \varphi_2$、または (ii) $\varphi_1 = \varphi_2$ かつ $\dom(s_1) < \dom(s_2)$、または (iii) $\varphi_1 = \varphi_2$ かつ $\dom(s_1) = \dom(s_2)$ かつ $s_1(j) \neq s_2(j)$ となる最小の $j < \dom(s_1)$ で $s_1(j) <_\beta s_2(j)$ となることとする。
+  各 $x \in L_{\beta+1} \setminus L_\beta$ に対し、$x = D_{L_\beta}(\varphi, s)$ かつ $1 + \dom(s) \ge \mathrm{arity}(\varphi)$ を満たす $\prec^*_\beta$-最小の対 $(\varphi, s)$ を $\mathrm{code}_\beta(x)$ とおく。
+  そして $L_{\beta+1}$ 上の順序 $<_{\beta+1}$ を、
+  \begin{enumerate}
+    \item $x, y \in L_\beta$ なら $x <_{\beta+1} y \iff x <_\beta y$；
+    \item $x \in L_\beta, y \in L_{\beta+1} \setminus L_\beta$ なら $x <_{\beta+1} y$（旧要素をすべて新要素より前に置く）；
+    \item $x, y \in L_{\beta+1} \setminus L_\beta$ なら $x <_{\beta+1} y \iff \mathrm{code}_\beta(x) \prec^*_\beta \mathrm{code}_\beta(y)$
+  \end{enumerate}
+  によって定める。
+  \item $\alpha \in \Lim$ のとき、$<_\alpha = \bigcup_{\xi < \alpha} <_\xi$ とする。
+\end{itemize}
+最後にクラス関係 $<_L = \bigcup_{\alpha \in \Ord} <_\alpha$ を $L$ 上の\textbf{標準整列順序}と呼ぶ。}
+\recwelldef{各段階において、$<_\beta$ が $L_\beta$ 上の整列順序ならば、${}^{<\omega} L_\beta$ 上の長さ優先辞書式順序も整列順序であり、したがって $\prec^*_\beta$ も整列順序である。また $x \mapsto \mathrm{code}_\beta(x)$ は単射なので $<_{\beta+1}$ は $L_{\beta+1}$ を整列し、かつ $L_\beta$ を初期切片として保存する。極限段階は終端拡大列の合併なので整列順序であり、再帰のすべての操作は $\ZF^-$ 内で絶対なクラス関数で記述される。}
+\end{transfinitedef}
+
+\begin{theorem}[$L \Models \AC$ および $L_\alpha$ の濃度]\label{thm:ch09_L_models_AC}
+\index{LはACをみたす@$L \Models \AC$}
+$\ZF$ において以下が成り立つ：
+\begin{enumerate}
+  \item 任意の $\ZF^-$ の推移モデル $M$ に対し、関数 $\alpha \mapsto <_\alpha$ は $M$ と $V$ の間で絶対である。特にすべての $\alpha \in \Ord$ に対し $<_\alpha \in L$ であり、$L \Models \AC$ が成り立つ。
+  \item すべての無限順序数 $\alpha \ge \omega$ に対し、$L$ の内部で（また $V$ においても）$|L_\alpha| = |\alpha|$ が成り立つ。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) \cref{rec:ch09_L_wellorder} の規定クラス関数は $\Def, \Sat, \mathrm{Form}_{\in}$ と $\Delta_0$-操作のみで構成されているため、\cref{thm:ch08_wf_and_recursion_abs}(3) により $\ZF^-$ の推移モデル間で絶対である。
+$L$ は $\ZF$ の内部モデルなので、任意の $\alpha \in \Ord$ に対し $<_\alpha = (<_\alpha)^L \in L$ である。
+さて、任意の $x \in L$ をとると、ある $\alpha \in \Ord$ に対し $x \in L_\alpha$、ゆえに $x \subseteq L_\alpha$ である。
+このとき制限 $<_\alpha \cap (x \times x) \in L$（$L$ の分出公理による）は $L$ における $x$ の整列順序である。
+したがって $L$ では整列可能定理が成り立つので、\cref{thm:ch06_ac_equivalents}（$\ZF$ 内で証明された同値性）を $L$ に相対化することにより $L \Models \AC$ を得る。
+
+(2) 任意の無限順序数 $\alpha \ge \omega$ に対し、$L_\alpha$ は $<_\alpha$ によって整列されているため、$\ZF$ のみで濃度 $|L_\alpha|$ が定まる。
+$\alpha \subseteq L_\alpha$（\cref{prop:ch09_L_alpha_basics}(2)）より $|\alpha| \le |L_\alpha|$ である。
+逆向きの不等式 $|L_\alpha| \le |\alpha|$ を $\alpha \ge \omega$ に関する超限帰納法で示す。
+\begin{itemize}
+  \item $\alpha = \omega$ のとき：$L_\omega = \bigcup_{n \in \omega} V_n$ であり、各 $V_n$ は有限かつ $<_\omega$ で整列されているため、標準的な列挙により $|L_\omega| = \aleph_0 = |\omega|$ である。
+  \item $\alpha = \beta + 1$（$\beta \ge \omega$）のとき：帰納法の仮定より $|L_\beta| = |\beta|$ である。
+  \cref{def:ch09_def_operator} により $\mathrm{Form}_{\in} \times {}^{<\omega} L_\beta$ から $L_{\beta+1} = \Def(L_\beta)$ への全射が存在する（さらに $\mathrm{code}_\beta$ により単射 $L_{\beta+1} \setminus L_\beta \hookrightarrow \mathrm{Form}_{\in} \times {}^{<\omega} L_\beta$ が選択公理なしに存在する）。
+  $|L_\beta| = |\beta| \ge \aleph_0$ かつ $|\mathrm{Form}_{\in}| = \aleph_0$ であるから、Hessenberg の定理（\cref{thm:ch06_hessenberg}、これは整列集合に対しては $\ZF$ で成り立つ）により $|{}^{<\omega} L_\beta| = |\beta|$、ゆえに $|\mathrm{Form}_{\in} \times {}^{<\omega} L_\beta| = |\beta| = |\beta + 1|$ となり $|L_{\beta+1}| \le |\beta + 1|$ を得る。
+  \item $\alpha \in \Lim$（$\alpha > \omega$）のとき：$L_\alpha = \bigcup_{\xi < \alpha} L_\xi$ である。各 $\xi < \alpha$ に対し $<_\xi$ を用いた標準的な順序型同型 $L_\xi \cong \otp(L_\xi, <_\xi)$ が一意に定まる（選択公理は不要）。帰納法の仮定より各 $\xi < \alpha$ で $|L_\xi| \le \max(\aleph_0, |\xi|) \le |\alpha|$ であるから、$\alpha \times |\alpha|$ から $L_\alpha$ への全射が構成でき、$|L_\alpha| \le |\alpha| \otimes |\alpha| = |\alpha|$ を得る。
+\end{itemize}
+よってすべての $\alpha \ge \omega$ について $|L_\alpha| = |\alpha|$ である。
+\end{proof}
+
+% ------------------------------------------------------------------------------
+\section{Gödel の凝縮補題と \texorpdfstring{$L \Models \GCH$}{L |= GCH}}\label{sec:ch09_condensation_GCH}
+% ------------------------------------------------------------------------------
+
+構成可能宇宙 $L$ で一般連続体仮説 $\GCH$ が成り立つことの核心は、$L_\beta$ の任意の初等部分構造 $X \elem L_\beta$ を Mostowski 崩壊すると、必ず再びある階層 $L_\alpha$（$\alpha \le \beta$）にぴったり一致するという\textbf{凝縮補題}（Condensation Lemma）にある。
+
+\begin{lemma}[$V = L$ の有限部分理論と推移モデルの特徴づけ]\label{lem:ch09_finite_TL}
+$\ZF^-$ のある有限部分集合 $T_L \subseteq \ZF^-$ が存在して、次を満たす：
+任意の推移集合 $M$ が $M \Models T_L \cup \{V = L\}$ を満たすならば、$\alpha = M \cap \Ord$ に対して $M = L_\alpha$ である。
+\end{lemma}
+
+\begin{proof}
+\cref{prop:ch09_def_basics_and_abs}(3) および \cref{thm:ch09_L_absoluteness}(1) の証明を振り返ると、関数 $\xi \mapsto L_\xi$ の定義と推移モデル間での絶対性を保証するために必要なのは、外延・空・対・和・無限・基礎の公理、および有限個の具体的な $\Delta_0$/$\Sigma_1$-論理式に対する分出公理と置換公理のインスタンス（$\mathrm{Form}_{\in}, {}^{<\omega} X, \Sat_X, \Def(X)$ および $L_\xi$ の超限再帰近似関数を構成するための有限個の公理）のみである。
+この有限個の公理の集合を $T_L \subseteq \ZF^-$ とおく。
+いま推移集合 $M$ が $M \Models T_L \cup \{V = L\}$ を満たすとする。
+すると \cref{thm:ch09_L_absoluteness}(1) と同じ証明により、すべての $\xi \in M \cap \Ord = \alpha$ に対して $(L_\xi)^M = L_\xi \in M$ が成り立つ。
+$M$ は推移的なので、すべての $\xi < \alpha$ について $L_\xi \subseteq M$ であり、したがって $L_\alpha = \bigcup_{\xi < \alpha} L_\xi \subseteq M$ である（$\alpha$ が後続順序数 $\gamma + 1$ であっても、$M \Models T_L$ より $\gamma \in M \implies \gamma + 1 \in M$ となるため $\alpha = M \cap \Ord$ は実際には極限順序数であり、$L_\alpha = \bigcup_{\xi < \alpha} L_\xi$ が成り立つ）。
+逆に任意の $x \in M$ をとると、$M \Models (V = L)$ よりある $\xi \in M \cap \Ord = \alpha$ が存在して $x \in (L_\xi)^M = L_\xi \subseteq L_\alpha$ となる。
+よって $M = L_\alpha$ である。
+\end{proof}
+
+\begin{theorem}[Gödel の凝縮補題（Condensation Lemma）]\label{thm:ch09_condensation}
+\index{ぎょうしゅくほだい@凝縮補題 (Condensation Lemma)}
+\index{げーでるのぎょうしゅくほだい@Gödel の凝縮補題}
+$T_L \subseteq \ZF^-$ を \cref{lem:ch09_finite_TL} の有限部分理論とする。
+順序数 $\beta \in \Ord$ が $L_\beta \Models T_L \cup \{V = L\}$ を満たし、$X \elem L_\beta$ が $(L_\beta, \in)$ の初等部分構造であるとする。
+このとき、$X$ の Mostowski 崩壊写像 $\pi \colon (X, \in) \xrightarrow{\cong} (M, \in)$ による像 $M$ に対し、ある順序数 $\alpha \le \beta$ が一意に存在して
+\[
+  M = L_\alpha
+\]
+が成り立つ。
+\end{theorem}
+
+\begin{proof}
+$L_\beta \Models T_L$ かつ $T_L$ は外延性の公理を含むから、$X \elem L_\beta$ より $(X, \in) \Models T_L \cup \{V = L\}$ である。
+特に $(X, \in)$ は外延的かつ整礎的（$L_\beta$ の部分構造なので $\in$ は整礎的）である。
+よって Mostowski 崩壊補題（\cref{thm:ch05_mostowski}）により、推移集合 $M$ と同型写像 $\pi \colon (X, \in) \xrightarrow{\cong} (M, \in)$ が一意に存在する。
+同型写像はすべての $\LangSet$-文の真偽を保存するので、$M \Models T_L \cup \{V = L\}$ である。
+したがって \cref{lem:ch09_finite_TL} により、$\alpha = M \cap \Ord$ に対して $M = L_\alpha$ が成り立つ。
+最後に $\alpha \le \beta$ を確認する：$\pi$ は順序数の集合 $X \cap \Ord \subseteq \beta$ を順序保存に $M \cap \Ord = \alpha$ 上へ写す全単射であるから、$\alpha = \otp(X \cap \Ord, \in) \le \otp(\beta, \in) = \beta$ である。一意性は $L_\alpha \cap \Ord = \alpha$（\cref{prop:ch09_L_alpha_basics}(2)）より直ちに従う。
+\end{proof}
+
+\begin{remark}[より一般的な凝縮補題と $L_\beta \Models T_L$ の十分性]\label{rem:ch09_condensation_general}
+実際には $L_\beta$ が任意の極限順序数 $\beta$ であっても、微細構造（第10章）の枠組みを用いれば $V = L$ の初等性なしに凝縮補題が成り立つことが知られている。
+一方で本書の第9章の応用（$L \Models \GCH$ および $L \Models \diamondsuit$）においては、$L$ の内部で反映定理（\cref{thm:ch08_reflection}）を有限集合 $T_L \cup \{V = L\}$ に適用するだけで、任意の順序数 $\gamma$ より大きく $L_\beta \Models T_L \cup \{V = L\}$ を満たす極限順序数 $\beta$ がいくらでも存在するため、\cref{thm:ch09_condensation} の形で完全に十分である。
+\end{remark}
+
+\begin{theorem}[$V = L$ から $\GCH$ の導出]\label{thm:ch09_L_models_GCH}
+\index{LはGCHをみたす@$L \Models \GCH$}
+$\ZF + (V = L)$ において、すべての無限基数 $\kappa$ に対し
+\[
+  \power(\kappa) \subseteq L_{\kappa^+}
+\]
+が成り立ち、したがって $2^\kappa = \kappa^+$（すなわち $\GCH$）が成り立つ。
+\end{theorem}
+
+\begin{proof}
+$\ZF + (V = L)$ を仮定する（\cref{thm:ch09_L_models_AC}(1) より $\AC$ も成り立つ）。
+無限基数 $\kappa$ と任意の部分集合 $a \subseteq \kappa$ をとる。$a \in L_{\kappa^+}$ を示せばよい。
+$V = L$ より $a \in L_{\gamma_0}$ となる順序数 $\gamma_0 > \kappa$ が存在する。
+累積クラス階層 $\langle L_\alpha \mid \alpha \in \Ord \rangle$ と有限理論 $T_L \cup \{V = L\}$ に対し反映定理（\cref{thm:ch08_reflection}）を適用すると、$\beta > \gamma_0$ かつ $L_\beta \Models T_L \cup \{V = L\}$ を満たす順序数 $\beta$ が存在する。
+
+ここで $L_\beta$ 上の標準整列順序 $<_\beta$（\cref{rec:ch09_L_wellorder}）を用いて、$\kappa \cup \{a\}$ を含む $L_\beta$ の初等部分構造 $X \elem L_\beta$（$|X| = \kappa$）を直接構成する（Skolem 閉包）。
+すなわち、$\omega$ 上の再帰により集合列 $\langle X_n \mid n \in \omega \rangle$ を次のように定める：
+\begin{itemize}
+  \item $X_0 = \kappa \cup \{a\}$。
+  \item $X_{n+1}$ は、$X_n$ に加えて、任意の $\varphi \in \mathrm{Form}_{\in}$ と $s \in {}^{<\omega} X_n$（$1 + \dom(s) \ge \mathrm{arity}(\varphi)$）のうち「$\exists b \in L_\beta\,\Sat(L_\beta, \varphi, \langle b \rangle \concat s)$」を満たすものすべてについて、そのような $b \in L_\beta$ の $<_\beta$-最小元 $b_{\varphi, s}$ を集めた集合とする。
+\end{itemize}
+そして $X = \bigcup_{n \in \omega} X_n$ とおく。
+任意の $n \in \omega$ に対し $|X_n| = \kappa$ であることを帰納法で確認する：$|X_0| = |\kappa \cup \{a\}| = \kappa$ である。$|X_n| = \kappa$ を仮定すると $|\mathrm{Form}_{\in} \times {}^{<\omega} X_n| = \aleph_0 \otimes \kappa = \kappa$ であり、$X_{n+1} \setminus X_n$ への全射が存在するので $|X_{n+1}| = \kappa$ である。よって $|X| = \sum_{n \in \omega} |X_n| = \kappa$ を得る。
+さらに任意の $\LangSet$-論理式 $\varphi(v_0, \vec{v})$ と $\vec{c} \in X$ に対し、ある $n \in \omega$ で $\vec{c} \in X_n$ となるから、$L_\beta \Models \exists v_0\,\varphi(v_0, \vec{c})$ ならばその $<_\beta$-最小証人 $b$ は $X_{n+1} \subseteq X$ に属する。
+よって Tarski--Vaught テスト（\cref{thm:ch02_tarski_vaught}）により $X \elem L_\beta$ である。
+
+いま $\pi \colon (X, \in) \xrightarrow{\cong} (M, \in)$ を $X$ の Mostowski 崩壊写像とすると、凝縮補題（\cref{thm:ch09_condensation}）によりある順序数 $\alpha \le \beta$ が存在して $M = L_\alpha$ である。
+ここで $|\alpha| \le |L_\alpha| = |M| = |X| = \kappa$ なので、$\alpha < \kappa^+$ である。
+さらに $\kappa \subseteq X_0 \subseteq X$ は推移集合であるから、$\xi \in \kappa$ に関する超限帰納法により $\pi(\xi) = \{\pi(\eta) \mid \eta \in \xi \cap X\} = \{\eta \mid \eta \in \xi\} = \xi$ がすべての $\xi \in \kappa$ について成り立つ。
+$a \subseteq \kappa \subseteq X$ かつ $a \in X$ であるから、
+\[
+  \pi(a) = \{\pi(\xi) \mid \xi \in a \cap X\} = \{\xi \mid \xi \in a\} = a
+\]
+となり、$a = \pi(a) \in M = L_\alpha \subseteq L_{\kappa^+}$ を得る。
+以上により $\power(\kappa) \subseteq L_{\kappa^+}$ が示された。
+最後に \cref{thm:ch09_L_models_AC}(2) より $|L_{\kappa^+}| = |\kappa^+| = \kappa^+$ であるから、Cantor の定理（\cref{thm:ch06_cantor}）と合わせて
+\[
+  \kappa^+ \le 2^\kappa = |\power(\kappa)| \le |L_{\kappa^+}| = \kappa^+
+\]
+となり、$2^\kappa = \kappa^+$ を得る。
+\end{proof}
+
+\begin{corollary}[$\AC$ と $\GCH$ の相対無矛盾性（Gödel 1938）]\label{cor:ch09_rel_con_ac_gch}
+\index{そうたいむむじゅんせい@相対無矛盾性 ($\AC, \GCH$)}
+$\ZF$ が無矛盾ならば、$\ZFC + (V = L) + \GCH$ も無矛盾である。すなわち、
+\[
+  \Con(\ZF) \implies \Con(\ZFC + V = L + \GCH).
+\]
+\end{corollary}
+
+\begin{proof}
+もし $\ZFC + (V = L) + \GCH$ が矛盾を導くならば、その形式証明は有限個の公理 $\sigma_1, \dots, \sigma_k$ から矛盾 $\bot$ を導出する。
+\cref{thm:ch09_L_models_ZF,thm:ch09_L_absoluteness,thm:ch09_L_models_AC,thm:ch09_L_models_GCH} により、$\ZF$ はこれらすべての公理の $L$ への相対化 $\sigma_1^L, \dots, \sigma_k^L$ を証明する。
+論理的帰結は相対化によって保存される（一階論理の演繹の各推論規則は相対化のもとで健全である）ため、$\ZF$ は $\bot^L \equiv \bot$ を証明することになり、$\ZF$ の無矛盾性に矛盾する。
+\end{proof}
+
+% ------------------------------------------------------------------------------
+\section{Jensen のダイヤモンド原理 \texorpdfstring{$\diamondsuit$}{◇} と Suslin 木}\label{sec:ch09_diamond_and_suslin}
+% ------------------------------------------------------------------------------
+
+構成可能宇宙 $L$ は $\AC$ や $\GCH$ を満たすだけでなく、$\ZFC$ だけでは証明も反証もできない強力な組合せ原理を満たす。その代表例が Ronald Jensen による\textbf{ダイヤモンド原理} $\diamondsuit$ である。
+
+\begin{definition}[ダイヤモンド原理 $\diamondsuit$]\label{def:ch09_diamond}
+\index{だいやもんどげんり@ダイヤモンド原理 ($\diamondsuit$)}
+次の性質を満たす列 $\langle A_\alpha \mid \alpha < \omega_1 \rangle$ が存在するという主張を\textbf{ダイヤモンド原理}（diamond principle）$\diamondsuit$ という：
+\begin{enumerate}
+  \item 各 $\alpha < \omega_1$ に対し $A_\alpha \subseteq \alpha$ である。
+  \item 任意の部分集合 $A \subseteq \omega_1$ に対し、集合
+  \[
+    \{\alpha < \omega_1 \mid A \cap \alpha = A_\alpha\}
+  \]
+  は $\omega_1$ における定常集合（\cref{def:ch07_club_stationary}）である。
+\end{enumerate}
+このような列 $\langle A_\alpha \mid \alpha < \omega_1 \rangle$ を\textbf{$\diamondsuit$-列}という。
+\end{definition}
+
+$\diamondsuit$ は「たった $\aleph_1$ 個の可算集合 $A_\alpha$ の列によって、$2^{\aleph_1}$ 個もある $\omega_1$ の部分集合 $A$ すべてを定常回予測できる」という強力な推測原理である。
+なお、任意の部分集合 $x \subseteq \omega$ に対し $A = x \subseteq \omega_1$ をとればある $\alpha \ge \omega$ で $x = A \cap \alpha = A_\alpha$ となるため、$\diamondsuit$ は直ちに $\power(\omega) \subseteq \{A_\alpha \mid \alpha < \omega_1\}$、すなわち $\CH$（$2^{\aleph_0} = \aleph_1$）を導く。
+
+\begin{theorem}[$V = L \implies \diamondsuit$（Jensen）]\label{thm:ch09_L_models_diamond}
+\index{いぇんせんのだいやもんどていり@Jensen の定理 ($V = L \implies \diamondsuit$)}
+$\ZF + (V = L)$ において、ダイヤモンド原理 $\diamondsuit$ が成り立つ。
+\end{theorem}
+
+\begin{proof}
+$\ZF + (V = L)$ を仮定する。標準整列順序 $<_L$ を用いて、$\omega_1$ 上の超限再帰で対の列 $\langle (A_\alpha, C_\alpha) \mid \alpha < \omega_1 \rangle$ を構成する。
+
+\begin{transfinitedef}[label={rec:ch09_diamond_seq}]{$L$ における $\diamondsuit$-列の構成}
+\recbasis{順序数上の超限再帰定理（\cref{thm:ch05_transfinite_recursion}）の $\omega_1$ への制限を用いる。}
+\recclassfn{各 $\alpha < \omega_1$ に対し、先行列 $s = \langle (A_\xi, C_\xi) \mid \xi < \alpha \rangle$ が与えられたとき、次のように $(A_\alpha, C_\alpha)$ を定める：
+\begin{itemize}
+  \item 「$A \subseteq \alpha$、$C \subseteq \alpha$ は $\alpha$ におけるクラブ集合（\cref{def:ch07_club_stationary}）、かつすべての $\xi \in C$ に対して $A \cap \xi \neq A_\xi$」を満たす対 $(A, C) \in \power(\alpha) \times \power(\alpha)$ が存在するとき（特に $\alpha \in \Lim$ の場合に起こり得る）、そのような対のうち $<_L$-最小のものを $(A_\alpha, C_\alpha)$ とおく。
+  \item そのような対が存在しないときは、$(A_\alpha, C_\alpha) = (\emptyset, \emptyset)$ とおく。
+\end{itemize}}
+\recwelldef{各 $\alpha < \omega_1$ に対し条件を満たす対の集合は $\power(\alpha) \times \power(\alpha) \subseteq L_{\omega_1}$ の部分集合であり、$<_L$ は整列順序ゆえ最小元が一意に存在する。したがって $\langle (A_\alpha, C_\alpha) \mid \alpha < \omega_1 \rangle$ が一意に定まる。}
+\end{transfinitedef}
+
+列 $\langle A_\alpha \mid \alpha < \omega_1 \rangle$ が $\diamondsuit$-列であることを背理法で示す。
+もしこれが $\diamondsuit$-列でないならば、ある $A \subseteq \omega_1$ と $\omega_1$ におけるクラブ集合 $C \subseteq \omega_1$ が存在して、すべての $\xi \in C$ について $A \cap \xi \neq A_\xi$ が成り立つ。
+そのような対 $(A, C)$ のうち $<_L$-最小のものを固定する。
+
+反映定理（\cref{thm:ch08_reflection}）により、$\beta > \omega_1$ であって $L_\beta \Models T_L \cup \{V = L\}$、さらに $L_\beta$ が $\omega_1$, 列 $\langle (A_\xi, C_\xi) \mid \xi < \omega_1 \rangle$, および $(A, C)$ を含み、かつ「$(A, C)$ が反例対の $<_L$-最小元である」という性質が $L_\beta$ に反映されるような十分大きな極限順序数 $\beta$ をとる。
+\cref{thm:ch09_L_models_GCH} の証明と同じく $<_\beta$ による Skolem 閉包を用いて、可算な初等部分構造 $X \elem L_\beta$ で $\omega_1, \langle (A_\xi, C_\xi) \mid \xi < \omega_1 \rangle, A, C \in X$ を満たすものをとる。
+
+ここで $X \cap \omega_1$ が推移的（すなわちある可算順序数 $\alpha < \omega_1$ に一致すること）を確認しよう：任意の $\eta \in X \cap \omega_1$ に対し、$L_\beta \Models (\eta\text{ は可算})$ なので、$X \elem L_\beta$ よりある全射 $f \colon \omega \to \eta$ が $X$ に属する。各 $n \in \omega$ は定義可能ゆえ $\omega \subseteq X$ であるから、$\eta = \{f(n) \mid n \in \omega\} \subseteq X$ となる。よって $\alpha = X \cap \omega_1$ は可算順序数であり、$X$ は $\omega_1$ の元を含む極限で閉じているため $\alpha \in \Lim$ かつ $0 < \alpha < \omega_1$ である。
+
+いま $\pi \colon (X, \in) \xrightarrow{\cong} (M, \in)$ を Mostowski 崩壊写像とすると、凝縮補題（\cref{thm:ch09_condensation}）により $M = L_\gamma$ なる可算順序数 $\gamma < \omega_1$ が存在する。
+$\alpha = X \cap \omega_1$ は推移的ゆえ $\pi \restr \alpha = \id_\alpha$ であり、$\pi(\omega_1) = \alpha$ である。
+したがって、
+\[
+  \pi(A) = A \cap \alpha,\qquad \pi(C) = C \cap \alpha
+\]
+となる。また、列 $S = \langle (A_\xi, C_\xi) \mid \xi < \omega_1 \rangle$ の定義は $L_\beta$ と $L_\gamma$ の間で絶対であるため、$\pi(S) = \langle (A_\xi, C_\xi) \mid \xi < \alpha \rangle$ となる。
+さらに $\pi$ は初等埋め込み $\pi^{-1} \colon L_\gamma \to L_\beta$ の逆であるから、$L_\gamma$ において「$(A \cap \alpha, C \cap \alpha)$ は、$A' \subseteq \alpha$, $C' \subseteq \alpha$ が $\alpha$ のクラブ集合かつ $\forall \xi \in C'\,(A' \cap \xi \neq A_\xi)$ を満たす対のうち $<_L$-最小である」が成り立つ。
+ここで $L_\gamma \Models T_L \cup \{V = L\}$ であり、$<_L$ の初期切片性から $L_\gamma$ での $<_L$-最小性は $V = L$ での $<_L$-最小性と完全に一致する（なぜなら、もし $L$ に $(A \cap \alpha, C \cap \alpha)$ より $<_L$-小さい反例対 $(A', C')$ があれば、$<_L$ の初期切片性より $(A', C') \in L_\gamma$ となり $L_\gamma$ での最小性に反するためである）。また $C \cap \alpha$ が $\alpha$ におけるクラブ集合であること（非有界性 $\forall \eta < \alpha\,\exists \xi \in C \cap \alpha\,(\eta < \xi)$ および閉性 $\forall \delta < \alpha\,(\delta \in \Lim \land \forall \eta < \delta\,\exists \xi \in C \cap \alpha\,(\eta < \xi < \delta) \to \delta \in C \cap \alpha)$）はいずれも $\Delta_0$-論理式ゆえ $L_\gamma$ と $V$ の間で絶対である。
+ゆえに \cref{rec:ch09_diamond_seq} の構成規則により、ちょうど
+\[
+  (A_\alpha, C_\alpha) = (A \cap \alpha, C \cap \alpha)
+\]
+でなければならない。特に $A_\alpha = A \cap \alpha$ である。
+一方、$C$ は $\omega_1$ で閉じており $C \cap \alpha$ は $\alpha$ で非有界なので、$\alpha = \sup(C \cap \alpha) \in C$ である。
+すると $A \cap \alpha = A_\alpha$ かつ $\alpha \in C$ となり、$(A, C)$ が「すべての $\xi \in C$ で $A \cap \xi \neq A_\xi$」を満たすという仮定に矛盾する。
+\end{proof}
+
+$\diamondsuit$ の最も有名な応用として、第7章で定義した $\omega_1$-Suslin 木（\cref{def:ch07_trees}）の構成を完成させる。
+
+\begin{theorem}[$\diamondsuit$ から $\omega_1$-Suslin 木の存在（Jensen）]\label{thm:ch09_diamond_implies_suslin}
+\index{すすりんきのそんざい@$\omega_1$-Suslin 木の存在}
+$\ZFC + \diamondsuit$ において、$\omega_1$-Suslin 木（高さ $\omega_1$ であって、すべての鎖とすべての反鎖が可算な木）が存在する。
+\end{theorem}
+
+\begin{proof}
+$\langle A_\alpha \mid \alpha < \omega_1 \rangle$ を $\diamondsuit$-列とする。
+木の台集合を $\omega_1$ 自身にとり、各レベル $T_\alpha$ が可算無限集合 $[\omega \cdot \alpha, \omega \cdot (\alpha+1))$ となるように、$\omega_1$ 上の狭義半順序 $<_T$ を超限再帰で構成する（ここで $\omega \cdot \alpha$ は順序数積 \cref{rec:ch05_ord_mul} である）。
+$T_{<\alpha} = \bigcup_{\xi < \alpha} T_\xi = \omega \cdot \alpha$ と記す。
+
+\begin{transfinitedef}[label={rec:ch09_suslin_tree}]{$\diamondsuit$ を用いた $\omega_1$-Suslin 木の構成}
+\recbasis{順序数上の超限再帰定理（\cref{thm:ch05_transfinite_recursion}）の $\omega_1$ への制限を用いる。}
+\recclassfn{各 $\alpha < \omega_1$ に対し、集合 $T_{<\alpha} = \omega \cdot \alpha$ 上の木の順序 $<_{T,\alpha}$ が次の帰納条件を満たして構成されているとする：
+(I) 高さ $\alpha$ の木で、各レベルは $T_\xi = [\omega \cdot \xi, \omega \cdot (\xi+1))$（$\xi < \alpha$）、
+(II) \textbf{正規性（延長可能性）}：任意の $\xi < \eta < \alpha$ と $x \in T_\xi$ に対し、$x <_{T,\alpha} y$ なる $y \in T_\eta$ が存在する。
+
+\begin{itemize}
+  \item $\alpha = 0$ のとき、$T_0 = \omega$ とし、$T_0$ 上の順序は空関係とする。
+  \item $\alpha = \beta + 1$（後続段階）のとき、$T_\beta$ の各元 $x$ に対し、$T_{\beta+1} = [\omega \cdot (\beta+1), \omega \cdot (\beta+2))$ を $T_\beta$ 上の互いに素な 2 元ずつの組に標準的に分割し、各 $x \in T_\beta$ の直上にちょうど 2 個の後続元を配置する（すなわち $x$ の下にあった元すべてをその 2 個の後続元の下に置く）。これにより (I), (II) が保存される。
+  \item $\alpha \in \Lim$（極限段階、$0 < \alpha < \omega_1$）のとき、$T_{<\alpha} = \omega \cdot \alpha$ は可算である。各 $x \in T_{<\alpha}$ に対し、$x$ を通り $T_{<\alpha}$ の全レベルを貫く共終枝 $b_x \subseteq T_{<\alpha}$ を次のように選ぶ（選択公理により全可算木上の枝選びを固定しておく）：
+  \begin{enumerate}
+    \item もし $A_\alpha \subseteq T_{<\alpha}$ かつ $A_\alpha$ が $(T_{<\alpha}, <_{T,\alpha})$ の\textbf{極大反鎖}であるならば、各 $x \in T_{<\alpha}$ に対し、$A_\alpha$ の極大性より $x$ と両立する元 $a \in A_\alpha$ が存在する（すなわち $x$ と $a$ の共通上界 $z \in T_{<\alpha}$ が存在するか、$x \le_{T,\alpha} a$ または $a \le_{T,\alpha} x$ である）。そこで $z = \max(x, a)$（比較可能な側）あるいは共通上界から出発し、(II) を $\omega$ 回適用して $\alpha$ の共終列を登ることで、$x$ と $a \in A_\alpha$ の両方を通る共終枝 $b_x$ を選ぶ。
+    \item そうでないときは、各 $x \in T_{<\alpha}$ から出発して (II) を $\omega$ 回適用し、$x$ を通る任意の共終枝 $b_x$ を選ぶ。
+  \end{enumerate}
+  そして $T_\alpha = [\omega \cdot \alpha, \omega \cdot (\alpha+1))$ の各元を $T_{<\alpha}$ の元 $x$ と 1 対 1 に対応づけ（$T_{<\alpha}$ と $T_\alpha$ はともに可算無限）、$x$ に対応する元 $y_x \in T_\alpha$ の先行元集合がちょうど $b_x$ となるように順序 $<_{T, \alpha+1}$ を定める。これにより (I), (II) が保存される。
+\end{itemize}
+最後に $T = (\omega_1, <_T)$（ただし $<_T = \bigcup_{\alpha < \omega_1} <_{T,\alpha}$）とおく。}
+\recwelldef{各段階の枝選びは $\omega_1$ 上の固定された整列順序を用いて一意化でき、すべての $\alpha < \omega_1$ で帰納条件 (I), (II) が維持されるため、高さ $\omega_1$ の木 $T$ が一意に構成される。}
+\end{transfinitedef}
+
+構成した木 $T$ が $\omega_1$-Suslin 木であることを検証する。
+各レベル $T_\alpha$ は可算無限ゆえ $T$ は高さ $\omega_1$ の木である。
+まず $T$ が非可算反鎖を持たないことを示す。任意の極大反鎖 $A \subseteq T$ をとる。
+集合
+\[
+  C = \{\alpha < \omega_1 \mid \alpha \in \Lim,\; \omega \cdot \alpha = \alpha,\; A \cap \alpha \text{ は } T_{<\alpha}\text{ の極大反鎖である}\}
+\]
+が $\omega_1$ のクラブ集合であることを確認しよう：
+\begin{itemize}
+  \item \textbf{閉性}：$\langle \alpha_n \mid n \in \omega \rangle$ を $C$ の狭義増大列とし $\alpha = \sup_{n \in \omega} \alpha_n$ とおく。$\omega \cdot \alpha = \sup_{n} (\omega \cdot \alpha_n) = \sup_n \alpha_n = \alpha$ であり、任意の $x \in T_{<\alpha} = \bigcup_n T_{<\alpha_n}$ はある $n$ で $x \in T_{<\alpha_n}$ となるから $A \cap \alpha_n \subseteq A \cap \alpha$ の元と両立する。よって $A \cap \alpha$ は $T_{<\alpha}$ の極大反鎖であり $\alpha \in C$。
+  \item \textbf{非有界性}：任意の $\gamma_0 < \omega_1$ から出発して、各 $n \in \omega$ に対し $\gamma_{n+1} > \gamma_n$ を「$\gamma_{n+1} \ge \omega \cdot \gamma_n$ かつすべての $x \in T_{<\gamma_n}$ に対して $x$ と両立する $a \in A$ が $T_{<\gamma_{n+1}}$ に存在する」ようにとる（$T_{<\gamma_n}$ は可算かつ $A$ は $T$ の極大反鎖ゆえ可能）。すると $\alpha = \sup_{n \in \omega} \gamma_n$ は $\alpha \in C$ を満たす。
+\end{itemize}
+$\diamondsuit$-列の性質により、ある $\alpha \in C$ が存在して $A \cap \alpha = A_\alpha$ となる。
+この $\alpha$ では $\omega \cdot \alpha = \alpha$ なので $T_{<\alpha} = \alpha$ であり、$A_\alpha = A \cap \alpha$ は $T_{<\alpha}$ の極大反鎖である。
+したがって \cref{rec:ch09_suslin_tree} の極限段階 (1) が発動し、$T_\alpha$ のすべての元 $y$ はある $a \in A_\alpha \subseteq A$ より真に大きい（$a <_T y$）。
+よってレベル $\alpha$ 以上の任意の元 $z \in T \setminus T_{<\alpha}$ はレベル $\alpha$ の先行元 $y$ を介して $A_\alpha$ の元と両立するため、反鎖 $A$ の元にはなり得ない。
+ゆえに $A \subseteq T_{<\alpha} = \alpha$ であり、$A$ は可算である。
+
+最後に $T$ が非可算鎖（共終枝）を持たないことを示す：もし $B \subseteq T$ が長さ $\omega_1$ の鎖ならば、各レベル $\beta < \omega_1$ の元 $x_\beta \in B \cap T_\beta$ は後続段階の構成によりちょうど 2 個の直後元を持ち、そのうち $B$ に属さない側の元 $z_\beta \in T_{\beta+1} \setminus B$ をとれば、$\{z_\beta \mid \beta < \omega_1\}$ は互いに比較不能な非可算反鎖となってしまい、直前の結果に矛盾する。
+よって $T$ は $\omega_1$-Suslin 木である。
+\end{proof}
+
+% ------------------------------------------------------------------------------
+\section{相対構成可能宇宙 \texorpdfstring{$L[A]$}{L[A]} と \texorpdfstring{$L(A)$}{L(A)}}\label{sec:ch09_relative_L}
+% ------------------------------------------------------------------------------
+
+第10章や第VI部（巨大基数論）以降では、与えられた集合やクラス $A$ を取り込んだ構成可能宇宙の変種が重要な役割を果たす。これには「述語 $A$ を言語に付け加える」$L[A]$ と、「出発点の集合として $A$ を丸ごと置く」$L(A)$ の 2 種類があり、選択公理の成否が大きく異なる。
+
+\begin{transfinitedef}[label={rec:ch09_rel_L}]{相対構成可能宇宙 $L[A]$ および $L(A)$}
+\index{そうたいこうせいかのううちゅう@相対構成可能宇宙 ($L[A], L(A)$)}
+\recbasis{順序数上の超限再帰定理（\cref{thm:ch05_transfinite_recursion}）を用いる。}
+\recclassfn{
+\begin{enumerate}
+  \item 任意のクラス $A$ に対し、$\LangSet$ に 1 項述語記号 $\dot{A}$ を加えた言語 $\Lang_{\in, \dot{A}}$ において構造 $(X, \in_X, A \cap X)$ 上の一階定義可能部分集合族を $\Def_A(X)$ とおく（\cref{rec:ch09_internal_form,rec:ch09_internal_sat} に原子論理式 $\dot{A}(v_i)$ を追加して同様に定義される）。これを用いて
+  \[
+    L_0[A] = \emptyset,\qquad L_{\beta+1}[A] = \Def_A(L_\beta[A]),\qquad L_\lambda[A] = \bigcup_{\xi < \lambda} L_\xi[A]\;(\lambda \in \Lim)
+  \]
+  と定義し、$L[A] = \bigcup_{\alpha \in \Ord} L_\alpha[A]$ とおく。
+  \item 任意の集合 $A$ に対し、
+  \[
+    L_0(A) = \tc(\{A\}),\qquad L_{\beta+1}(A) = \Def(L_\beta(A)),\qquad L_\lambda(A) = \bigcup_{\xi < \lambda} L_\xi(A)\;(\lambda \in \Lim)
+  \]
+  と定義し、$L(A) = \bigcup_{\alpha \in \Ord} L_\alpha(A)$ とおく。
+\end{enumerate}}
+\recwelldef{いずれも $\Def_A$ および $\Def$ が $\ZF^-$ 内で全域的であり、$\tc(\{A\})$ も \cref{rec:ch05_tc} により集合であるから、超限再帰定理により各 $\alpha \in \Ord$ に対して $L_\alpha[A]$ および $L_\alpha(A)$ が一意に存在する。}
+\end{transfinitedef}
+
+\begin{proposition}[{$L[A]$ と $L(A)$ の基本性質}]\label{prop:ch09_rel_L_basics}
+$\ZF$ において以下が成り立つ：
+\begin{enumerate}
+  \item 任意のクラス $A$ に対し、$L[A]$ は $\ZFC$ の内部モデルである（$A$ が集合であれば $A \cap L[A] \in L[A]$ であるが、一般には $A \subseteq L[A]$ とは限らない）。
+  \item 任意の集合 $A$ に対し、$L(A)$ は $A \in L(A)$ を満たす $\ZF$ の最小の内部モデルである（ただし $L(A)$ で $\AC$ が成り立つための必要十分条件は、$L(A)$ 内で $\tc(\{A\})$ が整列可能であることである）。
+  \item $A \subseteq \Ord$（特に $A \subseteq \omega$）ならば $L[A] = L(A)$ である。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) \cref{thm:ch09_L_models_ZF} と同一の検証（$\Def$ を $\Def_A$ に置き換えて累積階層 $\langle L_\alpha[A] \mid \alpha \in \Ord \rangle$ に反映定理を適用する）により $L[A]$ は $\ZF$ の内部モデルとなる。さらに、\cref{rec:ch09_L_wellorder} で $\mathrm{Form}_{\in}$ を $\Lang_{\in, \dot{A}}$-論理式コードに置き換えることで、$L[A]$ の内部で定義可能な各 $L_\alpha[A]$ の標準整列順序 $<_\alpha^A \in L[A]$ が構成できるため、$L[A] \Models \AC$ が常に成り立つ。$A$ が集合ならある $\beta$ で $A \cap L[A] \subseteq L_\beta[A]$ となるため、$A \cap L[A] = \{x \in L_\beta[A] \mid x \in A\} \in \Def_A(L_\beta[A]) \subseteq L[A]$ である。
+
+(2) $L_0(A) = \tc(\{A\})$ は推移集合であり $A \in L_0(A) \subseteq L(A)$ である。$\Def$ による超限反復なので \cref{thm:ch09_L_models_ZF} の各公理検証を $L_\alpha(A)$ 階層へ適用することにより $L(A) \Models \ZF$ を得る。任意の $\ZF$ 内部モデル $M$ が $A \in M$ を満たすならば、推移性より $\tc(\{A\}) \subseteq M$ かつ絶対性より $L_0(A) = \tc(\{A\}) \in M$、以下超限帰納法で全 $\alpha$ につき $L_\alpha(A) \in M$ となるから $L(A) \subseteq M$ である。
+また、もし $L(A)$ 内で $\tc(\{A\})$ の整列順序 $R \in L(A)$ が存在するならば、$R$ をパラメータとして \cref{rec:ch09_L_wellorder} のように各 $L_\alpha(A)$ を整列できるため $L(A) \Models \AC$ となる。逆は $L(A) \Models \AC$ と $\tc(\{A\}) \in L(A)$ から直ちに従う。
+
+(3) $A \subseteq \Ord$ とする。$\Ord \subseteq L[A]$ ゆえ $A = A \cap L[A] \in L[A]$ であるから、(2) の最小性より $L(A) \subseteq L[A]$ である。
+逆に $L(A)$ は $\ZF$ の内部モデルかつ $A \in L(A)$ なので、任意の $X \in L(A)$ に対し $A \cap X \in L(A)$ であり、構造 $(X, \in, A \cap X)$ の定義可能性 $\Def_A(X)$ は $A \cap X$ をパラメータとする通常の $\Def$ として $L(A)$ 内で絶対的に計算できる。よって超限帰納法によりすべての $\alpha \in \Ord$ で $L_\alpha[A] \in L(A)$ となり、$L[A] \subseteq L(A)$ を得る。
+\end{proof}
+
+\begin{outlookbox}{相対構成可能宇宙と現代集合論}
+$L[A]$ と $L(A)$ の区別は、本書後半の巨大基数論において決定的な意味を持つ。
+たとえば第VI部では、可測基数 $\kappa$ 上の正規超フィルター $U$ に対する内部モデル $L[U]$（Kunen の理論）が常に $\ZFC + \GCH$ を満たすのに対し、実数全体 $\Rbb$ から生成されるモデル $L(\Rbb)$ は巨大基数の存在下で決定性公理 $\AD$（したがって $\neg\AC$）を満たすことが知られる。また第10章で学ぶ $0^\#$ や $L[A]$ の微細構造は、現代の内部モデル理論の直接の出発点となる。
+\end{outlookbox}

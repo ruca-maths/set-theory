@@ -1,0 +1,313 @@
+\chapter{Prikry 型強制法（フィルター仮定下の構成と Prikry 性質）}\label{ch:ch17}
+
+第12章〜第13章で扱った Cohen 強制・Easton 強制・Lévy 崩壊は、いずれも「新たな有界部分集合を追加する」か、あるいは「ある基数を崩壊させる」かのいずれかを伴っていた。特に正則基数 $\kappa$ の共終数を $\omega$ に変更しようとすれば、素朴には $\Col(\omega, \kappa)$ のように $\kappa$ を可算基数へ崩壊させるか、あるいは $\kappa$ の中に共終 $\omega$-列を直接追加して $\kappa$ を特異化すると同時にその下の基数構造も大きく乱してしまうように思われる。
+
+1970年に Karel Prikry が導入した\textbf{Prikry 強制法}は、この直観を鮮やかに覆す構成である\cite{gitik2007prikry,jech2003set}。非可算正則基数 $\kappa$ 上に非単項 $\kappa$-完備正規超フィルター $U$ が存在するとき、Prikry 強制法 $\Pbb_U$ は $\kappa$ の有界部分集合を 1 つも追加せず、すべての基数を保存したまま $\cf(\kappa) = \omega$ とする。その鍵は、条件 $(s, A)$ に含まれる「測度 1 集合」 $A \in U$ のみを細分する\textbf{直接拡張}（pure extension）$\le^*$ が任意の文を決定できるという\textbf{Prikry の補題}にある。
+
+\begin{outlookbox}[巨大基数論および特異基数問題との接続]
+非可算正則基数 $\kappa$ 上に非単項 $\kappa$-完備超フィルターが存在するとき、$\kappa$ は第19章で体系的に導入する\textbf{可測基数}（measurable cardinal）と呼ばれる巨大基数である。また、Prikry 型強制法と巨大基数上の初等埋め込みの持ち上げ（第23章）を組み合わせることで、特異強極限基数におけるべき乗の振る舞い（特異基数仮説 $\mathrm{SCH}$ の破れ）が制御される。本章では前方参照を排し、$\ZFC$ において「非可算正則基数 $\kappa$ とその上の非単項 $\kappa$-完備正規超フィルター $U$ が与えられたとき」という純粋な仮定付き定理として Prikry 強制法の基本理論を完全に証明する。
+\end{outlookbox}
+
+\section{\texorpdfstring{$\kappa$}{κ}-完備正規超フィルターと Rowbottom の分割補題}
+
+第2章（\cref{def:ch02_filter_ultrafilter}）で導入した超フィルターの概念に、基数 $\kappa$ に関する完備性と対角共通部分閉性（第7章 \cref{def:ch07_club_stationary}）を課したものを定義する。
+
+\begin{definition}[$\kappa$-完備超フィルター・正規超フィルター]\label{def:ch17_normal_ultrafilter}
+$\kappa$ を非可算正則基数とし、$U \subseteq \power(\kappa)$ を $\kappa$ 上の超フィルター（\cref{def:ch02_filter_ultrafilter}）とする。
+\begin{enumerate}
+  \item 任意の $\gamma < \kappa$ と任意の族 $\langle A_\xi \mid \xi < \gamma \rangle$（各 $A_\xi \in U$）に対して $\bigcap_{\xi < \gamma} A_\xi \in U$ が成り立つとき、$U$ は\textbf{$\kappa$-完備}\index{かっぱかんびちょうふぃるたー@$\kappa$-完備超フィルター}（$\kappa$-complete）であるという。
+  \item 任意の族 $\langle A_\alpha \mid \alpha < \kappa \rangle$（各 $A_\alpha \in U$）に対して対角共通部分（\cref{def:ch07_club_stationary}）
+  \[
+    \triangle_{\alpha < \kappa} A_\alpha
+    = \{\beta < \kappa \mid \forall \alpha < \beta\,(\beta \in A_\alpha)\}
+  \]
+  が $U$ に属するとき、$U$ は\textbf{正規}\index{せいきちょうふぃるたー@正規超フィルター}（normal）であるという。
+\end{enumerate}
+\end{definition}
+
+まず、非単項 $\kappa$-完備正規超フィルターがもつ基本性質（押し下げ性質・強極限性・クラブ包含性）を $\ZFC$ の中で証明する。
+
+\begin{proposition}[非単項 $\kappa$-完備正規超フィルターの基本性質]\label{prop:ch17_normal_uf_basics}
+$\kappa$ を非可算正則基数、$U$ を $\kappa$ 上の非単項 $\kappa$-完備正規超フィルターとする。このとき以下がすべて成り立つ。
+\begin{enumerate}
+  \item 任意の有界部分集合 $B \subseteq \kappa$（すなわち $\sup(B) < \kappa$）に対して $\kappa \setminus B \in U$ であり、特に任意の $A \in U$ は $\kappa$ で非有界（$|A| = \kappa$）である。
+  \item 任意の基数 $\lambda < \kappa$ に対して $2^\lambda < \kappa$ である。特に $\kappa$ は極限基数である。
+  \item \textbf{（超フィルター版押し下げ性質）} 任意の $A \in U$ と任意の押し下げ関数 $f \colon A \to \kappa$（$\alpha \in A \setminus \{0\}$ で $f(\alpha) < \alpha$）に対して、ある $\gamma < \kappa$ が存在し $\{\alpha \in A \mid f(\alpha) = \gamma\} \in U$ となる。
+  \item $\kappa$ の任意のクラブ集合 $C \subseteq \kappa$ は $U$ に属し、したがって任意の $A \in U$ は $\kappa$ の定常集合である。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) 任意の単元集合 $\{\alpha\}$（$\alpha < \kappa$）は、$U$ の非単項性により $\{\alpha\} \notin U$ であるから、\cref{lem:ch02_ultrafilter_char} より $\kappa \setminus \{\alpha\} \in U$ となる。$B \subseteq \kappa$ が有界ならば、ある $\gamma < \kappa$ に対して $B \subseteq \gamma$ である。$\kappa$-完備性より
+\[
+  \kappa \setminus \gamma = \bigcap_{\alpha < \gamma} (\kappa \setminus \{\alpha\}) \in U
+\]
+であり、$\kappa \setminus \gamma \subseteq \kappa \setminus B$ であるからフィルターの上方閉性より $\kappa \setminus B \in U$ を得る。よって $B \notin U$ であり、任意の $A \in U$ は $\kappa$ で非有界である。$\kappa$ は正則であるから $|A| = \kappa$ である。
+
+(2) 背理法により、ある基数 $\lambda < \kappa$ に対して $2^\lambda \ge \kappa$ であると仮定する。すると単射 $g \colon \kappa \to {}^\lambda 2$ が存在する。各 $\xi < \lambda$ に対して
+\[
+  X_{\xi, 0} = \{\alpha < \kappa \mid g(\alpha)(\xi) = 0\}, \qquad
+  X_{\xi, 1} = \{\alpha < \kappa \mid g(\alpha)(\xi) = 1\}
+\]
+とおくと、$X_{\xi, 0} \cup X_{\xi, 1} = \kappa \in U$ かつ $X_{\xi, 0} \cap X_{\xi, 1} = \emptyset$ であるから、\cref{lem:ch02_ultrafilter_char} によりちょうど一方の $i_\xi \in \{0, 1\}$ に対して $X_{\xi, i_\xi} \in U$ となる。$\lambda < \kappa$ と $U$ の $\kappa$-完備性より
+\[
+  X = \bigcap_{\xi < \lambda} X_{\xi, i_\xi} \in U
+\]
+である。しかし任意の $\alpha \in X$ に対し $g(\alpha) = \langle i_\xi \mid \xi < \lambda \rangle$ となるため、$g$ の単射性から $|X| \le 1$ となり、(1) に矛盾する。ゆえに任意の $\lambda < \kappa$ で $2^\lambda < \kappa$ である。また \cref{thm:ch06_cantor} より $\lambda^+ \le 2^\lambda < \kappa$ であるから $\kappa$ は極限基数である。
+
+(3) 背理法により、すべての $\gamma < \kappa$ に対して $S_\gamma = \{\alpha \in A \mid f(\alpha) = \gamma\} \notin U$ と仮定する。すると \cref{lem:ch02_ultrafilter_char} より各 $\gamma < \kappa$ で $A_\gamma = \kappa \setminus S_\gamma \in U$ である。$U$ の正規性より $D = \triangle_{\gamma < \kappa} A_\gamma \in U$ であり、(1) より $\kappa \setminus \{0\} \in U$ であるから、有限交叉閉性より $A \cap D \cap (\kappa \setminus \{0\}) \in U$ となる。よってこの集合は空でなく、ある $\alpha \in A \cap D$（$\alpha > 0$）が存在する。$\gamma_0 = f(\alpha) < \alpha$ とおくと、$\alpha \in D$ かつ $\gamma_0 < \alpha$ より $\alpha \in A_{\gamma_0} = \kappa \setminus S_{\gamma_0}$ すなわち $f(\alpha) \neq \gamma_0$ となり矛盾する。
+
+(4) $C \subseteq \kappa$ をクラブ集合とする。もし $C \notin U$ ならば、\cref{lem:ch02_ultrafilter_char} より $A = \kappa \setminus C \in U$ である。$C$ は非有界であるから、$\alpha \in A \setminus \{0\}$ に対して $C \cap \alpha$ が空でないもの全体は $A' = A \setminus (\min(C) + 1) \in U$ に含まれる。各 $\alpha \in A'$ に対し $f(\alpha) = \sup(C \cap \alpha)$ と定める。$C$ は閉集合かつ $\alpha \notin C$ であるから $f(\alpha) < \alpha$ となり、$f \colon A' \to \kappa$ は押し下げ関数である。(3) よりある $\gamma < \kappa$ に対し $E = \{\alpha \in A' \mid f(\alpha) = \gamma\} \in U$ となる。他方 $C$ は非有界なので $\delta \in C$ を $\delta > \gamma$ となるように取れる。(1) より $E$ は非有界なので $\alpha \in E$ を $\alpha > \delta$ となるように取ると、$\delta \in C \cap \alpha$ より $f(\alpha) \ge \delta > \gamma$ となり矛盾する。ゆえに $C \in U$ である。任意の $A \in U$ と任意のクラブ集合 $C \subseteq \kappa$ に対し $A \cap C \in U$ より $A \cap C \neq \emptyset$ となるため、$A$ は定常集合である。
+\end{proof}
+
+Prikry 強制法における Prikry の補題と Mathias の特徴づけ定理の双方を支える組合せ論的核心が、次の Rowbottom の分割補題である\cite{jech2003set,kanamori2003higher}。ここで $[X]^n$ は集合 $X$ の濃度 $n$ の部分集合全体（\cref{def:ch07_partition_arrow}）を表す。
+
+\begin{lemma}[Rowbottom の分割補題]\label{lem:ch17_rowbottom_partition}
+$\kappa$ を非可算正則基数、$U$ を $\kappa$ 上の非単項 $\kappa$-完備正規超フィルターとする。任意の $n \in \omega$、任意の基数 $\mu < \kappa$、および任意の彩色 $c \colon [\kappa]^n \to \mu$ に対して、$c \restr [H]^n$ が定値となるような集合 $H \in U$（\textbf{均質集合}\index{きんしつしゅうごう@均質集合}）が存在する。
+\end{lemma}
+\begin{proof}
+$n \in \omega$ に関する数学的帰納法で証明する。
+
+$n = 0$ のとき：$[\kappa]^0 = \{\emptyset\}$ であるから $H = \kappa \in U$ とおけば $c \restr [H]^0$ は定値である。
+
+$n = 1$ のとき：各 $\xi < \mu$ に対し $X_\xi = \{\alpha < \kappa \mid c(\{\alpha\}) = \xi\}$ とおく。$\bigcup_{\xi < \mu} X_\xi = \kappa \in U$ である。もしすべての $\xi < \mu$ で $X_\xi \notin U$ ならば、\cref{lem:ch02_ultrafilter_char} より $\kappa \setminus X_\xi \in U$ であり、$\mu < \kappa$ と $\kappa$-完備性から $\emptyset = \bigcap_{\xi < \mu} (\kappa \setminus X_\xi) \in U$ となり矛盾する。ゆえにある $\xi < \mu$ で $H = X_\xi \in U$ となり、$c \restr [H]^1$ は定値 $\xi$ である。
+
+$n \ge 1$ について主張が成り立つと仮定し、$n + 1$ について示す。$c \colon [\kappa]^{n+1} \to \mu$ を任意の彩色とする。各 $\alpha < \kappa$ を固定し、彩色 $c_\alpha \colon [\kappa]^n \to \mu$ を
+\[
+  c_\alpha(t) =
+  \begin{cases}
+    c(\{\alpha\} \cup t) & (\text{すべての } \beta \in t \text{ について } \alpha < \beta \text{ のとき}), \\
+    0 & (\text{それ以外のとき})
+  \end{cases}
+\]
+で定める。帰納法の仮定と選択公理により、各 $\alpha < \kappa$ に対して均質集合 $H_\alpha \in U$ と定値 $i_\alpha < \mu$ を $c_\alpha \restr [H_\alpha]^n \equiv i_\alpha$ となるように選ぶ。次に写像 $\alpha \mapsto i_\alpha$（$\kappa \to \mu$）に対し $n = 1$ の場合を適用すると、ある $i^* < \mu$ と $E = \{\alpha < \kappa \mid i_\alpha = i^*\} \in U$ が存在する。
+
+ここで $U$ の正規性により
+\[
+  H = E \cap \triangle_{\alpha < \kappa} H_\alpha \in U
+\]
+とおく。任意の $s \in [H]^{n+1}$ を取り、$\alpha = \min(s)$、$t = s \setminus \{\alpha\} \in [H]^n$ とおく。任意の $\beta \in t$ は $\beta > \alpha$ かつ $\beta \in \triangle_{\gamma < \kappa} H_\gamma$ を満たすから $\beta \in H_\alpha$ であり、したがって $t \in [H_\alpha]^n$ である。さらに $\alpha \in E$ より $i_\alpha = i^*$ であるから、
+\[
+  c(s) = c(\{\alpha\} \cup t) = c_\alpha(t) = i_\alpha = i^*
+\]
+となる。ゆえに $H \in U$ は $c$ に対する均質集合である。
+\end{proof}
+
+\section{Prikry 強制法と Prikry の補題}
+
+非単項 $\kappa$-完備正規超フィルター $U$ を用いて Prikry 強制半順序 $\Pbb_U$ を定義する。直観的には、条件 $(s, A)$ は「これまでに確定した有限個の元 $s$（幹、stem）」と「これから先に追加してよい候補の巨大集合 $A \in U$（貯蔵庫）」の組であり、$s$ を変えずに $A$ だけを小さく絞り込む操作を直接拡張と呼ぶ。
+
+\begin{definition}[Prikry 強制法と直接拡張]\label{def:ch17_prikry_forcing}
+$\kappa$ を非可算正則基数、$U$ を $\kappa$ 上の非単項 $\kappa$-完備正規超フィルターとする。\textbf{Prikry 強制半順序}\index{ぷりくりーきょうせいはんじゅんじょ@Prikry 強制半順序} $(\Pbb_U, \le, \oneP)$ を次で定義する（記号の簡便のため、$s \in [\kappa]^{<\omega}$ に対し $s = \emptyset$ のときは $\max(s) + 1 := 0$ と規約し、$s \neq \emptyset$ のときは $\max(s)$ を $s$ の最大順序数とする）：
+\begin{enumerate}
+  \item 台集合は
+  \[
+    \Pbb_U = \bigl\{ (s, A) \in [\kappa]^{<\omega} \times U \bigm| \forall \alpha \in s\,\forall \beta \in A\,(\alpha < \beta) \bigr\}
+  \]
+  であり、最弱条件は $\oneP = (\emptyset, \kappa)$ である。
+  \item 順序 $\le$（Kunen 流：$p \le q$ は $p$ がより強い条件）を、$(t, B) \le (s, A)$ であるのは
+  \[
+    s \subseteq t,\quad
+    \forall \alpha \in s\,\forall \beta \in t \setminus s\,(\alpha < \beta),\quad
+    t \setminus s \subseteq A,\quad
+    B \subseteq A
+  \]
+  がすべて成り立つときと定める。このとき $s$ を $(s, A)$ の\textbf{幹}\index{みき@幹（stem）}（stem）と呼ぶ。
+  \item \textbf{直接拡張}\index{ちょくせつかくちょう@直接拡張（pure extension）}（direct extension / pure extension）の順序 $\le^*$ を、
+  \[
+    (t, B) \le^* (s, A) \iff (t, B) \le (s, A) \land t = s
+    \iff (t = s \land B \subseteq A)
+  \]
+  で定める。
+\end{enumerate}
+\end{definition}
+
+$\Pbb_U$ の鎖条件と直接拡張 $\le^*$ の閉性は直ちに確認できる。
+
+\begin{proposition}[$\Pbb_U$ の $\kappa^+$-c.c. と直接拡張の $\kappa$-閉性]\label{prop:ch17_prikry_chain_and_direct}
+$\kappa$ を非可算正則基数、$U$ を $\kappa$ 上の非単項 $\kappa$-完備正規超フィルターとする。
+\begin{enumerate}
+  \item 同じ幹をもつ任意の 2 条件 $(s, A), (s, B) \in \Pbb_U$ は $(s, A \cap B)$ を共通拡張としてもち両立する。したがって $\Pbb_U$ は $\kappa^+$-c.c. を満たす。
+  \item 半順序 $(\Pbb_U, \le^*)$ は $\kappa$-閉（\cref{def:ch12_kappa_closed}）である。すなわち任意の $\gamma < \kappa$ と $\le^*$-降鎖 $\langle (s, A_\xi) \mid \xi < \gamma \rangle$ に対し、$(s, \bigcap_{\xi < \gamma} A_\xi) \in \Pbb_U$ が $\le^*$-下界を与える。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $A, B \in U$ ならば $A \cap B \in U$ であり、$\forall \alpha \in s\,\forall \beta \in A \cap B\,(\alpha < \beta)$ も保たれるので $(s, A \cap B) \in \Pbb_U$ は $(s, A), (s, B)$ の共通拡張である。よって反鎖 $\mathcal{A} \subseteq \Pbb_U$ の異なる 2 元は必ず異なる幹をもつ。ここで $\kappa$ は無限基数ゆえ $|[\kappa]^{<\omega}| = \kappa$（\cref{cor:ch06_card_add_mul}）であるから $|\mathcal{A}| \le \kappa < \kappa^+$ となり、$\Pbb_U$ は $\kappa^+$-c.c. を満たす。
+
+(2) $\gamma < \kappa$ とし、$\langle (s_\xi, A_\xi) \mid \xi < \gamma \rangle$ を $(\Pbb_U, \le^*)$ における降鎖とする。$\le^*$ の定義よりすべての $\xi < \gamma$ で $s_\xi = s_0$ である。$U$ の $\kappa$-完備性より $A = \bigcap_{\xi < \gamma} A_\xi \in U$ であり、各 $\xi < \gamma$ について $A \subseteq A_\xi$ ゆえ $(s_0, A) \in \Pbb_U$ かつ $(s_0, A) \le^* (s_0, A_\xi)$ である。
+\end{proof}
+
+次に本章の中心定理である\textbf{Prikry の補題}を証明する。幹を一切伸ばさずに測度 1 集合 $A$ を絞り込むだけで任意の強制文が決定できるというこの性質（\textbf{Prikry 性質}\index{ぷりくりーせいしつ@Prikry 性質}）により、直接拡張の $\kappa$-閉性を強制拡大の性質へ翻訳できる。
+
+\begin{theorem}[Prikry の補題（Prikry Lemma）]\label{thm:ch17_prikry_lemma}
+$M \Models \ZFC$ を可算推移モデルとし、$\kappa, U \in M$ は $M$ 内で「$\kappa$ は非可算正則基数、$U$ は $\kappa$ 上の非単項 $\kappa$-完備正規超フィルター」を満たすとする。任意の条件 $(s, A) \in \Pbb_U$ と任意の強制言語の文 $\varphi$（パラメータは $\Pbb_U$-名前）に対して、ある $B \in U \cap M$（$B \subseteq A$）が存在し、直接拡張 $(s, B) \le^* (s, A)$ が $\varphi$ を決定する（すなわち $(s, B) \forces_{\Pbb_U} \varphi$ または $(s, B) \forces_{\Pbb_U} \neg\varphi$）。
+\end{theorem}
+\begin{proof}
+以下すべて $M$ 内で議論する。条件 $(s, A) \in \Pbb_U$ と文 $\varphi$ を固定する。各 $n \in \omega$ に対し、彩色 $c_n \colon [A]^n \to \{0, 1, 2\}$ を次のように定める（$[A]^n$ の元 $t$ に対し $A_t := A \setminus (\max(t) + 1) \in U$ と書く）：
+\begin{itemize}
+  \item ある $C \in U$（$C \subseteq A_t$）が存在して $(s \cup t, C) \forces \varphi$ となるとき、$c_n(t) = 0$。
+  \item $c_n(t) \neq 0$ であり、かつある $C \in U$（$C \subseteq A_t$）が存在して $(s \cup t, C) \forces \neg\varphi$ となるとき、$c_n(t) = 1$。
+  \item それ以外のとき、$c_n(t) = 2$。
+\end{itemize}
+（$[\kappa]^n \setminus [A]^n$ 上では $c_n$ の値を $2$ として $[\kappa]^n$ 全体へ拡張する。）各 $n \in \omega$ に対し \cref{lem:ch17_rowbottom_partition} を適用して均質集合 $H_n \in U$ を選び、$A \in U$ と $\kappa$-完備性（$\omega < \kappa$）を用いて
+\[
+  H = A \cap \bigcap_{n < \omega} H_n \in U
+\]
+とおく。また選択公理により、各 $t \in [A]^{<\omega}$ に対して、$c_{|t|}(t) = 0$ ならば $(s \cup t, C_t) \forces \varphi$ なる $C_t \in U$（$C_t \subseteq A_t$）を、$c_{|t|}(t) = 1$ ならば $(s \cup t, C_t) \forces \neg\varphi$ なる $C_t \in U$（$C_t \subseteq A_t$）を 1 つ選び、$c_{|t|}(t) = 2$ のときは $C_t = A_t$ と定める。
+
+各 $\alpha < \kappa$ に対して、$|\alpha + 1| < \kappa$ かつ $\kappa$ は非可算基数であるから $|[\alpha + 1]^{<\omega}| = \max(\aleph_0, |\alpha + 1|) < \kappa$ である。よって $U$ の $\kappa$-完備性より
+\[
+  D_\alpha = \bigcap \bigl\{ C_t \bigm| t \in [A \cap (\alpha + 1)]^{<\omega} \bigr\} \in U
+\]
+となる。さらに $U$ の正規性により
+\[
+  B = C_\emptyset \cap H \cap \triangle_{\alpha < \kappa} D_\alpha \in U
+\]
+とおく。$B \subseteq H \subseteq A$ であるから $(s, B) \le^* (s, A)$ である。
+
+$(s, B)$ が $\varphi$ を決定することを示す。背理法により $(s, B)$ が $\varphi$ を決定しないと仮定する。\cref{lem:ch11_forcing_basic_props} により、$(s, B)$ のある拡張 $(s \cup t, E) \le (s, B)$ が $\varphi$ を決定する。そのような拡張のうち $|t|$ が最小となる $(s \cup t, E)$ を 1 つ取り、$n = |t|$ とおく。$(s, B)$ は $\varphi$ を決定しないので $n \ge 1$ である。$\varphi$ と $\neg\varphi$ の対称性（必要なら $\varphi$ を $\neg\varphi$ に置き換えることで $c_n$ の定義における $0$ と $1$ の役割を入れ替えてよい）により、一般性を失わず $(s \cup t, E) \forces \varphi$ と仮定できる。
+
+このとき $t \in [B]^n \subseteq [H_n]^n$ であり、$E \subseteq B \setminus (\max(t) + 1) \subseteq A_t$ が $(s \cup t, E) \forces \varphi$ を満たすので $c_n(t) = 0$ である。$H_n$ の均質性により、すべての $t' \in [B]^n$ に対して $c_n(t') = 0$ となる。
+
+いま $t = t_0 \cup \{\gamma\}$（$\gamma = \max(t)$、$|t_0| = n - 1$）と分解し、条件
+\[
+  q_0 = \bigl(s \cup t_0,\, B \setminus (\max(t_0) + 1)\bigr) \le (s, B)
+\]
+を考える（$t_0 = \emptyset$ のときは $q_0 = (s, B)$）。以下で $q_0 \forces \varphi$ が成り立つことを示せば、$|t_0| = n - 1 < n$ となり $n$ の最小性に矛盾する。
+
+\cref{lem:ch11_forcing_basic_props}（稠密性原理）より、任意の拡張 $(s \cup t_0 \cup u, F) \le q_0$ が $\varphi$ を強制するさらなる拡張をもつことを示せばよい。与えられた $(s \cup t_0 \cup u, F) \le q_0$ に対して場合分けする：
+\begin{itemize}
+  \item $u = \emptyset$ のとき：$F \in U$ は空でないため任意の $\delta \in F$ を取り、$t' = t_0 \cup \{\delta\}$、$u' = \emptyset$、$F' = F \setminus (\delta + 1)$ とおく。
+  \item $u \neq \emptyset$ のとき：$\delta = \min(u)$ とおき、$t' = t_0 \cup \{\delta\}$、$u' = u \setminus \{\delta\}$、$F' = F$ とおく。
+\end{itemize}
+いずれの場合も $q' = (s \cup t' \cup u', F') \le (s \cup t_0 \cup u, F)$ であり、$t' \in [B]^n$ かつ $u' \cup F' \subseteq B \setminus (\max(t') + 1)$ を満たす。$t' \in [B]^n$ より $c_n(t') = 0$ であるから $(s \cup t', C_{t'}) \forces \varphi$ が成り立つ。他方、任意の $\beta \in u' \cup F'$ は $\beta \in B \subseteq \triangle_{\alpha < \kappa} D_\alpha$ かつ $\beta > \max(t')$ を満たすため、$\alpha_0 = \max(t') < \beta$ に対して $\beta \in D_{\alpha_0}$ である。$t' \in [A \cap (\alpha_0 + 1)]^{<\omega}$ より $D_{\alpha_0} \subseteq C_{t'}$ であるから、$u' \cup F' \subseteq C_{t'}$ が従う。
+
+したがって $q' = (s \cup t' \cup u', F') \le (s \cup t', C_{t'})$ であり、強制関係の拡張保存性（\cref{lem:ch11_forcing_basic_props}）より $q' \forces \varphi$ を得る。よって $q_0 \forces \varphi$ となり、$|t_0| = n - 1$ が $n$ の最小性に矛盾する。以上により $(s, B)$ は $\varphi$ を決定する。
+\end{proof}
+
+\section{有界部分集合の非追加・全基数保存・共終数の変化}
+
+Prikry の補題と \cref{prop:ch17_prikry_chain_and_direct} を組み合わせることで、Prikry 強制法が $\kappa$ の有界部分集合を一切追加せず、全基数を保存したまま $\cf(\kappa) = \omega$ を実現することが完全に証明される。
+
+\begin{theorem}[Prikry 強制による有界部分集合非追加・全基数保存・共終数変化]\label{thm:ch17_prikry_cardinals}
+$M \Models \ZFC$ を可算推移モデルとし、$\kappa, U \in M$ を \cref{thm:ch17_prikry_lemma} の通りとする。$G \subseteq \Pbb_U$ を $M$-ジェネリックフィルターとし、
+\[
+  c_G = \bigcup \bigl\{ s \bigm| \exists A \in U\,((s, A) \in G) \bigr\}
+\]
+とおく（$c_G$ を\textbf{Prikry 列}\index{ぷりくりーれつ@Prikry 列}と呼ぶ）。このとき以下がすべて成り立つ。
+\begin{enumerate}
+  \item \textbf{（有界部分集合の非追加）} 任意の $\lambda < \kappa$ に対して $\power(\lambda)^{M[G]} = \power(\lambda)^M$ である。
+  \item \textbf{（全基数保存）} $\Card^{M[G]} = \Card^M$ である。
+  \item \textbf{（共終数の可算化）} $c_G$ は $\kappa$ の順序型 $\omega$ の共終部分集合であり、したがって $\cf^{M[G]}(\kappa) = \omega$ である。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) $\lambda < \kappa$ とし、$X \in \power(\lambda)^{M[G]}$ とする。$\name{X} \in M^{\Pbb_U}$ を $\val{\name{X}}{G} = X$ となる名前とし、$(s_0, A_0) \in G$ を $(s_0, A_0) \forces \name{X} \subseteq \checkname{\lambda}$ なる条件とする。$M$ 内で集合
+\[
+  D = \bigl\{ (s, B) \le (s_0, A_0) \bigm| \exists Y \in \power(\lambda)^M\,((s, B) \forces \name{X} = \checkname{Y}) \bigr\}
+\]
+が $(s_0, A_0)$ 以下で稠密であることを示す。任意の $(s, A) \le (s_0, A_0)$ を取る。各 $\xi < \lambda$ に対して \cref{thm:ch17_prikry_lemma} と選択公理により、直接拡張 $(s, B_\xi) \le^* (s, A)$ であって文 $\checkname{\xi} \in \name{X}$ を決定するものを 1 つ選ぶ。$\lambda < \kappa$ と $U$ の $\kappa$-完備性より $B = \bigcap_{\xi < \lambda} B_\xi \in U$ であり、$(s, B) \le^* (s, B_\xi)$ がすべての $\xi < \lambda$ で成り立つ。ここで $M$ 内で
+\[
+  Y = \{\xi < \lambda \mid (s, B) \forces \checkname{\xi} \in \name{X}\} \in \power(\lambda)^M
+\]
+とおけば、各 $\xi \in Y$ に対し $(s, B) \forces \checkname{\xi} \in \name{X}$、各 $\xi \in \lambda \setminus Y$ に対し $(s, B) \forces \checkname{\xi} \notin \name{X}$ となるため、$(s, B) \forces \name{X} = \checkname{Y}$ となる。ゆえに $(s, B) \in D$ であり、$D$ は $(s_0, A_0)$ 以下で稠密である。$G$ のジェネリック性より $G \cap D \neq \emptyset$ となり、真理補題（\cref{thm:ch11_fundamental_forcing}）から $X = \val{\name{X}}{G} = Y \in M$ を得る。
+
+(2) まず $\mu < \kappa$ が $M$ 内の基数であるとする。もし $M[G]$ で $\mu$ が基数でないならば、ある $\lambda < \mu$ と全射 $f \colon \lambda \to \mu$（$f \in M[G]$）が存在する。$\lambda \times \mu$ は $M$ 内で $|\lambda \times \mu| = \mu < \kappa$ の整列集合（\cref{cor:ch06_card_add_mul}）と同型であるから、$f \subseteq \lambda \times \mu$ は $\mu$ の部分集合としてコード化できる。(1) より $f \in M$ となり、$\mu$ が $M$ 内の基数であることに矛盾する。よって $\kappa$ 未満のすべての基数は $M[G]$ で保存される。
+
+次に $\kappa$ は \cref{prop:ch17_normal_uf_basics}(2) により $M$ 内の極限基数であるから、$\kappa$ 未満の基数の極限として $M[G]$ でも基数である。
+
+最後に $\mu \ge \kappa^+$ については、\cref{prop:ch17_prikry_chain_and_direct}(1) より $\Pbb_U$ が $\kappa^+$-c.c. を満たすため、\cref{thm:ch12_cc_preserves_cardinals} により $\kappa^+$ 以上のすべての基数が $M[G]$ で保存される。以上により $\Card^{M[G]} = \Card^M$ である。
+
+(3) $M$ 内で各 $n < \omega$ と各 $\alpha < \kappa$ に対し、
+\[
+  D_n = \{(s, A) \in \Pbb_U \mid |s| \ge n\}, \qquad
+  E_\alpha = \{(s, A) \in \Pbb_U \mid \exists \gamma \in s\,(\gamma > \alpha)\}
+\]
+とおく。任意の $(s, A) \in \Pbb_U$ に対し、\cref{prop:ch17_normal_uf_basics}(1) より $A$ は $\kappa$ で非有界であるから、$A$ から $\alpha$ より大きい元を含めて $n$ 個の相異なる元 $\beta_0 < \dots < \beta_{n-1}$ を取り、$t = s \cup \{\beta_0, \dots, \beta_{n-1}\}$、$B = A \setminus (\beta_{n-1} + 1) \in U$ とおけば $(t, B) \le (s, A)$ かつ $(t, B) \in D_n \cap E_\alpha$ となる。ゆえに $D_n, E_\alpha$ はすべて稠密である。
+
+$G$ のフィルター性より、任意の $(s_1, A_1), (s_2, A_2) \in G$ には共通拡張 $(t, B) \in G$ が存在し、順序の定義から $s_1, s_2$ はともに $t$ の始切片である。したがって一方が他方の始切片となる。$G \cap D_n \neq \emptyset$（すべての $n < \omega$）より、$c_G$ は各 $n < \omega$ に対する有限始切片の和集合として順序型 $\omega$ をもち、$G \cap E_\alpha \neq \emptyset$（すべての $\alpha < \kappa$）より $c_G$ は $\kappa$ で非有界である。また $c_G \in M[G]$ であるから $\cf^{M[G]}(\kappa) = \omega$ である。
+\end{proof}
+
+\section{Mathias の特徴づけ定理}
+
+Cohen 実数やランダム実数の特徴づけと同様に、ある $\omega$-列 $c \subseteq \kappa$ が Prikry ジェネリック列となるための必要十分条件は、$U \cap M$ の任意の集合に「有限個の例外を除いて含まれる」という驚くほど簡明な幾何学的条件によって完全に特徴づけられる\cite{gitik2007prikry,jech2003set}。
+
+\begin{theorem}[Mathias の特徴づけ定理]\label{thm:ch17_mathias_char}
+$M \Models \ZFC$ を可算推移モデルとし、$\kappa, U \in M$ を \cref{thm:ch17_prikry_lemma} の通りとする。$c \subseteq \kappa$ を順序型 $\omega$ の集合とする。このとき以下の 2 条件は同値である：
+\begin{enumerate}
+  \item ある $M$-ジェネリックフィルター $G \subseteq \Pbb_U$ が存在して $c = c_G$ となる。
+  \item すべての $A \in U \cap M$ に対して $c \setminus A$ は有限集合である。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) $\Rightarrow$ (2)：$c = c_G$ とし、任意の $A \in U \cap M$ を取る。$M$ 内で集合 $D_A = \{(s, B) \in \Pbb_U \mid B \subseteq A\}$ を考えると、任意の $(s, B) \in \Pbb_U$ に対し $(s, B \cap A) \le (s, B)$ かつ $(s, B \cap A) \in D_A$ なので $D_A$ は稠密である。よってある $(s, B) \in G \cap D_A$ が存在する。任意の $(t, E) \in G$ に対し $(s, B)$ との共通拡張 $(u, F) \in G$ を取ると $u \setminus s \subseteq B \subseteq A$ であるから、$c_G \setminus s \subseteq A$ が従う。したがって $c_G \setminus A \subseteq s$ は有限である。
+
+(2) $\Rightarrow$ (1)：(2) を仮定し、
+\[
+  G_c = \bigl\{ (s, A) \in \Pbb_U \bigm| s \text{ は } c \text{ の始切片であり、かつ } c \setminus s \subseteq A \bigr\}
+\]
+とおく。まず $G_c$ が $\Pbb_U$ のフィルターであることを確認する。$(\emptyset, \kappa) \in G_c$ より $G_c \neq \emptyset$ である。$(t, B) \in G_c$ かつ $(t, B) \le (s, A)$ ならば、$s$ は $t$ の始切片ゆえ $c$ の始切片であり、$c \setminus s = (t \setminus s) \cup (c \setminus t) \subseteq A \cup B = A$ より $(s, A) \in G_c$ である（上方閉性）。また $(s_1, A_1), (s_2, A_2) \in G_c$ ならば、$s_1, s_2$ はともに $c$ の有限始切片なので一方が他方を含む（一般性を失わず $s_1 \subseteq s_2$ とする）。このとき $s_2 \setminus s_1 \subseteq c \setminus s_1 \subseteq A_1$ かつ $c \setminus s_2 \subseteq A_1 \cap A_2$ ゆえ、$(s_2, A_1 \cap A_2) \in G_c$ は両者の共通拡張である。さらに (2) と $c$ の順序型 $\omega$ より $c$ の任意の有限始切片 $s$ に対して $(s, \kappa \setminus (\max(s)+1)) \in G_c$ であるから $c_{G_c} = c$ である。
+
+最後に、$M$ 内の任意の稠密開集合 $D \subseteq \Pbb_U$ に対して $G_c \cap D \neq \emptyset$ を示す。以下まず $M$ 内で構成を行う。各 $s \in [\kappa]^{<\omega}$ と各 $n \in \omega$ に対し、彩色 $c_{s, n} \colon [\kappa]^n \to \{0, 1\}$ を、
+\begin{itemize}
+  \item $\forall \alpha \in s\,\forall \beta \in t\,(\alpha < \beta)$ かつある $C \in U$ に対して $(s \cup t, C) \in D$ となるとき $c_{s, n}(t) = 0$、
+  \item それ以外のとき $c_{s, n}(t) = 1$
+\end{itemize}
+と定める。選択公理と \cref{lem:ch17_rowbottom_partition} により、各 $s \in [\kappa]^{<\omega}$ と $n \in \omega$ に対して $c_{s, n}$ の均質集合 $H_{s, n} \in U$ を選び、$\kappa$-完備性により $H_s = \bigcap_{n < \omega} H_{s, n} \in U$ とおく。また各 $t \in [\kappa]^{<\omega}$ に対し、ある $C \in U$ が存在して $(t, C) \in D$ となるときはそのような $C_t \in U$ を 1 つ選び、存在しないときは $C_t = \kappa$ と定める。
+
+各 $\alpha < \kappa$ に対し $|[\alpha + 1]^{<\omega}| < \kappa$ であるから、$U$ の $\kappa$-完備性より
+\[
+  E_\alpha = \bigcap \bigl\{ H_s \cap C_s \bigm| s \in [\alpha + 1]^{<\omega} \bigr\} \in U
+\]
+となり、正規性より
+\[
+  B = H_\emptyset \cap C_\emptyset \cap \triangle_{\alpha < \kappa} E_\alpha \in U
+\]
+とおく。
+
+ここで $M$ の外へ戻り、(2) を $B \in U \cap M$ に適用すると $c \setminus B$ は有限である。よって $c$ の有限始切片 $s_0$ を $c \setminus s_0 \subseteq B$ となるように取れる（$c \subseteq B$ ならば $s_0 = \emptyset$）。条件 $p_0 = (s_0, B \setminus (\max(s_0) + 1))$ は $M$ に属する $\Pbb_U$ の元である。$D$ は稠密であるから、ある $(s_0 \cup t, F) \le p_0$ が $D$ に属する。$n = |t|$ とおく。
+
+任意の $\beta \in t$ は $\beta \in B \setminus (\max(s_0) + 1)$ を満たす。$s_0 = \emptyset$ ならば $B \subseteq H_\emptyset \subseteq H_{\emptyset, n}$、$s_0 \neq \emptyset$ ならば $\max(s_0) < \beta$ かつ $\beta \in \triangle_{\alpha < \kappa} E_\alpha$ より $\beta \in E_{\max(s_0)} \subseteq H_{s_0} \subseteq H_{s_0, n}$ である。ゆえに $t \in [H_{s_0, n}]^n$ かつ $(s_0 \cup t, F) \in D$ より $c_{s_0, n}(t) = 0$ である。$H_{s_0, n}$ の均質性から、すべての $t' \in [H_{s_0, n}]^n$ で $c_{s_0, n}(t') = 0$ となる。
+
+いま $t'$ を $c \setminus s_0$ の小さい方から $n$ 個の元からなる集合とする（$n = 0$ なら $t' = \emptyset$）。$c \setminus s_0 \subseteq B \setminus (\max(s_0) + 1) \subseteq H_{s_0, n}$ であるから $t' \in [H_{s_0, n}]^n$ であり、したがって $c_{s_0, n}(t') = 0$ である。これはある $C \in U$ で $(s_0 \cup t', C) \in D$ となることを意味するため、$C_{s_0 \cup t'}$ の選び方から $(s_0 \cup t', C_{s_0 \cup t'}) \in D$ である。
+
+最後に、任意の $\beta \in c \setminus (s_0 \cup t')$ は $\beta \in B$ かつ $\beta > \max(s_0 \cup t')$ を満たす（$s_0 \cup t' = \emptyset$ のときは $\beta \in B \subseteq C_\emptyset$）。$s_0 \cup t' \neq \emptyset$ ならば $\max(s_0 \cup t') < \beta$ と $\beta \in \triangle_{\alpha < \kappa} E_\alpha$ より $\beta \in E_{\max(s_0 \cup t')} \subseteq C_{s_0 \cup t'}$ である。よって $c \setminus (s_0 \cup t') \subseteq C_{s_0 \cup t'}$ が成り立ち、$(s_0 \cup t', C_{s_0 \cup t'}) \in G_c \cap D$ を得る。以上により $G_c$ は $M$-ジェネリックである。
+\end{proof}
+
+\section{Tree Prikry 強制法と Magidor・Radin 強制法の展望}
+
+Prikry 強制法では、幹 $s$ の次にどの元 $\alpha \in A$ を追加しても残りの貯蔵庫は同じ $A \setminus (\alpha + 1)$ を共有していた。これを一般化し、分岐ごとに異なる $U$-集合を許容する\textbf{Tree Prikry 強制法}を導入すると、任意の非正規超フィルターや複数の超フィルター列（Magidor 強制法・Radin 強制法）へ自然に拡張できる\cite{gitik2007prikry,benhamou2024nonnormal}。
+
+\begin{definition}[$U$-分岐木と Tree Prikry 強制法]\label{def:ch17_tree_prikry}
+$\kappa$ を非可算正則基数、$U$ を $\kappa$ 上の非単項 $\kappa$-完備超フィルターとする。$[\kappa]^{<\omega}$ の元を厳密増加有限列と同一視する。
+\begin{enumerate}
+  \item 空でない集合 $T \subseteq [\kappa]^{<\omega}$ が、始切片に関して閉じており、ある根（幹）$s = \mathrm{stem}(T) \in T$ に対してすべての $t \in T$ が $s$ と比較可能（$t \subseteq s$ または $s \subseteq t$）であり、かつ $s \subseteq t \in T$ なるすべての $t$ に対して
+  \[
+    \mathrm{Succ}_T(t) = \bigl\{\alpha < \kappa \bigm| \forall \gamma \in t\,(\gamma < \alpha) \land t \cup \{\alpha\} \in T\bigr\} \in U
+  \]
+  を満たすとき、$T$ を幹 $s$ の\textbf{$U$-分岐木}\index{ゆーぶんきぎ@$U$-分岐木}（$U$-splitting tree）と呼ぶ。
+  \item \textbf{Tree Prikry 強制半順序}\index{つりーぷりくりーきょうせいはんじゅんじょ@Tree Prikry 強制半順序} $\Pbb_U^{\mathrm{tree}}$ は、$U$-分岐木 $T$ 全体を台集合とし、順序を包含関係 $T' \le T \iff T' \subseteq T$、直接拡張を $T' \le^* T \iff T' \subseteq T \land \mathrm{stem}(T') = \mathrm{stem}(T)$ で定めた半順序である（最弱条件は空幹の完全木 $\oneP = [\kappa]^{<\omega}$ である）。
+\end{enumerate}
+\end{definition}
+
+$U$-分岐木を各ノードごとに指定された測度 1 集合の族から構成する操作は、$\omega$ 上の再帰として次のように厳密に定義される。
+
+\begin{transfinitedef}[label={rec:ch17_tree_prikry_fusion}]{族 $\langle A_t \mid t \in [\kappa]^{<\omega} \rangle$ から生成される $U$-分岐木の再帰構成}
+$\kappa$ を非可算正則基数、$U$ を $\kappa$ 上の非単項 $\kappa$-完備超フィルターとする。幹 $s \in [\kappa]^{<\omega}$ と族 $\vec{A} = \langle A_t \mid t \in [\kappa]^{<\omega} \rangle$（各 $A_t \in U$）が与えられたとき、レベル $n < \omega$ の集合 $T_n \subseteq [\kappa]^{<\omega}$ を $\omega$ 上の再帰で定義し、$T(s, \vec{A}) = \{u \subseteq s \mid u \text{ は } s \text{ の始切片}\} \cup \bigcup_{n < \omega} T_n$ とおく。
+\recbasis{\cref{thm:ch04_omega_recursion}（$\omega$ 上の再帰定理）を用いる。}
+\recclassfn{集合 $X = \power([\kappa]^{<\omega})$ 上の遷移関数 $G \colon X \to X$ および初期値 $T_0 \in X$ を次で定める：
+\[
+  T_0 = \{s\}, \qquad
+  G(Y) = \bigl\{ t \cup \{\alpha\} \bigm| t \in Y,\ \alpha \in A_t,\ \forall \gamma \in t\,(\gamma < \alpha) \bigr\}.
+\]
+\cref{thm:ch04_omega_recursion} により一意な列 $\langle T_n \mid n < \omega \rangle$（$T_{n+1} = G(T_n)$）が定まる。}
+\recwelldef{$[\kappa]^{<\omega}$ は集合であるから $X = \power([\kappa]^{<\omega})$ はべき集合公理により集合であり、$G$ は分出公理と置換公理により $X$ から $X$ への写像として定義される。帰納法により各 $n < \omega$ で $T_n$ の元は $s$ を始切片とする長さ $|s| + n$ の有限集合であり、$t \in T_n$ に対して $\mathrm{Succ}_{T(s, \vec{A})}(t) = A_t \setminus (\max(t) + 1) \in U$ となるため、$T(s, \vec{A})$ は幹 $s$ の $U$-分岐木である。}
+\end{transfinitedef}
+
+\begin{outlookbox}[Magidor 強制法および Radin 強制法への展開]
+Prikry 強制法は $\cf(\kappa)$ を $\omega$ に変えるが、これをさらに拡張した 2 つの重要な枠組みが知られている\cite{gitik2007prikry,jech2003set}：
+\begin{enumerate}
+  \item \textbf{Magidor 強制法}：$\kappa$ 上の単一の正規超フィルター $U$ ではなく、順序数 $\mu < \kappa$（正則基数）を長さとする正規超フィルターの\textbf{コヒーレント列} $\langle U_\xi \mid \xi < \mu \rangle$（ミッチェル順序に整合する測度列）を用いることで、$\kappa$ 以下の基数を一切崩壊させず $\cf(\kappa) = \mu$ とする強制法である。
+  \item \textbf{Radin 強制法}：さらに長い測度列（超フィルター列の列）を用いて、$\kappa$ の中に順序型 $\kappa$ のクラブ集合を追加しつつ $\kappa$ の正則性（さらには巨大基数性）さえ保ち得る強制法である。
+\end{enumerate}
+これらの構成に必須となるコヒーレント列や超冪埋め込みの存在論は第 VI 部（第19章〜第20章）で扱い、強制拡大への埋め込みの持ち上げを通じた特異基数問題への応用は第 VII 部（第23章）で詳述する。
+\end{outlookbox}

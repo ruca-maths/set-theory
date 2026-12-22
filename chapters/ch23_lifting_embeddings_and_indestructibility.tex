@@ -1,0 +1,340 @@
+\chapter{初等埋め込みの持ち上げ・Laver 不滅性・強制法公理の無矛盾性}\label{ch:ch23}
+
+第V部では反復強制法（\cref{ch:ch14}）、固有・半固有強制法（\cref{ch:ch15}）、Prikry 強制法（\cref{ch:ch17}）、および強制法公理 $\PFA, \MM$（\cref{ch:ch18}）の内部構造を確立し、第VI部では到達不能基数から超コンパクト基数・Laver 関数（\cref{ch:ch20}）、拡張可能基数・階数から階数への埋め込み（\cref{ch:ch21}）、さらに超冪公理 $\UA$ と exacting 基数（\cref{ch:ch22}）に至る巨大基数論を展開した。本章では両者を結合し、\textbf{巨大基数と強制法の相互作用}を統一的に解明する。
+
+強制拡大 $V[G]$ へ移行したとき、元の宇宙 $V$ の巨大基数 $\kappa$ が生き残るか否かは、$\kappa$ を証人する初等埋め込み $\jmap$ を強制拡大上の初等埋め込み $j^* \colon V[G] \to M[H]$ へと\textbf{持ち上げ（lifting）}できるか否かに帰着する。本章では、この持ち上げの必要十分条件を与える \textbf{Silver の持ち上げ判定基準}を核として、(1) 小強制法による巨大基数の保存、(2) \textbf{Laver の不滅性定理}（$\kappa$-有向閉強制に対する超コンパクト基数の保護）、(3) \textbf{超コンパクト基数からの $\PFA$・$\MM$ の相対無矛盾性}、および (4) \textbf{Laver 不滅性と Prikry 強制の結合による特異基数仮説 $\mathrm{SCH}$ の破れ}を完全証明する。最後に Hamkins の Lottery Preparation・Gap Forcing および Lücke--Poveda（2026）による exacting 基数への強制法の影響を概観する。
+
+\section{Silver の持ち上げ判定基準と小強制法による保存}\label{sec:ch23_silver_lifting}
+
+初等埋め込み $\jmap$ と強制半順序 $\Pbb \in V$ が与えられたとき、$V$-ジェネリックフィルター $G \subseteq \Pbb$ と $M$-ジェネリックフィルター $H \subseteq j(\Pbb)$ に対して、$j$ を拡張する初等埋め込み $j^* \colon V[G] \to M[H]$ を構成したい。$V[G]$ のすべての元は $\Pbb$-名前 $\tau \in V^{\Pbb}$ の解釈 $\val{\tau}{G}$ の形をとるので、もし $j^* \restr V = j$ かつ $j^*(G) = H$ を満たす初等埋め込み $j^*$ が存在するならば、解釈の定義（\cref{rec:ch11_val}）の初等性により必ず
+\[
+  j^*(\val{\tau}{G}) = \val{j(\tau)}{H}
+\]
+でなければならない。問題は、この対応が well-defined であり、かつすべての $\LangSet$-論理式の真偽を保存するための条件である。
+
+\begin{definition}[初等埋め込みの持ち上げ・マスター条件・$\kappa$-有向閉性]\label{def:ch23_lifting_and_master}
+$\jmap$ を $\ZFC$ の推移モデル間の非自明な初等埋め込み、$\Pbb \in V$ を強制半順序とする。
+\begin{enumerate}
+  \item $G \subseteq \Pbb$ を $V$-ジェネリックフィルター、$H \subseteq j(\Pbb)$ を $M$-ジェネリックフィルターとする。初等埋め込み $j^* \colon V[G] \to M[H]$ が $j^* \restr V = j$ かつ $j^*(G) = H$ を満たすとき、$j^*$ を $j$ の\textbf{持ち上げ}\index{もちあげ@持ち上げ (lifting)}\index{しょとううめこみのもちあげ@初等埋め込みの持ち上げ}（lifting）という。
+  \item 条件 $q \in j(\Pbb)$ がすべての $p \in G$ に対して $q \le_{j(\Pbb)} j(p)$ を満たすとき、$q$ を $G$ に対する\textbf{マスター条件}\index{ますたーじょうけん@マスター条件 (master condition)}（master condition）という。
+  \item 基数 $\kappa$ に対し、強制半順序 $(\Qbb, \le, 1_{\Qbb})$ の部分集合 $D \subseteq \Qbb$ が\textbf{有向}\index{ゆうこうしゅうごう@有向集合 (directed set)}（directed）であるとは、任意の $d_1, d_2 \in D$ に対してある $d_3 \in D$ が存在し $d_3 \le d_1$ かつ $d_3 \le d_2$ を満たすことをいう。濃度 $|D| < \kappa$ のすべての有向部分集合 $D \subseteq \Qbb$ が下界 $q \in \Qbb$（すなわち $\forall d \in D\,(q \le d)$）をもつとき、$\Qbb$ は\textbf{$\kappa$-有向閉}\index{ゆうこうへい@$\kappa$-有向閉 ($\kappa$-directed-closed)}（$\kappa$-directed-closed）であるという。
+\end{enumerate}
+\end{definition}
+
+なお、長さ $<\kappa$ の降鎖は濃度 $<\kappa$ の有向集合であるため、すべての $\kappa$-有向閉強制半順序は $\kappa$-閉（\cref{def:ch12_kappa_closed}）である。次の定理は、持ち上げの存在と一意性を完全に特徴づける基本原理である。
+
+\begin{theorem}[Silver の持ち上げ判定基準（Silver's Lifting Criterion）]\label{thm:ch23_silver_lifting}
+\index{しるばーのもちあげはんていきじゅん@Silver の持ち上げ判定基準}
+$\jmap$ を $\ZFC$ の推移モデル間の初等埋め込み、$\Pbb \in V$ を強制半順序、$G \subseteq \Pbb$ を $V$-ジェネリックフィルター、$H \subseteq j(\Pbb)$ を $M$-ジェネリックフィルターとする。このとき、$j$ を $j^* \colon V[G] \to M[H]$（$j^* \restr V = j,\ j^*(G) = H$）へ持ち上げできるための必要十分条件は
+\[
+  j''G \subseteq H
+\]
+が成り立つことである。さらに $j''G \subseteq H$ のとき、持ち上げ $j^*$ は一意であり、任意の $\tau \in V^{\Pbb}$ に対して $j^*(\val{\tau}{G}) = \val{j(\tau)}{H}$ で与えられる。
+\end{theorem}
+
+\begin{proof}
+（$\Rightarrow$）持ち上げ $j^* \colon V[G] \to M[H]$ が存在すると仮定する。任意の $p \in G$ に対し $V[G] \Models p \in G$ であるから、$j^*$ の初等性により $M[H] \Models j^*(p) \in j^*(G)$ となる。$j^* \restr V = j$ かつ $j^*(G) = H$ より $j(p) \in H$ を得る。よって $j''G \subseteq H$ である。
+
+（$\Leftarrow$）$j''G \subseteq H$ と仮定する。まず任意の $\LangSet$-論理式 $\varphi(v_1, \dots, v_n)$ と任意の $\Pbb$-名前 $\tau_1, \dots, \tau_n \in V^{\Pbb}$ に対して
+\begin{equation}\label{eq:ch23_silver_elem}
+  V[G] \Models \varphi(\val{\tau_1}{G}, \dots, \val{\tau_n}{G})
+  \iff
+  M[H] \Models \varphi(\val{j(\tau_1)}{H}, \dots, \val{j(\tau_n)}{H})
+\end{equation}
+が成り立つことを示す。左辺が成り立つとすると、強制法の基本定理（\cref{thm:ch11_fundamental_forcing} の真理補題）により、ある $p \in G$ が存在して
+\[
+  V \Models \bigl(p \forces_{\Pbb} \varphi(\tau_1, \dots, \tau_n)\bigr)
+\]
+を満たす。強制関係の定義可能性補題（\cref{thm:ch11_fundamental_forcing}）および $j \colon V \to M$ の初等性により、
+\[
+  M \Models \bigl(j(p) \forces_{j(\Pbb)} \varphi(j(\tau_1), \dots, j(\tau_n))\bigr)
+\]
+が従う。仮定 $j''G \subseteq H$ と $p \in G$ より $j(p) \in H$ であるから、$M[H]$ において再び真理補題を適用して $M[H] \Models \varphi(\val{j(\tau_1)}{H}, \dots, \val{j(\tau_n)}{H})$ を得る。同じ議論を否定 $\neg\varphi$ に適用すれば逆向きの含意も従い、\eqref{eq:ch23_silver_elem} が完全に示された。
+
+とくに $\varphi(v_1, v_2)$ を等式 $v_1 = v_2$ にとれば、$\val{\tau_1}{G} = \val{\tau_2}{G} \iff \val{j(\tau_1)}{H} = \val{j(\tau_2)}{H}$ を得る。したがって写像 $j^* \colon V[G] \to M[H]$ を $j^*(\val{\tau}{G}) = \val{j(\tau)}{H}$ によって定めれば、$j^*$ は well-defined であり、かつ \eqref{eq:ch23_silver_elem} により初等埋め込みである。
+
+次に $j^* \restr V = j$ を確かめる。標準名前 $\checkname{a}$（\cref{rec:ch11_check_names}）の定義は一階論理式で与えられるので、$j$ の初等性により任意の $a \in V$ に対して $j(\checkname{a}) = \checkname{j(a)}$ である。よって
+\[
+  j^*(a) = j^*(\val{\checkname{a}}{G}) = \val{j(\checkname{a})}{H} = \val{\checkname{j(a)}}{H} = j(a)
+\]
+が成り立つ。同様に、$G$ の標準名前 $\name{G} = \{(\checkname{p}, p) \mid p \in \Pbb\}$ に対して $j$ の初等性より $j(\name{G}) = \{(\checkname{q}, q) \mid q \in j(\Pbb)\} = \name{H}$ であるから、
+\[
+  j^*(G) = j^*(\val{\name{G}}{G}) = \val{j(\name{G})}{H} = \val{\name{H}}{H} = H
+\]
+となる。
+
+最後に一意性を示す。$k \colon V[G] \to M[H]$ を $k \restr V = j$ かつ $k(G) = H$ を満たす任意の初等埋め込みとする。任意の $\tau \in V^{\Pbb}$ に対し、「$x$ は $\Pbb$-名前 $\tau$ の $G$ による解釈 $\val{\tau}{G}$ である」という関係は \cref{rec:ch11_val} の整礎再帰により一階論理式で表される。したがって $k$ の初等性より $k(\val{\tau}{G}) = \val{k(\tau)}{k(G)} = \val{j(\tau)}{H} = j^*(\val{\tau}{G})$ が成り立ち、$k = j^*$ である。
+\end{proof}
+
+\cref{thm:ch23_silver_lifting} の最も直接的な応用として、臨界点 $\kappa$ より小さい強制半順序（小強制法）は可測性や超コンパクト性を一切破壊しない（Lévy--Solovay 型の基本保存現象）ことを完全に証明しよう。
+
+\begin{corollary}[小強制法による初等埋め込みと閉性の保存]\label{cor:ch23_small_forcing_preservation}
+$\jmap$ を臨界点 $\crit(j) = \kappa$ の非自明な初等埋め込みとし、$\Pbb \in V_\kappa$ を濃度 $|\Pbb| < \kappa$ の強制半順序とする。任意の $V$-ジェネリックフィルター $G \subseteq \Pbb$ に対し、以下が成り立つ。
+\begin{enumerate}
+  \item $G$ は $M$-ジェネリックでもあり、$j$ は臨界点 $\crit(j^*) = \kappa$ をもつ初等埋め込み $j^* \colon V[G] \to M[G]$ に一意に持ち上がる。
+  \item ある基数 $\lambda \ge \kappa$ に対して $V$ で ${}^\lambda M \subseteq M$ が成り立つならば、$V[G]$ においても ${}^\lambda M[G] \subseteq M[G]$ が成り立つ。
+  \item したがって、$|\Pbb| < \kappa$ の強制法は $\kappa$ の可測性および超コンパクト性を保存する。
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) $\Pbb \in V_\kappa$ かつ $\crit(j) = \kappa$ であるから、推移閉包 $\tc(\Pbb)$ は $V_\kappa$ に含まれ、$j \restr V_\kappa = \id_{V_\kappa}$ により $j(\Pbb) = \Pbb$ かつすべての $p \in \Pbb$ について $j(p) = p$ である。よって $j''G = G$ となる。また $M \subseteq V$ より、$M$ に属する $\Pbb$ の任意の稠密部分集合は $V$ にも属するため、$G$ は $M$-ジェネリックである。\cref{thm:ch23_silver_lifting} より $j$ は $j^* \colon V[G] \to M[G]$ へ一意に持ち上がり、$j^* \restr V = j$ より $\crit(j^*) = \crit(j) = \kappa$ を得る。
+
+(2) $V[G]$ において任意の写像 $f \colon \lambda \to M[G]$ をとり、$\name{f} \in V^{\Pbb}$ を $f$ の $\Pbb$-名前とする。真理補題（\cref{thm:ch11_fundamental_forcing}）より、ある $p_0 \in G$ が $p_0 \forces_{\Pbb} \text{「}\name{f} \colon \checkname{\lambda} \to M[\name{G}]\text{」}$ を強制する。各 $\alpha < \lambda$ に対し、$V$ 内で集合
+\[
+  D_\alpha = \bigl\{q \le p_0 \;\big|\; \exists \sigma \in M^{\Pbb}\ \bigl(q \forces_{\Pbb} \name{f}(\checkname{\alpha}) = \sigma\bigr)\bigr\}
+\]
+を考える。任意の $r \le p_0$ に対し、$r$ を含む $V$-ジェネリックフィルター $G' \subseteq \Pbb$ をとれば $\val{\name{f}}{G'}(\alpha) \in M[G']$ であるから、ある $\sigma \in M^{\Pbb}$ が $\val{\sigma}{G'} = \val{\name{f}}{G'}(\alpha)$ を満たし、真理補題によりある $q \in G'$（$q \le r$）が $q \forces_{\Pbb} \name{f}(\checkname{\alpha}) = \sigma$ を強制する。よって $D_\alpha$ は $p_0$ の下で稠密である。
+
+選択公理（\cref{thm:ch06_ac_equivalents}）を用いて、各 $\alpha < \lambda$ に対し $D_\alpha$ に含まれる $p_0$ 以下の極大反鎖 $A_\alpha \subseteq D_\alpha$ をとり、さらに各 $q \in A_\alpha$ に対して $q \forces_{\Pbb} \name{f}(\checkname{\alpha}) = \sigma_{\alpha, q}$ を満たす $\sigma_{\alpha, q} \in M^{\Pbb}$ を 1 つ選ぶ。集合
+\[
+  S = \{(\alpha, q, \sigma_{\alpha, q}) \mid \alpha < \lambda,\ q \in A_\alpha\}
+\]
+を考えると、$|A_\alpha| \le |\Pbb| < \kappa \le \lambda$ より $|S| \le \lambda \cdot |\Pbb| = \lambda$（\cref{cor:ch06_card_add_mul}）である。$S$ の各元は順序数 $\alpha < \lambda$、$q \in \Pbb \in M$、および $\sigma_{\alpha, q} \in M$ の順序三つ組なので $S \subseteq M$ であり、仮定 ${}^\lambda M \subseteq M$ より $S \in M$ が従う。すると $M[G]$ の内部において、各 $\alpha < \lambda$ に対し $A_\alpha \cap G$ の唯一の元 $q$ をとることで $f(\alpha) = \val{\sigma_{\alpha, q}}{G}$ と再現できるため、$f \in M[G]$ である。
+
+(3) 任意の強制半順序 $\Pbb$ で $|\Pbb| < \kappa$ のものは $V_\kappa$ 内の半順序と同型なので、(1)・(2) と \cref{thm:ch19_measurable_iff_embedding}・\cref{def:ch20_supercompact_strongly_compact} より、$\kappa$ の可測性および $\lambda$-超コンパクト性（任意の $\lambda \ge \kappa$ に対して）は $V[G]$ へ保存される。
+\end{proof}
+
+\section{Laver 準備と超コンパクト基数の不滅性}\label{sec:ch23_laver_indestructibility}
+
+\cref{cor:ch23_small_forcing_preservation} はサイズ $<\kappa$ の強制法が超コンパクト基数 $\kappa$ を壊さないことを保証する。一方、サイズ $\ge \kappa$ の強制法は一般に巨大基数を破壊し得る。たとえば $\Add(\kappa, 1)$ のような $\kappa$-有向閉強制でさえ、事前の準備なしでは $\kappa$ の超コンパクト性を壊す場合がある。では、あらかじめ適切な準備強制（preparation forcing）を $\kappa$ の下で行っておくことで、\textbf{すべての $\kappa$-有向閉強制法に対して超コンパクト性が不滅（indestructible）となる宇宙}を構築できるだろうか。
+
+Richard Laver（1978）は、\cref{thm:ch20_laver_function} で存在を証明した \textbf{Laver 関数} $f \colon \kappa \to V_\kappa$ を用いた長さ $\kappa$ の \textbf{Easton 台反復強制}により、この問いに肯定的な解答を与えた。まず反復強制における Easton 台を定義する。
+
+\begin{definition}[Easton 台反復強制]\label{def:ch23_easton_support_iteration}
+長さ $\delta$ の反復強制列 $\langle \Pbb_\alpha, \name{\Qbb}_\alpha \mid \alpha < \delta \rangle$（\cref{rec:ch14_fs_cs_iteration} の後続段階の定義に従う）において、すべての極限順序数 $\lambda \le \delta$ に対し $\Pbb_\lambda$ の条件 $p$ の台 $\supp(p) = \{\alpha < \lambda \mid p(\alpha) \neq 1_{\name{\Qbb}_\alpha}\}$ が
+\[
+  \forall \gamma \le \lambda\ \bigl(\gamma \in \Reg \implies \supp(p) \cap \gamma \text{ は }\gamma\text{ で有界}\bigr)
+\]
+を満たすもの全体として $\Pbb_\lambda$ を定めるとき、これを\textbf{Easton 台反復強制}\index{いーすとんだいはんぷく@Easton 台反復強制 (Easton support iteration)}（Easton support iteration）という。すなわち、正則基数 $\lambda$ では直極限、特異極限順序数 $\lambda$ では逆極限をとる。
+\end{definition}
+
+それでは Laver 準備強制を、単一のクラス関数 $G$ を明示した超限再帰として定義する。
+
+\begin{transfinitedef}[label={rec:ch23_laver_prep}]{Laver 準備の Easton 台反復強制列}
+超コンパクト基数 $\kappa$ と Laver 関数 $f \colon \kappa \to V_\kappa$（\cref{thm:ch20_laver_function}）を固定する。順序数 $\alpha < \kappa$ に対し、Easton 台反復強制列の段階 $\Pbb_\alpha$、$\Pbb_\alpha$-名前 $\name{\Qbb}_\alpha$、および補助基数 $\lambda_\alpha < \kappa$ の三つ組 $F(\alpha) = (\Pbb_\alpha, \name{\Qbb}_\alpha, \lambda_\alpha)$ を同時に定める。
+\recbasis{順序数上の超限再帰定理（\cref{thm:ch05_transfinite_recursion}）。}
+\recclassfn{関数 $s$（定義域 $\alpha < \kappa$、各値 $s(\xi) = (\Pbb_\xi, \name{\Qbb}_\xi, \lambda_\xi)$）に対し、クラス関数 $G(s)$ を以下で定義する：
+\begin{enumerate}
+  \item まず $\Pbb_\alpha$ を、$\alpha = 0$ のとき 1 点半順序 $\{\emptyset\}$、$\alpha = \beta + 1$ のとき 2 段階反復 $\Pbb_\beta * \name{\Qbb}_\beta$（\cref{def:ch14_two_step}）、$\alpha \in \Lim$ のとき $\langle \Pbb_\xi, \name{\Qbb}_\xi \mid \xi < \alpha \rangle$ の Easton 台極限（\cref{def:ch23_easton_support_iteration}）とする。また $\mu_\alpha = \sup_{\xi < \alpha} \lambda_\xi$（$\alpha = 0$ のとき $\mu_0 = 0$）とおく。
+  \item $\alpha$ が基数かつ $\mu_\alpha \le \alpha$ であり、さらに $f(\alpha) = (\name{\Qbb}, \theta)$ が順序対であって、$\theta \ge \alpha$ が順序数、かつ $\name{\Qbb} \in V_\kappa^{\Pbb_\alpha}$ が $1_{\Pbb_\alpha} \forces_{\Pbb_\alpha} \text{「}\name{\Qbb}\text{ は }\checkname{\alpha}\text{-有向閉な強制半順序」}$ を満たすとき、
+  \[
+    \name{\Qbb}_\alpha = \name{\Qbb}, \qquad \lambda_\alpha = \max\bigl(\theta,\ |\Pbb_\alpha * \name{\Qbb}|^+\bigr)
+  \]
+  と定める。
+  \item それ以外の場合には、$\name{\Qbb}_\alpha = \checkname{\{\emptyset\}}$（1 点強制の標準名前）、$\lambda_\alpha = \max(\mu_\alpha, \alpha^+)$ と定める。
+\end{enumerate}
+そして $G(s) = (\Pbb_\alpha, \name{\Qbb}_\alpha, \lambda_\alpha)$ とおき、全体の準備強制を直極限 $\Pbb = \Pbb_\kappa$ として定義する\index{れーばーじゅんび@Laver 準備 (Laver preparation)}。}
+\recwelldef{超コンパクト基数 $\kappa$ は強到達不能である（\cref{prop:ch20_hierarchy}, \cref{prop:ch19_measurable_wc}）。$\alpha < \kappa$ に関する帰納法により、各 $\xi < \alpha$ で $\Pbb_\xi, \name{\Qbb}_\xi \in V_\kappa$ かつ $\lambda_\xi < \kappa$ ならば、$\kappa$ の正則性より $\mu_\alpha < \kappa$ であり、Easton 台極限 $\Pbb_\alpha$ の濃度も $\kappa$ の強極限性より $<\kappa$ となって $\Pbb_\alpha \in V_\kappa$ が成り立つ。また $f(\alpha) \in V_\kappa$ より $\theta < \kappa$ かつ $|\Pbb_\alpha * \name{\Qbb}|^+ < \kappa$ であるため $\lambda_\alpha < \kappa$ が保たれる。よって $G$ は一意な集合値を返すクラス関数であり、置換公理と \cref{thm:ch05_transfinite_recursion} により列 $\langle (\Pbb_\alpha, \name{\Qbb}_\alpha, \lambda_\alpha) \mid \alpha < \kappa \rangle$ および $\Pbb = \Pbb_\kappa$ は一意に存在する。}
+\end{transfinitedef}
+
+\cref{rec:ch23_laver_prep} の構成において、各段階 $\alpha < \kappa$ で $|\Pbb_\alpha| < \kappa$ かつ $\Pbb_\kappa$ は正則基数 $\kappa$ における直極限（$\Pbb_\kappa = \bigcup_{\alpha < \kappa} \Pbb_\alpha$）である。$\kappa$ は強到達不能なので、任意の $p \in \Pbb_\kappa$ に対して $\supp(p)$ は $\kappa$ で有界である。したがって $\Delta$-システム補題（\cref{thm:ch07_delta_system}）を台族に適用すれば（$\kappa$ 未満の任意の基数 $\mu < \kappa$ に対し $2^\mu < \kappa$ より $\Delta$-システムの根 $r \subseteq \alpha_0 < \kappa$ 上での制限の候補数は $|\Pbb_{\alpha_0}| < \kappa$ 通りしかない）、$\Pbb = \Pbb_\kappa$ は\textbf{$\kappa$-c.c.} を満たす。
+
+\begin{theorem}[Laver の不滅性定理（Laver, 1978）]\label{thm:ch23_laver_indestructibility}
+\index{れーばーのふめつせいていり@Laver の不滅性定理}
+$\kappa$ を超コンパクト基数とし、$\Pbb = \Pbb_\kappa$ を \cref{rec:ch23_laver_prep} の Laver 準備強制とする。$G \subseteq \Pbb$ を $V$-ジェネリックフィルターとするとき、$V[G]$ において $\kappa$ は超コンパクト基数であり、さらに $V[G]$ に属する任意の $\kappa$-有向閉強制半順序 $\Qbb$ と任意の $V[G]$-ジェネリックフィルター $H \subseteq \Qbb$ に対し、$V[G][H]$ においても $\kappa$ は超コンパクト基数である。
+\end{theorem}
+
+\begin{proof}
+$V[G]$ における任意の $\kappa$-有向閉強制半順序 $\Qbb$ をとり、$\name{\Qbb} \in V^{\Pbb}$ をその $\Pbb$-名前とする（極大原理 \cref{lem:ch11_max_principle} による標準的な名前の書き換えにより、$1_{\Pbb} \forces_{\Pbb} \text{「}\name{\Qbb}\text{ は }\checkname{\kappa}\text{-有向閉」}$ として一般性を失わない）。$H \subseteq \Qbb$ を $V[G]$-ジェネリックフィルターとする。$V[G][H]$ において $\kappa$ が超コンパクトであることを示すため、任意の基数 $\lambda \ge \max(\kappa, |\tc(\name{\Qbb})|)$ を固定する（$\Qbb$ を 1 点半順序 $\{\emptyset\}$ にとれば $V[G]$ 自身での超コンパクト性も同時に得られる）。
+
+$V$ において、基数 $\theta$ および $\mu$ を
+\[
+  \theta > \max\Bigl(\bigl(2^{\lambda^{<\kappa}}\bigr)^+,\ |\Pbb * \name{\Qbb}|^+\Bigr),
+  \qquad
+  \mu = 2^{\theta^{<\kappa}}
+\]
+を満たすように十分大きくとる。Laver 関数 $f \colon \kappa \to V_\kappa$ の定義性質（\cref{thm:ch20_laver_function}）により、臨界点 $\crit(j) = \kappa$、$j(\kappa) > \mu$、${}^\mu M \subseteq M$、かつ
+\[
+  j(f)(\kappa) = (\name{\Qbb}, \theta)
+\]
+を満たす初等埋め込み $\jmap$ が存在する。
+
+$M$ の内部で $j(\Pbb)$ の構造を調べる。$j$ の初等性により、$j(\Pbb)$ は $M$ 内で $j(f)$ から \cref{rec:ch23_laver_prep} により構成される長さ $j(\kappa)$ の Easton 台反復強制である。
+\begin{itemize}
+  \item $\alpha < \kappa$ の段階：$j(f) \restr \kappa = f$ かつ $\Pbb \subseteq V_\kappa$ であるから、$j(\Pbb)$ の $\kappa$ 未満の初期切片は $\Pbb$ に一致する。またすべての $\alpha < \kappa$ に対し $\lambda_\alpha < \kappa$ であったから、段階 $\kappa$ での補助上限は $\mu_\kappa = \sup_{\alpha < \kappa} \lambda_\alpha = \kappa$ となる。
+  \item $\alpha = \kappa$ の段階：$j(f)(\kappa) = (\name{\Qbb}, \theta)$ であり、$M \subseteq V$ かつ ${}^\mu M \subseteq M$（$\mu \ge \theta > |\Pbb * \name{\Qbb}|$）より $\name{\Qbb} \in M^{\Pbb}$ であって $M \Models \bigl(1_{\Pbb} \forces_{\Pbb} \text{「}\name{\Qbb}\text{ は }\checkname{\kappa}\text{-有向閉」}\bigr)$ が成り立つ（$\kappa$-有向閉性の検証に必要な濃度 $<\kappa$ の有向部分集合と下界の情報はすべて $V_\theta \subseteq M$ に含まれる）。よって $j(\Pbb)$ の段階 $\kappa$ の強制因子は $\name{\Qbb}$ そのものであり、補助基数は $j(\vec{\lambda})_\kappa = \max(\theta, |\Pbb * \name{\Qbb}|^+) \ge \theta$ に設定される。
+  \item $\alpha > \kappa$ の段階：$j(\vec{\lambda})_\kappa \ge \theta$ であるため、$\kappa < \alpha < \theta$ の範囲では $\mu_\alpha \ge \theta > \alpha$ となり、すべての段階が 1 点強制 $\{\emptyset\}$ となる。最初の非自明段階は $\alpha \ge \theta$ でしか現れず、そこでの強制因子はすべて $\alpha$-有向閉（したがって $\theta$-有向閉、とくに $\theta$-閉）である。
+\end{itemize}
+したがって $M$ 内で反復強制の分解（\cref{prop:ch14_iteration_factoring}）により
+\[
+  j(\Pbb) \cong \Pbb * \name{\Qbb} * \name{\Rbb}_{\mathrm{tail}}
+\]
+と分解され、$M[G][H]$ において尾部強制 $\Rbb_{\mathrm{tail}} = \val{\name{\Rbb}_{\mathrm{tail}}}{G*H}$ は $\theta$-閉である（Easton 台反復において各非自明段階が $\theta$-閉であれば、長さ $<\theta$ の降鎖は座標ごとの下界を Easton 台条件を保ったまま取れる）。
+
+ここで $V[G][H]$ と $M[G][H]$ の閉性を確認する。$V$ において $|\Pbb * \name{\Qbb}| < \theta \le \mu$ かつ ${}^\mu M \subseteq M$ である。$V[G][H]$ 内の任意の写像 $h \colon \mu \to M[G][H]$ に対し、\cref{cor:ch23_small_forcing_preservation}(2) の証明手順を強制半順序 $\Pbb * \name{\Qbb}$ に適用する：各 $\alpha < \mu$ に対して $h(\alpha)$ の値を $M^{\Pbb * \name{\Qbb}}$-名前で決定する極大反鎖 $A_\alpha \subseteq \Pbb * \name{\Qbb}$ のサイズは $\le |\Pbb * \name{\Qbb}| \le \mu$ であるから、対応する三つ組の族 $S$ の濃度は $\le \mu \cdot \mu = \mu$ となり、${}^\mu M \subseteq M$ より $S \in M$、ゆえに $h \in M[G][H]$ を得る。したがって $V[G][H]$ において
+\begin{equation}\label{eq:ch23_laver_closure}
+  {}^\mu M[G][H] \subseteq M[G][H]
+\end{equation}
+が成り立つ。とくに $\theta \le \mu$ であるから、$V[G][H]$ に属する $\Rbb_{\mathrm{tail}}$ の長さ $<\theta$ の降鎖はすべて $M[G][H]$ に属し、ゆえに $\Rbb_{\mathrm{tail}}$ は $V[G][H]$ においても $\theta$-閉である。
+
+いま $G_{\mathrm{tail}} \subseteq \Rbb_{\mathrm{tail}}$ を $V[G][H]$-ジェネリック（したがって $M[G][H]$-ジェネリック）なフィルターとする。$j(\Pbb) \cong \Pbb * \name{\Qbb} * \name{\Rbb}_{\mathrm{tail}}$ の第 1 成分は $\Pbb$ であり、$\Pbb \subseteq V_\kappa$ よりすべての $p \in G$ に対して $j(p) = (p, 1_{\name{\Qbb}}, 1_{\name{\Rbb}_{\mathrm{tail}}}) \in G * H * G_{\mathrm{tail}}$ である。よって $j''G \subseteq G * H * G_{\mathrm{tail}}$ が成り立ち、Silver の持ち上げ判定基準（\cref{thm:ch23_silver_lifting}）により $j$ は初等埋め込み
+\[
+  j_1 \colon V[G] \to M[G][H][G_{\mathrm{tail}}]
+\]
+へ一意に持ち上がる。
+
+次に $M[G][H][G_{\mathrm{tail}}]$ 内の強制半順序 $j_1(\Qbb)$ を考える。$j_1$ の初等性により $j_1(\Qbb)$ は $M[G][H][G_{\mathrm{tail}}]$ で $j(\kappa)$-有向閉である。$H \subseteq \Qbb$ の像 $j_1''H \subseteq j_1(\Qbb)$ を調べる。$V$ で $|\tc(\name{\Qbb})| \le \lambda \le \mu$ かつ ${}^\mu M \subseteq M$ であるから、制限写像 $j \restr \tc(\name{\Qbb})$ は $M$ に属する。したがって $M[G][H][G_{\mathrm{tail}}]$ 内で
+\[
+  j_1''H = \bigl\{\val{j(\sigma)}{G*H*G_{\mathrm{tail}}} \;\big|\; \sigma \in \dom(\name{\Qbb}),\ \val{\sigma}{G} \in H\bigr\}
+\]
+が構成でき、$j_1''H \in M[G][H][G_{\mathrm{tail}}]$ である。さらに $H$ はフィルターなので有向集合であり、$j_1$ は順序を保存するため $j_1''H$ は $j_1(\Qbb)$ の有向部分集合である。しかも $|j_1''H| \le |\Qbb| \le \lambda < j(\kappa)$ である。よって $j_1(\Qbb)$ の $j(\kappa)$-有向閉性により、$M[G][H][G_{\mathrm{tail}}]$ 内にマスター条件 $m \in j_1(\Qbb)$ が存在して
+\[
+  \forall q \in H\ \bigl(m \le_{j_1(\Qbb)} j_1(q)\bigr)
+\]
+を満たす。
+
+最後に、$V[G][H]$ に属する $(\Pkappa{\kappa}{\lambda})^{V[G][H]}$ 上の $\kappa$-完備正規細超フィルター $U$ を構成する。$\nu = \bigl|\power(\Pkappa{\kappa}{\lambda})^{V[G][H]}\bigr|^{V[G][H]}$ とおく。$V[G][H]$ は $\Pbb * \name{\Qbb}$ による強制拡大であり、よい名前の個数評価（\cref{prop:ch12_counting_nice_names}）および $\theta$ の選び方より $\nu < \theta < j(\kappa)$ である。また \eqref{eq:ch23_laver_closure} により $\power(\Pkappa{\kappa}{\lambda})^{V[G][H]} \subseteq M[G][H]$ かつ、各 $X_\xi \in \power(\Pkappa{\kappa}{\lambda})^{V[G][H]}$（$\xi < \nu$）を表すよい $\Qbb$-名前 $\name{X}_\xi \in V[G]$ の族 $\langle \name{X}_\xi \mid \xi < \nu \rangle$ とその像 $\langle j_1(\name{X}_\xi) \mid \xi < \nu \rangle$ が $M[G][H][G_{\mathrm{tail}}]$ 内に存在する。
+
+$M[G][H][G_{\mathrm{tail}}]$ 内で $j_1(\Qbb)$ は $j(\kappa)$-閉かつ $\nu < j(\kappa)$ であるから、$\xi \le \nu$ に関する超限再帰（\cref{thm:ch05_transfinite_recursion}）により、$m_0 = m$ から始まる降鎖 $\langle m_\xi \mid \xi \le \nu \rangle$ を、各後続段階 $\xi + 1$ で $m_{\xi+1} \le_{j_1(\Qbb)} m_\xi$ が文 $\checkname{j''\lambda} \in j_1(\name{X}_\xi)$ を強制的に決定し、極限段階では $j(\kappa)$-閉性により下界をとるように構成できる。$m^* = m_\nu \in j_1(\Qbb)$ とおき、$M[G][H][G_{\mathrm{tail}}]$ 内で
+\[
+  U = \bigl\{X_\xi \in \power(\Pkappa{\kappa}{\lambda})^{V[G][H]} \;\big|\; m^* \forces_{j_1(\Qbb)} \checkname{j''\lambda} \in j_1(\name{X}_\xi)\bigr\}
+\]
+と定義する。いま $m^*$ を含む $V[G][H][G_{\mathrm{tail}}]$-ジェネリックフィルター $H^* \subseteq j_1(\Qbb)$ をとれば、$m^* \le m$ より $j_1''H \subseteq H^*$ であるから、Silver の持ち上げ判定基準（\cref{thm:ch23_silver_lifting}）により $j_1$ は初等埋め込み $j_2 \colon V[G][H] \to M[G][H][G_{\mathrm{tail}}][H^*]$ へ持ち上がり、真理補題により
+\[
+  U = \bigl\{X \in \power(\Pkappa{\kappa}{\lambda})^{V[G][H]} \;\big|\; j_2''\lambda \in j_2(X)\bigr\}
+\]
+が成り立つ。したがって \cref{thm:ch20_supercompact_equiv} の証明と同様に、$U$ は $(\Pkappa{\kappa}{\lambda})^{V[G][H]}$ 上の $\kappa$-完備正規細超フィルターである。
+
+しかも $U$ は $m^*$ のみから定まるため $U \in M[G][H][G_{\mathrm{tail}}] \subseteq V[G][H][G_{\mathrm{tail}}]$ であり、$U$ は $V[G][H]$ において濃度 $\nu < \theta$ の集合 $\power(\Pkappa{\kappa}{\lambda})^{V[G][H]}$ の部分集合である。$\Rbb_{\mathrm{tail}}$ は $V[G][H]$ で $\theta$-閉であるため、\cref{cor:ch12_closed_preserves_cardinals} により $\Rbb_{\mathrm{tail}}$ は濃度 $<\theta$ の集合の新しい部分集合を一切追加しない。ゆえに $U \in V[G][H]$ である。\cref{thm:ch20_supercompact_equiv} より $\kappa$ は $V[G][H]$ で $\lambda$-超コンパクトであり、$\lambda$ は任意だったので $\kappa$ は $V[G][H]$ において超コンパクト基数である。
+\end{proof}
+
+\section{超コンパクト基数からの \texorpdfstring{$\PFA$}{PFA} および \texorpdfstring{$\MM$}{MM} の相対無矛盾性}\label{sec:ch23_con_pfa_mm}
+
+\cref{ch:ch18} では固有強制法公理 $\PFA$ とマーティンの最大公理 $\MM$ を定義し、それらの構造的帰結を証明したが、相対無矛盾性証明は超コンパクト基数と持ち上げ技法の準備を待って本章へ配置した。いまや Laver 関数（\cref{thm:ch20_laver_function}）、Shelah の CS 反復固有性保存定理（\cref{thm:ch15_shelah_proper_preservation}）、および Silver の持ち上げ判定基準（\cref{thm:ch23_silver_lifting}）の 3 つがすべて揃った。これらを結合して、Baumgartner による $\PFA$ の相対無矛盾性定理を完全に証明しよう。
+
+\begin{transfinitedef}[label={rec:ch23_pfa_iteration}]{$\PFA$ モデルのための長さ $\kappa$ の CS 反復強制列}
+超コンパクト基数 $\kappa$ と Laver 関数 $f \colon \kappa \to V_\kappa$（\cref{thm:ch20_laver_function}）を固定する。順序数 $\alpha < \kappa$ に対し、可算台（CS）反復強制列の対 $F(\alpha) = (\Pbb_\alpha, \name{\Qbb}_\alpha)$ を定める。
+\recbasis{順序数上の超限再帰定理（\cref{thm:ch05_transfinite_recursion}）および CS 反復強制列の定義（\cref{rec:ch14_fs_cs_iteration}）。}
+\recclassfn{関数 $s$（定義域 $\alpha < \kappa$、各値 $s(\xi) = (\Pbb_\xi, \name{\Qbb}_\xi)$）に対し、クラス関数 $G(s)$ を以下で定義する：
+\begin{enumerate}
+  \item $\Pbb_\alpha$ を $\langle \Pbb_\xi, \name{\Qbb}_\xi \mid \xi < \alpha \rangle$ の可算台反復段階（\cref{rec:ch14_fs_cs_iteration}）とする。
+  \item $f(\alpha)$ が $\Pbb_\alpha$-名前であって $1_{\Pbb_\alpha} \forces_{\Pbb_\alpha} \text{「}f(\alpha)\text{ は固有強制半順序である」}$ を満たすとき、$\name{\Qbb}_\alpha = f(\alpha)$ と定める。
+  \item それ以外の場合には $\name{\Qbb}_\alpha = \checkname{\{\emptyset\}}$ と定める。
+\end{enumerate}
+そして $G(s) = (\Pbb_\alpha, \name{\Qbb}_\alpha)$ とおき、全体の強制半順序を CS 極限 $\Pbb = \Pbb_\kappa$ として定義する。}
+\recwelldef{$\kappa$ は強到達不能基数である（\cref{prop:ch20_hierarchy}, \cref{prop:ch19_measurable_wc}）。$\alpha < \kappa$ に関する帰納法により、各 $\xi < \alpha$ で $\Pbb_\xi, \name{\Qbb}_\xi \in V_\kappa$ ならば、$\kappa$ の正則性・強極限性から可算台極限 $\Pbb_\alpha$ の濃度も $\le \bigl(\sup_{\xi < \alpha} |\Pbb_\xi|\bigr)^{\aleph_0} < \kappa$ となり $\Pbb_\alpha \in V_\kappa$ が保たれる。さらに $f(\alpha) \in V_\kappa$ より $\name{\Qbb}_\alpha \in V_\kappa$ である。よって $G$ は集合値クラス関数であり、置換公理と \cref{thm:ch05_transfinite_recursion} により列と $\Pbb = \Pbb_\kappa$ は一意に定まる。}
+\end{transfinitedef}
+
+\begin{theorem}[超コンパクト基数からの $\PFA$ の相対無矛盾性（Baumgartner）]\label{thm:ch23_con_pfa}
+\index{こゆうきょうせいほうこうりのそうたいむむじゅんせい@$\PFA$ の相対無矛盾性}
+$\kappa$ を超コンパクト基数とし、$\Pbb = \Pbb_\kappa$ を \cref{rec:ch23_pfa_iteration} の CS 反復強制とする。$G \subseteq \Pbb$ を $V$-ジェネリックフィルターとするとき、
+\[
+  V[G] \Models \ZFC + \PFA + \bigl(\kappa = \aleph_2\bigr)
+\]
+が成り立つ。したがって $\Con(\ZFC + \text{超コンパクト基数の存在}) \implies \Con(\ZFC + \PFA)$ である。
+\end{theorem}
+
+\begin{proof}
+まず $\Pbb = \Pbb_\kappa$ の基本性質を検証する。各段階 $\name{\Qbb}_\alpha$ は固有強制を強制するように定義されているから、Shelah の CS 反復固有性保存定理（\cref{thm:ch15_shelah_proper_preservation}）により $\Pbb$ は固有強制であり、\cref{prop:ch15_ccc_closed_proper} から $\omega_1^{V[G]} = \omega_1^V$ である。
+
+次に $\Pbb$ が $\kappa$-c.c. を満たすことを示す。$\kappa$ は非可算正則基数なので、任意の条件 $p \in \Pbb$ の可算台 $\supp(p) \subseteq \kappa$ は $\kappa$ で有界である。$\{p_\xi \mid \xi < \kappa\} \subseteq \Pbb$ を濃度 $\kappa$ の任意の部分集合とする。$\kappa$ は強到達不能ゆえすべての基数 $\mu < \kappa$ に対し $\mu^{\aleph_0} < \kappa$ であるから、一般 $\Delta$-システム補題（\cref{thm:ch07_delta_system}）を可算集合族 $\{\supp(p_\xi) \mid \xi < \kappa\}$ に適用でき、濃度 $\kappa$ の部分添字集合 $I \subseteq \kappa$ とある可算集合 $r \subseteq \kappa$ が存在して、相異なる $\xi, \eta \in I$ に対し $\supp(p_\xi) \cap \supp(p_\eta) = r$ となる。$r$ は可算なのである $\alpha_0 < \kappa$ に対して $r \subseteq \alpha_0$ である。\cref{rec:ch23_pfa_iteration} の正当性確認で示した通り $|\Pbb_{\alpha_0}| < \kappa$ であるから、鳩の巣原理により相異なる $\xi, \eta \in I$ で $p_\xi \restr \alpha_0 = p_\eta \restr \alpha_0$ を満たすものが存在する。このとき $\supp(p_\xi) \setminus \alpha_0$ と $\supp(p_\eta) \setminus \alpha_0$ は互いに素なので、$p_\xi$ と $p_\eta$ は共通の拡張をもち両立する。よって $\Pbb$ は $\kappa$-c.c. を満たし、\cref{thm:ch12_cc_preserves_cardinals} より $\kappa$ は $V[G]$ でも基数である。
+
+いま $V[G]$ において $\PFA$ が成り立つことを証明する。$\Qbb \in V[G]$ を任意の固有強制半順序とし、$\mathcal{D} = \{D_\xi \mid \xi < \omega_1\} \in V[G]$ を $\Qbb$ の稠密部分集合の $\omega_1$-族とする。$\name{\Qbb}, \name{\mathcal{D}} \in V^{\Pbb}$ をそれぞれの $\Pbb$-名前とし、$1_{\Pbb} \forces_{\Pbb} \text{「}\name{\Qbb}\text{ は固有強制」}$ となるようにとる。基数 $\lambda$ を
+\[
+  \lambda \ge \max\Bigl(\kappa,\ |\tc(\name{\Qbb})|,\ |\tc(\name{\mathcal{D}})|,\ \bigl(2^{|\Qbb| + \kappa}\bigr)^+\Bigr)
+\]
+と十分大きく選び、さらに $\theta = (2^{|\Qbb| + \aleph_1})^+$ に対して $H(\theta)^{V[G]}$ のサイズも $\le \lambda$ となるようにとる。Laver 関数 $f$ の定義性質（\cref{thm:ch20_laver_function}）により、臨界点 $\crit(j) = \kappa$、$j(\kappa) > \lambda$、${}^\lambda M \subseteq M$、かつ
+\[
+  j(f)(\kappa) = \name{\Qbb}
+\]
+を満たす初等埋め込み $\jmap$ を得る。
+
+$|\Pbb| = \kappa \le \lambda$ かつ ${}^\lambda M \subseteq M$ であるから、\cref{cor:ch23_small_forcing_preservation}(2) の極大反鎖論法を $\Pbb$ に適用することにより $V[G]$ において ${}^\lambda M[G] \subseteq M[G]$ が成り立つ。したがって $H(\theta)^{M[G]} = H(\theta)^{V[G]}$ であり、固有性の定義（\cref{def:ch15_M_generic_and_proper}）に現れるすべての可算初等部分モデルと条件は $H(\theta)^{V[G]}$ に含まれるため、$M[G] \Models \text{「}\Qbb\text{ は固有強制」}$ である。ゆえに $M$ 内で $j(\Pbb)$ は段階 $\kappa$ に $\name{\Qbb}$ を採用し、\cref{prop:ch14_iteration_factoring} により
+\[
+  j(\Pbb) \cong \Pbb * \name{\Qbb} * \name{\Rbb}_{\mathrm{tail}}
+\]
+と分解される。ここで $\name{\Rbb}_{\mathrm{tail}}$ は $M[G][H]$ における固有強制の CS 反復である。
+
+$H \subseteq \Qbb$ を $V[G]$-ジェネリックフィルター、$G_{\mathrm{tail}} \subseteq \val{\name{\Rbb}_{\mathrm{tail}}}{G*H}$ を $V[G][H]$-ジェネリックフィルターとする。$M \subseteq V$ より $G * H * G_{\mathrm{tail}}$ は $M$-ジェネリックであり、$\Pbb \subseteq V_\kappa$ より $j''G \subseteq G * H * G_{\mathrm{tail}}$ である。したがって Silver の持ち上げ判定基準（\cref{thm:ch23_silver_lifting}）により、$j$ は初等埋め込み
+\[
+  j^* \colon V[G] \to M[G][H][G_{\mathrm{tail}}]
+\]
+へと一意に持ち上がる。
+
+ここで $M[G][H][G_{\mathrm{tail}}]$ の内部で、像 $F^* = {j^*}''H \subseteq j^*(\Qbb)$ を考える。$V$ で $|\tc(\name{\Qbb})| \le \lambda$ かつ ${}^\lambda M \subseteq M$ より制限 $j \restr \tc(\name{\Qbb})$ は $M$ に属するので、$j^* \restr \Qbb$ は $M[G][H][G_{\mathrm{tail}}]$ に属する。さらに $H \in M[G][H] \subseteq M[G][H][G_{\mathrm{tail}}]$ であるから、$F^* = {j^*}''H \in M[G][H][G_{\mathrm{tail}}]$ である。$H$ は $\Qbb$ 上のフィルターであり $j^*$ は順序・両立性を保存するので、$F^*$ の上方閉包 $\widetilde{F} = \{r \in j^*(\Qbb) \mid \exists q \in H\,(j^*(q) \le_{j^*(\Qbb)} r)\}$ は $j^*(\Qbb)$ 上のフィルターである。
+
+しかも $\crit(j^*) = \kappa > \omega_1^{V[G]}$ であるから $j^*(\omega_1) = \omega_1$ であり、任意の $\xi < \omega_1$ に対して $j^*(\mathcal{D})(\xi) = j^*(D_\xi)$ である。$H$ は $V[G]$-ジェネリックなので各 $\xi < \omega_1$ に対しある $q_\xi \in H \cap D_\xi$ が存在し、よって $j^*(q_\xi) \in F^* \cap j^*(D_\xi) \subseteq \widetilde{F} \cap j^*(D_\xi)$ となる。すなわち
+\[
+  M[G][H][G_{\mathrm{tail}}] \Models \exists F\ \bigl(F \text{ は } j^*(\Qbb) \text{ 上のフィルターかつ } \forall D \in j^*(\mathcal{D})\,(F \cap D \neq \emptyset)\bigr)
+\]
+が成り立つ。$j^* \colon V[G] \to M[G][H][G_{\mathrm{tail}}]$ の初等性により、この存在文は $V[G]$ へ引き戻され、$V[G]$ においてすべての $D \in \mathcal{D}$ と交わる $\Qbb$ 上のフィルター $F$ が存在する。よって $V[G] \Models \PFA$ である。
+
+最後に $\kappa = \aleph_2^{V[G]}$ を確認する。すでに $\omega_1^{V[G]} = \omega_1^V$ かつ $\kappa$ は $V[G]$ の基数であるから $\kappa \ge \aleph_2^{V[G]}$ である。一方、任意の無限順序数 $\alpha < \kappa$ に対し、$V$ における関数空間強制 $\Qbb_\alpha = \Fn(\omega_1, \alpha, \omega_1)$（\cref{def:ch12_cohen_general}）は $\omega_1$-閉なので、任意の強制拡大において固有強制である（\cref{prop:ch15_ccc_closed_proper}）。Laver 関数 $f$ の定義性質（\cref{thm:ch20_laver_function}）により、$\crit(j) = \kappa$ かつ $j(f)(\kappa) = \checkname{\Qbb_\alpha}$ を満たす初等埋め込み $\jmap$ が存在する。$\alpha < \kappa = \crit(j)$ より $j(\checkname{\Qbb_\alpha}) = \checkname{\Qbb_\alpha}$ であるから、$M$ において「ある $\beta$（$\alpha < \beta < j(\kappa)$）が存在して $j(f)(\beta) = \checkname{\Qbb_\alpha}$ を満たす」という文が $\beta = \kappa$ を証人として成り立つ。$j$ の初等性により、$V$ においてある $\beta \in (\alpha, \kappa)$ が $f(\beta) = \checkname{\Qbb_\alpha}$ を満たす。すると \cref{rec:ch23_pfa_iteration} の段階 $\beta$ で $\Qbb_\alpha$ が強制され、$\omega_1$ から $\alpha$ への全射が追加されるため、$V[G]$ において $|\alpha| \le \aleph_1$ となる。ゆえに $\kappa = \aleph_2^{V[G]}$ である。
+\end{proof}
+
+\begin{remark}[$\MM$ および $\MMpp$ の相対無矛盾性（Foreman--Magidor--Shelah, 1988）]\label{rem:ch23_con_mm}
+\cref{thm:ch23_con_pfa} の設計図において、可算台（CS）反復を改訂可算台（RCS）反復（\cref{rec:ch14_rcs_iteration}）に、固有強制法を半固有強制法（\cref{def:ch15_semiproper}）にそれぞれ置き換え、Shelah の半固有性保存定理（\cref{rem:ch15_shelah_semiproper_rcs}）を用いると、超コンパクト基数 $\kappa$ 上の Laver 関数から得られる長さ $\kappa$ の RCS 反復強制モデルで $\SPFA$ が成り立つ。さらに Foreman--Magidor--Shelah（1988）および Shelah は、$\omega_1$ の定常集合を保存する強制法を RCS 反復へ組み込む（あるいは $\SPFA$ のもとで定常集合保存強制法が半固有強制法に一致することを証明する）ことにより、$\Con(\ZFC + \text{超コンパクト基数の存在}) \implies \Con(\ZFC + \MM)$、さらには $\Con(\ZFC + \MMpp)$ が成り立つことを確立した \cite{foremankanamori2010, jech2003set, viale2012martins}。
+\end{remark}
+
+\section{Prikry 強制との結合による \texorpdfstring{$\neg\mathrm{SCH}$}{neg-SCH}、Lottery Preparation・Gap Forcing・最新動向}\label{sec:ch23_lottery_gap_prikry_frontier}
+
+\cref{rem:ch20_solovay_sch} で述べたように、強コンパクト基数（とくに超コンパクト基数）以上の特異強極限基数では特異基数仮説 $\mathrm{SCH}$ が成り立つ。では、超コンパクト基数そのものの共終数を可算へ変えつつ $2^\kappa > \kappa^+$ を実現することで、$\ZFC$ において $\neg\mathrm{SCH}$ の相対無矛盾性を証明できるだろうか。これまでに確立した \textbf{Laver の不滅性定理}（\cref{thm:ch23_laver_indestructibility}）と \textbf{Prikry 強制法}（\cref{thm:ch17_prikry_cardinals}）を 2 段階で結合すると、見通しのよい完全証明が得られる。
+
+\begin{theorem}[超コンパクト基数からの $\neg\mathrm{SCH}$ の相対無矛盾性（Silver--Prikry 結合法）]\label{thm:ch23_con_neg_sch}
+\index{とくいきすうかせつのはれ@特異基数仮説の破れ ($\neg\mathrm{SCH}$)}
+超コンパクト基数 $\kappa$ の存在が無矛盾ならば、$\ZFC$ に「共終数 $\omega$ の特異強極限基数 $\kappa$ が存在して $2^\kappa \ge \kappa^{++}$ を満たす（したがって $\neg\mathrm{SCH}$）」を付加した理論も無矛盾である。
+\end{theorem}
+
+\begin{proof}
+超コンパクト基数 $\kappa$ をもつモデル $V$ から出発する。まず \cref{thm:ch23_laver_indestructibility} の Laver 準備強制 $\Pbb$ により $V_1 = V[G]$ へ移行する。$V_1$ において $\kappa$ は任意の $\kappa$-有向閉強制法に対して不滅な超コンパクト基数である。
+
+次に $V_1$ において Cohen 強制 $\Qbb = \Add(\kappa, \kappa^{++}) = \Fn(\kappa^{++} \times \kappa, 2, \kappa)$（\cref{def:ch12_cohen_general}）を考える。$\Qbb$ が $\kappa$-有向閉であることを確認しよう。$D \subseteq \Qbb$ を濃度 $|D| < \kappa$ の任意の有向部分集合とする。任意の $p, q \in D$ は $D$ 内に共通の拡張 $r \in D$（$r \supseteq p \cup q$）をもつため、$p$ と $q$ は関数として両立する。よって $u = \bigcup D$ は $\kappa^{++} \times \kappa$ から $2$ への部分関数である。さらに各 $p \in D$ に対し $|\dom(p)| < \kappa$ であり、$\kappa$ は正則基数（超コンパクトゆえ強到達不能）なので $|\dom(u)| = \bigl|\bigcup_{p \in D} \dom(p)\bigr| < \kappa$ である。よって $u \in \Qbb$ であり、すべての $p \in D$ に対して $u \le_{\Qbb} p$ となる。したがって $\Qbb$ は $\kappa$-有向閉である。
+
+$H \subseteq \Qbb$ を $V_1$-ジェネリックフィルターとし、$V_2 = V_1[H]$ とおく。
+\begin{enumerate}
+  \item \cref{thm:ch23_laver_indestructibility} より、$\kappa$ は $V_2$ でも超コンパクト基数であり、とくに強到達不能かつ可測基数である（\cref{prop:ch20_hierarchy}, \cref{prop:ch19_measurable_wc}）。
+  \item $V_1$ で $\kappa$ は強到達不能なので $2^{<\kappa} = \kappa$ である。\cref{lem:ch12_fn_cc_and_closed} より $\Qbb$ は $\kappa$-閉かつ $\kappa^+$-c.c. を満たすため、\cref{thm:ch12_cc_preserves_cardinals} と \cref{cor:ch12_closed_preserves_cardinals} により $V_2$ は $V_1$ と同じ基数をもつ。また \cref{thm:ch12_cohen_neg_CH} と同じ密度論法により、$H$ は $\kappa$ の相異なる $\kappa^{++}$ 個の部分集合を追加するから、$V_2$ において $2^\kappa \ge \kappa^{++}$ が成り立つ。
+\end{enumerate}
+
+続いて $V_2$ において $\kappa$ 上の非単項 $\kappa$-完備正規超フィルター $U$ をとり（\cref{cor:ch19_normal_measure_exists}）、Prikry 強制 $\Pbb_U$（\cref{def:ch17_prikry_forcing}）による $V_2$-ジェネリック拡大 $V_3 = V_2[P]$ を構成する。\cref{thm:ch17_prikry_cardinals} により、以下の 3 点が成り立つ。
+\begin{enumerate}
+  \item $V_3$ は $V_2$ と同じ基数をもち、とくに $(\kappa^+)^{V_3} = (\kappa^+)^{V_2}$ かつ $(\kappa^{++})^{V_3} = (\kappa^{++})^{V_2}$ である。
+  \item $\Pbb_U$ は $\kappa$ の有界部分集合を新しく追加しないので、任意の基数 $\mu < \kappa$ に対し $(2^\mu)^{V_3} = (2^\mu)^{V_2} < \kappa$ となり、$\kappa$ は $V_3$ でも強極限基数である。
+  \item $\cf^{V_3}(\kappa) = \omega$ であり、$\kappa$ は特異基数になる。
+\end{enumerate}
+さらに $V_2$ で存在した $\kappa$ の $\kappa^{++}$ 個の相異なる部分集合は $V_3$ でも相異なるため、$V_3$ において $(2^\kappa)^{V_3} \ge (\kappa^{++})^{V_3} > (\kappa^+)^{V_3}$ が成り立つ。よって $V_3 \Models \ZFC + \neg\mathrm{SCH}$ である。
+\end{proof}
+
+Laver 準備は超コンパクト基数（Laver 関数が存在する巨大基数）に特化していたが、Hamkins（1998）は Laver 関数を一切使わずに不滅性を与える\textbf{宝くじ和（lottery sum）}の手法を導入し、同時に「小強制法は巨大基数を新たに創出できない」ことを示す \textbf{Gap Forcing 定理}を確立した。
+
+\begin{definition}[宝くじ和とギャップ強制法]\label{def:ch23_lottery_and_gap}
+\begin{enumerate}
+  \item 強制半順序の非空集合 $\mathcal{A}$ に対し、その\textbf{宝くじ和}\index{たからくじわ@宝くじ和 (lottery sum)}（lottery sum）$\bigoplus \mathcal{A}$ を
+  \[
+    \bigoplus \mathcal{A} = \{\oneP\} \cup \{(\Qbb, q) \mid \Qbb \in \mathcal{A},\ q \in \Qbb\}
+  \]
+  と定義し、順序を $\oneP$ を最大元、かつ $(\Qbb_1, q_1) \le (\Qbb_2, q_2) \iff \bigl(\Qbb_1 = \Qbb_2 \land q_1 \le_{\Qbb_1} q_2\bigr)$ で定める。
+  \item 強制半順序 $\Pbb$ が基数 $\delta$ において\textbf{ギャップをもつ}\index{ぎゃっぷきょうせいほう@ギャップ強制法 (gap forcing)}（admits a gap at $\delta$）とは、ある分解 $\Pbb \cong \Qbb * \name{\Rbb}$ が存在し、$\Qbb$ が非自明で $|\Qbb| < \delta$、かつ $1_{\Qbb} \forces_{\Qbb} \text{「}\name{\Rbb}\text{ は }\checkname{\delta}\text{-閉（または }\checkname{\delta}\text{-戦略閉）」}$ を満たすことをいう。
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[宝くじ和の基本性質]\label{prop:ch23_lottery_sum_basics}
+$\mathcal{A}$ を強制半順序の非空集合、$\kappa$ を基数とする。
+\begin{enumerate}
+  \item 任意の $\Qbb \in \mathcal{A}$ に対し、条件 $(\Qbb, 1_{\Qbb})$ を含む $\bigoplus \mathcal{A}$ の $V$-ジェネリックフィルター $G$ によって $G_{\Qbb} = \{q \in \Qbb \mid (\Qbb, q) \in G\}$ とおけば、$G_{\Qbb}$ は $\Qbb$ の $V$-ジェネリックフィルターであり $V[G] = V[G_{\Qbb}]$ である。
+  \item すべての $\Qbb \in \mathcal{A}$ が $\kappa$-有向閉ならば、$\bigoplus \mathcal{A}$ も $\kappa$-有向閉である。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $(\Qbb, 1_{\Qbb})$ 以下の $\bigoplus \mathcal{A}$ の部分半順序 $\{(\Qbb, q) \mid q \in \Qbb\}$ は、写像 $(\Qbb, q) \mapsto q$ によって $\Qbb$ と順序同型である。よって $(\Qbb, 1_{\Qbb}) \in G$ ならば $G_{\Qbb}$ は $\Qbb$ の $V$-ジェネリックフィルターであり、$G = \{\oneP\} \cup \{(\Qbb, q) \mid q \in G_{\Qbb}\}$ は $G_{\Qbb}$ から互いに定義可能なので $V[G] = V[G_{\Qbb}]$ となる。
+
+(2) $D \subseteq \bigoplus \mathcal{A}$ を濃度 $|D| < \kappa$ の任意の有向部分集合とする。$D \subseteq \{\oneP\}$ のときは $\oneP$ が下界である。$D \setminus \{\oneP\} \neq \emptyset$ のとき、ある元 $(\Qbb_0, q_0) \in D$ をとる。定義より異なる成分 $(\Qbb_0, q_0)$ と $(\Qbb_1, q_1)$（$\Qbb_0 \neq \Qbb_1$）は共通の下界をもたないため、$D$ の有向性により $D \setminus \{\oneP\}$ のすべての元は同じ第 1 成分 $\Qbb_0$ をもつ。よって $D_0 = \{q \in \Qbb_0 \mid (\Qbb_0, q) \in D\}$ は $\Qbb_0$ の濃度 $<\kappa$ の有向部分集合である。$\Qbb_0$ の $\kappa$-有向閉性により $D_0$ の下界 $r \in \Qbb_0$ が存在し、$(\Qbb_0, r) \in \bigoplus \mathcal{A}$ が $D$ の下界となる。
+\end{proof}
+
+\begin{remark}[Hamkins の Lottery Preparation と Gap Forcing 定理]\label{rem:ch23_hamkins_lottery_gap}
+\leavevmode
+\begin{enumerate}
+  \item \textbf{Lottery Preparation}（Hamkins, 1998）：Laver 準備（\cref{rec:ch23_laver_prep}）では Laver 関数 $f(\alpha)$ が各段階 $\alpha$ の $\alpha$-有向閉強制を予言したのに対し、Hamkins \cite{hamkins1998lottery} は各段階 $\alpha$ で「$\alpha$-有向閉強制全体の宝くじ和 $\bigoplus \mathcal{A}_\alpha$」をとる Easton 台反復を構成した。持ち上げの際、超冪像 $j(\Pbb)$ の段階 $\kappa$ の宝くじ和において意図した強制 $\Qbb$ に「当選する条件 $(\Qbb, 1_{\Qbb})$」の下でジェネリックフィルターを選ぶことで、Laver 関数をもたない強基数や部分超コンパクト基数にも不滅性理論を拡張できる。
+  \item \textbf{Gap Forcing 定理}（Hamkins, 2001）：強制半順序 $\Pbb$ が $\delta < \kappa$ でギャップをもつとき、$V[G]$ における任意の $\kappa$-埋め込み（可測・強・超コンパクト性などを証人する初等埋め込み）は必ず $V$ の初等埋め込みの持ち上げになっている \cite{cummings2013reflection, hamkins1998lottery}。したがってギャップ強制法は、ギャップより上の位置に巨大基数を新たに「創出（create）」することができない。この証明の中核にある「$\delta$-近似性質」と「$\delta$-被覆性質」こそが、次部で展開する集合論的地質学の直接の出発点となる。
+\end{enumerate}
+\end{remark}
+
+\begin{remark}[2026 年最前線：Exacting・Ultraexacting 基数への強制法の影響]\label{rem:ch23_exacting_forcing}
+\cref{ch:ch22} で導入した exacting 基数および ultraexacting 基数（\cref{def:ch22_exacting_ultraexacting}）は、埋め込み $j \colon X \to V_\beta$ に対して $j(\lambda) = \lambda$ かつ $\crit(j) < \lambda$（ultraexacting 基数の場合はさらに制限 $j \restr V_\lambda \in X$）を要請するため、従来の巨大基数とは異なる微妙な強制法挙動を示す。Lücke--Poveda（2026）\cite{lucke2026exacting} は、小強制法・$\lambda$-閉強制法・反復強制法のもとでの exacting / ultraexacting 基数の保存、破壊、および復活（resurrection）の精密な条件を体系的に解明しており、$\HOD$ を超える巨大基数階層と強制法論の新たな接点を切り拓いている。
+\end{remark}
+
+\begin{outlookbox}[第VIII部（集合論的地質学）への展望]
+本章までで、与えられた宇宙 $V$ から強制法によって「未来の宇宙 $V[G]$ へ進む」理論と、巨大基数との相互作用を体系的に構築した。最終部となる第VIII部（第24〜26章）では視点を 180 度反転させ、現在の宇宙 $V$ を「過去へ掘削」して、$V = W[G]$ となるすべての基盤モデル（ground）$W$ を復元する\textbf{集合論的地質学（Set-Theoretic Geology）}へ進む。\cref{rem:ch23_hamkins_lottery_gap} で触れた $\delta$-近似・$\delta$-被覆性質を用いて Laver--Woodin の Ground Model Definability 定理を証明し、すべての ground の共通部分である\textbf{マントル $\Mantle$}、Usuba の $\DDG$ 定理と拡張可能基数からの岩盤（bedrock）存在定理、さらには選択公理を外した $\ZF$ における\textbf{対称拡大の地質学}で本書を締めくくる。
+\end{outlookbox}

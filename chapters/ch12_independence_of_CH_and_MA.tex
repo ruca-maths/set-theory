@@ -1,0 +1,496 @@
+\chapter{連続体仮説の独立性とマーティンの公理}\label{ch:ch12}
+
+前章（\cref{ch:ch11}）では、$\ZFC$ の推移モデル $M$ と強制半順序 $\Pbb \in M$ から $M$-ジェネリックフィルター $G$ による強制拡大 $M[G]$ を構成し、$M[G] \Models \ZFC$ となることを証明した。
+しかし、強制拡大 $M[G]$ で新しい集合や関数を付け加えると、予期せず「$M$ では非可算基数だった $\omega_1^M$ と $\omega$ の間に全単射が誕生してしまう」といった\textbf{基数崩壊}（cardinal collapse）が起こり得る。
+たとえば $\omega_1^M$ が崩壊してしまえば、せっかく $\aleph_2^M$ 個の実数を追加しても、それが $M[G]$ における真の $\aleph_2$ 個の実数になっている保証は失われてしまう。
+
+本章では、基数崩壊を防ぎつつ宇宙を精密に設計するための二大組合せ原理——\textbf{鎖条件}（chain condition）と\textbf{閉性}（closure）——を確立する。
+鎖条件は強制半順序の「横幅（互いに両立しない条件の個数）」を制限することで大きな基数を守り、閉性は「縦の長さ（強まる条件列の極限の存在）」を保証することで小さな基数と列を守る。
+これらと\textbf{よい名前}（nice name）による基数べきの上界評価を組み合わせることで、集合論史上の金字塔である \textbf{Cohen の定理}（連続体仮説 $\CH$ の $\ZFC$ からの独立性）\cite{kunen1980set,jech2003set} を完全証明する。
+さらに後半では、Rasiowa--Sikorski の補題の自然な一般化として\textbf{マーティンの公理} $\MA(\kappa)$ を導入し、$\MA(\omega_1)$ から Suslin 仮説（$\omega_1$-Suslin 木の非存在）が導かれることを示す。
+
+% ==============================================================================
+\section{鎖条件と閉性：基数崩壊を防ぐ二大防壁}\label{sec:ch12_cc_and_closure}
+
+強制拡大 $M[G]$ においてある基数 $\lambda$ が崩壊するとは、$M[G]$ の中に $\mu < \lambda$ からの全射 $f \colon \mu \to \lambda$ が現れることである。
+したがって、基数が保存されることを示すには、「$M[G]$ に現れる新しい関数の挙動を $M$ の側からどれだけ統制できるか」を調べればよい。
+まず、強制半順序の「横幅」を測る反鎖と鎖条件を定義する。
+
+\begin{definition}[反鎖・$\kappa$-鎖条件・可算鎖条件]\label{def:ch12_antichain_cc}
+\index{はんさ@反鎖 (antichain)}
+\index{きょくだいはんさ@極大反鎖 (maximal antichain)}
+\index{さなじょうけん@$\kappa$-鎖条件 ($\kappa$-c.c.)}
+\index{かさんさじょうけん@可算鎖条件 (c.c.c.)}
+$(\Pbb, \le, \oneP)$ を強制半順序、$\kappa$ を無限基数とする。
+\begin{enumerate}
+  \item 部分集合 $A \subseteq \Pbb$ が\textbf{反鎖}（antichain）であるとは、任意の相異なる $p, q \in A$ に対して $p \incompat q$（非両立）が成り立つことをいう。
+  \item 反鎖 $A \subseteq \Pbb$ が\textbf{極大反鎖}（maximal antichain）であるとは、$A$ を真に含む $\Pbb$ の反鎖が存在しないこと、すなわち $\forall p \in \Pbb\,\exists q \in A\,(p \compat q)$（$A$ が前稠密であること）をいう。
+  \item $\Pbb$ が\textbf{$\kappa$-鎖条件}（$\kappa$-chain condition、略して \textbf{$\kappa$-c.c.}）を満たすとは、$\Pbb$ のすべての反鎖 $A$ に対して $|A| < \kappa$ が成り立つことをいう。
+  \item 特に $\Pbb$ が $\aleph_1$-c.c. を満たすとき、すなわち $\Pbb$ のすべての反鎖が高々可算であるとき、$\Pbb$ は\textbf{可算鎖条件}（countable chain condition、略して \textbf{c.c.c.}）を満たすという。
+\end{enumerate}
+\end{definition}
+
+$\kappa$-c.c. を満たす強制半順序で拡大したとき、$M[G]$ の新しい関数 $f \colon A \to B$（$A, B \in M$）の各値 $f(a)$ は、$M$ 側からは一意には分からなくとも、「$M$ 内の大きさ $< \kappa$ の候補集合 $F(a)$ のどれかである」ことまで絞り込める。
+
+\begin{lemma}[$\kappa$-c.c. による値域の被覆]\label{lem:ch12_cc_possibilities}
+$M$ を $\ZFC$ の推移モデル、$\kappa \in M$ を $M$ の無限基数、$\Pbb \in M$ を $M$ において $\kappa$-c.c. を満たす強制半順序、$G$ を $\Pbb$ 上の $M$-ジェネリックフィルターとする。
+$A, B \in M$ であり、$f \in M[G]$ が関数 $f \colon A \to B$ であるとする。
+このとき、ある関数 $F \in M$ が存在して、$F \colon A \to \power(B)^M$ かつすべての $a \in A$ に対して
+\[
+  f(a) \in F(a) \quad \text{かつ} \quad |F(a)|^M < \kappa
+\]
+が成り立つ。
+\end{lemma}
+
+\begin{proof}
+$f \in M[G]$ なので $\val{\name{f}}{G} = f$ なる名前 $\name{f} \in M^{\Pbb}$ をとる。
+強制の基本定理（\cref{thm:ch11_fundamental_forcing}）により、ある条件 $p_0 \in G$ が存在して
+\[
+  p_0 \forces_{\Pbb} \text{「}\name{f} \text{ は } \checkname{A} \text{ から } \checkname{B} \text{ への関数である」}
+\]
+となる。
+$M$ の内部において、各 $a \in A$ に対して
+\[
+  F(a) = \{ b \in B \mid \exists q \le p_0\,(q \forces_{\Pbb} \name{f}(\checkname{a}) = \checkname{b}) \}
+\]
+と定義する。強制関係の定義可能性（\cref{thm:ch11_fundamental_forcing}(1)）と分出公理・置換公理により、写像 $a \mapsto F(a)$ は $M$ に属する関数 $F \colon A \to \power(B)^M$ である。
+
+まず、任意の $a \in A$ に対し $b = f(a) \in B$ とおくと、$M[G] \Models \val{\name{f}}{G}(\val{\checkname{a}}{G}) = \val{\checkname{b}}{G}$ である。
+真理補題（\cref{thm:ch11_fundamental_forcing}(2)）と $G$ の下方有向性から、ある $q \in G$ が存在して $q \le p_0$ かつ $q \forces \name{f}(\checkname{a}) = \checkname{b}$ となる。よって $f(a) \in F(a)$ である。
+
+次に、$M$ 内で $|F(a)| < \kappa$ であることを示す。
+$M$ 内で選択公理（\cref{thm:ch06_ac_equivalents}）を用い、各 $b \in F(a)$ に対して $q_b \le p_0$ かつ $q_b \forces \name{f}(\checkname{a}) = \checkname{b}$ となる条件 $q_b \in \Pbb$ を 1 つずつ選ぶ。
+相異なる $b_1, b_2 \in F(a)$ に対して $q_{b_1} \incompat q_{b_2}$ である。
+実際、もし共通の拡張 $r \le q_{b_1}, q_{b_2}$ が存在すれば、拡張保存（\cref{lem:ch11_forcing_basic_props}）より $r \forces \name{f}(\checkname{a}) = \checkname{b_1} \land \name{f}(\checkname{a}) = \checkname{b_2}$ となり、$r \in H$ なる $M$-ジェネリックフィルター $H$（\cref{lem:ch11_rasiowa_sikorski}）をとると $M[H] \Models b_1 = b_2$ となって $b_1 \neq b_2$ に矛盾する。
+したがって $\{q_b \mid b \in F(a)\}$ は $M$ における $\Pbb$ の反鎖であり、$b \mapsto q_b$ は単射である。
+$\Pbb$ は $M$ で $\kappa$-c.c. を満たすので、$|F(a)|^M = |\{q_b \mid b \in F(a)\}|^M < \kappa$ を得る。
+\end{proof}
+
+この被覆補題から、$\kappa$-c.c. が $\kappa$ 以上のすべての共終数と基数を完全に保存することが直ちに導かれる。
+
+\begin{theorem}[$\kappa$-c.c. による共終数と基数の保存]\label{thm:ch12_cc_preserves_cardinals}
+\index{きすうほぞん@基数保存 ($\kappa$-c.c. による)}
+$M$ を $\ZFC$ の推移モデル、$\kappa \in M$ を $M$ の正則基数、$\Pbb \in M$ を $M$ において $\kappa$-c.c. を満たす強制半順序、$G$ を $\Pbb$ 上の $M$-ジェネリックフィルターとする。
+\begin{enumerate}
+  \item $M$ に属する任意の極限順序数 $\gamma$ に対し、$\cf^M(\gamma) \ge \kappa$ ならば $\cf^{M[G]}(\gamma) = \cf^M(\gamma)$ である。
+  \item $M$ のすべての基数 $\lambda \ge \kappa$ は $M[G]$ でも基数であり、$M$ のすべての正則基数 $\lambda \ge \kappa$ は $M[G]$ でも正則基数である。
+  \item 特に $\Pbb$ が $M$ で c.c.c. を満たすならば、すべての順序数 $\gamma \in M$ に対し $\cf^{M[G]}(\gamma) = \cf^M(\gamma)$ であり、$M$ と $M[G]$ はまったく同じ基数および同じ正則基数をもつ。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) $M \subseteq M[G]$ より、$M$ 内の $\gamma$ における共終集合は $M[G]$ でも共終集合なので、常に $\cf^{M[G]}(\gamma) \le \cf^M(\gamma)$ である。
+背理法により $\mu = \cf^{M[G]}(\gamma) < \cf^M(\gamma)$ と仮定する。
+$M[G]$ において共終写像 $f \colon \mu \to \gamma$ をとる。
+\cref{lem:ch12_cc_possibilities} より、$M$ に関数 $F \colon \mu \to \power(\gamma)^M$ が存在して、任意の $\xi < \mu$ に対し $f(\xi) \in F(\xi)$ かつ $|F(\xi)|^M < \kappa$ を満たす。
+$S = \bigcup_{\xi < \mu} F(\xi) \in M$ とおく。$f$ の像が $\gamma$ で共終であるから $S$ も $\gamma$ で共終であり、ゆえに $M$ において $|S|^M \ge \cf^M(\gamma)$ でなければならない。
+一方、$M$ において基数の乗法・加法評価（\cref{cor:ch06_card_add_mul}）を適用すると、各 $|F(\xi)|^M < \kappa$ より
+\[
+  |S|^M \le |\mu|^M \cdot \kappa = \max\{|\mu|^M, \kappa\}
+\]
+である。
+もし $|\mu|^M \ge \kappa$ ならば $|S|^M \le |\mu|^M \le \mu < \cf^M(\gamma)$ となり矛盾する。
+もし $|\mu|^M < \kappa$ ならば、$\kappa$ は $M$ で正則基数なので $|S|^M < \kappa \le \cf^M(\gamma)$ となり、やはり矛盾する。
+よって $\cf^{M[G]}(\gamma) = \cf^M(\gamma)$ である。
+
+(2) まず $M$ の正則基数 $\lambda \ge \kappa$ をとる。$\cf^M(\lambda) = \lambda \ge \kappa$ なので、(1) より $\cf^{M[G]}(\lambda) = \lambda$ である。
+任意の順序数 $\alpha$ に対し $\cf(\alpha) \le |\alpha| \le \alpha$ が成り立つ（\cref{prop:ch06_cf_properties}）ため、$M[G]$ において $\lambda = \cf^{M[G]}(\lambda) \le |\lambda|^{M[G]} \le \lambda$ となり、$\lambda$ は $M[G]$ でも正則基数である。
+次に $M$ の任意の基数 $\lambda \ge \kappa$ をとる。$\lambda$ が $M$ で後続基数なら正則（\cref{cor:ch06_succ_regular}）なので上の議論で保存される。
+$\lambda$ が $M$ で極限基数ならば、$\lambda$ は $\kappa$ 以上の $M$ の後続基数（いずれも $M[G]$ でも基数）の上限であるから、基数の上限として $M[G]$ でも基数である。
+
+(3) $\kappa = \aleph_1^M$ は $M$ で正則基数である（\cref{cor:ch06_succ_regular}）。任意の極限順序数 $\gamma \in M$ に対し、$\cf^M(\gamma) \ge \aleph_1^M$ ならば (1) より $\cf^{M[G]}(\gamma) = \cf^M(\gamma)$ である。
+$\cf^M(\gamma) = \omega$ のときは、$\omega \le \cf^{M[G]}(\gamma) \le \cf^M(\gamma) = \omega$ なのでやはり $\cf^{M[G]}(\gamma) = \omega$ である。
+有限順序数および $\omega$ はすべての推移モデルで絶対的に基数なので、(2) と合わせてすべての基数と正則基数が保存される。
+\end{proof}
+
+次に、強制半順序の「縦の長さ」に関する第二の防壁——$\kappa$-閉性——を導入する。
+
+\begin{definition}[$\kappa$-閉強制半順序]\label{def:ch12_kappa_closed}
+\index{へいせい@$\kappa$-閉 ($\kappa$-closed)}
+$(\Pbb, \le, \oneP)$ を強制半順序、$\kappa$ を無限基数とする。
+$\Pbb$ が\textbf{$\kappa$-閉}（$\kappa$-closed）であるとは、任意の順序数 $\gamma < \kappa$ と $\Pbb$ 内の任意の降下列 $\langle p_\xi \mid \xi < \gamma \rangle$（すなわち $\xi < \eta < \gamma \implies p_\eta \le p_\xi$）に対して、すべての $\xi < \gamma$ につき $q \le p_\xi$ を満たす下界 $q \in \Pbb$ が存在することをいう。
+\end{definition}
+
+$\kappa$-閉な強制半順序は、長さ $< \kappa$ の新しい列を一切付け加えないという極めて強力な性質をもつ。
+
+\begin{theorem}[$\kappa$-閉強制による $< \kappa$ 列の非追加]\label{thm:ch12_closed_no_new_seq}
+\index{れつのひついか@$< \kappa$ 列の非追加 ($\kappa$-閉強制)}
+$M$ を $\ZFC$ の推移モデル、$\kappa \in M$ を $M$ の無限基数、$\Pbb \in M$ を $M$ において $\kappa$-閉な強制半順序、$G$ を $\Pbb$ 上の $M$-ジェネリックフィルターとする。
+このとき、任意の順序数 $\gamma < \kappa$ と任意の集合 $A \in M$ に対し、$M[G]$ に属するすべての関数 $f \colon \gamma \to A$ はすでに $M$ に属する：
+\[
+  ({}^\gamma A)^{M[G]} = ({}^\gamma A)^M.
+\]
+\end{theorem}
+
+\begin{proof}
+$M \subseteq M[G]$ より $({}^\gamma A)^M \subseteq ({}^\gamma A)^{M[G]}$ は成り立つ。
+逆の包含を示すため、$f \in ({}^\gamma A)^{M[G]}$ とし、$\val{\name{f}}{G} = f$ なる名前 $\name{f} \in M^{\Pbb}$ をとる。
+真理補題（\cref{thm:ch11_fundamental_forcing}(2)）より、ある $p_0 \in G$ が存在して
+\[
+  p_0 \forces_{\Pbb} \text{「}\name{f} \text{ は } \checkname{\gamma} \text{ から } \checkname{A} \text{ への関数である」}
+\]
+となる。
+$M$ において、集合
+\[
+  D = \bigl\{ q \in \Pbb \mid q \le p_0 \land \exists g \in ({}^\gamma A)^M\,(q \forces_{\Pbb} \name{f} = \checkname{g}) \bigr\}
+\]
+が $p_0$ の下で稠密であることを示せば十分である。実際、そうであれば $p_0 \in G$ かつ $G$ が $M$-ジェネリックであることから $G \cap D \neq \emptyset$ となり、$q \in G \cap D$ に対応する $g \in ({}^\gamma A)^M$ に対して $f = \val{\name{f}}{G} = \val{\checkname{g}}{G} = g \in M$ となる。
+
+任意の $p \le p_0$ をとる。$M$ 内で選択公理により $\Pbb$ 上の整列順序 $\triangleleft_{\Pbb}$ および $A$ 上の整列順序 $\triangleleft_A$ を 1 つずつ固定し、超限再帰定理（\cref{thm:ch05_transfinite_recursion}）を用いて降下列 $\langle q_\xi \mid \xi \le \gamma \rangle$ と列 $\langle a_\xi \mid \xi < \gamma \rangle$ を $M$ 内で構成する。
+\begin{itemize}
+  \item $q_0 = p$ とする。
+  \item $\xi < \gamma$ に対し $q_\xi \le p$ が定まったとする。$q_\xi \le p_0$ より $q_\xi \forces \exists y \in \checkname{A}\,(\name{f}(\checkname{\xi}) = y)$ であるから、\cref{thm:ch11_fundamental_forcing}(2) よりある $r \le q_\xi$ と $a \in A$ が存在して $r \forces \name{f}(\checkname{\xi}) = \checkname{a}$ となる。
+  そのような対 $(r, a)$ のうち $\triangleleft_{\Pbb}$ に関して $r$ が最小であり、その $r$ に対して $\triangleleft_A$ に関して $a$ が最小であるものを $(q_{\xi+1}, a_\xi)$ と定める。
+  \item $\lambda \le \gamma$ が極限順序数であり、$\langle q_\xi \mid \xi < \lambda \rangle$ が定まったとする。
+  $\lambda \le \gamma < \kappa$ かつ $\Pbb$ は $M$ で $\kappa$-閉なので、$\{r \in \Pbb \mid \forall \xi < \lambda\,(r \le q_\xi)\}$ は空でない。
+  その $\triangleleft_{\Pbb}$-最小元を $q_\lambda$ と定める。
+\end{itemize}
+こうして得られた $q = q_\gamma \in \Pbb$ と関数 $g = \langle a_\xi \mid \xi < \gamma \rangle \in ({}^\gamma A)^M$ を考える。
+任意の $\xi < \gamma$ に対し $q \le q_{\xi+1}$ なので、拡張保存（\cref{lem:ch11_forcing_basic_props}）より $q \forces \name{f}(\checkname{\xi}) = \checkname{a_\xi} = \checkname{g}(\checkname{\xi})$ が成り立つ。
+したがって $q \in H$ なる任意の $M$-ジェネリックフィルター $H$ に対し、$M[H]$ において $\val{\name{f}}{H}$ と $g$ はともに定義域 $\gamma$ の関数であってすべての $\xi < \gamma$ で一致するため、外延性公理より $\val{\name{f}}{H} = g = \val{\checkname{g}}{H}$ となる。
+意味論的同値性（\cref{cor:ch11_semantic_equiv}）から $q \forces \name{f} = \checkname{g}$ であり、$q \le p \le p_0$ より $q \in D$ である。
+よって $D$ は $p_0$ の下で稠密であり、証明が完了した。
+\end{proof}
+
+\begin{corollary}[$\kappa$-閉強制による共終数・基数・べき集合の保存]\label{cor:ch12_closed_preserves_cardinals}
+$M$ を $\ZFC$ の推移モデル、$\kappa \in M$ を $M$ の無限基数、$\Pbb \in M$ を $M$ において $\kappa$-閉な強制半順序、$G$ を $\Pbb$ 上の $M$-ジェネリックフィルターとする。
+\begin{enumerate}
+  \item 任意の順序数 $\gamma < \kappa$ に対し $\power(\gamma)^{M[G]} = \power(\gamma)^M$ である。特に $(2^\gamma)^{M[G]} = (2^\gamma)^M$ が成り立つ。
+  \item 任意の極限順序数 $\alpha \in M$ に対し、$\cf^M(\alpha) \le \kappa$ ならば $\cf^{M[G]}(\alpha) = \cf^M(\alpha)$ である。
+  \item $M$ のすべての基数 $\lambda \le \kappa$ は $M[G]$ でも基数であり、$M$ のすべての正則基数 $\lambda \le \kappa$ は $M[G]$ でも正則基数である。
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) $X \in \power(\gamma)^{M[G]}$ に対し、特性関数 $\chi_X \colon \gamma \to 2$ は $M[G]$ に属するので \cref{thm:ch12_closed_no_new_seq} より $\chi_X \in M$、したがって $X = \{\xi < \gamma \mid \chi_X(\xi) = 1\} \in M$ である。よって $\power(\gamma)^{M[G]} = \power(\gamma)^M$ である。
+
+(2) もし $\mu = \cf^{M[G]}(\alpha) < \cf^M(\alpha) \le \kappa$ であれば、$\mu < \kappa$ かつ $M[G]$ 内に共終写像 $f \colon \mu \to \alpha$ が存在する。
+\cref{thm:ch12_closed_no_new_seq} より $f \in M$ となるが、これは $\cf^M(\alpha) \le \mu$ を意味し矛盾する。よって $\cf^{M[G]}(\alpha) = \cf^M(\alpha)$ である。
+
+(3) $M$ の基数 $\lambda \le \kappa$ が $M[G]$ で基数でないと仮定すると、ある $\mu < \lambda$（ゆえに $\mu < \kappa$）と全射 $f \colon \mu \to \lambda$ が $M[G]$ に存在する。
+\cref{thm:ch12_closed_no_new_seq} より $f \in M$ となるが、これは $\lambda$ が $M$ の基数であることに矛盾する。
+正則基数の保存は (2) から直ちに従う。
+\end{proof}
+
+% ==============================================================================
+\section{よい名前と基数べきの上界評価}\label{sec:ch12_nice_names}
+
+強制拡大 $M[G]$ で $2^{\aleph_0} = \aleph_2$ のような正確な基数等式を証明するには、「少なくとも $\aleph_2$ 個の実数が存在する」という下界だけでなく、「$\aleph_2$ 個を超える実数は誕生していない」という\textbf{上界評価}が必要になる。
+$M[G]$ のすべての部分集合 $X \subseteq \kappa$ は $M^{\Pbb}$ の名前で表されるが、$M^{\Pbb}$ 自体は真のクラスであり、階数制限を掛けても余分な名前が多すぎる。
+そこで、$X \subseteq \val{\sigma}{G}$ を表現する標準的かつ無駄のない代表元——\textbf{よい名前}（nice name）——を導入する。
+
+\begin{definition}[よい名前]\label{def:ch12_nice_name}
+\index{よいなまえ@よい名前 (nice name)}
+$(\Pbb, \le, \oneP)$ を強制半順序、$\sigma \in V^{\Pbb}$ を $\Pbb$-名前とする。
+$\Pbb$-名前 $\tau$ が\textbf{$\sigma$ の部分集合のためのよい名前}（nice $\Pbb$-name for a subset of $\sigma$）であるとは、各 $\pi \in \dom(\sigma)$ に対して $\Pbb$ の反鎖 $A_\pi \subseteq \Pbb$ が存在して、
+\[
+  \tau = \bigcup_{\pi \in \dom(\sigma)} \bigl(\{\pi\} \times A_\pi\bigr)
+\]
+の形に表されることをいう。
+\end{definition}
+
+\begin{lemma}[よい名前の存在]\label{lem:ch12_nice_name_exists}
+$M$ を $\ZFC$ の推移モデル、$\Pbb \in M$ を強制半順序とする。
+任意の $\sigma, \rho \in M^{\Pbb}$ に対して、$\sigma$ の部分集合のためのよい名前 $\tau \in M^{\Pbb}$ が存在して、
+\[
+  \oneP \forces_{\Pbb} (\rho \subseteq \sigma \to \rho = \tau)
+\]
+が成り立つ。特に、$G$ が $\Pbb$ 上の $M$-ジェネリックフィルターで $\val{\rho}{G} \subseteq \val{\sigma}{G}$ ならば $\val{\tau}{G} = \val{\rho}{G}$ である。
+\end{lemma}
+
+\begin{proof}
+$M$ の内部において、各 $\pi \in \dom(\sigma)$ に対し
+\[
+  S_\pi = \{ p \in \Pbb \mid p \forces_{\Pbb} \pi \in \rho \}
+\]
+とおく。Zorn の補題（\cref{thm:ch06_ac_equivalents}）を包含関係で順序付けた「$S_\pi$ に含まれる反鎖の全体」に適用すると（鎖の和集合が再び $S_\pi$ 内の反鎖である）、$S_\pi$ 内で極大な反鎖 $A_\pi \subseteq S_\pi$ が存在する。
+選択公理により各 $\pi \in \dom(\sigma)$ に $A_\pi$ を選び、$\tau = \bigcup_{\pi \in \dom(\sigma)} (\{\pi\} \times A_\pi) \in M^{\Pbb}$ と定義する。
+定義より $\tau$ は $\sigma$ の部分集合のためのよい名前である。
+
+意味論的同値性（\cref{cor:ch11_semantic_equiv}）により、任意の $M$-ジェネリックフィルター $G$ に対して $\val{\rho}{G} \subseteq \val{\sigma}{G}$ ならば $\val{\tau}{G} = \val{\rho}{G}$ であることを示せばよい。
+まず $x \in \val{\tau}{G}$ とする。$\tau$ の構成からある $\pi \in \dom(\sigma)$ と $p \in A_\pi \cap G$ が存在して $x = \val{\pi}{G}$ となる。
+$p \in A_\pi \subseteq S_\pi$ なので $p \forces \pi \in \rho$ であり、真理補題より $x = \val{\pi}{G} \in \val{\rho}{G}$ を得る。よって $\val{\tau}{G} \subseteq \val{\rho}{G}$ である。
+
+逆に $x \in \val{\rho}{G}$ とする。仮定 $\val{\rho}{G} \subseteq \val{\sigma}{G}$ より $x \in \val{\sigma}{G}$ なので、ある $(\pi, q_0) \in \sigma$ が存在して $q_0 \in G$ かつ $x = \val{\pi}{G}$ である。
+$M[G] \Models \val{\pi}{G} \in \val{\rho}{G}$ なので、真理補題よりある $r \in G$ が存在して $r \forces \pi \in \rho$、すなわち $r \in S_\pi$ となる。
+ここで $M$ の集合
+\[
+  D = \{ u \in \Pbb \mid \exists a \in A_\pi\,(u \le a) \} \cup \{ u \in \Pbb \mid u \incompat r \}
+\]
+を考える。任意の $p \in \Pbb$ に対し、$p \incompat r$ なら $p \in D$ である。
+$p \compat r$ なら共通の拡張 $w \le p, r$ をとると、拡張保存より $w \forces \pi \in \rho$ ゆえ $w \in S_\pi$ である。
+$A_\pi$ は $S_\pi$ 内の極大反鎖なので、ある $a \in A_\pi$ が存在して $w \compat a$ となり、共通の拡張 $u \le w, a$ をとれば $u \le p$ かつ $u \in D$ である。
+よって $D$ は $M$ に属する稠密集合である。
+$G$ は $M$-ジェネリックかつ $r \in G$ なので、$G \cap D$ の元 $u$ は $r$ と両立しなければならず、したがってある $a \in A_\pi$ に対し $u \le a$ である。
+フィルターの上方閉性より $a \in G$ であり、$(\pi, a) \in \tau$ なので $x = \val{\pi}{G} \in \val{\tau}{G}$ を得る。
+ゆえに $\val{\tau}{G} = \val{\rho}{G}$ である。
+\end{proof}
+
+よい名前の個数を $M$ 内で数え上げることにより、強制拡大におけるべき集合の濃度 $(2^\kappa)^{M[G]}$ の精密な上界が得られる。
+
+\begin{proposition}[よい名前による基数べきの上界評価]\label{prop:ch12_counting_nice_names}
+$M$ を $\ZFC$ の推移モデル、$\kappa, \lambda, \theta \in M$ を $M$ の無限基数とする。
+$\Pbb \in M$ が $|\Pbb|^M \le \lambda$ かつ $M$ で $\theta$-c.c. を満たすとする。
+$M$ において $\lambda^{<\theta} := \sum_{\mu < \theta} \lambda^\mu$ と定めるとき、任意の $M$-ジェネリックフィルター $G$ に対して
+\[
+  \bigl|\power(\kappa)^{M[G]}\bigr|^{M[G]} \le \bigl((\lambda^{<\theta})^\kappa\bigr)^M
+\]
+が成り立つ（ただし右辺は順序数としての比較、すなわち $M[G]$ において $\power(\kappa)^{M[G]}$ から $((\lambda^{<\theta})^\kappa)^M$ への単射が存在することを意味する）。
+\end{proposition}
+
+\begin{proof}
+$M$ の内部で $\sigma = \checkname{\kappa} = \{(\checkname{\xi}, \oneP) \mid \xi < \kappa\}$ を考える。
+$\dom(\sigma) = \{\checkname{\xi} \mid \xi < \kappa\}$ は $M$ で濃度 $\kappa$ である。
+$M$ 内の $\Pbb$ の反鎖の全体を $\mathcal{A} \in M$ とおく。$\Pbb$ は $M$ で $\theta$-c.c. を満たすので、各 $A \in \mathcal{A}$ は $|A|^M < \theta$ を満たす。
+各基数 $\mu < \theta$ に対し、$\Pbb$ の濃度 $\mu$ の部分集合の個数は高々 $|\Pbb|^\mu \le \lambda^\mu$（$\mu = 0$ のときは $1 = \lambda^0$）なので、$M$ において
+\[
+  |\mathcal{A}|^M \le \sum_{\mu < \theta} \lambda^\mu = \lambda^{<\theta}
+\]
+である。
+$\sigma$ の部分集合のためのよい名前 $\tau = \bigcup_{\xi < \kappa} (\{\checkname{\xi}\} \times A_\xi)$ は関数 $\xi \mapsto A_\xi \in \mathcal{A}$ によって一意に定まるから、そのようなよい名前の全体 $\mathcal{N} \in M$ の濃度は $M$ において
+\[
+  |\mathcal{N}|^M = (|\mathcal{A}|^\kappa)^M \le \bigl((\lambda^{<\theta})^\kappa\bigr)^M
+\]
+を満たす。
+\cref{lem:ch12_nice_name_exists} より、写像 $\tau \mapsto \val{\tau}{G}$ は $\mathcal{N}$ から $\power(\kappa)^{M[G]}$ の上への全射（$M[G]$ に属する）である。
+$M[G]$ における選択公理より $|\power(\kappa)^{M[G]}|^{M[G]} \le |\mathcal{N}|^{M[G]} \le |\mathcal{N}|^M \le ((\lambda^{<\theta})^\kappa)^M$ を得る。
+\end{proof}
+
+% ==============================================================================
+\section{Cohen の定理：連続体仮説の独立性}\label{sec:ch12_cohen_theorem}
+
+準備はすべて整った。前章の \cref{ex:ch11_cohen_poset} で導入した有限部分関数の強制半順序 $\Fn(\omega, 2)$ を、任意の定義域・値域・大きさ制限へと一般化する。
+
+\begin{definition}[一般化 Cohen 強制 $\Fn(I, J, \kappa)$ と $\Add(\kappa, \lambda)$]\label{def:ch12_cohen_general}
+\index{いっぱんかこーえんきょうせい@一般化 Cohen 強制 ($\Fn(I, J, \kappa)$)}
+\index{こーえんきょうせい@Cohen 強制 ($\Add(\kappa, \lambda)$)}
+集合 $I, J$ と無限基数 $\kappa$ に対し、
+\[
+  \Fn(I, J, \kappa) = \bigl\{ p \mid p \text{ は } I \text{ から } J \text{ への部分関数かつ } |p| < \kappa \bigr\}
+\]
+に逆包含順序 $p \le q \iff p \supseteq q$ と最大元 $\oneP = \emptyset$ を入れた強制半順序を定める。
+特に $\kappa = \omega$ のとき $\Fn(I, J) := \Fn(I, J, \omega)$ と略記する。
+また、無限基数 $\kappa$ と任意の基数（あるいは順序数）$\lambda$ に対し、
+\[
+  \Add(\kappa, \lambda) := \Fn(\lambda \times \kappa, 2, \kappa)
+\]
+を\textbf{$\kappa$ 上に $\lambda$ 個の Cohen 部分集合を追加する強制半順序}と呼ぶ。
+\end{definition}
+
+$\Fn(I, J, \kappa)$ がどのような閉性と鎖条件を満たすかを、第 7 章の $\Delta$-システム補題（\cref{thm:ch07_delta_system}）を用いて正確に決定する。
+
+\begin{lemma}[$\Fn(I, J, \kappa)$ の閉性と鎖条件]\label{lem:ch12_fn_cc_and_closed}
+$I, J$ を集合、$\kappa$ を無限正則基数とする。
+\begin{enumerate}
+  \item $\Fn(I, J, \kappa)$ は $\kappa$-閉である。
+  \item $|J| \le \mu$（$\mu \ge 2$ は基数）かつ $\theta$ が非可算正則基数であって、すべての $\alpha < \theta$ に対し $\alpha^{<\kappa} < \theta$ かつ $\mu^{<\kappa} < \theta$ を満たすならば、$\Fn(I, J, \kappa)$ は $\theta$-c.c. を満たす。
+  \item 特に：
+  \begin{enumerate}
+    \item $|J| \le \aleph_0$ のとき、$\Fn(I, J, \omega)$（ゆえに $\Add(\omega, \lambda)$）は c.c.c. を満たす。
+    \item 任意の無限正則基数 $\kappa$ と $|J| \le 2^{<\kappa}$ に対し、$\theta = (2^{<\kappa})^+$ とおくと $\Fn(I, J, \kappa)$（ゆえに $\Add(\kappa, \lambda)$）は $(2^{<\kappa})^+$-c.c. を満たす。
+  \end{enumerate}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) $\gamma < \kappa$ とし、$\langle p_\xi \mid \xi < \gamma \rangle$ を $\Fn(I, J, \kappa)$ 内の降下列（すなわち $\xi < \eta \implies p_\xi \subseteq p_\eta$）とする。
+$q = \bigcup_{\xi < \gamma} p_\xi$ とおくと、$p_\xi$ たちは包含に関して線形に並んでいるので $q$ は $I$ から $J$ への部分関数である。
+また各 $\xi < \gamma$ に対し $|p_\xi| < \kappa$ であり、$\gamma < \kappa$ かつ $\kappa$ が正則基数なので $|q| \le \sum_{\xi < \gamma} |p_\xi| < \kappa$ である。
+よって $q \in \Fn(I, J, \kappa)$ であり、すべての $\xi < \gamma$ に対し $q \supseteq p_\xi$（すなわち $q \le p_\xi$）である。
+
+(2) 背理法により、$\Fn(I, J, \kappa)$ に濃度 $\theta$ の反鎖 $A = \{p_\alpha \mid \alpha < \theta\}$ が存在すると仮定する。
+各 $p_\alpha$ に対し $d_\alpha = \dom(p_\alpha)$ は $|d_\alpha| < \kappa$ を満たす。
+ここで $\theta > \kappa$ であり（実際 $\mu \ge 2$ より $\kappa \le 2^{<\kappa} \le \mu^{<\kappa} < \theta$）、$\theta$ は正則基数かつすべての $\alpha < \theta$ に対し $\alpha^{<\kappa} < \theta$ を満たす。
+まず、相異なる $\alpha < \theta$ で同じ定義域 $d_\alpha = d$ をもつものは高々 $|J|^{|d|} \le \mu^{<\kappa} < \theta$ 個しかない（同じ定義域上で一致する条件は等しいため、相異なる反鎖元は異なる関数である）。
+したがって $\mathcal{F} = \{d_\alpha \mid \alpha < \theta\}$ の濃度は $\theta$ である（もし $|\mathcal{F}| < \theta$ なら $\theta$ の正則性よりある $d \in \mathcal{F}$ に対し $\theta$ 個の $\alpha$ が $d_\alpha = d$ となり矛盾する）。
+一般正則基数版の $\Delta$-システム補題（\cref{thm:ch07_delta_system}）を $\mathcal{F}$ に適用すると、濃度 $\theta$ の部分集合 $S \subseteq \theta$ と根 $r$ が存在して、$\{d_\alpha \mid \alpha \in S\}$ は根 $r$ をもつ $\Delta$-システムとなる（すなわち相異なる $\alpha, \beta \in S$ に対し $d_\alpha \cap d_\beta = r$）。
+$|r| < \kappa$ なので、$r$ から $J$ への関数の個数は $|J|^{|r|} \le \mu^{<\kappa} < \theta$ である。
+$\theta$ は正則基数ゆえ、鳩の巣原理により相異なる $\alpha, \beta \in S$ が存在して $p_\alpha \restr r = p_\beta \restr r$ となる。
+すると $\dom(p_\alpha) \cap \dom(p_\beta) = r$ 上で $p_\alpha$ と $p_\beta$ が一致するから、$p_\alpha \cup p_\beta$ は部分関数であり、$|p_\alpha \cup p_\beta| < \kappa$ より $p_\alpha \cup p_\beta \in \Fn(I, J, \kappa)$ となる。
+これは $p_\alpha \compat p_\beta$ を意味し、$A$ が反鎖であることに矛盾する。
+
+(3)(a) $\kappa = \omega$、$\mu = \aleph_0$、$\theta = \aleph_1$ とおく。$\aleph_1$ は正則基数であり、任意の $\alpha < \aleph_1$ と $\mu = \aleph_0$ に対し $\alpha^{<\omega} \le \aleph_0^{<\omega} = \aleph_0 < \aleph_1$ なので、(2) より c.c.c. が従う。
+(3)(b) $\mu = 2^{<\kappa}$、$\theta = (2^{<\kappa})^+$ とおく。$\theta$ は後続基数ゆえ正則である（\cref{cor:ch06_succ_regular}）。任意の $\alpha < \theta$ は $|\alpha| \le 2^{<\kappa}$ を満たすから、基数べきの法則（\cref{prop:ch06_card_exp_laws}）と $\kappa$ の正則性により
+\[
+  |\alpha|^{<\kappa} \le (2^{<\kappa})^{<\kappa} = \sum_{\gamma < \kappa} \left(\sum_{\delta < \kappa} 2^\delta\right)^\gamma \le \sum_{\gamma < \kappa} (\kappa \cdot 2^{<\kappa})^\gamma = 2^{<\kappa} < \theta
+\]
+となる（実際、各 $\gamma < \kappa$ に対し、$(2^{<\kappa})^\gamma \le (2^{\max\{\delta_i\}})$ の評価をより直接に見れば、$2^{<\kappa} = \sup_{\delta < \kappa} 2^\delta$ または $\sum_{\delta < \kappa} 2^\delta$ について、任意の $\gamma < \kappa$ と関数 $h \colon \gamma \to \bigcup_{\delta < \kappa} {}^\delta 2$ に対し、$\kappa$ の正則性から $\delta^* = \sup_{\xi < \gamma} \dom(h(\xi)) < \kappa$ がとれ、$h$ は $\gamma \times \delta^* \to 2$ の関数に符号化できるので $(2^{<\kappa})^\gamma \le \sum_{\delta^* < \kappa} 2^{|\gamma \cdot \delta^*|} \le \kappa \cdot 2^{<\kappa} = 2^{<\kappa}$ が成り立つ）。
+よって (2) の仮定がすべて満たされ、$\Fn(I, J, \kappa)$ は $(2^{<\kappa})^+$-c.c. を満たす。
+\end{proof}
+
+いまや Cohen の定理を完全に証明できる。
+
+\begin{theorem}[Cohen の定理：$\neg\CH$ の相対無矛盾性]\label{thm:ch12_cohen_neg_CH}
+\index{こーえんのていり@Cohen の定理 ($\neg\CH$ の相対無矛盾性)}
+\index{れんぞくたいかせつのどくりつせい@連続体仮説の独立性}
+$M$ を $\ZFC$ の可算推移モデル、$\kappa \in M$ を $M$ の無限基数、$\Pbb = \Add(\omega, \kappa)^M = \Fn(\kappa \times \omega, 2, \omega)^M$ とし、$G$ を $\Pbb$ 上の $M$-ジェネリックフィルターとする。
+このとき以下が成り立つ：
+\begin{enumerate}
+  \item $M[G]$ は $\ZFC$ の推移モデルであり、$M$ と同じ共終数および同じ基数をもつ。
+  \item $(2^{\aleph_0})^{M[G]} \ge \kappa$ であり、さらに $M \Models \kappa^{\aleph_0} = \kappa$ ならば $(2^{\aleph_0})^{M[G]} = \kappa$ である。
+\end{enumerate}
+したがって、$\Con(\ZFC)$ ならば $\Con(\ZFC + \neg\CH)$（さらには $\Con(\ZFC + 2^{\aleph_0} = \aleph_2)$）が成り立つ。
+\end{theorem}
+
+\begin{proof}
+(1) \cref{thm:ch11_MG_models_ZFC} より $M[G] \Models \ZFC$ であり、\cref{lem:ch12_fn_cc_and_closed}(3)(a) より $\Pbb$ は $M$ で c.c.c. を満たすので、\cref{thm:ch12_cc_preserves_cardinals}(3) より $M$ と $M[G]$ は同じ共終数・同じ基数をもつ。
+
+(2) $F_G = \bigcup G$ とおく。$G$ はフィルターなので、任意の $p, q \in G$ は共通の拡張 $r \in G$ をもち、$p \cup q \subseteq r$ より関数として矛盾しない。ゆえに $F_G$ は $\kappa \times \omega$ から $2$ への部分関数である。
+各 $(\alpha, n) \in \kappa \times \omega$ に対し、$M$ の集合
+\[
+  D_{\alpha, n} = \{ p \in \Pbb \mid (\alpha, n) \in \dom(p) \}
+\]
+は稠密である（任意の $p \in \Pbb$ に対し、$(\alpha, n) \notin \dom(p)$ ならば $q = p \cup \{((\alpha, n), 0)\} \in D_{\alpha, n}$ が $q \le p$ を満たす）。
+$G$ は $M$-ジェネリックなので $G \cap D_{\alpha, n} \neq \emptyset$ であり、ゆえに $\dom(F_G) = \kappa \times \omega$ である。
+
+各 $\alpha < \kappa$ に対し、関数 $f_\alpha \colon \omega \to 2$ を $f_\alpha(n) = F_G(\alpha, n)$ で定める。
+相異なる $\alpha, \beta < \kappa$ に対して $f_\alpha \neq f_\beta$ であることを示すため、$M$ の集合
+\[
+  E_{\alpha, \beta} = \{ p \in \Pbb \mid \exists n < \omega\,((\alpha, n), (\beta, n) \in \dom(p) \land p(\alpha, n) \neq p(\beta, n)) \}
+\]
+を考える。任意の $p \in \Pbb$ は有限関数なので、ある $n < \omega$ が存在して $(\alpha, n) \notin \dom(p)$ かつ $(\beta, n) \notin \dom(p)$ となる。
+この $n$ をとり $q = p \cup \{((\alpha, n), 0), ((\beta, n), 1)\}$ とおくと、$\alpha \neq \beta$ ゆえ $q$ は関数であり、$q \in E_{\alpha, \beta}$ かつ $q \le p$ である。
+よって $E_{\alpha, \beta}$ は稠密であり、$G \cap E_{\alpha, \beta} \neq \emptyset$ から $f_\alpha \neq f_\beta$ を得る。
+こうして $\alpha \mapsto f_\alpha$ は $M[G]$ における $\kappa$ から ${}^\omega 2$ への単射であり、$(2^{\aleph_0})^{M[G]} \ge \kappa$ が従う。
+
+さらに $M \Models \kappa^{\aleph_0} = \kappa$ と仮定する。
+$M$ において $|\Pbb|^M = |\kappa \times \omega|^M = \kappa$（有限部分関数の個数は $\kappa$）であり、$\Pbb$ は $\aleph_1$-c.c. を満たす。
+$\lambda = \kappa, \theta = \aleph_1$ として \cref{prop:ch12_counting_nice_names} を適用すると、$M$ において $\kappa^{<\aleph_1} = \sum_{\mu < \aleph_1} \kappa^\mu = \kappa^{\aleph_0} = \kappa$ であるから、
+\[
+  (2^{\aleph_0})^{M[G]} \le \bigl((\kappa^{<\aleph_1})^{\aleph_0}\bigr)^M = (\kappa^{\aleph_0})^M = \kappa
+\]
+を得る。Cantor--Bernstein の定理（\cref{thm:ch06_cantor_bernstein}）より $(2^{\aleph_0})^{M[G]} = \kappa$ である。
+
+最後に相対無矛盾性を導く。$\Con(\ZFC)$ と仮定する。
+第 9 章の Gödel の定理（\cref{cor:ch09_rel_con_ac_gch}）より $\Con(\ZFC + \GCH)$ が成り立つ。
+$\ZFC + \GCH$ の内部では、$\kappa = \aleph_2$ は正則基数かつ $\aleph_2^{\aleph_0} = \aleph_2$ を満たす（Hausdorff の公式 \cref{thm:ch06_hausdorff} と $\GCH$ により $\aleph_2^{\aleph_0} \le (2^{\aleph_1})^{\aleph_0} = 2^{\aleph_1} = \aleph_2$）。
+したがって $\ZFC + \GCH$ において $\Pbb = \Add(\omega, \aleph_2)$ とおけば、上の議論により $\oneP \forces_{\Pbb} (2^{\aleph_0} = \aleph_2)$ が証明できる。
+よって \cref{thm:ch11_rel_con_forcing}（の $\ZFC + \GCH$ 版、全く同一の反射定理と健全性論法による）から $\Con(\ZFC + 2^{\aleph_0} = \aleph_2)$、したがって $\Con(\ZFC + \neg\CH)$ が得られる。
+\end{proof}
+
+なお、König の定理の系（\cref{cor:ch06_konig_cor}）により $\cf(2^{\aleph_0}) > \omega$ は $\ZFC$ の定理であった。
+\cref{thm:ch12_cohen_neg_CH} は、$M \Models \GCH$ 上で $\cf(\kappa) > \omega$ を満たす任意の基数 $\kappa$（このとき $\kappa^{\aleph_0} = \kappa$）に対して $2^{\aleph_0} = \kappa$ が無矛盾であることを示しており、König の制限以外に $\ZFC$ は $2^{\aleph_0}$ の値に一切の制約を課さないことがわかる。
+
+逆に、任意の $\ZFC$ モデルから出発して、新しい実数を 1 つも追加せずに $\CH$ を強制することも $\omega_1$-閉強制によって簡潔に実現できる。
+
+\begin{theorem}[$\omega_1$-閉強制による $\CH$ の強制]\label{thm:ch12_forcing_CH}
+$M$ を $\ZFC$ の可算推移モデルとし、$\Pbb = \Fn(\omega_1^M, \power(\omega)^M, \omega_1^M)^M$、$G$ を $\Pbb$ 上の $M$-ジェネリックフィルターとする。
+このとき、$M[G]$ は $\ZFC + \CH$ の推移モデルであり、$\power(\omega)^{M[G]} = \power(\omega)^M$ かつ $\omega_1^{M[G]} = \omega_1^M$ を満たす。
+\end{theorem}
+
+\begin{proof}
+$\omega_1^M$ は $M$ で正則基数なので、\cref{lem:ch12_fn_cc_and_closed}(1) より $\Pbb$ は $M$ で $\omega_1^M$-閉である。
+したがって \cref{cor:ch12_closed_preserves_cardinals}(1)(3) より、$\power(\omega)^{M[G]} = \power(\omega)^M$ かつ $\omega_1^{M[G]} = \omega_1^M$ が成り立つ。
+次に $F_G = \bigcup G$ とおく。各 $\alpha < \omega_1^M$ に対する $D_\alpha = \{p \in \Pbb \mid \alpha \in \dom(p)\}$ および各 $x \in \power(\omega)^M$ に対する $E_x = \{p \in \Pbb \mid x \in \ran(p)\}$ はいずれも $M$ に属する稠密集合である（任意の $p \in \Pbb$ に対し $|p| < \omega_1^M$ なので $\dom(p)$ は $\omega_1^M$ の真部分集合であり、$\beta \in \omega_1^M \setminus \dom(p)$ を選んで $p \cup \{(\beta, x)\} \in E_x$ と拡張できる）。
+ゆえに $F_G \in M[G]$ は $\omega_1^M = \omega_1^{M[G]}$ から $\power(\omega)^M = \power(\omega)^{M[G]}$ の上への全射であり、$M[G] \Models |\power(\omega)| \le \aleph_1$ すなわち $M[G] \Models \CH$ を得る。
+\end{proof}
+
+% ==============================================================================
+\section{マーティンの公理 \texorpdfstring{$\MA(\kappa)$}{MA(kappa)} とその帰結}\label{sec:ch12_martins_axiom}
+
+Rasiowa--Sikorski の補題（\cref{lem:ch11_rasiowa_sikorski}）は、\emph{任意の}強制半順序 $\Pbb$ に対して高々可算個（$\aleph_0$ 個）の稠密集合すべてと交わるフィルターの存在を保証する。
+では、稠密集合の個数を非可算基数 $\kappa$ 個に増やしても同じことが成り立つだろうか。
+一般の強制半順序では成立し得ない。たとえば $\Pbb = \Fn(\omega, \omega_1)$ に対して $\omega_1$ 個の稠密集合 $D_\alpha = \{p \mid \alpha \in \ran(p)\}$（$\alpha < \omega_1$）をすべて満たすフィルターが存在すれば、$\bigcup G$ が $\omega$ から $\omega_1$ への全射を与えてしまい矛盾する。
+この障害の原因は $\Fn(\omega, \omega_1)$ が c.c.c. を満たさない（基数を崩壊させる）点にある。
+そこで強制半順序を\textbf{c.c.c. を満たすもの}に限定したとき、$2^{\aleph_0}$ 未満の個数の稠密集合を貫くフィルターの存在を要請する公理が\textbf{マーティンの公理}である\cite{kunen1980set,jech2003set}。
+
+\begin{definition}[マーティンの公理 $\MA(\kappa)$ と $\MA$]\label{def:ch12_MA}
+\index{まーてぃんのこうり@マーティンの公理 ($\MA(\kappa)$, $\MA$)}
+無限基数 $\kappa$ に対し、\textbf{マーティンの公理 $\MA(\kappa)$}（Martin's Axiom for $\kappa$）とは次の主張をいう：
+\begin{quote}
+任意の c.c.c. 強制半順序 $(\Pbb, \le, \oneP)$ と、$\Pbb$ の稠密部分集合の任意の族 $\mathcal{D}$ であって $|\mathcal{D}| \le \kappa$ を満たすものに対し、すべての $D \in \mathcal{D}$ と交わるフィルター $G \subseteq \Pbb$（すなわち $\forall D \in \mathcal{D}\,(G \cap D \neq \emptyset)$）が存在する。
+\end{quote}
+また、すべての無限基数 $\kappa < 2^{\aleph_0}$ に対して $\MA(\kappa)$ が成り立つという主張を\textbf{マーティンの公理 $\MA$} と記す。
+\end{definition}
+
+$\MA(\kappa)$ の基本的な位置づけを次の命題で確認する。
+
+\begin{proposition}[$\MA(\kappa)$ の基本性質]\label{prop:ch12_MA_basics}
+$\ZFC$ において以下が成り立つ：
+\begin{enumerate}
+  \item $\MA(\aleph_0)$ は $\ZFC$ の定理である。
+  \item $\CH \implies \MA$ である。
+  \item 任意の無限基数 $\kappa$ に対し、$\MA(\kappa) \implies \kappa < 2^{\aleph_0}$ である（特に $\MA(2^{\aleph_0})$ は $\ZFC$ で偽である）。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Rasiowa--Sikorski の補題（\cref{lem:ch11_rasiowa_sikorski}）は、c.c.c. か否かにかかわらず任意の強制半順序と高々可算個の稠密集合に対してフィルターの存在を与えている。
+
+(2) $\CH$ すなわち $2^{\aleph_0} = \aleph_1$ を仮定すると、$\kappa < 2^{\aleph_0}$ を満たす無限基数は $\kappa = \aleph_0$ のみであり、(1) より $\MA(\aleph_0)$ が成り立つ。
+
+(3) $\MA(\kappa)$ を仮定し、背理法により $2^{\aleph_0} \le \kappa$ と仮定する。
+強制半順序 $\Pbb = \Fn(\omega, 2)$ は \cref{lem:ch12_fn_cc_and_closed}(3)(a) より c.c.c. を満たす。
+各 $n < \omega$ に対し $E_n = \{p \in \Pbb \mid n \in \dom(p)\}$、各 $f \in {}^\omega 2$ に対し $D_f = \{p \in \Pbb \mid \neg(p \subseteq f)\}$ とおく。
+$E_n$ が稠密であることは直ちに確認でき、また任意の $p \in \Pbb$ に対し $m \in \omega \setminus \dom(p)$ を選んで $q = p \cup \{(m, 1 - f(m))\}$ とおけば $q \le p$ かつ $q \in D_f$ なので $D_f$ も稠密である。
+族 $\mathcal{D} = \{E_n \mid n < \omega\} \cup \{D_f \mid f \in {}^\omega 2\}$ の濃度は $\aleph_0 + 2^{\aleph_0} = 2^{\aleph_0} \le \kappa$ である。
+$\MA(\kappa)$ によりすべての $D \in \mathcal{D}$ と交わるフィルター $G \subseteq \Pbb$ が存在する。
+$g = \bigcup G$ とおくと、$G$ がフィルターかつすべての $E_n$ と交わるので $g \in {}^\omega 2$ である。
+すると $D_g \in \mathcal{D}$ よりある $p \in G \cap D_g$ が存在するが、$p \in G$ より $p \subseteq \bigcup G = g$ である一方、$p \in D_g$ より $\neg(p \subseteq g)$ となり矛盾する。
+よって $\kappa < 2^{\aleph_0}$ である。
+\end{proof}
+
+$\CH$ の下では \cref{prop:ch12_MA_basics}(2) により $\MA$ が自動的に成り立つため、$\MA$ が真の威力を発揮するのは $\MA + \neg\CH$（特に $\MA(\omega_1)$）の仮定の下である。
+第 9 章では、構成可能性公理 $V = L$ から $\diamondsuit$ が導かれ、$\diamondsuit$ から $\omega_1$-Suslin 木が存在することを証明した（\cref{thm:ch09_L_models_diamond,thm:ch09_diamond_implies_suslin}）。
+これと鮮やかな対照をなすのが、$\MA(\omega_1)$ がすべての $\omega_1$-Suslin 木を排除する——すなわち\textbf{Suslin 仮説}（Suslin's Hypothesis, $\mathrm{SH}$）を導く——という次の定理である。
+
+\begin{theorem}[$\MA(\omega_1)$ から Suslin 仮説の導出]\label{thm:ch12_MA_implies_SH}
+\index{すすりんかせつ@Suslin 仮説 ($\mathrm{SH}$)}
+$\ZFC + \MA(\omega_1)$ において、$\omega_1$-Suslin 木は存在しない。
+\end{theorem}
+
+\begin{proof}
+背理法により、$\omega_1$-Suslin 木 $(T, <_T)$（\cref{def:ch07_trees}）が存在すると仮定する。
+すなわち $T$ は高さ $\omega_1$ の木であって、すべての鎖およびすべての反鎖が高々可算である。
+各 $t \in T$ に対し、$t$ の上の円錐を $T_t = \{s \in T \mid t \le_T s\}$ と書き、
+\[
+  T' = \bigl\{ t \in T \mid |T_t| = \aleph_1 \bigr\}
+\]
+と定義する。
+
+まず、任意の $t \in T$ について、$T$ の各レベル $\mathrm{Lev}_\alpha(T)$（$\alpha < \omega_1$）は $T$ の反鎖ゆえ高々可算であることに注意する。
+これを用いて次の 2 点を検証する：
+\begin{enumerate}
+  \item $T' \neq \emptyset$ である。
+  実際、もし $T' = \emptyset$ ならば、任意の $t \in T$ に対し $T_t$ は可算である。
+  $\mathrm{Lev}_0(T)$ も可算であるから、$T = \bigcup_{t \in \mathrm{Lev}_0(T)} T_t$ は可算集合の可算和として高々可算となり、$T$ が高さ $\omega_1$ をもつこと（すなわち $|T| = \aleph_1$）に矛盾する。
+  \item 任意の $t \in T'$ と任意の $\alpha < \omega_1$ に対し、ある $s \in T'$ が存在して $t \le_T s$ かつ $\mathrm{ht}_T(s) \ge \alpha$ を満たす。
+  実際、背理法によりある $t \in T'$ と $\alpha < \omega_1$ に対して $T_t \cap \mathrm{Lev}_\alpha(T)$ に属する元 $u$ がすべて $u \notin T'$（すなわち $|T_u| \le \aleph_0$）を満たすと仮定する（$\mathrm{ht}_T(t) > \alpha$ なら $s = t$ 自身が条件を満たすので $\mathrm{ht}_T(t) \le \alpha$ としてよい）。
+  すると $T_t$ の元は「高さ $< \alpha$ の元」と「ある $u \in T_t \cap \mathrm{Lev}_\alpha(T)$ の上の元」のいずれかであるから、
+  \[
+    T_t \subseteq \bigcup_{\beta < \alpha} \mathrm{Lev}_\beta(T) \;\cup\; \bigcup_{u \in T_t \cap \mathrm{Lev}_\alpha(T)} T_u
+  \]
+  となる。右辺は高々可算個の可算集合の和なので高々可算であり、$|T_t| = \aleph_1$（$t \in T'$）に矛盾する。
+\end{enumerate}
+
+ここで、$T'$ に新しい最大元 $\oneP \notin T'$ を 1 つ付け加えた集合 $\Pbb = T' \cup \{\oneP\}$ に、$T'$ 上では木の順序を逆転させた半順序
+\[
+  s \le_{\Pbb} t \iff (t = \oneP) \lor (s, t \in T' \land t \le_T s)
+\]
+を入れる。すると $(\Pbb, \le_{\Pbb}, \oneP)$ は強制半順序である。
+$\Pbb$ が c.c.c. を満たすことを示す。$A \subseteq \Pbb$ を反鎖とする。
+$\oneP \in A$ ならば、$\oneP$ はすべての元と両立するので $A = \{\oneP\}$ であり高々可算である。
+$\oneP \notin A$ のとき、相異なる $s, t \in A \subseteq T'$ が木 $T$ で比較可能（たとえば $t <_T s$）であるとすると、$s \le_{\Pbb} t$ かつ $s \le_{\Pbb} s$ より $s \compat_{\Pbb} t$ となって $A$ が $\Pbb$-反鎖であることに反する。
+ゆえに $A$ の元は $T$ において互いに比較不能であり、$A$ は $T$ の反鎖である。$T$ は Suslin 木なので $|A| \le \aleph_0$ であり、$\Pbb$ は c.c.c. を満たす。
+
+次に、各 $\alpha < \omega_1$ に対し
+\[
+  D_\alpha = \{ s \in T' \mid \mathrm{ht}_T(s) \ge \alpha \} \subseteq \Pbb
+\]
+とおく。上の (1)・(2) より、すべての $p \in \Pbb$ に対してある $s \in D_\alpha$ が存在して $s \le_{\Pbb} p$ となるので、$D_\alpha$ は $\Pbb$ の稠密集合である。
+$\mathcal{D} = \{D_\alpha \mid \alpha < \omega_1\}$ は $|\mathcal{D}| = \aleph_1$ を満たすから、$\MA(\omega_1)$ によりすべての $D_\alpha$ と交わるフィルター $G \subseteq \Pbb$ が存在する。
+
+$C = G \cap T'$ とおく。任意の $s, t \in C$ に対し、$G$ の下方有向性よりある $r \in G$ が存在して $r \le_{\Pbb} s$ かつ $r \le_{\Pbb} t$ である。
+$s \in T'$ かつ $r \le_{\Pbb} s$ より $r \neq \oneP$、すなわち $r \in T'$ であり、$s \le_T r$ かつ $t \le_T r$ が成り立つ。
+木の定義（\cref{def:ch07_trees}）より $r$ の先行元の集合は整列順序（特に線形順序）をなすから、$s$ と $t$ は $T$ において比較可能である。
+よって $C$ は $T$ の鎖である。
+さらに各 $\alpha < \omega_1$ に対し $G \cap D_\alpha \neq \emptyset$ なので、$C$ は高さ $\ge \alpha$ の元を含む。
+鎖の元は相異なる高さに対応するため $|C| = \aleph_1$ となり、$T$ に非可算鎖が存在しないという Suslin 木の定義に矛盾する。
+\end{proof}
+
+\begin{outlookbox}{第13章および第 V 部（第14章）への展望}
+本章では 1 個の Cohen 強制 $\Add(\omega, \kappa)$ により $2^{\aleph_0}$ の値を自在に制御し、さらに $\MA(\omega_1)$ から Suslin 仮説が導かれることを示した。
+では、すべての正則基数 $\kappa$ に対する連続体関数 $\kappa \mapsto 2^\kappa$ を\emph{同時かつ独立に}制御できるだろうか。
+次章（第 13 章）では、多数の強制半順序を並列に結合する\textbf{積強制法}（product forcing）と Easton 台積を導入し、\textbf{Easton の定理}および基数を意図的に崩壊させる \textbf{Lévy 崩壊}を確立する。
+また、$\ZFC + \MA + \neg\CH$（ゆえに Suslin 仮説 $\mathrm{SH}$）自体の相対無矛盾性証明は、強制法を直列に積み上げる\textbf{反復強制法}（iterated forcing）を必要とするため、第 V 部（第 14 章）の Solovay--Tennenbaum の定理として完全証明する。
+\end{outlookbox}

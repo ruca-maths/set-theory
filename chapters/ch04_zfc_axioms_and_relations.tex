@@ -1,0 +1,460 @@
+\chapter{\texorpdfstring{$\ZFC$}{ZFC} 公理系と関係・写像の基礎}
+\label{ch:ch04}
+
+第I部では、一階述語論理の構文・意味論・完全性定理・不完全性定理を確立し、数学的理論を厳密に展開するための論理的舞台装置を整えた。本章から始まる第II部では、たった 1 つの 2 項関係記号 $\in$ のみを持つ集合論の言語 $\LangSet = (\in)$ の上で、現代数学の標準的基礎である\textbf{ツェルメロ--フレンケル集合論} $\ZFC$ を一から公理的に構築する\cite{kunen1980set,kunen2011set,jech2003set,doets_zf,karagila2017ast}。
+
+素朴集合論では「任意の性質 $\varphi(x)$ を満たす対象をすべて集めた $\{x \mid \varphi(x)\}$ が集合になる」という無制限な内包原理を暗黙に仮定していたが、これは Russell のパラドックスによって直ちに矛盾を招く。$\ZFC$ の各公理は、この矛盾を回避しつつ数学に必要な集合構成（対・和・冪・部分集合・像・無限・選択）を過不足なく保証するために設計されている。本章では、クラス記法の厳密な位置づけから出発して $\ZFC$ の全公理を導入し、順序対・関係・写像・同値関係・順序構造、そして自然数集合 $\omega$ 上の帰納法と再帰定理を完全に証明する。
+
+% ==============================================================================
+\section{集合論の言語とクラス記法}
+\label{sec:ch04_language_classes}
+% ==============================================================================
+
+第1章の\cref{ex:ch01_languages}で導入した通り、集合論の言語 $\LangSet = (\in)$ は定数記号も関数記号も持たず、唯一の 2 項関係記号 $\in$（帰属関係）のみを持つ可算一階言語である。$\ZFC$ の宇宙においては、論議領域のすべての対象が「集合」であり、集合以外の原子（urelement）は存在しない。
+
+\begin{definition}[基本略記と包含関係]\label{def:ch04_basic_abbrev}
+$\LangSet$-論理式において、次の省略記法を用いる：
+\begin{enumerate}
+  \item $x \notin y \;\equiv\; \neg(x \in y)$、および $x \neq y \;\equiv\; \neg(x = y)$。
+  \item \textbf{部分集合}（\textbf{包含関係}\index{ほうがんかんけい@包含関係}\index{ぶぶんしゅうごう@部分集合}）：
+  \[
+    x \subseteq y \;\equiv\; \forall z\,(z \in x \to z \in y), \qquad
+    x \subsetneq y \;\equiv\; (x \subseteq y \land x \neq y).
+  \]
+  \item \textbf{有界量化子}\index{ゆうかいりょうかし@有界量化子（集合論）}：
+  \[
+    \forall x \in y\,\varphi \;\equiv\; \forall x\,(x \in y \to \varphi), \qquad
+    \exists x \in y\,\varphi \;\equiv\; \exists x\,(x \in y \land \varphi).
+  \]
+  \item \textbf{唯一存在量化子}：$\exists! x\,\varphi(x) \;\equiv\; \exists x\,\bigl(\varphi(x) \land \forall y\,(\varphi(y) \to y = x)\bigr)$。
+\end{enumerate}
+\end{definition}
+
+集合論の議論を簡潔にするため、論理式で定義される集まりを表す\textbf{クラス記法}を導入する。ここで極めて重要なのは、クラスは $\ZFC$ の論議領域に属する新しい対象ではなく、あくまで $\LangSet$-論理式のメタ言語的な省略記法であるという点である。
+
+\begin{definition}[クラス記法と真のクラス]\label{def:ch04_classes}
+$\varphi(x, p_1, \dots, p_k) \in \Fml(\LangSet)$ を自由変数が $x, p_1, \dots, p_k$ に含まれる論理式とする（$p_1, \dots, p_k$ をパラメータと呼ぶ）。
+\begin{enumerate}
+  \item 記号 $C = \{x \mid \varphi(x, \vec{p})\}$ を\textbf{クラス}\index{くらす@クラス}と呼び、任意の変数 $y$ に対して
+  \[
+    y \in C \;\equiv\; \varphi(y, \vec{p})
+  \]
+  の省略記法と定める。2 つのクラス $C = \{x \mid \varphi(x, \vec{p})\}$, $D = \{x \mid \psi(x, \vec{q})\}$ に対し、
+  \[
+    C \subseteq D \;\equiv\; \forall x\,(\varphi(x, \vec{p}) \to \psi(x, \vec{q})), \qquad
+    C = D \;\equiv\; \forall x\,(\varphi(x, \vec{p}) \leftrightarrow \psi(x, \vec{q}))
+  \]
+  と定める。
+  \item クラス $C$ に対し、ある集合 $a$ が存在して $\forall x\,(x \in a \leftrightarrow x \in C)$ が成り立つとき、$C$ は\textbf{集合である}という。そのような集合 $a$ が存在しないとき、$C$ を\textbf{真のクラス}\index{しんのくらす@真のクラス}（proper class）と呼ぶ。
+  \item すべての集合のクラスを $V = \{x \mid x = x\}$ と記す。
+\end{enumerate}
+\end{definition}
+
+% ==============================================================================
+\section{\texorpdfstring{$\ZFC$}{ZFC} の公理系と基本集合演算}
+\label{sec:ch04_zfc_axioms}
+% ==============================================================================
+
+$\ZFC$ の公理系を順次導入する。各公理は $\Sent(\LangSet)$ の文（または論理式パラメータを動かした文の無限族＝公理図式）である。
+
+\begin{axiom}[外延性公理（Extensionality）]\label{ax:ch04_extensionality}
+\index{がいえんせいこうり@外延性公理}
+\[
+  \forall x\,\forall y\,\bigl(\forall z\,(z \in x \leftrightarrow z \in y) \to x = y\bigr).
+\]
+すなわち、2 つの集合は同じ元を持つときに限り等しい。
+\end{axiom}
+
+外延性公理により、任意のクラス $C$ が集合であるとき、$\forall z\,(z \in a \leftrightarrow z \in C)$ を満たす集合 $a$ は一意に定まる。
+
+\begin{axiom}[空集合公理（Empty Set）]\label{ax:ch04_empty}
+\index{くうしゅうごうこうり@空集合公理}
+\[
+  \exists x\,\forall y\,(y \notin x).
+\]
+\end{axiom}
+
+\begin{axiom}[対の公理（Pairing）]\label{ax:ch04_pairing}
+\index{ついのこうり@対の公理}
+\[
+  \forall x\,\forall y\,\exists z\,\forall w\,\bigl(w \in z \leftrightarrow (w = x \lor w = y)\bigr).
+\]
+\end{axiom}
+
+\begin{axiom}[和集合公理（Union）]\label{ax:ch04_union}
+\index{わしゅうごうこうり@和集合公理}
+\[
+  \forall x\,\exists y\,\forall z\,\bigl(z \in y \leftrightarrow \exists w \in x\,(z \in w)\bigr).
+\]
+\end{axiom}
+
+\begin{axiom}[冪集合公理（Power Set）]\label{ax:ch04_powerset}
+\index{べきしゅうごうこうり@冪集合公理}
+\[
+  \forall x\,\exists y\,\forall z\,\bigl(z \in y \leftrightarrow z \subseteq x\bigr).
+\]
+\end{axiom}
+
+\begin{axiom}[分出公理図式（Separation / Comprehension）]\label{ax:ch04_separation}
+\index{ぶんしゅつこうりずしき@分出公理図式}
+任意の論理式 $\varphi(z, x, p_1, \dots, p_k) \in \Fml(\LangSet)$（変数 $y$ を自由に含まないもの）に対し、
+\[
+  \forall p_1 \cdots \forall p_k\,\forall x\,\exists y\,\forall z\,\bigl(z \in y \leftrightarrow (z \in x \land \varphi(z, x, \vec{p}))\bigr).
+\]
+\end{axiom}
+
+分出公理図式は「すでに与えられた集合 $x$ の中から性質 $\varphi$ を満たす元だけを切り出す」ことのみを許す。この制限により Russell のパラドックスは矛盾ではなく「すべての集合のクラス $V$ は集合ではない」という定理へと昇華される。
+
+\begin{theorem}[Russell のパラドックスと普遍集合の非存在]\label{thm:ch04_russell}
+\index{らっせるのぱらどっくす@Russell のパラドックス}
+分出公理図式（\cref{ax:ch04_separation}）のもとで、すべての集合を元として含む集合は存在しない。すなわち、クラス $V = \{x \mid x = x\}$ は真のクラスである。
+\end{theorem}
+
+\begin{proof}
+背理法により、すべての集合を元とする集合 $u$（すなわち $\forall z\,(z \in u)$）が存在すると仮定する。論理式 $\varphi(z) \equiv (z \notin z)$ に\cref{ax:ch04_separation}を適用すると、ある集合 $r$ が存在して
+\[
+  \forall z\,\bigl(z \in r \leftrightarrow (z \in u \land z \notin z)\bigr)
+\]
+を満たす。すべての集合が $u$ に属するので、特に $z = r$ を代入すると $r \in u$ が成り立つため、
+\[
+  r \in r \leftrightarrow r \notin r
+\]
+を得る。これは命題論理の矛盾である。したがってそのような集合 $u$ は存在せず、$V$ は真のクラスである。
+\end{proof}
+
+\begin{axiom}[置換公理図式（Replacement）]\label{ax:ch04_replacement}
+\index{ちかんこうりずしき@置換公理図式}
+任意の論理式 $\varphi(u, v, a, p_1, \dots, p_k) \in \Fml(\LangSet)$（変数 $b$ を自由に含まないもの）に対し、
+\begin{align*}
+  \forall p_1 \cdots \forall p_k\,\forall a\,\Bigl(
+    &\forall u \in a\,\exists! v\,\varphi(u, v, a, \vec{p}) \\
+    &\to \exists b\,\forall v\,\bigl(v \in b \leftrightarrow \exists u \in a\,\varphi(u, v, a, \vec{p})\bigr)
+  \Bigr).
+\end{align*}
+\end{axiom}
+
+置換公理図式は「集合 $a$ 上で定義されたクラス関数による像は再び集合になる」ことを保証する。実は、分出公理図式は空集合公理と置換公理図式から導出できる（冗長だが、公理系の構造を見やすくするため標準的に併記される）。
+
+\begin{proposition}[置換公理図式からの分出公理図式の導出]\label{prop:ch04_replacement_implies_separation}
+\cref{ax:ch04_empty}（空集合公理）と\cref{ax:ch04_replacement}（置換公理図式）から\cref{ax:ch04_separation}（分出公理図式）が導かれる。
+\end{proposition}
+
+\begin{proof}
+論理式 $\psi(z, x, \vec{p})$ および集合 $x, \vec{p}$ を任意に固定する。もし $\forall z \in x\,\neg\psi(z, x, \vec{p})$ ならば、\cref{ax:ch04_empty}により得られる空集合 $y$ が $\forall z\,(z \in y \leftrightarrow (z \in x \land \psi(z, x, \vec{p})))$ を満たす。
+
+そうでないとき、ある $z_0 \in x$ が存在して $\psi(z_0, x, \vec{p})$ が成り立つ。論理式
+\[
+  \varphi(u, v, x, z_0, \vec{p}) \;\equiv\; \bigl(\psi(u, x, \vec{p}) \land v = u\bigr) \lor \bigl(\neg\psi(u, x, \vec{p}) \land v = z_0\bigr)
+\]
+を考えると、任意の $u \in x$ に対して $\psi(u, x, \vec{p})$ が成り立てば $v = u$ が、成り立たなければ $v = z_0$ が一意の $v$ となるから $\forall u \in x\,\exists! v\,\varphi(u, v, x, z_0, \vec{p})$ である。したがって\cref{ax:ch04_replacement}より、ある集合 $y$ が存在して
+\[
+  \forall v\,\bigl(v \in y \leftrightarrow \exists u \in x\,\varphi(u, v, x, z_0, \vec{p})\bigr)
+\]
+を満たす。任意の $v$ について：
+\begin{itemize}
+  \item $v \in x \land \psi(v, x, \vec{p})$ ならば $u = v \in x$ をとって $\varphi(v, v, x, z_0, \vec{p})$ が成り立つゆえ $v \in y$ である。
+  \item 逆に $v \in y$ ならばある $u \in x$ で $\varphi(u, v, x, z_0, \vec{p})$ が成り立つ。$\psi(u, x, \vec{p}) \land v = u$ なら $v \in x \land \psi(v, x, \vec{p})$ であり、$\neg\psi(u, x, \vec{p}) \land v = z_0$ なら $z_0 \in x \land \psi(z_0, x, \vec{p})$ ゆえやはり $v \in x \land \psi(v, x, \vec{p})$ である。
+\end{itemize}
+よって $\forall v\,(v \in y \leftrightarrow (v \in x \land \psi(v, x, \vec{p})))$ が成り立つ。
+\end{proof}
+
+次に、基本集合演算の記法を正式に定義する。
+
+\begin{definition}[基本集合演算]\label{def:ch04_basic_set_ops}
+\cref{ax:ch04_extensionality}–\cref{ax:ch04_separation}により、以下の各集合は一意に存在するので次のように記す：
+\begin{enumerate}
+  \item \textbf{空集合}\index{くうしゅうごう@空集合} $\emptyset$：元を持たない唯一の集合（\cref{ax:ch04_empty}, \cref{ax:ch04_extensionality}）。
+  \item \textbf{非順序対} $\{a, b\}$（\cref{ax:ch04_pairing}）および\textbf{単元集合} $\{a\} = \{a, a\}$。
+  \item \textbf{和集合}\index{わしゅうごう@和集合} $\bigcup A = \{z \mid \exists w \in A\,(z \in w)\}$（\cref{ax:ch04_union}）、および 2 項和 $A \cup B = \bigcup \{A, B\}$。
+  \item \textbf{共通部分}\index{きょうつうぶぶん@共通部分}：非空集合 $A \neq \emptyset$（ある $w_0 \in A$ が存在）に対し、
+  \[
+    \bigcap A = \{z \in w_0 \mid \forall w \in A\,(z \in w)\}
+  \]
+  （\cref{ax:ch04_separation}、選択した $w_0 \in A$ に依らず外延性より一意）。また 2 項積 $A \cap B = \bigcap \{A, B\}$、\textbf{差集合} $A \setminus B = \{z \in A \mid z \notin B\}$。
+  \item \textbf{冪集合}\index{べきしゅうごう@冪集合} $\power(X) = \{z \mid z \subseteq X\}$（\cref{ax:ch04_powerset}）。
+  \item 分出集合：集合 $A$ と論理式 $\varphi(z, \vec{p})$ に対し $\{z \in A \mid \varphi(z, \vec{p})\}$（\cref{ax:ch04_separation}）。
+\end{enumerate}
+\end{definition}
+
+残る 3 つの公理（無限公理・基礎の公理・選択公理）を述べる。
+
+\begin{axiom}[無限公理（Infinity）]\label{ax:ch04_infinity}
+\index{むげんこうり@無限公理}
+任意の集合 $x$ に対しその\textbf{後者}\index{こうしゃ@後者（集合）}を $x^+ = x \cup \{x\}$ と記すとき、
+\[
+  \exists I\,\bigl(\emptyset \in I \land \forall x \in I\,(x^+ \in I)\bigr).
+\]
+このような条件 $\emptyset \in I \land \forall x \in I\,(x^+ \in I)$ を満たす集合 $I$ を\textbf{帰納的集合}\index{きのうてきしゅうごう@帰納的集合}（inductive set）と呼ぶ。
+\end{axiom}
+
+\begin{axiom}[基礎の公理／正則性公理（Foundation / Regularity）]\label{ax:ch04_foundation}
+\index{きそのこうり@基礎の公理}\index{せいそくせいこうり@正則性公理}
+\[
+  \forall x\,\bigl(x \neq \emptyset \to \exists y \in x\,(y \cap x = \emptyset)\bigr).
+\]
+すなわち、任意の非空集合 $x$ は $x$ 自身と共通部分を持たない元（$\in$-極小元）を少なくとも 1 つ持つ。
+\end{axiom}
+
+\begin{proposition}[基礎の公理の即時帰結]\label{prop:ch04_foundation_conseq}
+\cref{ax:ch04_foundation}のもとで、任意の集合 $x, y$ に対し以下が成り立つ：
+\begin{enumerate}
+  \item $x \notin x$。
+  \item $x \in y$ と $y \in x$ は同時には成り立たない。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) 単元集合 $A = \{x\}$ は非空ゆえ\cref{ax:ch04_foundation}より $y \in A$ で $y \cap A = \emptyset$ となるものが存在する。$y \in \{x\}$ より $y = x$ なので $x \cap \{x\} = \emptyset$ である。もし $x \in x$ ならば $x \in x \cap \{x\}$ となり矛盾する。よって $x \notin x$ である。
+
+(2) $x \in y$ かつ $y \in x$ と仮定する。非空集合 $B = \{x, y\}$ に\cref{ax:ch04_foundation}を適用すると、ある $z \in B$ で $z \cap B = \emptyset$ である。$z = x$ なら $y \in x \cap B$、$z = y$ なら $x \in y \cap B$ となり、いずれの場合も $z \cap B = \emptyset$ に矛盾する。
+\end{proof}
+
+\begin{axiom}[選択公理（Axiom of Choice, $\AC$）]\label{ax:ch04_choice}
+\index{せんたくこうり@選択公理}
+空集合を含まずどの異なる 2 元も互いに素である任意の集合族 $\mathcal{F}$（すなわち $\forall A \in \mathcal{F}\,(A \neq \emptyset)$ かつ $\forall A, B \in \mathcal{F}\,(A \neq B \to A \cap B = \emptyset)$）に対し、すべての $A \in \mathcal{F}$ について $C \cap A$ が単元集合となるような集合 $C$（\textbf{選択集合}）が存在する。
+\end{axiom}
+
+\begin{definition}[公理系 $\ZF$ と $\ZFC$]\label{def:ch04_zf_zfc}
+\cref{ax:ch04_extensionality}–\cref{ax:ch04_foundation}（外延性・空集合・対・和集合・冪集合・分出図式・置換図式・無限・基礎）からなる $\LangSet$ の公理系を\textbf{ツェルメロ--フレンケル集合論} $\ZF$\index{つぇるめろふれんけるしゅうごうろん@$\ZF$（ツェルメロ--フレンケル集合論）} と呼び、$\ZF$ に\cref{ax:ch04_choice}（選択公理 $\AC$）を加えた公理系を $\ZFC$\index{ぜっとえふしー@$\ZFC$} と呼ぶ。
+\end{definition}
+
+なお、本章の残りの節（順序対・関係・写像・順序構造・自然数 $\omega$）は選択公理 $\AC$ を一切用いず、すべて $\ZF$ のみで展開される。
+
+% ==============================================================================
+\section{順序対・直積・関係・写像}
+\label{sec:ch04_relations_functions}
+% ==============================================================================
+
+「順序を区別する 2 つ組 $(a, b)$」を集合のみから構成する標準的な定義が Kuratowski の順序対である。
+
+\begin{definition}[Kuratowski 順序対]\label{def:ch04_ordered_pair}
+任意の集合 $a, b$ に対し、\textbf{順序対}\index{じゅんじょつい@順序対} $(a, b)$ を
+\[
+  (a, b) \;=\; \{\{a\}, \{a, b\}\}
+\]
+と定義する（\cref{ax:ch04_pairing}を 3 回適用して集合として一意に存在する）。さらに $n \ge 3$ の組は帰納的に $(a_1, \dots, a_n) = ((a_1, \dots, a_{n-1}), a_n)$ と定める。
+\end{definition}
+
+\begin{lemma}[Kuratowski 順序対の基本特性]\label{lem:ch04_kuratowski}
+任意の集合 $a, b, c, d$ に対し、
+\[
+  (a, b) = (c, d) \iff (a = c \land b = d).
+\]
+\end{lemma}
+
+\begin{proof}
+（$\Leftarrow$）は等号の代入律より直ちに従う。
+（$\Rightarrow$）$\{\{a\}, \{a, b\}\} = \{\{c\}, \{c, d\}\}$ と仮定する。場合分けを行う。
+
+\emph{場合 1：$a = b$ のとき。}
+左辺は $\{\{a\}\}$ であるから $\{\{a\}\} = \{\{c\}, \{c, d\}\}$ である。外延性より $\{c\} = \{a\}$ かつ $\{c, d\} = \{a\}$ となる。前者より $c = a$、後者より $d \in \{a\}$ すなわち $d = a = b$ を得る。
+
+\emph{場合 2：$a \neq b$ のとき。}
+$\{a\} \neq \{a, b\}$ ゆえ左辺は異なる 2 元を持つ。したがって右辺でも $\{c\} \neq \{c, d\}$ すなわち $c \neq d$ である。$\{a\} \in \{\{c\}, \{c, d\}\}$ であるから $\{a\} = \{c\}$ または $\{a\} = \{c, d\}$ だが、後者だと $c = d = a$ となり $c \neq d$ に反する。よって $\{a\} = \{c\}$、すなわち $a = c$ である。
+
+次に $\{a, b\} \in \{\{c\}, \{c, d\}\}$ である。もし $\{a, b\} = \{c\}$ ならば $b = c = a$ となり $a \neq b$ に反する。よって $\{a, b\} = \{c, d\} = \{a, d\}$ である。$b \in \{a, d\}$ かつ $b \neq a$ であるから $b = d$ を得る。
+\end{proof}
+
+\begin{proposition}[直積集合の存在]\label{prop:ch04_cartesian_product}
+任意の集合 $A, B$ に対し、\textbf{直積}\index{ちょくせき@直積}
+\[
+  A \times B = \{p \mid \exists a \in A\,\exists b \in B\,(p = (a, b))\}
+\]
+は集合である。
+\end{proposition}
+
+\begin{proof}
+任意の $a \in A$ と $b \in B$ に対し、$a, b \in A \cup B$ ゆえ $\{a\}, \{a, b\} \subseteq A \cup B$、すなわち $\{a\}, \{a, b\} \in \power(A \cup B)$ である。したがって $(a, b) = \{\{a\}, \{a, b\}\} \subseteq \power(A \cup B)$、すなわち $(a, b) \in \power(\power(A \cup B))$ が成り立つ。よって\cref{ax:ch04_union}, \cref{ax:ch04_powerset}, \cref{ax:ch04_separation}より
+\[
+  A \times B = \{p \in \power(\power(A \cup B)) \mid \exists a \in A\,\exists b \in B\,(p = (a, b))\}
+\]
+は集合として一意に存在する。
+\end{proof}
+
+\begin{definition}[関係と写像（関数）]\label{def:ch04_rel_func}
+\begin{enumerate}
+  \item すべての元が順序対である集合 $R$ を\textbf{（2 項）関係}\index{かんけい@関係}という（$(a, b) \in R$ を $a \mathrel{R} b$ とも書く）。関係 $R$ の\textbf{定義域}\index{ていぎいき@定義域} $\dom(R)$、\textbf{値域}\index{ちいき@値域} $\ran(R)$、\textbf{台（場）}\index{だい@台（関係）} $\fld(R)$ を
+  \begin{align*}
+    \dom(R) &= \{a \in \bigcup\bigcup R \mid \exists b\,((a, b) \in R)\}, \\
+    \ran(R) &= \{b \in \bigcup\bigcup R \mid \exists a\,((a, b) \in R)\}, \\
+    \fld(R) &= \dom(R) \cup \ran(R)
+  \end{align*}
+  と定める（$(a, b) \in R$ なら $\{a, b\} \in (a, b) \in R$ より $a, b \in \bigcup\bigcup R$ ゆえ\cref{ax:ch04_union}, \cref{ax:ch04_separation}により集合である）。また、\textbf{逆関係} $R^{-1} = \{(b, a) \in \ran(R) \times \dom(R) \mid (a, b) \in R\}$、2 つの関係 $R, S$ の\textbf{合成} $S \circ R = \{(a, c) \in \dom(R) \times \ran(S) \mid \exists b\,((a, b) \in R \land (b, c) \in S)\}$ を定める。
+  \item 関係 $f$ が\textbf{関数}\index{かんすう@関数}（または\textbf{写像}\index{しゃぞう@写像}）であるとは、すべての $a \in \dom(f)$ に対し $(a, b) \in f$ を満たす $b$ が唯一存在すること、すなわち
+  \[
+    \forall a\,\forall b_1\,\forall b_2\,\bigl(((a, b_1) \in f \land (a, b_2) \in f) \to b_1 = b_2\bigr)
+  \]
+  を満たすことをいう。$a \in \dom(f)$ に対する唯一の $b$ を $f(a)$ と記す。$\dom(f) = A$ かつ $\ran(f) \subseteq B$ のとき $f \colon A \to B$ と書く。
+  \item 関数 $f \colon A \to B$ に対し、
+  \begin{itemize}
+    \item $\forall a_1, a_2 \in A\,(f(a_1) = f(a_2) \to a_1 = a_2)$ のとき $f$ は\textbf{単射}\index{たんしゃ@単射}（injective）であるという。
+    \item $\ran(f) = B$ のとき $f$ は\textbf{全射}\index{ぜんしゃ@全射}（surjective）であるという。
+    \item 単射かつ全射のとき $f$ は\textbf{全単射}\index{ぜんたんしゃ@全単射}（bijective）であるという（このとき逆関係 $f^{-1} \colon B \to A$ も全単射関数になる）。
+  \end{itemize}
+  \item 関数 $f$ と集合 $C, D$ に対し、$f$ の $C$ への\textbf{制限}\index{せいげん@制限（写像）}を $f \restr C = \{(a, b) \in f \mid a \in C\}$、\textbf{像}を $f[C] = \{f(a) \mid a \in \dom(f) \cap C\}$（$f''C$ とも書く）、\textbf{逆像}を $f^{-1}[D] = \{a \in \dom(f) \mid f(a) \in D\}$ と定める。
+  \item 集合 $A$ 上の恒等写像を $\id_A = \{(a, a) \mid a \in A\}$ と定める。
+  \item 集合 $A, B$ に対し、$A$ から $B$ へのすべての関数からなるクラス ${}^A B = \{f \mid f \colon A \to B\}$ を\textbf{関数空間}\index{かんすうくうかん@関数空間}と呼ぶ。
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[関数空間の集合性]\label{prop:ch04_func_space_exists}
+任意の集合 $A, B$ に対し、${}^A B$ は集合である。
+\end{proposition}
+
+\begin{proof}
+任意の関数 $f \colon A \to B$ は $f \subseteq A \times B$、すなわち $f \in \power(A \times B)$ を満たす。\cref{prop:ch04_cartesian_product}および\cref{ax:ch04_powerset}, \cref{ax:ch04_separation}により、
+\[
+  {}^A B = \{f \in \power(A \times B) \mid f \text{ は関数であり } \dom(f) = A\}
+\]
+は集合である。
+\end{proof}
+
+なお、集合族 $\{A_i \mid i \in I\}$（すなわち $i \in I$ に集合 $A_i$ を対応させる関数 $i \mapsto A_i$）に対し、その\textbf{一般直積}\index{いっぱんちょくせき@一般直積}を
+\[
+  \prod_{i \in I} A_i \;=\; \Bigl\{f \in {}^I\Bigl(\bigcup_{i \in I} A_i\Bigr) \;\Big|\; \forall i \in I\,(f(i) \in A_i)\Bigr\}
+\]
+と定める（\cref{ax:ch04_replacement}, \cref{ax:ch04_union}, \cref{prop:ch04_func_space_exists}, \cref{ax:ch04_separation}より集合である）。\begin{proposition}[選択公理と選択関数・一般直積の同値性]\label{prop:ch04_ac_choice_fn}
+$\ZF$ のもとで、以下は互いに同値である：
+\begin{enumerate}
+  \item \cref{ax:ch04_choice}（選択公理 $\AC$）。
+  \item 空集合を含まない任意の集合族 $\mathcal{F}$ に対し、$\forall A \in \mathcal{F}\,(f(A) \in A)$ を満たす関数 $f \colon \mathcal{F} \to \bigcup \mathcal{F}$（\textbf{選択関数}\index{せんたくかんすう@選択関数}）が存在する。
+  \item 任意の集合族 $\{A_i \mid i \in I\}$ について、すべての $i \in I$ で $A_i \neq \emptyset$ ならば $\prod_{i \in I} A_i \neq \emptyset$ である。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $\Rightarrow$ (2)：空集合を含まない集合族 $\mathcal{F}$ に対し、各 $A \in \mathcal{F}$ へ $A' = A \times \{A\}$ を対応させる集合族 $\mathcal{F}' = \{A \times \{A\} \mid A \in \mathcal{F}\}$ を置換公理図式（\cref{ax:ch04_replacement}）により作る。各 $A' \in \mathcal{F}'$ は非空であり、$A \neq B$ ならば\cref{lem:ch04_kuratowski}より $(A \times \{A\}) \cap (B \times \{B\}) = \emptyset$ である。よって (1) よりすべての $A \in \mathcal{F}$ で $C \cap (A \times \{A\})$ が単元集合となる選択集合 $C$ が存在する。$f = \{(A, a) \in \mathcal{F} \times \bigcup \mathcal{F} \mid (a, A) \in C\}$ とおくと、各 $A \in \mathcal{F}$ に対し $(a, A) \in C$ を満たす $a \in A$ が唯一存在するから、$f \colon \mathcal{F} \to \bigcup \mathcal{F}$ は選択関数である。
+
+(2) $\Rightarrow$ (3)：すべての $i \in I$ で $A_i \neq \emptyset$ のとき、$\mathcal{F} = \{A_i \mid i \in I\}$（置換公理より集合）は空集合を含まないので (2) より選択関数 $g \colon \mathcal{F} \to \bigcup \mathcal{F}$ が存在する。各 $i \in I$ に対し $f(i) = g(A_i) \in A_i$ と定めれば $f \in \prod_{i \in I} A_i$ である。
+
+(3) $\Rightarrow$ (1)：空集合を含まず互いに素な集合族 $\mathcal{F}$ に対し、添字集合 $I = \mathcal{F}$ として $A_X = X$（$X \in \mathcal{F}$）とおくと (3) より $f \in \prod_{X \in \mathcal{F}} X$ が存在する。$C = \ran(f)$ とおけば、各 $A \in \mathcal{F}$ に対して $f(A) \in C \cap A$ であり、もし $b \in C \cap A$ ならばある $B \in \mathcal{F}$ で $b = f(B) \in B \cap A$ ゆえ互いに素性より $B = A$、したがって $b = f(A)$ である。よって $C \cap A = \{f(A)\}$ となる。
+\end{proof}
+
+% ==============================================================================
+\section{同値関係・商集合・順序構造}
+\label{sec:ch04_equiv_orders}
+% ==============================================================================
+
+\begin{definition}[同値関係と商集合]\label{def:ch04_equiv_quotient}
+集合 $A$ 上の関係 $E \subseteq A \times A$ が次の 3 条件を満たすとき、$E$ を $A$ 上の\textbf{同値関係}\index{どうちかんけい@同値関係}という：
+\begin{enumerate}
+  \item \textbf{反射律}：$\forall a \in A\,(a \mathrel{E} a)$。
+  \item \textbf{対称律}：$\forall a, b \in A\,(a \mathrel{E} b \to b \mathrel{E} a)$。
+  \item \textbf{推移律}：$\forall a, b, c \in A\,((a \mathrel{E} b \land b \mathrel{E} c) \to a \mathrel{E} c)$。
+\end{enumerate}
+各 $a \in A$ の\textbf{同値類}\index{どうちるい@同値類}を $[a]_E = \{b \in A \mid a \mathrel{E} b\} \in \power(A)$ と定め、\textbf{商集合}\index{しょうしゅうごう@商集合}を $A / E = \{[a]_E \mid a \in A\} \subseteq \power(A)$ と定める（\cref{ax:ch04_powerset}, \cref{ax:ch04_separation}より集合である）。
+\end{definition}
+
+\begin{definition}[半順序・全順序・整列順序]\label{def:ch04_orders}
+集合 $A$ とその上の 2 項関係 $<$（$<\,\subseteq A \times A$）の組 $(A, <)$ について：
+\begin{enumerate}
+  \item $<$ が\textbf{非反射律}（$\forall a \in A\,(a \not< a)$）および\textbf{推移律}（$\forall a, b, c \in A\,((a < b \land b < c) \to a < c)$）を満たすとき、$(A, <)$ を\textbf{狭義半順序集合}\index{はんじゅんじょ@半順序}（strict partial order）という。対応する反射的関係 $a \le b \equiv (a < b \lor a = b)$ を\textbf{半順序}と呼ぶ（反射律・反対称律・推移律を満たす）。
+  \item 狭義半順序 $(A, <)$ がさらに\textbf{三分律}\index{さんぶんりつ@三分律}（trichotomy：$\forall a, b \in A\,(a < b \lor a = b \lor b < a)$）を満たすとき、$(A, <)$ を\textbf{全順序集合}\index{ぜんじゅんじょ@全順序}（linear / total order）という。
+  \item 半順序集合 $(A, <)$ の部分集合 $X \subseteq A$ と元 $m \in X$ に対し、$\neg\exists x \in X\,(x < m)$ のとき $m$ を $X$ の\textbf{極小元}、$\forall x \in X\,(m \le x)$ のとき $m$ を $X$ の\textbf{最小元}という（極大元・最大元も双対的に定める）。また $u \in A$ が $\forall x \in X\,(x \le u)$ を満たすとき $u$ を $X$ の\textbf{上界}\index{じょうかい@上界}という。
+  \item 全順序集合 $(A, <)$ のすべての非空部分集合 $X \subseteq A$ が最小元を持つとき、$(A, <)$ を\textbf{整列集合}\index{せいれつしゅうごう@整列集合}（well-ordered set）と呼び、$<$ を $A$ 上の\textbf{整列順序}\index{せいれつじゅんじょ@整列順序}という。
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[順序同型]\label{def:ch04_order_iso}
+2 つの順序集合 $(A, <_A)$ と $(B, <_B)$ の間の全単射 $f \colon A \to B$ が
+\[
+  \forall x, y \in A\,\bigl(x <_A y \leftrightarrow f(x) <_B f(y)\bigr)
+\]
+を満たすとき、$f$ を\textbf{順序同型写像}\index{じゅんじょどうけい@順序同型}と呼び、$(A, <_A) \cong (B, <_B)$ と書く。
+\end{definition}
+
+% ==============================================================================
+\section{自然数集合 \texorpdfstring{$\omega$}{omega} と数学的帰納法・\texorpdfstring{$\omega$}{omega} 上の再帰定理}
+\label{sec:ch04_omega_recursion}
+% ==============================================================================
+
+\cref{ax:ch04_infinity}（無限公理）により帰納的集合 $I_0$ が少なくとも 1 つ存在する。すべての帰納的集合の共通部分として、最小の帰納的集合 $\omega$ を取り出すことができる。
+
+\begin{definition}[自然数集合 $\omega$]\label{def:ch04_omega}
+\cref{ax:ch04_infinity}によって存在する任意の帰納的集合 $I_0$ を 1 つ固定し、
+\[
+  \omega \;=\; \{x \in I_0 \mid \text{すべての帰納的集合 } I \text{ に対して } x \in I\}
+\]
+と定める（\cref{ax:ch04_separation}より集合である）。$\omega$ の元を\textbf{自然数}\index{しぜんすう@自然数（集合論）}\index{おめが@$\omega$（自然数集合）}と呼び、$0 = \emptyset$, $1 = 0^+ = \{0\}$, $2 = 1^+ = \{0, 1\}$, $3 = 2^+ = \{0, 1, 2\}$, \dots と記す。
+\end{definition}
+
+\begin{proposition}[$\omega$ の一意性と最小性]\label{prop:ch04_omega_unique}
+\cref{def:ch04_omega}の集合 $\omega$ は最初に選んだ帰納的集合 $I_0$ に依らず一意に定まり、$\omega$ 自身が最小の帰納的集合（すなわち任意の帰納的集合 $I$ に対して $\omega \subseteq I$）である。
+\end{proposition}
+
+\begin{proof}
+任意の帰納的集合 $I$ に対して $\emptyset \in I$ であるから $\emptyset \in I_0$ かつすべての帰納的集合 $I$ で $\emptyset \in I$ ゆえ $\emptyset \in \omega$ である。また $x \in \omega$ ならば $x \in I_0$ かつ任意の帰納的集合 $I$ で $x \in I$ ゆえ、各 $I$（$I_0$ を含む）の帰納性より $x^+ \in I$ である。よって $x^+ \in \omega$ であり、$\omega$ は帰納的集合である。
+
+また定義より任意の帰納的集合 $I$ に対して $\omega \subseteq I$ である。もし別の帰納的集合 $I_1$ から同様に $\omega'$ を構成すれば、$\omega'$ も帰納的集合ゆえ $\omega \subseteq \omega'$、逆に $\omega$ も帰納的集合ゆえ $\omega' \subseteq \omega$、したがって外延性（\cref{ax:ch04_extensionality}）より $\omega = \omega'$ である。
+\end{proof}
+
+\begin{theorem}[$\omega$ における Peano の公理と推移性]\label{thm:ch04_omega_peano}
+自然数集合 $\omega$ に関して以下が成り立つ：
+\begin{enumerate}
+  \item \textbf{数学的帰納法の原理}\index{すうがくてききのうほう@数学的帰納法}：$A \subseteq \omega$ が $0 \in A$ かつ $\forall n \in A\,(n^+ \in A)$ を満たせば $A = \omega$ である。
+  \item 任意の $n \in \omega$ に対し $n^+ \neq 0$ である。
+  \item 任意の $n \in \omega$ は\textbf{推移的}である（すなわち $\forall x \in n\,(x \subseteq n)$）。また $\omega$ 自身も推移的である（すなわち $\forall n \in \omega\,(n \subseteq \omega)$）。
+  \item 任意の $m, n \in \omega$ に対し、$m^+ = n^+$ ならば $m = n$ である。
+  \item $(\omega, \in)$ は整列集合である。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 仮定より $A$ は帰納的集合であるから、\cref{prop:ch04_omega_unique}より $\omega \subseteq A$ である。$A \subseteq \omega$ と合わせて外延性より $A = \omega$ を得る。
+
+(2) 任意の $n \in \omega$ に対し $n \in n \cup \{n\} = n^+$ であるから $n^+ \neq \emptyset = 0$ である。
+
+(3) まず $A = \{n \in \omega \mid \forall x \in n\,(x \subseteq n)\}$ とおく（分出公理より集合）。$0 = \emptyset$ には元がないので空虚に $0 \in A$ である。$n \in A$ と仮定し、任意の $x \in n^+ = n \cup \{n\}$ をとる。$x \in n$ ならば $n \in A$ より $x \subseteq n \subseteq n^+$ であり、$x = n$ ならば $x = n \subseteq n^+$ である。ゆえに $n^+ \in A$ であり、(1) より $A = \omega$ である。
+
+次に $B = \{n \in \omega \mid n \subseteq \omega\}$ とおく。$0 = \emptyset \subseteq \omega$ ゆえ $0 \in B$ である。$n \in B$ とすると $n \subseteq \omega$ かつ $n \in \omega$ ゆえ $n^+ = n \cup \{n\} \subseteq \omega$ であり $n^+ \in B$ である。(1) より $B = \omega$、すなわち $\omega$ は推移的である。
+
+(4) $m^+ = n^+$ すなわち $m \cup \{m\} = n \cup \{n\}$ と仮定する。背理法により $m \neq n$ とする。$m \in m^+ = n \cup \{n\}$ かつ $m \neq n$ より $m \in n$ である。同様に $n \in n^+ = m \cup \{m\}$ かつ $n \neq m$ より $n \in m$ である。これは基礎の公理の帰結（\cref{prop:ch04_foundation_conseq}(2)）に矛盾する。よって $m = n$ である。
+
+(5) まず $(\omega, \in)$ が全順序集合であることを示す。非反射律は\cref{prop:ch04_foundation_conseq}(1) より成り立ち、推移律（$k \in m \land m \in n \to k \in n$）は (3) の各 $n \in \omega$ の推移性より成り立つ。三分律を示すため $C = \{n \in \omega \mid \forall m \in \omega\,(m \in n \lor m = n \lor n \in m)\}$ とおく。
+\begin{itemize}
+  \item $0 \in C$ の検証：$D = \{m \in \omega \mid m = 0 \lor 0 \in m\}$ とおくと $0 \in D$、かつ $m \in D$ なら $0 \in m \cup \{m\} = m^+$ ゆえ $m^+ \in D$ であり、(1) より $D = \omega$、すなわち $0 \in C$ である。
+  \item $n \in C \implies n^+ \in C$ の検証：$n \in C$ を仮定し、$E = \{m \in \omega \mid m \in n^+ \lor m = n^+ \lor n^+ \in m\}$ とおく。$0 \in C$ より $0 \in n^+$ なので $0 \in E$ である。$m \in E$ とする：
+  \begin{itemize}
+    \item $m \in n^+$ のとき：$m \in n$ または $m = n$ である。$m = n$ なら $m^+ = n^+$ ゆえ $m^+ \in E$。$m \in n$ なら $n \in C$ より $m^+ \in n \lor m^+ = n \lor n \in m^+$ である。前二者のときは $m^+ \in n^+$ ゆえ $m^+ \in E$。もし $n \in m^+ = m \cup \{m\}$ なら $n \in m$ または $n = m$ となり $m \in n$ と基礎の公理（\cref{prop:ch04_foundation_conseq}）に矛盾するので起こらない。
+    \item $m = n^+$ のとき：$n^+ \in m^+$ ゆえ $m^+ \in E$。
+    \item $n^+ \in m$ のとき：$n^+ \in m \subseteq m^+$ ゆえ $m^+ \in E$。
+  \end{itemize}
+  よって (1) より $E = \omega$ すなわち $n^+ \in C$ であり、再び (1) より $C = \omega$ を得る。
+\end{itemize}
+最後に任意の非空部分集合 $X \subseteq \omega$ に対し、\cref{ax:ch04_foundation}よりある $m \in X$ で $m \cap X = \emptyset$ となるものが存在する。任意の $x \in X$ に対し、もし $x \in m$ ならば $x \in m \cap X$ となり矛盾するので $x \notin m$ である。三分律より $m = x$ または $m \in x$ であり、$m$ は $X$ の最小元である。
+\end{proof}
+
+最後に、第5章の一般超限再帰定理のプロトタイプとなる\textbf{$\omega$ 上の再帰定理}を完全に証明する。
+
+\begin{theorem}[$\omega$ 上の再帰定理]\label{thm:ch04_omega_recursion}
+\index{おめがじょうのさいきていり@$\omega$ 上の再帰定理}
+任意の集合 $A$、元 $a \in A$、および関数 $g \colon A \times \omega \to A$ に対し、
+\[
+  f(0) = a, \qquad \forall n \in \omega\,\bigl(f(n^+) = g(f(n), n)\bigr)
+\]
+を満たす関数 $f \colon \omega \to A$ が唯一存在する。
+\end{theorem}
+
+\begin{proof}
+各 $n \in \omega$ に対し、関数 $h \colon n^+ \to A$ が\textbf{$n$-近似}であるとは、$h(0) = a$ かつすべての $k \in n$ について $h(k^+) = g(h(k), k)$ を満たすことと定める。
+
+\emph{ステップ 1（一意性と整合性）：}
+$m, n \in \omega$ とし、$h_1$ を $m$-近似、$h_2$ を $n$-近似とする。もし $m \in n^+$ ならば、\cref{thm:ch04_omega_peano}(3) の推移性より $m \subseteq n^+$ ゆえ $m^+ = m \cup \{m\} \subseteq n^+$ であり、このとき $h_2 \restr m^+ = h_1$ であることを示す。実際、$S = \{k \in \omega \mid k \in m^+ \to h_1(k) = h_2(k)\}$ とおくと、$h_1(0) = a = h_2(0)$ より $0 \in S$ である。$k \in S$ とし $k^+ \in m^+$ とすると、$k \in k^+ \in m^+$ より $k \in m^+$ かつ $k \in m$（なぜなら $k^+ \in m^+ = m \cup \{m\}$ より $k^+ \in m$ または $k^+ = m$ であり、いずれにせよ $k \in m$）である。また $m \in n^+$ かつ $n^+$ は推移的ゆえ $k \in n$ でもある。したがって $h_1(k^+) = g(h_1(k), k) = g(h_2(k), k) = h_2(k^+)$ となり $k^+ \in S$ である。\cref{thm:ch04_omega_peano}(1) より $S = \omega$ ゆえ、すべての $k \in m^+$ で $h_1(k) = h_2(k)$ である。特に $m = n$ とすれば各 $n \in \omega$ に対する $n$-近似は高々 1 つであり、また任意の $m, n \in \omega$ に対して三分律より $m \in n^+$ または $n \in m^+$ ゆえ、2 つの近似 $h_1, h_2$ は共通の定義域上で必ず一致する。
+
+\emph{ステップ 2（各 $n \in \omega$ に対する $n$-近似の存在）：}
+$T = \{n \in \omega \mid n\text{-近似が存在する}\}$ とおく。$n = 0$ のとき $h_0 = \{(0, a)\} \colon 0^+ \to A$ が $0$-近似ゆえ $0 \in T$ である。$n \in T$ とし $h \colon n^+ \to A$ を $n$-近似とする。$n^+ \notin n^+$（\cref{prop:ch04_foundation_conseq}(1)）なので、
+\[
+  h' \;=\; h \cup \bigl\{\bigl(n^+, g(h(n), n)\bigr)\bigr\}
+\]
+は $(n^+)^+ \to A$ の関数であり、$h'(0) = h(0) = a$、$k \in n$ で $h'(k^+) = h(k^+) = g(h(k), k) = g(h'(k), k)$、さらに $k = n$ で $h'(n^+) = g(h(n), n) = g(h'(n), n)$ を満たす。よって $h'$ は $n^+$-近似であり $n^+ \in T$ である。\cref{thm:ch04_omega_peano}(1) より $T = \omega$ を得る。
+
+\emph{ステップ 3（$f$ の構成と一意性）：}
+集合 $\mathcal{H} = \{h \in \power(\omega \times A) \mid \exists n \in \omega\,(h \text{ は } n\text{-近似})\}$（\cref{prop:ch04_cartesian_product}, \cref{ax:ch04_powerset}, \cref{ax:ch04_separation}より集合）をとり、$f = \bigcup \mathcal{H}$ とおく（\cref{ax:ch04_union}）。
+ステップ 1 の整合性より $f$ は関数であり、ステップ 2 より任意の $n \in \omega$ に対し $n$-近似 $h_n \in \mathcal{H}$ が存在するので $\dom(f) = \omega$ かつ $\ran(f) \subseteq A$ である。さらに $f(0) = h_0(0) = a$、および任意の $n \in \omega$ で $f(n^+) = h_{n^+}(n^+) = g(h_{n^+}(n), n) = g(f(n), n)$ が成り立つ。
+
+最後に $f_1, f_2 \colon \omega \to A$ がともに条件を満たすならば、任意の $n \in \omega$ に対して $f_1 \restr n^+$ と $f_2 \restr n^+$ はともに $n$-近似ゆえステップ 1 より一致し、特に $f_1(n) = f_2(n)$ である。よって外延性より $f_1 = f_2$ である。
+\end{proof}
+
+\begin{outlookbox}{第5章への展望：自然数から超限順序数・超限再帰へ}
+本章で構築した $\omega$ は「有限の自然数」の全体であり、$(\omega, \in)$ は整列集合である。次章では、$\omega$ が持つ「推移的かつ $\in$ で整列された集合」という性質を一般化することで\textbf{順序数} $\Ord$ を導入し、$\omega$ をはるかに超える超限段階 $\omega, \omega+1, \dots, \omega+\omega, \dots$ にわたって\cref{thm:ch04_omega_recursion}を一般化した\textbf{超限再帰定理}および\textbf{整礎再帰定理}を証明する。ここで初めて、置換公理図式（\cref{ax:ch04_replacement}）が「超限列を 1 つの集合に束ねる」決定的な力を発揮する。
+\end{outlookbox}

@@ -1,0 +1,446 @@
+\chapter{順序数・整礎関係・超限帰納法と超限再帰}
+\label{ch:ch05}
+
+第4章では自然数集合 $\omega$ を構築し、有限のステップ $0, 1, 2, \dots$ に沿った数学的帰納法と $\omega$ 上の再帰定理（\cref{thm:ch04_omega_recursion}）を証明した。しかし公理的集合論では、$\omega$ 全体を完了した後にさらに $\omega, \omega+1, \omega+2, \dots, \omega+\omega, \dots$ と無限に続く段階に沿って対象を定義し性質を証明する必要がある。
+
+これを担うのが\textbf{von Neumann 順序数}と\textbf{超限帰納法・超限再帰定理}である。有限のドミノ倒しでは「$n$ が倒れれば $n+1$ が倒れる」だけで十分だったが、超限のドミノ倒しでは「$\alpha$ 未満のすべてのドミノが倒れれば $\alpha$ も倒れる」という条件を用いることで極限段階を飛び越える。また超限再帰では、すでに構成された族 $\{F(\xi) \mid \xi \in \alpha\}$ を 1 つの集合に束ねるために置換公理図式（\cref{ax:ch04_replacement}）が決定的な役割を果たす。本章では $\ZF$（選択公理不使用）のもとで順序数・超限再帰・整礎再帰・順序数算術・累積階層 $V_\alpha$・Mostowski 崩壊補題を完全に構築する\cite{kunen1980set,kunen2011set,jech2003set,karagila2017ast}。
+
+% ==============================================================================
+\section{推移集合と von Neumann 順序数}
+\label{sec:ch05_ordinals}
+% ==============================================================================
+
+\cref{thm:ch04_omega_peano}で見た通り、各自然数 $n \in \omega$ および $\omega$ 自身は「元の元もまた元である（推移的）」かつ「$\in$ によって整列されている」という美しい構造を持つ。この性質をそのまま一般化したものが順序数である。
+
+\begin{definition}[推移集合と順序数]\label{def:ch05_ordinal}
+\begin{enumerate}
+  \item 集合 $x$ が\textbf{推移集合}\index{すいいしゅうごう@推移集合}（transitive set）であるとは、$\forall y \in x\,(y \subseteq x)$（同値に $\bigcup x \subseteq x$）を満たすことをいう。
+  \item 集合 $\alpha$ が\textbf{順序数}\index{じゅんじょすう@順序数}（ordinal）であるとは、$\alpha$ が推移集合であり、かつ $(\alpha, \in)$ が整列集合であることをいう。すべての順序数からなるクラスを $\Ord$\index{おーど@$\Ord$（順序数のクラス）} と記す。
+  \item 順序数 $\alpha, \beta \in \Ord$ に対し、$\alpha < \beta$ を $\alpha \in \beta$ の、$\alpha \le \beta$ を $\alpha \in \beta \lor \alpha = \beta$ の省略記法とする。
+\end{enumerate}
+\end{definition}
+
+なお基礎の公理（\cref{ax:ch04_foundation}）のもとでは、推移集合 $\alpha$ 上の $\in$ は自動的に非空部分集合の $\in$-極小元を持つため、$(\alpha, \in)$ が全順序集合であることと整列集合であることは同値である。
+
+\begin{lemma}[順序数の基本性質]\label{lem:ch05_ordinal_basics}
+\begin{enumerate}
+  \item $\alpha \in \Ord$ かつ $\beta \in \alpha$ ならば $\beta \in \Ord$ である。
+  \item $\alpha, \beta \in \Ord$ に対し、$\alpha \subsetneq \beta$ ならば $\alpha \in \beta$ である。
+  \item \textbf{順序数の比較可能性（三分律）}：任意の $\alpha, \beta \in \Ord$ に対し、$\alpha \in \beta$、$\alpha = \beta$、$\beta \in \alpha$ のちょうど 1 つが成り立つ。
+  \item $\alpha \in \Ord$ ならば $\alpha^+ = \alpha \cup \{\alpha\} \in \Ord$ であり、$\alpha < \gamma$ を満たす最小の順序数 $\gamma$ は $\alpha^+$ である。
+  \item $A \subseteq \Ord$ が集合ならば $\bigcup A \in \Ord$ であり、$\bigcup A$ は $A$ の $\Ord$ における最小上界（$\sup A$ と記す）である。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) $\alpha$ は推移的ゆえ $\beta \subseteq \alpha$ である。よって $(\beta, \in)$ は整列集合 $(\alpha, \in)$ の部分集合として整列集合である。$\beta$ の推移性を確認するため $x \in y \in \beta$ とすると、$\beta \subseteq \alpha$ より $y \in \alpha$、$\alpha$ の推移性より $x \in \alpha$ である。$(\alpha, \in)$ の推移律より $x \in y \land y \in \beta \implies x \in \beta$ を得る。よって $\beta \in \Ord$ である。
+
+(2) $\beta \setminus \alpha \neq \emptyset$ ゆえ整列集合 $(\beta, \in)$ における $\beta \setminus \alpha$ の最小元 $\gamma \in \beta \setminus \alpha$ をとる。$\gamma = \alpha$ を示す。
+\begin{itemize}
+  \item $\gamma \subseteq \alpha$：$x \in \gamma$ とすると $\beta$ の推移性より $x \in \beta$ である。もし $x \notin \alpha$ なら $x \in \beta \setminus \alpha$ かつ $x \in \gamma$ となり $\gamma$ の最小性に反する。ゆえに $x \in \alpha$ である。
+  \item $\alpha \subseteq \gamma$：$x \in \alpha$ とする。$x \in \alpha \subseteq \beta$ かつ $\gamma \in \beta$ であるから、$(\beta, \in)$ の三分律より $x \in \gamma$、$x = \gamma$、$\gamma \in x$ のいずれかである。$x = \gamma$ は $\gamma \notin \alpha$ に反し、$\gamma \in x$ は $\alpha$ の推移性より $\gamma \in \alpha$ を導きやはり矛盾する。よって $x \in \gamma$ である。
+\end{itemize}
+外延性より $\alpha = \gamma \in \beta$ を得る。
+
+(3) 基礎の公理（\cref{prop:ch04_foundation_conseq}）より 3 条件のうち 2 つ以上が同時に成り立つことはない。また $\gamma = \alpha \cap \beta$ とおくと、$\gamma$ は推移集合かつ $(\gamma, \in)$ は整列集合ゆえ $\gamma \in \Ord$ であり、$\gamma \subseteq \alpha$ かつ $\gamma \subseteq \beta$ である。もし $\gamma \subsetneq \alpha$ かつ $\gamma \subsetneq \beta$ ならば (2) より $\gamma \in \alpha$ かつ $\gamma \in \beta$ すなわち $\gamma \in \alpha \cap \beta = \gamma$ となり\cref{prop:ch04_foundation_conseq}(1) に矛盾する。したがって $\gamma = \alpha$ または $\gamma = \beta$ である。$\gamma = \alpha$ なら $\alpha \subseteq \beta$ ゆえ $\alpha = \beta$ または (2) より $\alpha \in \beta$ であり、$\gamma = \beta$ なら $\beta = \alpha$ または $\beta \in \alpha$ である。
+
+(4) $x \in \alpha^+ = \alpha \cup \{\alpha\}$ ならば $x \in \alpha$ のとき $x \subseteq \alpha \subseteq \alpha^+$、$x = \alpha$ のとき $x \subseteq \alpha^+$ ゆえ $\alpha^+$ は推移的である。任意の $x, y \in \alpha^+$ について、$x, y \in \alpha$ のときは $(\alpha, \in)$ の全順序性より比較可能であり、$x \in \alpha$ かつ $y = \alpha$ なら $x \in y$ であるから $(\alpha^+, \in)$ は全順序集合、したがって基礎の公理より整列集合である。ゆえに $\alpha^+ \in \Ord$ である。また $\alpha < \gamma$ ならば $\alpha \in \gamma$ かつ $\alpha \subseteq \gamma$ ゆえ $\alpha^+ \subseteq \gamma$、すなわち (2) より $\alpha^+ \le \gamma$ である。
+
+(5) $\lambda = \bigcup A$ とおく。$x \in \lambda$ ならばある $\alpha \in A$ で $x \in \alpha$ であり、$\alpha$ は推移的ゆえ $x \subseteq \alpha \subseteq \lambda$ である。よって $\lambda$ は推移的である。さらに任意の $x, y \in \lambda$ はそれぞれある $\alpha, \beta \in A$ の元ゆえ (1) より $x, y \in \Ord$ であり、(3) より $\in$ で比較可能、推移律も各順序数の推移性より従う。基礎の公理と合わせて $(\lambda, \in)$ は整列集合、ゆえに $\lambda \in \Ord$ である。すべての $\alpha \in A$ で $\alpha \subseteq \lambda$ すなわち $\alpha \le \lambda$ であり、任意の順序数 $\beta$ がすべての $\alpha \in A$ で $\alpha \le \beta$ を満たせば各 $\alpha \subseteq \beta$ ゆえ $\lambda = \bigcup A \subseteq \beta$ すなわち $\lambda \le \beta$ である。
+\end{proof}
+
+\begin{theorem}[Burali-Forti の定理]\label{thm:ch05_burali_forti}
+\index{ぶらりふぉるてぃのていり@Burali-Forti の定理}
+すべての順序数のクラス $\Ord$ は真のクラスである（集合ではない）。
+\end{theorem}
+
+\begin{proof}
+背理法により $\Ord$ が集合であると仮定する。すると\cref{lem:ch05_ordinal_basics}(1) より $\Ord$ は推移集合であり、(3) と基礎の公理より $(\Ord, \in)$ は整列集合である。したがって $\Ord$ 自身が順序数、すなわち $\Ord \in \Ord$ となり、\cref{prop:ch04_foundation_conseq}(1) に矛盾する。
+\end{proof}
+
+\begin{definition}[後続順序数と極限順序数]\label{def:ch05_succ_lim}
+\begin{enumerate}
+  \item ある $\beta \in \Ord$ に対して $\alpha = \beta^+$ と書ける順序数 $\alpha$ を\textbf{後続順序数}\index{こうぞくじゅんじょすう@後続順序数}（successor ordinal）と呼び、そのクラスを $\Succ$ と記す。
+  \item $\alpha \neq 0$ かつ $\alpha \notin \Succ$ である順序数 $\alpha$ を\textbf{極限順序数}\index{きょくげんじゅんじょすう@極限順序数}（limit ordinal）と呼び、そのクラスを $\Lim$ と記す（例：$\omega \in \Lim$）。
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[順序数上の超限帰納法]\label{thm:ch05_transfinite_induction_ord}
+\index{ちょうげんきのうほう@超限帰納法}
+\begin{enumerate}
+  \item \textbf{最小元原理}：空でない任意の順序数クラス $C \subseteq \Ord$（すなわち $\exists \alpha \in \Ord\,(\alpha \in C)$）には $\in$-最小元が存在する。
+  \item \textbf{超限帰納法}：クラス $C \subseteq \Ord$ が
+  \[
+    \forall \alpha \in \Ord\,\bigl(\alpha \subseteq C \to \alpha \in C\bigr)
+  \]
+  を満たすならば、$C = \Ord$ である。特に、$0 \in C$、$\forall \alpha \in \Ord\,(\alpha \in C \to \alpha^+ \in C)$、および $\forall \lambda \in \Lim\,(\lambda \subseteq C \to \lambda \in C)$ をすべて満たせば $C = \Ord$ である。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) $\alpha_0 \in C$ を 1 つ固定する。$\alpha_0 \cap C = \emptyset$ ならば、任意の $\beta \in C$ に対し $\beta \notin \alpha_0$ ゆえ三分律より $\alpha_0 \le \beta$ であり $\alpha_0$ が最小元である。$\alpha_0 \cap C \neq \emptyset$ ならば、分出公理図式（\cref{ax:ch04_separation}）より $\alpha_0 \cap C$ は整列集合 $(\alpha_0, \in)$ の非空部分集合であるから最小元 $\gamma \in \alpha_0 \cap C$ を持つ。任意の $\beta \in C$ に対し、もし $\beta \in \gamma$ ならば $\alpha_0$ の推移性より $\beta \in \alpha_0 \cap C$ となり $\gamma$ の最小性に反する。ゆえに $\gamma$ が $C$ の最小元である。
+
+(2) もし $C \neq \Ord$ ならば $\Ord \setminus C$ は非空なので (1) より最小元 $\alpha_0 \in \Ord \setminus C$ を持つ。最小性よりすべての $\beta \in \alpha_0$ で $\beta \in C$ すなわち $\alpha_0 \subseteq C$ であるから、仮定より $\alpha_0 \in C$ となり矛盾する。後半の 3 条件版は、任意の $\alpha \in \Ord$ が $0$・後続順序数・極限順序数のいずれかであることより前半に帰着する。
+\end{proof}
+
+% ==============================================================================
+\section{超限再帰定理と整礎再帰定理}
+\label{sec:ch05_transfinite_wf_recursion}
+% ==============================================================================
+
+ここでの\textbf{クラス関数}\index{くらすかんすう@クラス関数} $G \colon A \to V$ とは、論理式 $\varphi_G(x, y, \vec{p}) \in \Fml(\LangSet)$ であって $\forall x \in A\,\exists! y\,\varphi_G(x, y, \vec{p})$ を満たすものを指し、唯一の $y$ を $G(x)$ と記す。以下の超限再帰定理および整礎再帰定理は、第II部以降の本書全体を支える最重要のメタ定理（論理式ごとの定理図式）である。
+
+\begin{theorem}[順序数上の超限再帰定理]\label{thm:ch05_transfinite_recursion}
+\index{ちょうげんさいきていり@超限再帰定理}
+任意のクラス関数 $G \colon V \to V$ に対し、
+\[
+  \forall \alpha \in \Ord\,\bigl(F(\alpha) = G(F \restr \alpha)\bigr)
+\]
+を満たすクラス関数 $F \colon \Ord \to V$ が唯一存在する。ここで $F \restr \alpha = \{(\xi, F(\xi)) \mid \xi \in \alpha\}$ は集合である。さらに、クラス関数 $G_0 \in V$（定数）、$G_{\mathrm{succ}} \colon \Ord \times V \to V$、$G_{\mathrm{lim}} \colon \Lim \times V \to V$ を用いて
+\[
+  F(0) = G_0, \qquad F(\alpha^+) = G_{\mathrm{succ}}(\alpha, F(\alpha)), \qquad F(\lambda) = G_{\mathrm{lim}}(\lambda, F \restr \lambda) \quad (\lambda \in \Lim)
+\]
+と分岐指定する版も、単一のクラス関数 $G$ に統合することで唯一存在する（さらに任意のパラメータ $\vec{p}$ に依存するクラス関数 $G(s, \vec{p})$ に対しても、$\vec{p}$ を固定して以下の構成をそのまま適用すれば唯一存在する）。
+\end{theorem}
+
+\begin{proof}
+各順序数 $\delta \in \Ord$ に対し、関数 $h$ が\textbf{$\delta$-近似}であるとは、$\dom(h) = \delta$ かつすべての $\xi \in \delta$ について $h(\xi) = G(h \restr \xi)$ を満たすことと定める。
+
+\emph{ステップ 1（一意性と整合性）：}
+$\delta_1, \delta_2 \in \Ord$ に対し $h_1$ を $\delta_1$-近似、$h_2$ を $\delta_2$-近似とする。$\delta = \delta_1 \cap \delta_2$ 上で $h_1$ と $h_2$ が一致することを示す。もし不一致の元が存在すれば、\cref{thm:ch05_transfinite_induction_ord}(1) より最小の $\xi \in \delta$ で $h_1(\xi) \neq h_2(\xi)$ となるものをとれる。最小性より $h_1 \restr \xi = h_2 \restr \xi$ であるから、$h_1(\xi) = G(h_1 \restr \xi) = G(h_2 \restr \xi) = h_2(\xi)$ となり矛盾する。ゆえに各 $\delta \in \Ord$ に対する $\delta$-近似は高々 1 つであり、任意の 2 つの近似は共通定義域上で一致する。
+
+\emph{ステップ 2（すべての $\delta \in \Ord$ に対する $\delta$-近似の存在）：}
+$C = \{\delta \in \Ord \mid \delta\text{-近似が存在する}\}$ とおき、\cref{thm:ch05_transfinite_induction_ord}(2) の 3 条件で $C = \Ord$ を示す。
+\begin{itemize}
+  \item $\delta = 0$ のとき：$h = \emptyset$ は $\dom(h) = 0$ であり条件を空虚に満たすゆえ $0 \in C$。
+  \item $\delta \in C \implies \delta^+ \in C$：$\delta$-近似 $h$ が存在するとき、$h' = h \cup \{(\delta, G(h))\}$ とおくと $\delta \notin \delta$ ゆえ $h'$ は $\dom(h') = \delta^+$ の関数であり、$h' \restr \delta = h$ ゆえ $h'(\delta) = G(h) = G(h' \restr \delta)$ を満たし、$\xi \in \delta$ についても $h'(\xi) = h(\xi) = G(h \restr \xi) = G(h' \restr \xi)$ である。よって $h'$ は $\delta^+$-近似であり $\delta^+ \in C$。
+  \item $\lambda \in \Lim$ かつ $\lambda \subseteq C$ のとき：各 $\xi \in \lambda$ に対しステップ 1・仮定より唯一の $\xi$-近似 $h_\xi$ が存在する。ここで\textbf{置換公理図式}（\cref{ax:ch04_replacement}）を $\lambda$ に適用すると、族 $\mathcal{H}_\lambda = \{h_\xi \mid \xi \in \lambda\}$ は集合である。したがって和集合公理（\cref{ax:ch04_union}）より $h_\lambda = \bigcup \mathcal{H}_\lambda$ は集合である。ステップ 1 の整合性より $h_\lambda$ は関数であり、$\lambda \in \Lim$ ゆえ任意の $\xi \in \lambda$ に対し $\xi^+ \in \lambda$、したがって $\xi \in \dom(h_{\xi^+}) \subseteq \dom(h_\lambda)$ であり $\dom(h_\lambda) = \lambda$ を得る。また各 $\xi \in \lambda$ で $h_\lambda(\xi) = h_{\xi^+}(\xi) = G(h_{\xi^+} \restr \xi) = G(h_\lambda \restr \xi)$ であるから、$h_\lambda$ は $\lambda$-近似であり $\lambda \in C$ である。
+\end{itemize}
+よって $C = \Ord$ である。
+
+\emph{ステップ 3（クラス関数 $F$ の定義と一意性）：}
+各 $\alpha \in \Ord$ に対し、$F(\alpha) = y$ を「ある $\alpha^+$-近似 $h$ が存在して $h(\alpha) = y$」という論理式で定める。ステップ 1・2 よりこれはクラス関数 $F \colon \Ord \to V$ を定義し、各 $\alpha \in \Ord$ について唯一の $\alpha$-近似 $h_\alpha$ が $F \restr \alpha = h_\alpha$（集合）を与え、$F(\alpha) = h_{\alpha^+}(\alpha) = G(h_{\alpha^+} \restr \alpha) = G(F \restr \alpha)$ を満たす。一意性もステップ 1 と同じく最小反例による背理法で直ちに従う。
+
+後半の分岐版は、任意の集合 $s$ に対し
+\[
+  G(s) = \begin{cases}
+    G_0 & (s = \emptyset), \\
+    G_{\mathrm{succ}}(\beta, s(\beta)) & (s \text{ が関数かつ } \dom(s) = \beta^+), \\
+    G_{\mathrm{lim}}(\lambda, s) & (s \text{ が関数かつ } \dom(s) = \lambda \in \Lim), \\
+    \emptyset & (\text{それ以外})
+  \end{cases}
+\]
+と単一のクラス関数 $G \colon V \to V$ に統合することで前半から直ちに従う。
+\end{proof}
+
+次に、順序数に限らず任意の\textbf{整礎かつ集合的な関係}へ超限再帰を一般化する。これは後の階数関数 $\rk(x)$、Mostowski 崩壊補題、および第IV部の強制法における名前の解釈・強制関係の定義に不可欠である。
+
+\begin{definition}[整礎関係と集合的関係]\label{def:ch05_wellfounded_setlike}
+クラス $A$ 上の 2 項クラス関係 $R$（すなわち $R \subseteq A \times A$）について：
+\begin{enumerate}
+  \item 各 $x \in A$ の\textbf{先行元クラス}を $\pred_R(x) = \{y \in A \mid y \mathrel{R} x\}$ と定める。すべての $x \in A$ に対して $\pred_R(x)$ が集合であるとき、$R$ は $A$ 上で\textbf{集合的}\index{しゅうごうてき@集合的（関係）}（set-like）であるという。
+  \item 任意の非空集合 $X \subseteq A$ が $R$-極小元（すなわち $\exists m \in X\,(\pred_R(m) \cap X = \emptyset)$）を持つとき、$R$ は $A$ 上で\textbf{整礎}\index{せいそかんけい@整礎関係}（well-founded）であるという。
+\end{enumerate}
+\end{definition}
+
+基礎の公理（\cref{ax:ch04_foundation}）により、宇宙 $V$ 上の帰属関係 $\in$ は整礎かつ集合的（$\pred_\in(x) = x$ は集合）である。
+
+\begin{lemma}[集合的関係における $R$-推移閉包の存在]\label{lem:ch05_setlike_closure}
+$R$ がクラス $A$ 上で集合的であるとき、任意の $x \in A$ に対して $x \in \cl_R(x)$ かつ $\forall y \in \cl_R(x)\,(\pred_R(y) \subseteq \cl_R(x))$ を満たす最小の集合 $\cl_R(x) \subseteq A$ が存在する。
+\end{lemma}
+
+\begin{proof}
+各 $x \in A$ に対し、\cref{thm:ch05_transfinite_recursion}（特に $\omega$ 上の適用）により、$c_0 = \{x\}$、$c_{n+1} = \bigcup \{\pred_R(y) \mid y \in c_n\}$（$c_n$ 上の置換公理と和集合公理より集合）で列 $\langle c_n \mid n \in \omega \rangle$ を定義し、$\cl_R(x) = \bigcup \{c_n \mid n \in \omega\}$ とおく（置換公理と和集合公理より集合）。$x \in c_0 \subseteq \cl_R(x)$ であり、$y \in \cl_R(x)$ ならばある $n \in \omega$ で $y \in c_n$ ゆえ $\pred_R(y) \subseteq c_{n+1} \subseteq \cl_R(x)$ である。逆に $x \in S$ かつ $R$-閉な任意の集合 $S$ に対しては、$\omega$ 上の帰納法で全 $n \in \omega$ につき $c_n \subseteq S$ ゆえ $\cl_R(x) \subseteq S$ である。
+\end{proof}
+
+\begin{theorem}[整礎帰納法と整礎再帰定理]\label{thm:ch05_wf_recursion}
+\index{せいそきのうほう@整礎帰納法}\index{せいそさいきていり@整礎再帰定理}
+$R$ をクラス $A$ 上の整礎かつ集合的な関係とする。
+\begin{enumerate}
+  \item \textbf{整礎帰納法}：クラス $C \subseteq A$ が $\forall x \in A\,(\pred_R(x) \subseteq C \to x \in C)$ を満たすならば $C = A$ である。
+  \item \textbf{整礎再帰定理}：任意のクラス関数 $G \colon A \times V \to V$ に対し、
+  \[
+    \forall x \in A\,\bigl(F(x) = G(x, F \restr \pred_R(x))\bigr)
+  \]
+  を満たすクラス関数 $F \colon A \to V$ が唯一存在する。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 背理法により $x_0 \in A \setminus C$ が存在すると仮定する。\cref{lem:ch05_setlike_closure}の集合 $\cl_R(x_0)$ をとり、分出公理図式より非空集合 $X = \{y \in \cl_R(x_0) \mid y \notin C\}$ を作る（$x_0 \in X$）。$R$ の整礎性より $X$ は $R$-極小元 $m \in X$ を持つ。任意の $z \in \pred_R(m)$ に対し、$\cl_R(x_0)$ の閉性より $z \in \cl_R(x_0)$ であり、$m$ の極小性より $z \notin X$ すなわち $z \in C$ である。よって $\pred_R(m) \subseteq C$ となり、仮定より $m \in C$ を得て $m \in X$ に矛盾する。
+
+(2) 集合 $S \subseteq A$ が\textbf{$R$-閉}であるとは $\forall y \in S\,(\pred_R(y) \subseteq S)$ を満たすこととする。関数 $h$ が\textbf{$R$-近似}であるとは、$\dom(h)$ が $R$-閉集合であり、かつすべての $y \in \dom(h)$ に対し $h(y) = G(y, h \restr \pred_R(y))$ を満たすことと定める。
+
+\emph{ステップ 1（整合性）：}
+2 つの $R$-近似 $h_1, h_2$ が $D = \dom(h_1) \cap \dom(h_2)$ 上で一致することを示す。もし $X = \{y \in D \mid h_1(y) \neq h_2(y)\}$ が非空なら整礎性より $R$-極小元 $m \in X$ をとれる。$D$ は $R$-閉ゆえ $\pred_R(m) \subseteq D$ であり、極小性より $h_1 \restr \pred_R(m) = h_2 \restr \pred_R(m)$ であるから $h_1(m) = G(m, h_1 \restr \pred_R(m)) = G(m, h_2 \restr \pred_R(m)) = h_2(m)$ となり矛盾する。
+
+\emph{ステップ 2（存在）：}
+$C = \{x \in A \mid x \in \dom(h) \text{ となる } R\text{-近似 } h \text{ が存在する}\}$ とおき、(1) の整礎帰納法で $C = A$ を示す。任意の $x \in A$ に対し $\pred_R(x) \subseteq C$ と仮定する。各 $y \in \pred_R(x)$ に対し、ステップ 1 の整合性から $\cl_R(y)$ を定義域とする $R$-近似 $h_y$ は唯一存在する（任意の $y \in \dom(h)$ なる $R$-近似 $h$ を $\cl_R(y)$ に制限すれば $\cl_R(y)$ が $R$-閉ゆえ $R$-近似となる）。置換公理図式と和集合公理により $h_0 = \bigcup \{h_y \mid y \in \pred_R(x)\}$ は集合であり、ステップ 1 より関数であって $\dom(h_0)$ は $R$-閉かつ $\pred_R(x) \subseteq \dom(h_0)$ である。さらに
+\[
+  h \;=\; h_0 \cup \bigl\{\bigl(x, G(x, h_0 \restr \pred_R(x))\bigr)\bigr\}
+\]
+とおけば（もし既に $x \in \dom(h_0)$ なら $h = h_0$）、$\dom(h) = \dom(h_0) \cup \{x\}$ は $R$-閉であり $h$ は $R$-近似となる。ゆえに $x \in C$ であり、(1) より $C = A$ である。
+
+\emph{ステップ 3（$F$ の定義と一意性）：}
+$F(x) = z$ を「ある $R$-近似 $h$ で $x \in \dom(h)$ かつ $h(x) = z$」と定めれば、ステップ 1・2 よりクラス関数 $F \colon A \to V$ が定まり、$F(x) = G(x, F \restr \pred_R(x))$ を満たす。一意性も (1) の整礎帰納法により直ちに従う。
+\end{proof}
+
+% ==============================================================================
+\section{順序数算術と整列集合の順序型}
+\label{sec:ch05_ord_arith_wo}
+% ==============================================================================
+
+\cref{thm:ch05_transfinite_recursion}を用いて順序数の和・積・冪を定義する。本書では超限再帰・整礎再帰によるすべての定義を専用環境 \texttt{transfinitedef} に明示的に記述する。
+
+\begin{transfinitedef}[label=rec:ch05_ord_add]{順序数の和 $\alpha + \beta$}
+\index{じゅんじょすうのわ@順序数の和}
+\recbasis{\cref{thm:ch05_transfinite_recursion}（順序数上の超限再帰定理、パラメータ $\alpha \in \Ord$ 付き分岐版）。}
+\recclassfn{固定した $\alpha \in \Ord$ に対し、関数 $F_\alpha(\beta) = \alpha + \beta$ を次の単一クラス関数 $G_\alpha \colon V \to V$ で規定する：
+\[
+  G_\alpha(s) \;=\; \begin{cases}
+    \alpha & (s = \emptyset), \\
+    \bigl(s(\gamma)\bigr)^+ & (s \text{ が関数かつ } \dom(s) = \gamma^+), \\
+    \bigcup \ran(s) & (s \text{ が関数かつ } \dom(s) = \lambda \in \Lim), \\
+    \emptyset & (\text{それ以外}).
+  \end{cases}
+\]
+すなわち $\alpha + 0 = \alpha$、$\alpha + \gamma^+ = (\alpha + \gamma)^+$、$\alpha + \lambda = \sup_{\xi < \lambda}(\alpha + \xi)$（$\lambda \in \Lim$）である。}
+\recwelldef{各 $\beta \in \Ord$ に対する $F_\alpha \restr \beta$ は\cref{thm:ch05_transfinite_recursion}の証明内の置換公理により集合であり、\cref{lem:ch05_ordinal_basics}(4),(5) と超限帰納法により任意の $\beta \in \Ord$ で $\alpha + \beta \in \Ord$ かつ一意に定まる。}
+\end{transfinitedef}
+
+\begin{transfinitedef}[label=rec:ch05_ord_mul]{順序数の積 $\alpha \cdot \beta$}
+\index{じゅんじょすうのせき@順序数の積}
+\recbasis{\cref{thm:ch05_transfinite_recursion}（順序数上の超限再帰定理、パラメータ $\alpha \in \Ord$ 付き）。}
+\recclassfn{固定した $\alpha \in \Ord$ に対し、$F_\alpha(\beta) = \alpha \cdot \beta$ を
+\[
+  G_\alpha(s) \;=\; \begin{cases}
+    0 & (s = \emptyset), \\
+    s(\gamma) + \alpha & (s \text{ が関数かつ } \dom(s) = \gamma^+), \\
+    \bigcup \ran(s) & (s \text{ が関数かつ } \dom(s) = \lambda \in \Lim), \\
+    \emptyset & (\text{それ以外})
+  \end{cases}
+\]
+で規定する。すなわち $\alpha \cdot 0 = 0$、$\alpha \cdot \gamma^+ = (\alpha \cdot \gamma) + \alpha$、$\alpha \cdot \lambda = \sup_{\xi < \lambda}(\alpha \cdot \xi)$（$\lambda \in \Lim$）である。}
+\recwelldef{既定義の順序数の和（\cref{rec:ch05_ord_add}）と\cref{lem:ch05_ordinal_basics}(5) および置換公理により、すべての $\beta \in \Ord$ について $\alpha \cdot \beta \in \Ord$ が一意に定まる。}
+\end{transfinitedef}
+
+\begin{transfinitedef}[label=rec:ch05_ord_exp]{順序数の冪 $\alpha^\beta$}
+\index{じゅんじょすうのべき@順序数の冪}
+\recbasis{\cref{thm:ch05_transfinite_recursion}（順序数上の超限再帰定理、パラメータ $\alpha \in \Ord$ 付き）。}
+\recclassfn{固定した $\alpha \in \Ord$ に対し、$F_\alpha(\beta) = \alpha^\beta$ を
+\[
+  G_\alpha(s) \;=\; \begin{cases}
+    1 & (s = \emptyset), \\
+    s(\gamma) \cdot \alpha & (s \text{ が関数かつ } \dom(s) = \gamma^+), \\
+    0 & (\alpha = 0 \text{ かつ } s \text{ が関数かつ } \dom(s) = \lambda \in \Lim), \\
+    \bigcup \ran(s) & (\alpha > 0 \text{ かつ } s \text{ が関数かつ } \dom(s) = \lambda \in \Lim), \\
+    \emptyset & (\text{それ以外})
+  \end{cases}
+\]
+で規定する。すなわち $\alpha^0 = 1$、$\alpha^{\gamma^+} = \alpha^\gamma \cdot \alpha$、および $\lambda \in \Lim$ に対し $0^\lambda = 0$、$\alpha > 0$ のとき $\alpha^\lambda = \sup_{\xi < \lambda} \alpha^\xi$ である。}
+\recwelldef{既定義の順序数の積（\cref{rec:ch05_ord_mul}）と\cref{lem:ch05_ordinal_basics}(5) および置換公理により、すべての $\beta \in \Ord$ について $\alpha^\beta \in \Ord$ が一意に定まる。}
+\end{transfinitedef}
+
+\begin{proposition}[順序数算術の基本法則]\label{prop:ch05_ord_arith_laws}
+任意の順序数 $\alpha, \beta, \gamma \in \Ord$ に対し以下が成り立つ：
+\begin{enumerate}
+  \item \textbf{右単調性}：$\beta < \gamma \implies \alpha + \beta < \alpha + \gamma$。また $\alpha > 0$ かつ $\beta < \gamma \implies \alpha \cdot \beta < \alpha \cdot \gamma$。
+  \item \textbf{結合法則}：$(\alpha + \beta) + \gamma = \alpha + (\beta + \gamma)$、および $(\alpha \cdot \beta) \cdot \gamma = \alpha \cdot (\beta \cdot \gamma)$。
+  \item \textbf{左分配法則}：$\alpha \cdot (\beta + \gamma) = \alpha \cdot \beta + \alpha \cdot \gamma$。
+  \item \textbf{非可換性}：$1 + \omega = \omega \neq \omega + 1$、および $2 \cdot \omega = \omega \neq \omega \cdot 2$。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) 前半を $\gamma$ に関する超限帰納法（\cref{thm:ch05_transfinite_induction_ord}(2)）で示す。$\gamma = 0$ は空虚。$\gamma = \delta^+$ で $\beta < \delta^+$ なら $\beta \le \delta$ ゆえ帰納法の仮定（または $\beta = \delta$）より $\alpha + \beta \le \alpha + \delta < (\alpha + \delta)^+ = \alpha + \delta^+$ である。$\gamma \in \Lim$ で $\beta < \gamma$ なら $\beta^+ < \gamma$ ゆえ $\alpha + \beta < \alpha + \beta^+ \le \sup_{\xi < \gamma}(\alpha + \xi) = \alpha + \gamma$ である。後半も $\alpha > 0$ を固定し $\gamma$ の超限帰納法で示す：$\gamma = 0$ は空虚、$\gamma = \delta^+$ で $\beta < \delta^+$ なら $\beta \le \delta$ ゆえ $\alpha \cdot \beta \le \alpha \cdot \delta = \alpha \cdot \delta + 0 < \alpha \cdot \delta + \alpha = \alpha \cdot \delta^+$（前半の右単調性）、$\gamma \in \Lim$ で $\beta < \gamma$ なら $\beta^+ < \gamma$ ゆえ $\alpha \cdot \beta < \alpha \cdot \beta^+ \le \sup_{\xi < \gamma}(\alpha \cdot \xi) = \alpha \cdot \gamma$ である。
+
+(2) 加法の結合法則を $\gamma$ の超限帰納法で示す。$\gamma = 0$ のとき $(\alpha + \beta) + 0 = \alpha + \beta = \alpha + (\beta + 0)$。$\gamma = \delta^+$ のとき、帰納法の仮定より
+\[
+  (\alpha + \beta) + \delta^+ = \bigl((\alpha + \beta) + \delta\bigr)^+ = \bigl(\alpha + (\beta + \delta)\bigr)^+ = \alpha + (\beta + \delta)^+ = \alpha + (\beta + \delta^+).
+\]
+$\gamma \in \Lim$ のとき、(1) より $\beta + \gamma = \sup_{\xi < \gamma}(\beta + \xi)$ は極限順序数であり、任意の $\eta < \beta + \gamma$ に対しある $\xi < \gamma$ で $\eta \le \beta + \xi$ ゆえ $\alpha + \eta \le \alpha + (\beta + \xi) = (\alpha + \beta) + \xi \le (\alpha + \beta) + \gamma$ となる。逆向きの不等式も各 $\xi < \gamma$ で $(\alpha + \beta) + \xi = \alpha + (\beta + \xi) < \alpha + (\beta + \gamma)$ より従うから、$(\alpha + \beta) + \gamma = \alpha + (\beta + \gamma)$ を得る。
+
+(3) 左分配法則を $\gamma$ の超限帰納法で示す。$\gamma = 0$ のとき $\alpha \cdot (\beta + 0) = \alpha \cdot \beta = \alpha \cdot \beta + 0 = \alpha \cdot \beta + \alpha \cdot 0$。$\gamma = \delta^+$ のとき、帰納法の仮定と加法の結合法則より
+\[
+  \alpha \cdot (\beta + \delta^+) = \alpha \cdot (\beta + \delta)^+ = \alpha \cdot (\beta + \delta) + \alpha = (\alpha \cdot \beta + \alpha \cdot \delta) + \alpha = \alpha \cdot \beta + (\alpha \cdot \delta + \alpha) = \alpha \cdot \beta + \alpha \cdot \delta^+.
+\]
+$\gamma \in \Lim$ のとき、$\alpha = 0$ なら両辺 $0$。$\alpha > 0$ なら $\beta + \gamma \in \Lim$ かつ $\alpha \cdot \gamma \in \Lim$ であり、$\alpha \cdot (\beta + \gamma) = \sup_{\xi < \gamma} \alpha \cdot (\beta + \xi) = \sup_{\xi < \gamma} (\alpha \cdot \beta + \alpha \cdot \xi) = \alpha \cdot \beta + \sup_{\xi < \gamma}(\alpha \cdot \xi) = \alpha \cdot \beta + \alpha \cdot \gamma$ を得る（各上限の一致は (1) の右単調性から両方向の不等式で確認される）。
+
+乗法の結合法則も (3) を用いて $\gamma$ の超限帰納法で検証される：$\gamma = 0$ で $0 = 0$、$\gamma = \delta^+$ で $(\alpha \cdot \beta) \cdot \delta^+ = (\alpha \cdot \beta) \cdot \delta + \alpha \cdot \beta = \alpha \cdot (\beta \cdot \delta) + \alpha \cdot \beta = \alpha \cdot (\beta \cdot \delta + \beta) = \alpha \cdot (\beta \cdot \delta^+)$、$\gamma \in \Lim$ で $\alpha = 0$ または $\beta = 0$ なら両辺 $0$ であり、$\alpha > 0$ かつ $\beta > 0$ なら $\beta \cdot \gamma \in \Lim$ ゆえ (1) の右単調性から両辺の上限が一致する。
+
+(4) 定義より $1 + \omega = \sup_{n < \omega}(1 + n) = \omega$ であるが、$\omega + 1 = \omega^+ = \omega \cup \{\omega\} > \omega$ である。また $2 \cdot \omega = \sup_{n < \omega}(2 \cdot n) = \omega$ であるが、$\omega \cdot 2 = \omega \cdot 1 + \omega = \omega + \omega > \omega$ である。
+\end{proof}
+
+次に、任意の整列集合がちょうど 1 つの順序数と順序同型であることを示す。
+
+\begin{lemma}[順序数間の順序同型の剛性]\label{lem:ch05_ord_rigidity}
+\begin{enumerate}
+  \item 整列集合 $(A, <)$ に対し、$f \colon A \to A$ が狭義単調増加（$x < y \implies f(x) < f(y)$）ならば、すべての $x \in A$ で $x \le f(x)$ である。
+  \item 2 つの順序数 $\alpha, \beta \in \Ord$ について $(\alpha, \in) \cong (\beta, \in)$ ならば、$\alpha = \beta$ であり順序同型写像は恒等写像 $\id_\alpha$ のみである。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) もし $X = \{x \in A \mid f(x) < x\}$ が非空なら最小元 $m \in X$ をとる。すると $f(m) < m$ ゆえ狭義単調性より $f(f(m)) < f(m)$ となり $f(m) \in X$ となるが、これは $m$ の最小性に矛盾する。よって $X = \emptyset$ である。
+
+(2) $f \colon \alpha \to \beta$ を順序同型とすると、$f^{-1} \colon \beta \to \alpha$ も順序同型である。背理法により $\alpha \neq \beta$ と仮定し、対称性より一般性を失わず $\alpha < \beta$ とする。すると $f \colon \alpha \to \beta$ の逆写像 $g = f^{-1} \colon \beta \to \alpha \subseteq \beta$ は $(\beta, \in)$ から $(\beta, \in)$ への狭義単調写像ゆえ (1) より $g(\alpha) \ge \alpha$ である。ところが $g(\alpha) \in \alpha$ ゆえ $g(\alpha) < \alpha$ であり矛盾する。よって $\alpha = \beta$ である。このとき $f$ と $f^{-1}$ の双方に (1) を適用すれば $\forall \xi \in \alpha\,(\xi \le f(\xi) \land f(\xi) \le \xi)$ すなわち $f = \id_\alpha$ を得る。
+\end{proof}
+
+\begin{theorem}[整列集合の順序型定理]\label{thm:ch05_wo_representation}
+\index{じゅんじょがた@順序型}
+任意の整列集合 $(A, <)$ に対し、$(A, <) \cong (\alpha, \in)$ を満たす順序数 $\alpha \in \Ord$ および順序同型写像 $f \colon (A, <) \to (\alpha, \in)$ が唯一存在する。この唯一の順序数 $\alpha$ を $(A, <)$ の\textbf{順序型}と呼び、$\otp(A, <)$ と記す。
+\end{theorem}
+
+\begin{transfinitedef}[label=rec:ch05_otp]{整列集合の順序型同型写像 $f \colon A \to \alpha$}
+\recbasis{\cref{thm:ch05_wf_recursion}（整礎再帰定理：整列集合 $(A, <)$ は集合的かつ整礎である）。}
+\recclassfn{各 $x \in A$ に対し $\pred_<(x) = \{y \in A \mid y < x\}$ として、クラス関数 $G \colon A \times V \to V$ を
+\[
+  G(x, s) \;=\; \ran(s) \qquad (s \text{ が関数のとき；それ以外は } \emptyset)
+\]
+と定義する。すなわち $f(x) = \{f(y) \mid y \in A \land y < x\}$ である。}
+\recwelldef{整礎再帰定理（\cref{thm:ch05_wf_recursion}(2)）により関数 $f \colon A \to V$ が一意に存在する（$A$ が集合ゆえ置換公理より $f$ および $\alpha = \ran(f)$ は集合である）。}
+\end{transfinitedef}
+
+\begin{proof}[\cref{thm:ch05_wo_representation}の証明]
+\cref{rec:ch05_otp}で定義した関数 $f \colon A \to V$ について、まずすべての $x \in A$ で $f(x) \in \Ord$ であることを整礎帰納法（\cref{thm:ch05_wf_recursion}(1)）で示す。任意の $x \in A$ に対しすべての $y < x$ で $f(y) \in \Ord$ と仮定する。$f(x) = \{f(y) \mid y < x\}$ の任意の元 $f(y)$（$y < x$）と任意の $\xi \in f(y)$ をとると、$f(y)$ の定義よりある $z < y$ で $\xi = f(z)$ である。推移律より $z < x$ ゆえ $\xi = f(z) \in f(x)$ であり、$f(x)$ は推移集合である。また $f(x) \subseteq \Ord$ ゆえ $(\in)$ で整列されており、$f(x) \in \Ord$ を得る。
+
+さらに $y < x$ ならば $f(y) \in f(x)$ であり、逆に $f(y) \in f(x)$ ならば（もし $x \le y$ とすると $x = y$ なら $f(x) \in f(x)$、$x < y$ なら $f(x) \in f(y)$ となりいずれも\cref{prop:ch04_foundation_conseq}に矛盾するので）$y < x$ である。よって $f$ は単射かつ順序保存であり、像 $\alpha = \ran(f) \subseteq \Ord$ は推移集合（$\xi \in f(x) \implies \exists y < x\,(\xi = f(y) \in \alpha)$）ゆえ $\alpha \in \Ord$ である。したがって $f \colon (A, <) \to (\alpha, \in)$ は順序同型である。一意性は\cref{lem:ch05_ord_rigidity}(2) から直ちに従う（もし $g \colon (A, <) \to (\beta, \in)$ も順序同型なら $g \circ f^{-1} \colon (\alpha, \in) \to (\beta, \in)$ が順序同型ゆえ $\alpha = \beta$ かつ $g \circ f^{-1} = \id_\alpha$、すなわち $g = f$）。
+\end{proof}
+
+% ==============================================================================
+\section{推移閉包・累積階層 \texorpdfstring{$V_\alpha$}{V\_alpha}・階数関数 \texorpdfstring{$\rk(x)$}{rank(x)}}
+\label{sec:ch05_tc_cumulative_rank}
+% ==============================================================================
+
+基礎の公理（\cref{ax:ch04_foundation}）の真の幾何学的意味は、「すべての集合は空集合から出発して冪集合と和集合を超限回繰り返すことで作られる階層 $V_\alpha$ のいずれかに属する」という事実にある。これを厳密に定式化するため、推移閉包・累積階層 $V_\alpha$・階数関数 $\rk(x)$ を \texttt{transfinitedef} で定義する。
+
+\begin{transfinitedef}[label=rec:ch05_tc]{推移閉包 $\tc(x)$}
+\index{すいいへいほう@推移閉包}
+\recbasis{\cref{thm:ch05_transfinite_recursion}（$\omega$ 上の再帰、パラメータ $x$ 付き）。}
+\recclassfn{任意の集合 $x$ に対し、$t_0(x) = x$、$t_{n+1}(x) = \bigcup t_n(x)$ を規定するクラス関数 $G_x(s) = x$（$s = \emptyset$）、$G_x(s) = \bigcup s(n)$（$\dom(s) = n^+$）によって列 $\langle t_n(x) \mid n \in \omega \rangle$ を定め、$\tc(x) = \bigcup \{t_n(x) \mid n \in \omega\}$ と定義する。}
+\recwelldef{和集合公理・置換公理により各 $t_n(x)$ および $\tc(x)$ は集合として一意に存在する。}
+\end{transfinitedef}
+
+\begin{proposition}[推移閉包の最小性]\label{prop:ch05_tc_basic}
+任意の集合 $x$ に対し、$\tc(x)$ は $x \subseteq \tc(x)$ を満たす最小の推移集合であり、$\tc(x) = x \cup \bigcup \{\tc(y) \mid y \in x\}$ が成り立つ。
+\end{proposition}
+
+\begin{proof}
+$x = t_0(x) \subseteq \tc(x)$ である。$z \in y \in \tc(x)$ ならばある $n \in \omega$ で $y \in t_n(x)$ ゆえ $z \in \bigcup t_n(x) = t_{n+1}(x) \subseteq \tc(x)$ であり、$\tc(x)$ は推移集合である。逆に $x \subseteq T$ を満たす任意の推移集合 $T$ に対し、$\omega$ 上の帰納法で $t_0(x) = x \subseteq T$、$t_n(x) \subseteq T \implies t_{n+1}(x) = \bigcup t_n(x) \subseteq \bigcup T \subseteq T$ ゆえ $\tc(x) \subseteq T$ である。等式 $\tc(x) = x \cup \bigcup \{\tc(y) \mid y \in x\}$ は、右辺 $R$ が $x \subseteq R$ を満たす推移集合ゆえ $\tc(x) \subseteq R$ であり、逆に各 $y \in x$ で $y \in \tc(x)$ ゆえ $\tc(x)$ の推移性より $y \subseteq \tc(x)$、最小性より $\tc(y) \subseteq \tc(x)$ ゆえ $R \subseteq \tc(x)$ となることで従う。
+\end{proof}
+
+\begin{transfinitedef}[label=rec:ch05_V_alpha]{von Neumann 累積階層 $V_\alpha$}
+\index{るいせきかいそう@累積階層 $V_\alpha$}
+\recbasis{\cref{thm:ch05_transfinite_recursion}（順序数上の超限再帰定理）。}
+\recclassfn{クラス関数 $G \colon V \to V$ を
+\[
+  G(s) \;=\; \begin{cases}
+    \emptyset & (s = \emptyset), \\
+    \power(s(\beta)) & (s \text{ が関数かつ } \dom(s) = \beta^+), \\
+    \bigcup \ran(s) & (s \text{ が関数かつ } \dom(s) = \lambda \in \Lim), \\
+    \emptyset & (\text{それ以外})
+  \end{cases}
+\]
+と定義し、$F(\alpha) = V_\alpha$ とおく。すなわち $V_0 = \emptyset$、$V_{\beta+1} = \power(V_\beta)$、$V_\lambda = \bigcup_{\xi < \lambda} V_\xi$（$\lambda \in \Lim$）である。また累積階層全体のクラスを $\WF = \bigcup_{\alpha \in \Ord} V_\alpha$ と記す。}
+\recwelldef{冪集合公理（\cref{ax:ch04_powerset}）・置換公理・和集合公理により、すべての $\alpha \in \Ord$ について $V_\alpha$ は集合として一意に存在する。}
+\end{transfinitedef}
+
+\begin{proposition}[累積階層 $V_\alpha$ の基本性質]\label{prop:ch05_V_alpha_props}
+任意の順序数 $\alpha, \beta \in \Ord$ に対し以下が成り立つ：
+\begin{enumerate}
+  \item $V_\alpha$ は推移集合である。
+  \item $\alpha \le \beta \implies V_\alpha \subseteq V_\beta$。
+  \item $V_\alpha \cap \Ord = \alpha$。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $\alpha$ の超限帰納法で示す。$\alpha = 0$ のとき $V_0 = \emptyset$ は推移的。$\alpha = \beta^+$ のとき $V_\beta$ が推移的と仮定し $y \in x \in V_{\beta+1} = \power(V_\beta)$ とすると、$x \subseteq V_\beta$ ゆえ $y \in V_\beta$、$V_\beta$ の推移性より $y \subseteq V_\beta$ すなわち $y \in \power(V_\beta) = V_{\beta+1}$ である。$\alpha \in \Lim$ のとき、推移集合の和集合 $\bigcup_{\xi < \alpha} V_\xi$ は推移的である。
+
+(2) 固定した $\alpha$ に対し $\beta \ge \alpha$ の超限帰納法で示す。$\beta = \alpha$ は等号。$\beta = \gamma^+$（$\alpha \le \gamma$）のとき、帰納法の仮定 $V_\alpha \subseteq V_\gamma$ と (1) の $V_\gamma$ の推移性（$z \in V_\gamma \implies z \subseteq V_\gamma \implies z \in \power(V_\gamma) = V_{\gamma+1}$）より $V_\alpha \subseteq V_\gamma \subseteq V_{\gamma+1}$ である。$\beta \in \Lim$（$\alpha < \beta$）のときは $V_\alpha \subseteq \bigcup_{\xi < \beta} V_\xi = V_\beta$ である。
+
+(3) $\alpha$ の超限帰納法で示す。$\alpha = 0$ のとき $V_0 \cap \Ord = \emptyset = 0$。$\alpha = \beta^+$ のとき、帰納法の仮定 $V_\beta \cap \Ord = \beta$ より、任意の順序数 $\gamma$ に対し
+\[
+  \gamma \in V_{\beta+1} \iff \gamma \subseteq V_\beta \iff \gamma \subseteq V_\beta \cap \Ord = \beta \iff \gamma \le \beta \iff \gamma \in \beta^+.
+\]
+$\alpha \in \Lim$ のとき、$V_\alpha \cap \Ord = \bigcup_{\xi < \alpha}(V_\xi \cap \Ord) = \bigcup_{\xi < \alpha} \xi = \alpha$ である。
+\end{proof}
+
+\begin{transfinitedef}[label=rec:ch05_rank]{階数関数 $\rk(x)$}
+\index{かいすう@階数（集合）}
+\recbasis{\cref{thm:ch05_wf_recursion}（整礎再帰定理：基礎の公理により $(V, \in)$ は整礎かつ集合的）。}
+\recclassfn{クラス関数 $G \colon V \times V \to V$ を
+\[
+  G(x, s) \;=\; \bigcup \bigl\{ (s(y))^+ \;\big|\; y \in x \bigr\} \qquad (s \text{ が関数かつ } \dom(s) = x \text{ のとき；それ以外は } \emptyset)
+\]
+と定義し、$F(x) = \rk(x)$ とおく。すなわち $\rk(x) = \sup\{\rk(y) + 1 \mid y \in x\}$ である（特に $\rk(\emptyset) = 0$）。}
+\recwelldef{置換公理と\cref{lem:ch05_ordinal_basics}(4),(5) および整礎帰納法により、すべての集合 $x \in V$ に対して $\rk(x) \in \Ord$ が一意に定まる。}
+\end{transfinitedef}
+
+\begin{theorem}[基礎の公理と累積階層の特徴づけ]\label{thm:ch05_foundation_equiv_V}
+\begin{enumerate}
+  \item $\ZF$ において、すべての集合 $x$ は $x \subseteq V_{\rk(x)}$（すなわち $x \in V_{\rk(x)+1}$）を満たし、さらに $\rk(x) = \min\{\alpha \in \Ord \mid x \subseteq V_\alpha\}$ である。特に $V = \WF = \bigcup_{\alpha \in \Ord} V_\alpha$ である。
+  \item 逆に、基礎の公理を除いた $\ZF$ の公理系のもとで $V = \bigcup_{\alpha \in \Ord} V_\alpha$ が成り立つならば、基礎の公理（\cref{ax:ch04_foundation}）が導かれる。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) $(V, \in)$ 上の整礎帰納法（\cref{thm:ch05_wf_recursion}(1)）で「すべての $x \in V$ で $x \subseteq V_{\rk(x)}$ かつ任意の $\alpha < \rk(x)$ で $x \not\subseteq V_\alpha$」を示す。任意の $x \in V$ に対しすべての $y \in x$ で主張が成り立つと仮定する。各 $y \in x$ に対し $\rk(y) + 1 \le \rk(x)$ ゆえ、帰納法の仮定と\cref{prop:ch05_V_alpha_props}(2) より $y \in V_{\rk(y)+1} \subseteq V_{\rk(x)}$ である。ゆえに $x \subseteq V_{\rk(x)}$ である。一方、もしある $\alpha < \rk(x) = \sup\{\rk(y)+1 \mid y \in x\}$ で $x \subseteq V_\alpha$ ならば、上限の定義よりある $y \in x$ で $\alpha < \rk(y) + 1$ すなわち $\alpha \le \rk(y)$ である。この $y \in x \subseteq V_\alpha$ に対して、$V_\alpha$ の構成よりある $\beta < \alpha$ で $y \in V_{\beta+1} = \power(V_\beta)$ すなわち $y \subseteq V_\beta$ となるが、$\beta < \alpha \le \rk(y)$ ゆえ帰納法の仮定（$\rk(y)$ の最小性）に矛盾する。したがって $\rk(x) = \min\{\alpha \in \Ord \mid x \subseteq V_\alpha\}$ であり、$x \in V_{\rk(x)+1} \subseteq \WF$ である。
+
+(2) $V = \bigcup_{\alpha \in \Ord} V_\alpha$ を仮定し、任意の非空集合 $x$ をとる。クラス $\{\alpha \in \Ord \mid \exists y \in x\,(y \in V_{\alpha+1})\}$ は非空ゆえ\cref{thm:ch05_transfinite_induction_ord}(1) より最小元 $\alpha_0$ を持ち、ある $y \in x \cap V_{\alpha_0+1}$ が存在する。すると $y \subseteq V_{\alpha_0}$ である。もしある $z \in y \cap x$ が存在すると $z \in V_{\alpha_0}$ ゆえある $\beta < \alpha_0$ で $z \in V_{\beta+1}$ となり、$\alpha_0$ の最小性に矛盾する。したがって $y \cap x = \emptyset$ であり、基礎の公理が成り立つ。
+\end{proof}
+
+% ==============================================================================
+\section{Mostowski 崩壊補題}
+\label{sec:ch05_mostowski}
+% ==============================================================================
+
+集合論のモデル理論（第III部の $L$ や第VI部の超冪 $\Ult(V, U)$）では、与えられた構造 $(A, R)$ を「本物の帰属関係 $\in$ を持つ推移クラス $(M, \in)$」へ同型写像で折り畳む操作が頻繁に現れる。これを保証するのが\textbf{Mostowski 崩壊補題}である。
+
+\begin{definition}[外延的関係]\label{def:ch05_extensional_rel}
+クラス $A$ 上の 2 項クラス関係 $R$ が\textbf{外延的}\index{がいえんてきかんけい@外延的関係}（extensional）であるとは、
+\[
+  \forall x, y \in A\,\bigl(\pred_R(x) = \pred_R(y) \to x = y\bigr)
+\]
+を満たすことをいう。
+\end{definition}
+
+\begin{transfinitedef}[label=rec:ch05_mostowski_collapse]{Mostowski 崩壊写像 $\pi$}
+\index{もすとふすきーほうかいしゃぞう@Mostowski 崩壊写像}
+\recbasis{\cref{thm:ch05_wf_recursion}（整礎再帰定理：クラス $A$ 上の整礎かつ集合的な関係 $R$ に対して適用）。}
+\recclassfn{クラス関数 $G \colon A \times V \to V$ を
+\[
+  G(x, s) \;=\; \ran(s) \qquad (s \text{ が関数かつ } \dom(s) = \pred_R(x) \text{ のとき；それ以外は } \emptyset)
+\]
+と定義し、$F(x) = \pi(x)$ とおく。すなわちすべての $x \in A$ に対し $\pi(x) = \{\pi(y) \mid y \in \pred_R(x)\}$ である。}
+\recwelldef{整礎再帰定理（\cref{thm:ch05_wf_recursion}(2)）および置換公理により、各 $x \in A$ に対する $\pi(x)$ は集合として一意に定まり、クラス関数 $\pi \colon A \to V$ が一意に存在する。}
+\end{transfinitedef}
+
+\begin{theorem}[Mostowski 崩壊補題]\label{thm:ch05_mostowski}
+\index{もすとふすきーほうかいほだい@Mostowski 崩壊補題}
+$R$ をクラス $A$ 上の整礎・集合的・外延的な 2 項関係とする。このとき、推移クラス $M$ および全単射クラス関数 $\pi \colon A \to M$ が唯一存在して、
+\[
+  \forall x, y \in A\,\bigl(y \mathrel{R} x \leftrightarrow \pi(y) \in \pi(x)\bigr)
+\]
+を満たす。さらに $A$ が集合ならば $M$ も集合である。
+\end{theorem}
+
+\begin{proof}
+\cref{rec:ch05_mostowski_collapse}のクラス関数 $\pi \colon A \to V$ とその像クラス $M = \{\pi(x) \mid x \in A\}$ をとる（$A$ が集合なら置換公理より $M$ も集合である）。
+
+\emph{ステップ 1（$M$ の推移性）：}
+任意の $u \in \pi(x) \in M$ に対し、$\pi(x) = \{\pi(y) \mid y \in \pred_R(x)\}$ ゆえある $y \in \pred_R(x) \subseteq A$ で $u = \pi(y) \in M$ である。よって $M$ は推移クラスである。
+
+\emph{ステップ 2（$\pi$ の単射性）：}
+クラス $C = \{x \in A \mid \forall z \in A\,(\pi(x) = \pi(z) \to x = z)\}$ に整礎帰納法（\cref{thm:ch05_wf_recursion}(1)）を適用する。任意の $x \in A$ に対し $\pred_R(x) \subseteq C$ と仮定し、$z \in A$ が $\pi(x) = \pi(z)$ を満たすとする。任意の $y \in \pred_R(x)$ に対し $\pi(y) \in \pi(x) = \pi(z)$ ゆえある $w \in \pred_R(z)$ で $\pi(y) = \pi(w)$ である。$y \in \pred_R(x) \subseteq C$ ゆえ $y = w \in \pred_R(z)$ である。逆に任意の $w \in \pred_R(z)$ に対し $\pi(w) \in \pi(z) = \pi(x)$ ゆえある $y \in \pred_R(x)$ で $\pi(w) = \pi(y)$、$y \in C$ より $w = y \in \pred_R(x)$ である。よって $\pred_R(x) = \pred_R(z)$ を得、$R$ の外延性より $x = z$ である。したがって $x \in C$ であり、整礎帰納法より $C = A$、すなわち $\pi$ は単射である。
+
+\emph{ステップ 3（同型性）：}
+$y \mathrel{R} x$ ならば定義より直ちに $\pi(y) \in \pi(x)$ である。逆に $\pi(y) \in \pi(x)$ ならばある $w \in \pred_R(x)$ で $\pi(y) = \pi(w)$ であり、ステップ 2 の単射性より $y = w \in \pred_R(x)$ すなわち $y \mathrel{R} x$ である。
+
+\emph{ステップ 4（一意性）：}
+別の推移クラス $M'$ と同型写像 $\pi' \colon (A, R) \to (M', \in)$ が存在するとする。任意の $x \in A$ に対し、$u \in \pi'(x)$ ならば $M'$ の推移性より $u \in M'$ ゆえある $y \in A$ で $u = \pi'(y)$、同型性より $y \mathrel{R} x$ である。したがって $\pi'(x) = \{\pi'(y) \mid y \in \pred_R(x)\}$ を満たす。よって整礎再帰の一意性（\cref{thm:ch05_wf_recursion}(2)）より $\pi' = \pi$ であり、$M' = \ran(\pi') = \ran(\pi) = M$ である。
+\end{proof}
+
+\begin{outlookbox}{第6章への展望：選択公理と無限の大きさ（基数）}
+本章では整列集合の「並び方」を順序数 $\Ord$ で分類した。しかし無限集合には同じ「大きさ」を持ちながら異なる整列順序が無限に存在する（たとえば $\omega$ と $\omega + 1$ は全単射を持つが順序同型ではない）。次章では選択公理 $\AC$ を本格的に展開し（Zorn の補題・整列可能定理との同値性）、各集合の「大きさ」を最小の順序数として定義する\textbf{基数} $\Card$、アレフ列 $\aleph_\alpha$・ベート列 $\beth_\alpha$、共終数 $\cf(\alpha)$、および基数算術の基本定理群を構築する。
+\end{outlookbox}

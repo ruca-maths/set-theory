@@ -1,0 +1,152 @@
+\chapter{巨大基数論の最前線 — 超冪公理 \texorpdfstring{$\UA$}{UA} と Exacting 基数}\label{ch:ch22}
+
+第19章〜第21章で築き上げた到達不能基数から $I_0$・Kunen 不整合限界に至る古典的巨大基数階層の上で、2010年代後半から2020年代にかけて、集合論的宇宙 $V$ の大域構造をめぐる\textbf{二大最前線}が劇的に対峙する展開を迎えた。
+
+第 1 の潮流は、Kunen による $L[U]$ の比較理論（\cref{rem:ch19_kunen_LU}）を任意の超冪へ抽象化した Gabriel Goldberg の\textbf{超冪公理 $\UA$}（Ultrapower Axiom）と、W.\ Hugh Woodin の \textbf{$\HOD$ 予想・Ultimate-$L$ プログラム}である\cite{goldberg2017ua,goldberg2018ua_eq,goldberg2020ua}。ここでは $V$ が $\HOD$ に近い「正準的内部モデル」としての秩序をもち、巨大基数間の順序が線形化される。
+
+第 2 の潮流は、2024年〜2026年にかけて Juan P.\ Aguilera、Joan Bagaria、Gabriel Goldberg、Philipp Lücke、Alejandro Poveda らによって開拓された\textbf{構造的反映}と \textbf{exacting 基数・ultraexacting 基数}の理論である\cite{aguilera2024exacting,aguilera2025beyondhod,lucke2026exacting}。これらの基数は $\ZFC$ と無矛盾でありながら $V \neq \HOD$ を必然的に導き、拡張可能基数と結合すれば Woodin の $\HOD$ 予想を反証する可能性を秘めている。本章では、まず $\UA$ の基本定義と Mitchell 順序の整列線形化定理を完全に証明し、続いて exacting / ultraexacting 基数の厳密定義と現代的最前線を展望する。
+
+\section{内部超冪比較・Mitchell 順序・超冪公理 \texorpdfstring{$\UA$}{UA}}
+
+クラス超冪 $j_U \colon V \to M_U = \Ult(V, U)$ が与えられたとき、推移的内部モデル $M_U$ の内部に属する超フィルター $W \in M_U$ による超冪 $i \colon M_U \to \Ult(M_U, W)$ を\textbf{内部超冪}と呼ぶ。2 つの超冪が共通のモデルへ内部超冪によって合流できるという比較原理が\textbf{超冪公理 $\UA$} である\cite{goldberg2020ua}。
+
+\begin{definition}[内部超冪比較・超冪公理 $\UA$・Mitchell 順序・Rudin--Frolík 順序]\label{def:ch22_UA_and_orders}
+\leavevmode
+\begin{enumerate}
+  \item 推移的クラス $M \Models \ZFC$ に対し、$M$ 内の $\omega_1$-完備超フィルター $W \in M$ から $M$ 内で構成される超冪埋め込み $i \colon M \to \Ult(M, W)$ を $M$ の\textbf{内部超冪}\index{ないぶちょうべき@内部超冪（internal ultrapower）}（internal ultrapower）と呼ぶ。
+  \item $V$ の 2 つの超冪埋め込み $j_0 \colon V \to M_0$、$j_1 \colon V \to M_1$（それぞれ $\omega_1$-完備超フィルター $U_0, U_1$ による）に対し、$M_0$ の内部超冪 $i_0 \colon M_0 \to N$ と $M_1$ の内部超冪 $i_1 \colon M_1 \to N$ が共通の推移的クラス $N$ をもち、かつ
+  \[
+    i_0 \circ j_0 = i_1 \circ j_1
+  \]
+  を満たすとき、組 $(i_0, i_1)$ を $(j_0, j_1)$ の\textbf{内部比較}\index{ないぶひかく@内部比較（internal comparison）}（internal comparison）という。
+  \item \textbf{超冪公理}\index{ちょうべきこうり@超冪公理（$\UA$）} $\UA$（Ultrapower Axiom）とは、$V$ の任意の 2 つの超冪埋め込み $(j_0, j_1)$ が内部比較をもつ、という公理である。
+  \item 可測基数 $\kappa$ 上の正規測度 $U, W$ に対して、\textbf{Mitchell 順序}\index{みっちぇるじゅんじょ@Mitchell 順序（$\triangleleft$）}（Mitchell order）$\triangleleft$ を
+  \[
+    U \triangleleft W \iff U \in \Ult(V, W)
+  \]
+  で定義する。また $\omega_1$-完備超フィルター $U, W$ に対し、ある内部超冪 $i \colon \Ult(V, U) \to \Ult(V, W)$ が存在して $j_W = i \circ j_U$ となるとき $U \le_{\mathrm{RF}} W$ と書き、これを\textbf{Rudin--Frolík 順序}\index{るーでぃんふろりーくじゅんじょ@Rudin--Frolík 順序（$\le_{\mathrm{RF}}$）}と呼ぶ。
+\end{enumerate}
+\end{definition}
+
+まず $\ZFC$ だけで、Mitchell 順序 $\triangleleft$ が厳密な整礎関係であることを証明する。
+
+\begin{theorem}[Mitchell 順序の整礎性（$\ZFC$）]\label{thm:ch22_mitchell_wf}
+$\ZFC$ において、可測基数 $\kappa$ 上の任意の正規測度 $U, W$ に対して、
+\[
+  U \triangleleft W \implies j_U(\kappa) < j_W(\kappa)
+\]
+が成り立つ。特に $\triangleleft$ は非反射的・非対称的であり、かつ整礎的（無限降下列をもたない）である。
+\end{theorem}
+\begin{proof}
+$U \triangleleft W$、すなわち $U \in M_W := \Ult(V, W)$ と仮定する。\cref{prop:ch19_measurable_wc} より $\kappa$ は $V$ で強到達不能基数であるから、$j_W \colon V \to M_W$ の初等性より $j_W(\kappa)$ は $M_W$ 内で強到達不能基数である。特に $\kappa < j_W(\kappa)$ であるから $M_W \Models \bigl(2^\kappa < j_W(\kappa)\bigr)$ である。
+
+他方、\cref{thm:ch19_measurable_iff_embedding} より ${}^\kappa M_W \subseteq M_W$ であるから、すべての関数 $f \colon \kappa \to \kappa$ は $M_W$ に属し、${}^\kappa \kappa = ({}^\kappa \kappa)^{M_W} \in M_W$ である。仮定より $U \in M_W$ であるから、${}^\kappa \kappa$ 上の同値関係 $\sim_U$ および厳密整列順序 $<_U$（$[f]_U <_U [g]_U \iff \{\alpha < \kappa \mid f(\alpha) < g(\alpha)\} \in U$）はともにパラメータ $U$ を用いて $M_W$ 内で定義可能であり、商構造 $({}^\kappa \kappa / U, <_U)$ は $M_W$ の集合である。
+
+Łoś の定理と $\Ult(V, U)$ の定義より、$({}^\kappa \kappa / U, <_U)$ の順序型は正確に $j_U(\kappa)$ である。順序型の一意性（\cref{thm:ch05_wo_representation}）は推移モデル $M_W$ に対して絶対的であるから、$M_W$ は ${}^\kappa \kappa$ から $j_U(\kappa)$ への全射をもち、したがって
+\[
+  M_W \Models \bigl(|j_U(\kappa)| \le |{}^\kappa \kappa| = 2^\kappa\bigr)
+\]
+が成り立つ。これと $M_W \Models \bigl(2^\kappa < j_W(\kappa)\bigr)$ を合わせると $j_U(\kappa) < j_W(\kappa)$ を得る。
+
+この単調性 $U \triangleleft W \implies j_U(\kappa) < j_W(\kappa)$ より、$U \triangleleft U$ は $j_U(\kappa) < j_U(\kappa)$ を導き不可能（非反射性）、$U \triangleleft W \land W \triangleleft U$ は $j_U(\kappa) < j_W(\kappa) < j_U(\kappa)$ を導き不可能（非対称性）、また無限降下列 $\cdots \triangleleft U_2 \triangleleft U_1 \triangleleft U_0$ は順序数の無限降下列 $\cdots < j_{U_2}(\kappa) < j_{U_1}(\kappa) < j_{U_0}(\kappa)$ を導き基礎の公理に矛盾する（整礎性）。
+\end{proof}
+
+$\ZFC$ だけでは一般の可測基数上の正規測度は Mitchell 順序で比較不能になり得るが、超冪公理 $\UA$ を仮定すると、驚くほど簡潔な論証で\textbf{線形性}（ひいては厳密整列性）が証明される\cite{goldberg2020ua}。
+
+\begin{theorem}[$\UA$ 下での Mitchell 順序の整列線形性（Goldberg）]\label{thm:ch22_UA_mitchell_linear}
+$\ZFC + \UA$ において、任意の可測基数 $\kappa$ 上の正規測度全体の集合 $\mathcal{U}_{\mathrm{norm}}(\kappa)$ 上の Mitchell 順序 $\triangleleft$ は厳密な整列順序（非反射的・推移的・線形・整礎的）である。
+\end{theorem}
+\begin{proof}
+非反射性と整礎性は \cref{thm:ch22_mitchell_wf} で示されている。まず線形性を証明する。$U_0, U_1 \in \mathcal{U}_{\mathrm{norm}}(\kappa)$ を任意の 2 つの正規測度とし、それぞれの超冪埋め込みを $j_0 \colon V \to M_0$、$j_1 \colon V \to M_1$ とする。$\UA$ により内部比較 $i_0 \colon M_0 \to N$（$M_0$ 内の超フィルター $W_0 \in M_0$ による内部超冪）と $i_1 \colon M_1 \to N$（$M_1$ 内の超フィルター $W_1 \in M_1$ による内部超冪）が存在し、$i_0 \circ j_0 = i_1 \circ j_1$ を満たす。
+
+順序数 $i_0(\kappa)$ と $i_1(\kappa)$ の大小で 3 通りの場合分けを行う。なお $U_0, U_1$ は正規測度であるから、任意の $A \subseteq \kappa$ に対して $A \in U_0 \iff \kappa \in j_0(A)$ かつ $A \in U_1 \iff \kappa \in j_1(A)$ が成り立つ。
+
+\textbf{場合 1（$i_0(\kappa) = i_1(\kappa)$）}：任意の $A \subseteq \kappa$ に対し、初等性と $i_0 \circ j_0 = i_1 \circ j_1$ より
+\begin{align*}
+  A \in U_0
+  &\iff \kappa \in j_0(A)
+  \iff i_0(\kappa) \in i_0(j_0(A)) \\
+  &\iff i_1(\kappa) \in i_1(j_1(A))
+  \iff \kappa \in j_1(A)
+  \iff A \in U_1
+\end{align*}
+となり、$U_0 = U_1$ である。
+
+\textbf{場合 2（$i_0(\kappa) < i_1(\kappa)$）}：任意の $A \subseteq \kappa$ に対して、$\crit(j_1) = \kappa$ ゆえ $j_1(A) \cap \kappa = A$ である。これに $i_1$ を適用すると $i_1(j_1(A)) \cap i_1(\kappa) = i_1(A)$ を得る。したがって $i_0(\kappa) < i_1(\kappa)$ より、任意の $A \subseteq \kappa$ に対して
+\begin{align*}
+  A \in U_0
+  &\iff \kappa \in j_0(A)
+  \iff i_0(\kappa) \in i_0(j_0(A)) = i_1(j_1(A)) \\
+  &\iff i_0(\kappa) \in i_1(j_1(A)) \cap i_1(\kappa) = i_1(A)
+\end{align*}
+が成り立つ。ここで $i_1 \colon M_1 \to N = \Ult(M_1, W_1)$ は $M_1$ の\textbf{内部超冪}であるから、$N$ の元 $i_0(\kappa)$ は $M_1$ に属するある関数 $f \in M_1$ によって $i_0(\kappa) = \pi([f]_{W_1})$ と表現される。また ${}^\kappa M_1 \subseteq M_1$ より $\power(\kappa) = \power(\kappa)^{M_1} \in M_1$ である。ゆえに
+\[
+  U_0 = \bigl\{ A \in \power(\kappa)^{M_1} \bigm| i_0(\kappa) \in i_1(A) \bigr\}
+  = \bigl\{ A \in \power(\kappa)^{M_1} \bigm| \{x \mid f(x) \in A\} \in W_1 \bigr\}
+\]
+はパラメータ $W_1, f \in M_1$ を用いて $M_1$ 内で分出公理により定義される集合であり、$U_0 \in M_1$ すなわち $U_0 \triangleleft U_1$ を得る。
+
+\textbf{場合 3（$i_1(\kappa) < i_0(\kappa)$）}：場合 2 と $0, 1$ の役割を入れ替えることで $U_1 \triangleleft U_0$ を得る。
+
+以上により任意の $U_0, U_1 \in \mathcal{U}_{\mathrm{norm}}(\kappa)$ について $U_0 = U_1$、$U_0 \triangleleft U_1$、$U_1 \triangleleft U_0$ のいずれかが成り立つ（線形性）。最後に推移性を示す：$U_0 \triangleleft U_1 \triangleleft U_2$ とすると \cref{thm:ch22_mitchell_wf} より $j_{U_0}(\kappa) < j_{U_1}(\kappa) < j_{U_2}(\kappa)$ であるから $U_0 \neq U_2$ かつ $U_2 \not\triangleleft U_0$ である。よって線形性より必然的に $U_0 \triangleleft U_2$ となる。以上により $\triangleleft$ は厳密整列順序である。
+\end{proof}
+
+$\UA$ における比較列（あるいは一般の内部モデル比較における最小不一致点による反復超冪）は、超限再帰の枠組みで次のように記述される。
+
+\begin{transfinitedef}[label={rec:ch22_comparison_iteration}]{2つのモデル $(M, U), (N, W)$ の最小不一致点による比較反復列}
+第19章の反復超冪（\cref{rec:ch19_iterated_ultrapower}）の枠組みで、2 つの可測基数内部モデル対 $(M_0, U_0)$ と $(N_0, W_0)$（例えば $M_0 = L[U_0]$、$N_0 = L[W_0]$）を比較するため、各順序数 $\alpha$ に対し推移的クラス対 $(M_\alpha, N_\alpha)$ と可換な初等埋め込み系 $i_{\xi,\alpha} \colon M_\xi \to M_\alpha$、$k_{\xi,\alpha} \colon N_\xi \to N_\alpha$ を超限再帰で定義する。
+\recbasis{\cref{thm:ch05_transfinite_recursion}（順序数上の超限再帰定理）を用いる。}
+\recclassfn{各段階 $\alpha$ で $U_\alpha = i_{0,\alpha}(U_0) \in M_\alpha$（基数 $\kappa_\alpha$ 上の正規測度）、$W_\alpha = k_{0,\alpha}(W_0) \in N_\alpha$（基数 $\lambda_\alpha$ 上の正規測度）とおく：
+\begin{itemize}
+  \item $\alpha = 0$ のとき：初期値 $(M_0, N_0)$ と恒等埋め込みを与える。
+  \item $\alpha = \beta + 1$ のとき：もし $U_\beta = W_\beta$ ならば両側とも恒等写像で停止する。そうでないとき、$\kappa_\beta < \lambda_\beta$ ならば $M_\beta$ 側のみ $U_\beta$ で超冪を取り $M_{\beta+1} = \Ult(M_\beta, U_\beta), N_{\beta+1} = N_\beta$ とする；$\lambda_\beta < \kappa_\beta$ ならば $N_\beta$ 側のみ $W_\beta$ で超冪を取る；$\kappa_\beta = \lambda_\beta$ かつ $U_\beta \neq W_\beta$ ならば両側をそれぞれ $U_\beta, W_\beta$ で同時に超冪する。
+  \item $\alpha$ が極限順序数のとき：両側の有向系の直極限を取り、Mostowski 崩壊により $(M_\alpha, N_\alpha)$ と極限埋め込みを定める。
+\end{itemize}}
+\recwelldef{各後続段階の条件分岐は $(\kappa_\beta, \lambda_\beta, U_\beta, W_\beta)$ により一意に定まり、各段階の整礎性は \cref{rec:ch19_iterated_ultrapower} と同じく Gaifman の定理で保証されるため、Mostowski 崩壊補題（\cref{thm:ch05_mostowski}）により比較反復列は一意に定まる。}
+\end{transfinitedef}
+
+\begin{remark}[$\UA$ の大域帰結と Woodin の $\HOD$ 予想・Ultimate-$L$ 予想]\label{rem:ch22_goldberg_UA_theorems}
+Goldberg は $\ZFC + \UA$ のもとで、\cref{thm:ch22_UA_mitchell_linear} をはるかに超える一連の劇的定理を証明した\cite{goldberg2017ua,goldberg2018ua_eq,goldberg2020ua}：
+\begin{enumerate}
+  \item 最小の強コンパクト基数 $\kappa$ 以上のすべての基数 $\lambda \ge \kappa$ に対して $2^\lambda = \lambda^+$（$\GCH$）が成り立つ。
+  \item $\UA$ のもとでは、最小の強コンパクト基数は超コンパクト基数であり、さらにすべての強コンパクト基数は超コンパクト基数または超コンパクト基数の可測極限である。
+  \item $\UA$ は、Woodin が提唱した\textbf{Ultimate-$L$ 予想}（超コンパクト基数などの巨大基数と両立する最も $L$ に近い正準的内部モデル $\mathrm{Ultimate}\text{-}L$ が存在し、そこで $V = \HOD$・$\GCH$・$\UA$ が成り立つという予想）と深く共鳴している。
+\end{enumerate}
+\end{remark}
+
+\section{構造的反映・Exacting 基数・Ultraexacting 基数（2024--2026 最前線）}
+
+Woodin の $\HOD$ 予想および Ultimate-$L$ 予想は、「十分大きな正則基数は $\HOD$（第10章）の中で宇宙 $V$ に極めて近い振る舞いをする（例えば $V = \HOD$ はすべての $\ZFC$-無矛盾な巨大基数公理と両立する）」という描像に基づいていた。
+
+2024年〜2025年、Aguilera・Bagaria・Goldberg・Lücke は\textbf{構造的反映}（Structural Reflection）の解析から、この描像に根本的な問いを突きつける新しい巨大基数概念——\textbf{exacting 基数}と\textbf{ultraexacting 基数}——を導入した\cite{aguilera2024exacting,aguilera2025beyondhod}。
+
+\begin{definition}[Exacting 基数および Ultraexacting 基数（Aguilera--Bagaria--Lücke, 2024）]\label{def:ch22_exacting_ultraexacting}
+$\lambda$ を非可算基数とする。
+\begin{enumerate}
+  \item 任意の順序数 $\alpha < \lambda < \beta$ に対して、$V_\lambda \cup \{\lambda\} \subseteq X$ を満たす初等部分構造 $X \elem V_\beta$ と、
+  \[
+    \alpha < \crit(j) < \lambda \quad \text{かつ} \quad j(\lambda) = \lambda
+  \]
+  を満たす初等埋め込み $j \colon X \to V_\beta$ が存在するとき、$\lambda$ を\textbf{exacting 基数}\index{えぐざくてぃんぐきすう@exacting 基数}（exacting cardinal）と呼ぶ。
+  \item 上の条件に加えてさらに
+  \[
+    j \restr V_\lambda \in X
+  \]
+  を満たす $X \elem V_\beta$ と $j \colon X \to V_\beta$ が常に存在するとき、$\lambda$ を\textbf{ultraexacting 基数}\index{うるとらえぐざくてぃんぐきすう@ultraexacting 基数}（ultraexacting cardinal）と呼ぶ。
+\end{enumerate}
+\end{definition}
+
+定義から直ちに、任意の ultraexacting 基数は exacting 基数であり、また任意の exacting 基数 $\lambda$ は $j \restr V_\lambda \colon V_\lambda \to V_\lambda$ を与えるため $I_3$ 埋め込み（\cref{def:ch21_rank_into_rank}）を随伴することが分かる。
+
+\begin{remark}[Exacting / Ultraexacting 基数の最前線（2024--2026）]\label{rem:ch22_exacting_frontier}
+Aguilera・Bagaria・Goldberg・Lücke（2024--2025）および Lücke・Poveda（2026）により、以下の画期的成果が確立されている\cite{aguilera2024exacting,aguilera2025beyondhod,lucke2026exacting}：
+\begin{enumerate}
+  \item \textbf{$V \neq \HOD$ の導出}：任意の exacting 基数 $\lambda$ は宇宙 $V$ においては特異基数である一方、$\HOD$ においては正則基数となる。したがって exacting 基数の存在は必然的に $V \neq \HOD$ を導き、従来の $\ZFC$-無矛盾な巨大基数（いずれも $V = \HOD$ と両立すると考えられてきた）の枠組みを超える。
+  \item \textbf{$\HOD$ 予想への挑戦と位置関係の繊細さ}：拡張可能基数（\cref{def:ch21_extendible_vopenka_huge}）の上に exacting 基数が存在すれば、Woodin の $\HOD$ 二分法（HOD Dichotomy）における「$V$ は $\HOD$ から遠い」側が成立し、Woodin の $\HOD$ 予想および Ultimate-$L$ 予想が反証される。対照的に、Aguilera--Bagaria--Goldberg--Lücke（2025）\cite{aguilera2025beyondhod} は、$I_2$ の無矛盾性のもとで exacting 基数と Vopěnka 原理（ひいては exacting 基数の上にある拡張可能基数）および $\HOD$ 仮説が同時に無矛盾であることを示し、基数配置の順序が決定的な役割を果たすことを明らかにした。
+  \item \textbf{$I_0$ との等無矛盾性と強制法による構成}：$\ZFC$ において ultraexacting 基数の存在は公理 $I_0$ と等無矛盾である。また $I_2$ 埋め込み $j \colon V \to M$（$\crit(j) = \kappa$）から導かれる正規測度 $U$ による Prikry 強制拡大 $V[G]$ において $\kappa$ は exacting 基数となる。さらに Lücke--Poveda（2026）は、Prikry 強制の Magidor 台積などを含む各種強制法のもとでの exacting / ultraexacting 基数の保存・破壊現象を体系的に解明している。
+\end{enumerate}
+\end{remark}
+
+\begin{outlookbox}[第 VI 部のまとめと第 VII 部への接続]
+第 VI 部（第19章〜第22章）では、到達不能基数・Mahlo 基数・弱コンパクト基数・可測基数から出発し、強基数・Woodin 基数・超コンパクト基数（Laver 関数）、拡張可能基数・巨大基数・$I_3$〜$I_0$ と Kunen の不整合定理、そして超冪公理 $\UA$ と exacting / ultraexacting 基数に至る巨大基数論の全貌を構築した。次部（第 VII 部：第23章）では、第 IV〜V 部の強制法と第 VI 部の巨大基数論を直接結合し、\textbf{Silver の持ち上げ基準}・\textbf{Laver 不滅性定理}・超コンパクト基数からの $\PFA$・$\MM$ の相対無矛盾性証明・および Prikry 強制による $\neg\mathrm{SCH}$ の構成を完全証明する。
+\end{outlookbox}

@@ -1,0 +1,331 @@
+\chapter{固有強制法と半固有強制法（Shelah の理論）}\label{ch:ch15}
+
+前章（\cref{ch:ch14}）では、有限台反復（FS）が c.c.c. を保存し、可算台反復（CS）が $\omega_1$-閉性を保存することを証明した。
+しかし、c.c.c. 強制法と $\omega_1$-閉強制法を 1 つの反復強制列に混在させると、FS 反復は極限段階で Cohen 実数を追加して $\omega_1$-閉性を壊し、一方 CS 反復は c.c.c. を保存せず、最悪の場合は極限段階で $\omega_1$ を崩壊させてしまう。
+
+1970 年代末に Saharon Shelah が導入した\textbf{固有強制法}（proper forcing）は、c.c.c. と $\omega_1$-閉の双方を真に包含しつつ、$\omega_1$ およびそのすべての定常部分集合を保存し、さらに\textbf{可算台反復（CS）の下で完全に保存される}という驚くべき性質をもつ\cite{jech2003set,fuchino_elem_sub,foremankanamori2010}。
+その鍵となる道具が、十分大きな正則基数 $\theta$ に対する $H(\theta)$（\cref{def:ch08_H_theta}）の\textbf{可算初等部分モデル} $M \elem H(\theta)$ である。
+本章では、固有強制法の定義と基本性質、$\Pkappa{\omega_1}{\lambda}$ の定常集合保存による同値特徴づけ、Shelah の固有性保存定理（CS 反復）、さらにその拡張である\textbf{半固有強制法}（semi-proper forcing）と Namba 強制・RCS 反復保存定理を展開する。
+
+% ==============================================================================
+\section{可算初等部分モデルと固有強制法}\label{sec:ch15_proper_forcing}
+
+第 8 章（\cref{thm:ch08_H_theta_model_ZFCm}）で示した通り、非可算正則基数 $\theta$ に対して $H(\theta) = \{x \mid |\tc(x)| < \theta\}$ は $\ZFCm$ の推移モデルである。
+強制半順序 $\Pbb$ に対し $\theta$ を十分大きくとれば（たとえば $\theta > (2^{|\Pbb|})^+$）、$\Pbb, \power(\Pbb), \power(\power(\Pbb))$ や必要な $\Pbb$-名前がすべて $H(\theta)$ に属する。
+Löwenheim--Skolem の定理（\cref{thm:ch02_downward_ls}）により、任意の集合 $a \in H(\theta)$ に対して $a \in M$ なる可算初等部分構造 $M \elem H(\theta)$ が存在する。
+直観的には、「$M$ の外にいる条件 $q \in \Pbb$ が、$M$ の中にあるすべての稠密集合を $M$ の内部だけで処理し切れる」とき、強制拡大 $M[G]$ は $M$ に新しい順序数を紛れ込ませず、結果として $\omega_1$ を守る。
+
+\begin{definition}[$(M, \Pbb)$-ジェネリック条件と固有強制法]\label{def:ch15_M_generic_and_proper}
+\index{じぇねりっくじょうけん@$(M, \Pbb)$-ジェネリック条件 ($(M, \Pbb)$-generic condition)}
+\index{こゆうきょうせいほう@固有強制法 (proper forcing)}
+$(\Pbb, \le, \oneP)$ を強制半順序とする。
+\begin{enumerate}
+  \item $\theta$ を $\Pbb, \power(\Pbb) \in H(\theta)$ なる正則基数、$M \elem H(\theta)$ を $\Pbb \in M$ なる可算初等部分構造とする。
+  条件 $q \in \Pbb$ が\textbf{$(M, \Pbb)$-ジェネリック条件}（$(M, \Pbb)$-generic condition）であるとは、$M$ に属する $\Pbb$ のすべての極大反鎖 $A \in M$ に対して、$A \cap M$ が $q$ の下で前稠密（すなわち $\forall r \le q\,\exists a \in A \cap M\,(r \compat a)$）であることをいう。
+  \item $\Pbb$ が\textbf{固有}（proper）であるとは、十分大きなすべての正則基数 $\theta$（具体的には $\theta > (2^{|\Pbb|})^+$）と、$\Pbb \in M$ なるすべての可算初等部分構造 $M \elem H(\theta)$、および任意の条件 $p \in \Pbb \cap M$ に対して、$q \le p$ なる $(M, \Pbb)$-ジェネリック条件 $q \in \Pbb$ が存在することをいう。
+\end{enumerate}
+\end{definition}
+
+$(M, \Pbb)$-ジェネリック条件には、反鎖・稠密集合・順序数の名前の 3 通りの完全に同値な特徴づけがある。
+
+\begin{proposition}[$(M, \Pbb)$-ジェネリック条件の同値特徴づけ]\label{prop:ch15_generic_cond_equiv}
+$\theta$ を $\Pbb, \power(\Pbb) \in H(\theta)$ なる正則基数、$M \elem H(\theta)$ を $\Pbb \in M$ なる可算初等部分構造、$q \in \Pbb$ とする。次の 3 条件は同値である：
+\begin{enumerate}
+  \item $q$ は $(M, \Pbb)$-ジェネリック条件である（すべての極大反鎖 $A \in M$ に対し $A \cap M$ が $q$ の下で前稠密）。
+  \item $M$ に属する $\Pbb$ のすべての稠密部分集合 $D \in M$ に対して、$D \cap M$ は $q$ の下で前稠密である（すなわち $q \forces_{\Pbb} \name{G} \cap \checkname{D} \cap \checkname{M} \neq \emptyset$）。
+  \item $M$ に属する任意の $\Pbb$-名前 $\name{\alpha} \in M$ が $\oneP \forces_{\Pbb} \name{\alpha} \in \Ord$ を満たすならば、$q \forces_{\Pbb} \name{\alpha} \in \checkname{M}$ である。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\textbf{(1)$\implies$(2)}：$D \in M$ を $\Pbb$ の稠密集合とする。$H(\theta)$ は「$D$ に含まれる極大反鎖 $A \subseteq D$ が存在する」を満たす（Zorn の補題は $\power(\Pbb) \in H(\theta)$ の下で $H(\theta)$ に相対化される）。
+$M \elem H(\theta)$ かつ $\Pbb, D \in M$ なので、ある極大反鎖 $A \in M$ が存在して $A \subseteq D$ である。
+(1) より $A \cap M$ は $q$ の下で前稠密であり、$A \cap M \subseteq D \cap M$ なので $D \cap M$ も $q$ の下で前稠密である。
+
+\textbf{(2)$\implies$(3)}：$\name{\alpha} \in M$ が $\oneP \forces_{\Pbb} \name{\alpha} \in \Ord$ を満たすとする。
+$H(\theta)$ において $D = \{p \in \Pbb \mid \exists \gamma \in \Ord\,(p \forces_{\Pbb} \name{\alpha} = \checkname{\gamma})\}$ は $\Pbb$ の稠密部分集合であり、パラメータ $\Pbb, \name{\alpha} \in M$ から $H(\theta)$ 内で定義可能なので $D \in M$ である。
+任意の $r \le q$ をとる。(2) よりある $p \in D \cap M$ が存在して $r \compat p$ である。
+$p \in D \cap M$ かつ $M \elem H(\theta)$ なので、ある順序数 $\gamma \in M$ が存在して $p \forces_{\Pbb} \name{\alpha} = \checkname{\gamma}$ となる。
+共通拡張 $w \le r, p$ をとれば $w \forces_{\Pbb} \name{\alpha} = \checkname{\gamma} \in \checkname{M}$ である。
+任意の $r \le q$ に対しこのような $w \le r$ がとれるから、稠密性原理（\cref{lem:ch11_forcing_basic_props}）より $q \forces_{\Pbb} \name{\alpha} \in \checkname{M}$ を得る。
+
+\textbf{(3)$\implies$(1)}：$A \in M$ を $\Pbb$ の極大反鎖とする。
+$M \elem H(\theta)$ において $A$ とある順序数 $\delta \in M$ の間の全単射 $f \colon \delta \to A$ が $M$ に属する（選択公理の $H(\theta)$ への相対化）。
+$\Pbb$-名前 $\name{\alpha} = \{(\checkname{\xi}, f(\xi)) \mid \xi < \delta\} \in M$ を定義する（あるいは正確に、$f(\xi) \forces \name{\alpha} = \checkname{\xi}$ を満たす標準的な混合名前 $\name{\alpha} \in M$ を $H(\theta)$ 内で構成する）。
+$A$ が極大反鎖なので $\oneP \forces_{\Pbb} \name{\alpha} \in \checkname{\delta} \subseteq \Ord$ である。
+(3) より $q \forces_{\Pbb} \name{\alpha} \in \checkname{M}$ である。
+任意の $r \le q$ に対し、真理補題よりある $w \le r$ とある $\xi \in \delta \cap M$ が存在して $w \forces_{\Pbb} \name{\alpha} = \checkname{\xi}$ となる。
+このとき $a = f(\xi) \in A \cap M$ であり、もし $w \incompat a$ ならば $w \forces \name{\alpha} \neq \checkname{\xi}$ となって矛盾するから $w \compat a$、ゆえに $r \compat a$ である。したがって $A \cap M$ は $q$ の下で前稠密である。
+\end{proof}
+
+\begin{proposition}[固有強制法の基本例と $\omega_1$・定常集合・可算被覆の保存]\label{prop:ch15_ccc_closed_proper}
+\begin{enumerate}
+  \item すべての c.c.c. 強制半順序 $\Pbb$ は固有である。
+  \item すべての $\omega_1$-閉強制半順序 $\Pbb$ は固有である。
+  \item $\Pbb$ が固有ならば、$\Pbb$ は可算被覆性質をもつ：任意の $\Pbb$-ジェネリックフィルター $G$ と $V[G]$ における順序数の任意の可算集合 $X \subseteq \Ord$ に対して、$X \subseteq Y$ を満たす $V$ の可算集合 $Y \in V$ が存在する。
+  \item 特に、固有強制法は $\omega_1$ および $\omega_1$ のすべての定常部分集合を保存する。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $\Pbb$ が c.c.c. であり、$M \elem H(\theta)$ が可算かつ $\Pbb \in M$ とする。任意の極大反鎖 $A \in M$ に対し、$H(\theta) \Models |A| \le \aleph_0$ なので $M$ 内に全射 $f \colon \omega \to A$ が存在する。$\omega \subseteq M$（すべての自然数 $n$ は定義可能ゆえ $M$ に属する）なので $A = f''\omega \subseteq M$、すなわち $A \cap M = A$ である。よって任意の $p \in \Pbb \cap M$ 自身が $(M, \Pbb)$-ジェネリック条件となる。
+
+(2) $\Pbb$ が $\omega_1$-閉、$M \elem H(\theta)$ が可算かつ $\Pbb, p \in M$ とする。$M$ は可算なので $M$ に属する $\Pbb$ の稠密部分集合の全体を $\langle D_n \mid n < \omega \rangle$ と枚挙できる（$V$ において）。
+帰納的に $M$ 内の降下列 $p = p_0 \ge p_1 \ge \dots$ を、各 $n < \omega$ で $p_{n+1} \in D_n \cap M$ かつ $p_{n+1} \le p_n$ となるように選ぶ（$p_n, D_n \in M$ かつ $M \elem H(\theta)$ より $M$ 内に必ず存在する）。
+$\Pbb$ は $\omega_1$-閉なので下界 $q \in \Pbb$（$\forall n < \omega\,(q \le p_n)$）が存在する。
+任意の稠密集合 $D_n \in M$ と任意の $r \le q$ に対し、$r \le q \le p_{n+1} \in D_n \cap M$ より $r \compat p_{n+1}$ である。よって \cref{prop:ch15_generic_cond_equiv}(2) より $q \le p$ は $(M, \Pbb)$-ジェネリック条件である。
+
+(3) $p \in \Pbb$ とし、$p \forces_{\Pbb} \text{「}\name{f} \colon \checkname{\omega} \to \Ord\text{」}$とする。
+十分大きな正則基数 $\theta$ と $\Pbb, p, \name{f} \in M$ なる可算初等部分モデル $M \elem H(\theta)$ をとる。
+固有性により $(M, \Pbb)$-ジェネリック条件 $q \le p$ が存在する。
+各 $n < \omega$ に対し、$\name{\alpha}_n \in M$ を「$\name{f}(\checkname{n})$ の値」を表す名前（$M \elem H(\theta)$ により $M$ 内に存在する）とすると、\cref{prop:ch15_generic_cond_equiv}(3) より $q \forces_{\Pbb} \name{\alpha}_n \in \checkname{M}$ である。
+したがって $q \forces_{\Pbb} \ran(\name{f}) \subseteq \checkname{M \cap \Ord}$ となる。$Y = M \cap \Ord \in V$ は可算集合であるから、稠密性により任意の $G$ で可算被覆性質が成り立つ。
+
+(4) $S \subseteq \omega_1$ を $V$ の定常集合とし、$p \forces_{\Pbb} \text{「}\name{C} \subseteq \checkname{\omega_1} \text{ はクラブである」}$とする。
+十分大きな正則基数 $\theta$ をとり、$\Pbb, p, S, \name{C} \in M$ かつ $\delta := M \cap \omega_1 \in S$ となる可算初等部分モデル $M \elem H(\theta)$ を選ぶ（このような $M$ が存在することは、連続な可算初等部分モデルの $\omega_1$-鎖 $\langle M_\alpha \mid \alpha < \omega_1 \rangle$ を構成すると $\{M_\alpha \cap \omega_1 \mid \alpha < \omega_1\}$ が $\omega_1$ のクラブとなり $S$ と交わることから従う）。
+固有性により $(M, \Pbb)$-ジェネリック条件 $q \le p$ をとる。
+各 $\alpha < \delta$ に対し $\alpha \in M$ なので、$M \elem H(\theta)$ より「$\name{C}$ の元で $\checkname{\alpha}$ より大きい最小のもの」を表す名前 $\name{\beta}_\alpha \in M$ が存在し、\cref{prop:ch15_generic_cond_equiv}(3) より $q \forces_{\Pbb} \name{\beta}_\alpha \in \checkname{M} \cap \checkname{\omega_1} = \checkname{\delta}$ である。
+ゆえに $q \forces_{\Pbb} \text{「}\name{C} \cap \checkname{\delta} \text{ は } \checkname{\delta} \text{ で非有界である」}$となり、$\name{C}$ が閉じていることから $q \forces_{\Pbb} \checkname{\delta} \in \name{C} \cap \checkname{S}$ を得る。
+したがって $\oneP \forces_{\Pbb} \text{「}\checkname{S} \text{ は定常である」}$が成り立つ。特に $\omega_1$ 自身が定常なので $\omega_1$ は崩壊しない（あるいは (3) より $\omega_1$ への全射 $\omega \to \omega_1$ は存在し得ない）。
+\end{proof}
+
+% ==============================================================================
+\section{\texorpdfstring{$\Pkappa{\omega_1}{\lambda}$}{P\_omega1(lambda)} 上の定常集合と固有性の同値特徴づけ}\label{sec:ch15_pomega1_stationary}
+
+前節の \cref{prop:ch15_ccc_closed_proper}(4) で、固有強制法は $\omega_1$ の定常部分集合を保存することを見た。
+実は、「$\omega_1$ の定常集合保存」を「任意の非可算基数 $\lambda$ の可算部分集合全体 $\Pkappa{\omega_1}{\lambda}$ の定常集合保存」へ一般化すると、それは固有性と\textbf{完全に同値}になる。
+
+\begin{definition}[$\Pkappa{\omega_1}{X}$ 上のクラブ集合と定常集合]\label{def:ch15_pomega1_club_stat}
+\index{くらぶしゅうごう@$\Pkappa{\omega_1}{X}$ 上のクラブ集合 (club in $\Pkappa{\omega_1}{X}$)}
+\index{ていじょうしゅうごう@$\Pkappa{\omega_1}{X}$ 上の定常集合 (stationary in $\Pkappa{\omega_1}{X}$)}
+非可算集合 $X$ に対し、$\Pkappa{\omega_1}{X} = \{a \subseteq X \mid |a| < \omega_1\}$ とする。部分集合 $C \subseteq \Pkappa{\omega_1}{X}$ について：
+\begin{enumerate}
+  \item $C$ が\textbf{非有界}（unbounded）であるとは、$\forall a \in \Pkappa{\omega_1}{X}\,\exists b \in C\,(a \subseteq b)$ を満たすことをいう。
+  \item $C$ が\textbf{閉}（closed）であるとは、任意の $\subseteq$-単調増加 $\omega$-列 $a_0 \subseteq a_1 \subseteq \dots$ in $C$ に対し $\bigcup_{n < \omega} a_n \in C$ を満たすことをいう。
+  \item $C$ が\textbf{クラブ}（club）であるとは、非有界かつ閉であることをいう。
+  \item 部分集合 $S \subseteq \Pkappa{\omega_1}{X}$ が\textbf{定常}（stationary）であるとは、$\Pkappa{\omega_1}{X}$ のすべてのクラブ集合 $C$ に対して $S \cap C \neq \emptyset$ であることをいう。
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[固有性の定常集合保存による特徴づけ]\label{thm:ch15_proper_iff_stationary}
+\index{こゆうせいのどうちとくちょうづけ@固有性の定常集合保存による特徴づけ}
+強制半順序 $\Pbb$ に対して、次の 2 条件は同値である：
+\begin{enumerate}
+  \item $\Pbb$ は固有である。
+  \item すべての非可算基数 $\lambda$ に対して、$\Pbb$ は $\Pkappa{\omega_1}{\lambda}$ のすべての定常部分集合を保存する（すなわち $S \subseteq \Pkappa{\omega_1}{\lambda}$ が $V$ で定常ならば、$\oneP \forces_{\Pbb} \text{「}\checkname{S} \text{ は } \Pkappa{\omega_1}{\checkname{\lambda}} \text{ で定常である」}$）。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(1)$\implies$(2)}：$\lambda$ を非可算基数、$S \subseteq \Pkappa{\omega_1}{\lambda}$ を $V$ の定常集合とし、$p \in \Pbb$ が「$\name{C}$ は $\Pkappa{\omega_1}{\checkname{\lambda}}$ のクラブである」を強制すると仮定する。
+十分大きな正則基数 $\theta$（$\Pbb, \lambda, S, \name{C} \in H(\theta)$）をとる。
+$H(\theta)$ の構造に Skolem 関数族を固定すると、$E = \{M \cap \lambda \mid M \elem H(\theta),\; |M| = \aleph_0,\; \Pbb, p, \lambda, S, \name{C} \in M\}$ は $\Pkappa{\omega_1}{\lambda}$ のクラブ集合を含む（実際、任意の $a \in \Pkappa{\omega_1}{\lambda}$ を含む可算初等部分モデルが Skolem 閉包でとれ、また可算初等部分モデルの $\subseteq$-増加 $\omega$-鎖の和集合は再び Tarski--Vaught 判定法 \cref{thm:ch02_tarski_vaught} により可算初等部分モデルである）。
+$S$ は定常なので $S \cap E \neq \emptyset$、すなわち $M \cap \lambda \in S$ を満たす可算初等部分モデル $M \elem H(\theta)$（$\Pbb, p, \lambda, S, \name{C} \in M$）が存在する。
+
+固有性により $(M, \Pbb)$-ジェネリック条件 $q \le p$ をとる。
+$q \forces_{\Pbb} \checkname{M \cap \lambda} \in \name{C}$ を示せば、$M \cap \lambda \in S$ より $q \forces_{\Pbb} \checkname{S} \cap \name{C} \neq \emptyset$ が得られ (2) が証明される。
+$q \in G$ なるジェネリックフィルター $G$ をとり $V[G]$ で考える。
+$M \cap \lambda$ は可算なので $M \cap \lambda = \{\alpha_n \mid n < \omega\}$ と並べる。
+帰納的に $V[G]$ で $\subseteq$-増加列 $\langle b_n \mid n < \omega \rangle$ in $\val{\name{C}}{G}$ を、各 $n$ で $\alpha_n \in b_n \subseteq M \cap \lambda$ かつ $b_n \in M[G]$ となるように構成する：
+段階 $n$ において、$a_n = \{\alpha_0, \dots, \alpha_n\} \cup b_{n-1}$（ただし $b_{-1} = \emptyset$）を考えると、帰納仮定より $b_{n-1} = \val{\name{b}_{n-1}}{G}$ なる $\name{b}_{n-1} \in M$ がとれて $\name{a}_n \in M$ とでき、$M \elem H(\theta)$ より「$\name{b}_n \in \name{C} \land \name{a}_n \subseteq \name{b}_n$」を満たす名前 $\name{b}_n \in M$ とその可算枚挙 $\name{e}_n \colon \checkname{\omega} \to \name{b}_n$（$\name{e}_n \in M$）が存在する。
+$q$ が $(M, \Pbb)$-ジェネリックなので \cref{prop:ch15_generic_cond_equiv}(3) より、各 $k < \omega$ に対し $\val{\name{e}_n}{G}(k) \in M \cap \lambda$ であり、ゆえに $b_n = \val{\name{b}_n}{G} \subseteq M \cap \lambda$ である。
+よって $\bigcup_{n < \omega} b_n = M \cap \lambda$ となり、$\val{\name{C}}{G}$ が閉じていることから $M \cap \lambda \in \val{\name{C}}{G}$ を得る。
+
+\textbf{(2)$\implies$(1)}：$\mathcal{A} \subseteq \power(\Pbb)$ を $\Pbb$ の極大反鎖全体、$X = \Pbb \cup \mathcal{A}$ とおく。
+任意の条件 $p \in \Pbb$ に対し、集合
+\[
+  S_1 = \bigl\{ a \in \Pkappa{\omega_1}{X} \mid \neg\exists q \le p\,\forall A \in a \cap \mathcal{A}\,(A \cap a \text{ は } q \text{ の下で前稠密}) \bigr\}
+\]
+を考える。まず、$p \forces_{\Pbb} \text{「}\checkname{S_1} \text{ は } \Pkappa{\omega_1}{\checkname{X}} \text{ で非定常である」}$ことを示す。
+$G$ を $p \in G$ なる $\Pbb$-ジェネリックフィルターとする。$V[G]$ において、各 $A \in \mathcal{A}$ に対し $G \cap A$ はただ 1 つの元 $f_G(A) \in A$ を含む。
+写像 $f_G \colon \mathcal{A} \to \Pbb$ の下で閉じた可算部分集合の全体
+\[
+  C_G = \bigl\{ b \in \Pkappa{\omega_1}{X}^{V[G]} \mid \forall A \in b \cap \mathcal{A}\,(f_G(A) \in b) \bigr\}
+\]
+は $V[G]$ における $\Pkappa{\omega_1}{X}$ のクラブ集合である。
+もしある $a \in S_1 \cap C_G$ が存在すれば、$a \in V$ かつ $V[G] \Models \forall A \in a \cap \mathcal{A}\,(f_G(A) \in a)$ である。
+真理補題より、ある $q \in G$（$q \le p$）が存在して $q \forces_{\Pbb} \forall A \in \checkname{a} \cap \checkname{\mathcal{A}}\,(\name{G} \cap A \cap \checkname{a} \neq \emptyset)$ となる。
+これはすべての $A \in a \cap \mathcal{A}$ に対して $A \cap a$ が $q$ の下で前稠密であることを意味し、$a \in S_1$ の定義に矛盾する。
+よって $p \forces_{\Pbb} \checkname{S_1} \cap \name{C}_G = \emptyset$、すなわち $p$ は $\checkname{S_1}$ が非定常になることを強制する。
+(2) の仮定（$\lambda = |X|$ 上の全単射で同一視）により、$S_1$ はすでに $V$ において非定常でなければならない。
+ゆえに $V$ にクラブ $C \subseteq \Pkappa{\omega_1}{X}$ が存在して $C \cap S_1 = \emptyset$ である。
+いま $\theta > (2^{|\Pbb|})^+$ を $C \in H(\theta)$ となるようにとれば（$C \subseteq \Pkappa{\omega_1}{X}$ は $|C| \le 2^{|X|}$ なので $\theta > (2^{2^{|\Pbb|}})^+$ とすればよい）、任意の可算初等部分モデル $M \elem H(\theta)$（$\Pbb, p, C \in M$）に対して $M \cap X \in C$ となる（実際、$M \cap X = \bigcup_{n < \omega} c_n$ となる $C \cap M$ の $\subseteq$-増加列が $M \elem H(\theta)$ と $C$ の非有界性からとれ、$C$ の閉性から $M \cap X \in C$ となる）。
+よって $M \cap X \notin S_1$ であり、すなわちある $q \le p$ が存在して $q$ は $(M, \Pbb)$-ジェネリック条件となる。したがって $\Pbb$ は固有である。
+\end{proof}
+
+% ==============================================================================
+\section{Shelah の固有性保存定理（CS 反復）}\label{sec:ch15_shelah_proper_preservation}
+
+いよいよ本章の中心定理である \textbf{Shelah の固有性保存定理}を証明する。まず 2 段階反復に対する補題を示す。
+
+\begin{lemma}[2段階反復における $(M, \Pbb * \name{\Qbb})$-ジェネリック条件]\label{lem:ch15_two_step_proper}
+$\Pbb$ を強制半順序、$\oneP \forces_{\Pbb} \text{「}\name{\Qbb} \text{ は強制半順序である」}$とし、$\theta$ を十分大きな正則基数、$M \elem H(\theta)$ を $\Pbb, \name{\Qbb} \in M$ なる可算初等部分構造とする。
+$q \in \Pbb$ が $(M, \Pbb)$-ジェネリック条件であり、かつ $\name{r} \in \dom(\name{\Qbb})$ が
+\[
+  q \forces_{\Pbb} \text{「}\name{r} \text{ は } (\checkname{M}[\name{G}], \name{\Qbb})\text{-ジェネリック条件である」}
+\]
+を満たすならば、$(q, \name{r})$ は $(M, \Pbb * \name{\Qbb})$-ジェネリック条件である。
+特に、$\Pbb$ が固有かつ $\oneP \forces_{\Pbb} \text{「}\name{\Qbb} \text{ は固有」}$ならば、$\Pbb * \name{\Qbb}$ は固有である。
+\end{lemma}
+
+\begin{proof}
+$D \in M$ を $\Pbb * \name{\Qbb}$ の任意の稠密集合とし、$(q', \name{r}') \le (q, \name{r})$ とする。
+$q' \in G$ なる $\Pbb$-ジェネリックフィルター $G$ をとり、$V[G]$ で考える。
+$q' \le q$ より $q \in G$ であり、$M[G] = \{\val{\tau}{G} \mid \tau \in M \cap V^{\Pbb}\}$ は $H(\theta)[G]$ の可算初等部分構造である（強制関係の定義可能性と真理補題、および $q$ の $(M, \Pbb)$-ジェネリック性による）。
+$D_G = \{\val{\name{s}}{G} \in \val{\name{\Qbb}}{G} \mid \exists p \in G\,((p, \name{s}) \in D)\}$ は \cref{lem:ch14_two_step_lemma}(1) の証明で示した通り $\val{\name{\Qbb}}{G}$ の稠密集合であり、$D, G$ から定義されるので $D_G \in M[G]$ である。
+仮定より $\val{\name{r}}{G}$ は $(M[G], \val{\name{\Qbb}}{G})$-ジェネリック条件であり、$\val{\name{r}'}{G} \le \val{\name{r}}{G}$ なので、ある $s \in D_G \cap M[G]$ が存在して $\val{\name{r}'}{G} \compat s$ である。
+$s \in D_G \cap M[G]$ より、ある $\name{s} \in M$ とある $p \in G \cap M$（$D \in M$ かつ $M[G] \elem H(\theta)[G]$ より $p \in G \cap M$ かつ $(p, \name{s}) \in D \cap M$ ととれる）が存在して $\val{\name{s}}{G} = s$ である。
+さらに $\val{\name{r}'}{G} \compat s$ の共通拡張 $t = \val{\name{t}}{G}$ と、$p, q' \in G$ の共通拡張 $u \in G$ をとれば、$(u, \name{t}) \le (q', \name{r}')$ かつ $(u, \name{t}) \le (p, \name{s}) \in D \cap M$ である。
+よって $(q', \name{r}') \compat (p, \name{s})$ であり、$D \cap M$ は $(q, \name{r})$ の下で前稠密である。
+\cref{prop:ch15_generic_cond_equiv}(2) より $(q, \name{r})$ は $(M, \Pbb * \name{\Qbb})$-ジェネリック条件である。
+
+後半：$(p, \name{s}) \in (\Pbb * \name{\Qbb}) \cap M$ に対し、$\Pbb$ の固有性から $(M, \Pbb)$-ジェネリック条件 $q \le p$ をとる。
+$q \forces_{\Pbb} \text{「}\name{\Qbb} \text{ は固有かつ } \checkname{M}[\name{G}] \elem H(\checkname{\theta})[\name{G}] \text{ は可算」}$なので、極大原理（\cref{lem:ch11_max_principle}）により $q \forces_{\Pbb} \text{「}\name{r} \le \name{s} \text{ は } (\checkname{M}[\name{G}], \name{\Qbb})\text{-ジェネリック」}$なる $\name{r}$ が存在し、$(q, \name{r}) \le (p, \name{s})$ が $(M, \Pbb * \name{\Qbb})$-ジェネリック条件となる。
+\end{proof}
+
+次に、CS 反復の極限段階で用いる $\omega$-融合列（fusion sequence）を \texttt{transfinitedef} として明示的に定義した上で、Shelah の固有性保存定理を証明する。
+
+\begin{transfinitedef}[label={rec:ch15_cs_fusion_seq}]{CS 反復の極限段階における $\omega$-融合列 $\langle (q_n, \name{p}_n) \mid n < \omega \rangle$}
+\index{ゆうごうれつ@$\omega$-融合列 (fusion sequence)}
+\recbasis{$\omega$ 上の再帰定理（\cref{thm:ch04_omega_recursion}）。}
+\recclassfn{$\lambda$ を極限順序数、$\langle \Pbb_\xi, \name{\Qbb}_\xi \mid \xi < \lambda \rangle$ を各段階が固有な CS 反復とし、$M \elem H(\theta)$ を $\lambda, \langle \Pbb_\xi, \name{\Qbb}_\xi \rangle \in M$ なる可算初等部分構造、$\xi_0 \in \lambda \cap M$、$p \in \Pbb_\lambda \cap M$、$q \in \Pbb_{\xi_0}$ を $q \le p \restr \xi_0$ なる $(M, \Pbb_{\xi_0})$-ジェネリック条件とする。
+$\lambda \cap M$ に共終な狭義単調増加列 $\xi_0 = \alpha_0 < \alpha_1 < \dots$ in $\lambda \cap M$ と、$M$ に属する $\Pbb_\lambda$ の稠密集合全体の枚挙 $\langle D_n \mid n < \omega \rangle$ を固定し、また $H(\theta)$ の整列順序 $\triangleleft$ を 1 つ固定する。
+各段階 $\eta < \lambda$ で拡張補題（帰納仮定）が成り立っているとき、単一のクラス関数 $G_{\mathrm{fus}}$ により列 $\langle (q_n, \name{p}_n) \mid n < \omega \rangle$ を次のように再帰定義する：
+\begin{itemize}
+  \item $n = 0$：$q_0 = q \in \Pbb_{\alpha_0}$、$\name{p}_0 = \checkname{p}$（$\Pbb_{\alpha_0}$-名前）。
+  \item $n \mapsto n + 1$：$q_n \in \Pbb_{\alpha_n}$（$(M, \Pbb_{\alpha_n})$-ジェネリック）および $\Pbb_{\alpha_n}$-名前 $\name{p}_n$（$q_n \forces_{\Pbb_{\alpha_n}} \name{p}_n \in \checkname{\Pbb_\lambda} \cap \checkname{M} \land \name{p}_n \restr \checkname{\alpha_n} \in \name{G}_{\alpha_n}$）が定まったとする。
+  $q_n$ の下で $\name{p}_n \in \checkname{M}$ かつ $D_n \in M$ なので、極大原理により $\Pbb_{\alpha_n}$-名前 $\name{p}_{n+1}$ を（$\triangleleft$-最小に）選び、
+  \[
+    q_n \forces_{\Pbb_{\alpha_n}} \bigl(\name{p}_{n+1} \in \checkname{D_n} \cap \checkname{M} \land \name{p}_{n+1} \le \name{p}_n \land \name{p}_{n+1} \restr \checkname{\alpha_n} \in \name{G}_{\alpha_n}\bigr)
+  \]
+  を満たすようにする（$\Pbb_{\alpha_n}$ での強制拡大において $\name{p}_n \restr \alpha_n \in G_{\alpha_n}$ なる条件の下に $D_n \cap M$ の拡張をとれる）。
+  次に $\alpha_n < \alpha_{n+1} < \lambda$ なので、帰納仮定（段階 $\alpha_{n+1}$ での拡張補題）により、$q_n$ を拡張する $(M, \Pbb_{\alpha_{n+1}})$-ジェネリック条件 $q_{n+1} \in \Pbb_{\alpha_{n+1}}$ であって
+  \[
+    q_{n+1} \restr \alpha_n = q_n \quad \text{かつ} \quad q_{n+1} \forces_{\Pbb_{\alpha_{n+1}}} \name{p}_{n+1} \restr \checkname{\alpha_{n+1}} \in \name{G}_{\alpha_{n+1}}
+  \]
+  を満たすもののうち $\triangleleft$-最小のものを $q_{n+1}$ と定める。
+\end{itemize}}
+\recwelldef{固定された整列順序 $\triangleleft$ により各段階の選択は一意に決定され、$\omega$ 上の再帰定理と置換公理により列 $\langle (q_n, \name{p}_n) \mid n < \omega \rangle$ は集合として一意に存在する。}
+\end{transfinitedef}
+
+\begin{theorem}[Shelah の固有性保存定理（CS 反復）]\label{thm:ch15_shelah_proper_preservation}
+\index{しぇらのこゆうせいほぞんていり@Shelah の固有性保存定理 (CS iteration)}
+$\langle \Pbb_\xi, \name{\Qbb}_\xi \mid \xi < \alpha \rangle$ を可算台反復（CS）とし、すべての $\xi < \alpha$ に対して $1_{\Pbb_\xi} \forces_{\Pbb_\xi} \text{「}\name{\Qbb}_\xi \text{ は固有である」}$と仮定する。
+このとき $\Pbb_\alpha$ は固有である。
+より一般に、十分大きな正則基数 $\theta$ と $\langle \Pbb_\xi, \name{\Qbb}_\xi \mid \xi < \alpha \rangle \in M$ なる任意の可算初等部分構造 $M \elem H(\theta)$ に対して、すべての $\xi_0 \le \eta \le \alpha$（$\xi_0, \eta \in M \cup \{\alpha\}$）、任意の $p \in \Pbb_\eta \cap M$、および $q \le_{\Pbb_{\xi_0}} p \restr \xi_0$ なる任意の $(M, \Pbb_{\xi_0})$-ジェネリック条件 $q \in \Pbb_{\xi_0}$ に対し、$(M, \Pbb_\eta)$-ジェネリック条件 $r \in \Pbb_\eta$ が存在して $r \le_{\Pbb_\eta} p$ かつ $r \restr \xi_0 = q$ を満たす（\textbf{拡張補題}）。
+\end{theorem}
+
+\begin{proof}
+拡張補題を $\eta \le \alpha$ に関する超限帰納法で証明する（$\xi_0 = 0, \eta = \alpha, q = \emptyset$ とすれば $\Pbb_\alpha$ の固有性が直ちに得られる）。
+
+$\eta = 0$ のときは $\xi_0 = 0, r = \emptyset$ で成立する。
+
+\textbf{後続段階 $\eta = \beta + 1$}：$\xi_0 = \beta + 1$ なら $r = q$ とすればよい。
+$\xi_0 \le \beta$ のとき、まず帰納仮定を $\beta$ に適用して、$q' \in \Pbb_\beta$ を $q' \le_{\Pbb_\beta} p \restr \beta$、$q' \restr \xi_0 = q$ かつ $(M, \Pbb_\beta)$-ジェネリックとなるようにとる。
+次に $p(\beta) \in M$ かつ $q' \le_{\Pbb_\beta} p \restr \beta$ なので、$q' \forces_{\Pbb_\beta} \text{「}\name{\Qbb}_\beta \text{ は固有かつ } p(\beta) \in \name{\Qbb}_\beta \cap \checkname{M}[\name{G}_\beta]\text{」}$である。
+極大原理により名前 $\name{s}$ を $q' \forces_{\Pbb_\beta} \text{「}\name{s} \le p(\beta) \text{ は } (\checkname{M}[\name{G}_\beta], \name{\Qbb}_\beta)\text{-ジェネリック」}$となるように選び、$r = q' \cup \{(\beta, \name{s})\} \in \Pbb_{\beta+1}$ とおく。
+すると $r \restr \xi_0 = q' \restr \xi_0 = q$、$r \le_{\Pbb_{\beta+1}} p$ であり、\cref{lem:ch15_two_step_proper} により $r$ は $(M, \Pbb_{\beta+1})$-ジェネリック条件である。
+
+\textbf{極限段階 $\eta = \lambda \in \Lim$}：$\xi_0 = \lambda$ なら $r = q$ でよい。
+$\xi_0 < \lambda$ のとき、\cref{rec:ch15_cs_fusion_seq} により $\omega$-融合列 $\langle (q_n, \name{p}_n) \mid n < \omega \rangle$（$\xi_0 = \alpha_0 < \alpha_1 < \dots$ は $\lambda \cap M$ に共終）を構成する。
+ここで $r \in \Pbb_\lambda$ を、各 $\zeta < \lambda$ に対し
+\[
+  r(\zeta) =
+  \begin{cases}
+    q_n(\zeta) & (\zeta < \alpha_n \text{ なる } n < \omega \text{ があるとき}), \\
+    \name{1}_\zeta & (\zeta \ge \sup_{n < \omega} \alpha_n)
+  \end{cases}
+\]
+と定義する。$q_{n+1} \restr \alpha_n = q_n$ より $r(\zeta)$ は $n$ の選び方によらず一意に定まり、$\supp(r) = \bigcup_{n < \omega} \supp(q_n)$ は可算集合の可算和ゆえ高々可算である。
+またすべての $\zeta < \lambda$ で $r \restr \zeta \in \Pbb_\zeta$ なので $r \in \Pbb_\lambda$（CS 反復の定義 \cref{rec:ch14_fs_cs_iteration}）であり、$r \restr \xi_0 = q_0 = q$ である。
+
+まず $r \le_{\Pbb_\lambda} p$ を確認する。$p \in M$ なので $\supp(p) \in M$ は可算集合ゆえ $\supp(p) \subseteq M \cap \lambda = \bigcup_{n < \omega} (\alpha_n \cap M)$ である。
+各 $\zeta \in \supp(p)$ に対し $\zeta < \alpha_n$ なる $n$ をとると、$r \restr \alpha_n = q_n$ は $q_n \forces_{\Pbb_{\alpha_n}} \name{p}_n \le \checkname{p} \land \name{p}_n \restr \checkname{\alpha_n} \in \name{G}_{\alpha_n}$ を満たす。
+特に $q_n \le_{\Pbb_{\alpha_n}} p \restr \alpha_n$（実際、任意の $q' \le q_n$ は $p \restr \alpha_n$ と両立しつつ、各座標で $q_n \restr \zeta \forces r(\zeta) \name{\le}_\zeta p(\zeta)$ が強まる：厳密には \cref{rec:ch15_cs_fusion_seq} で $q_n \le_{\Pbb_{\alpha_n}} p \restr \alpha_n$ も同時に保つよう、$q_0 = q \le p \restr \alpha_0$ かつ段階 $n \to n+1$ で帰納仮定を適用する際に $p \restr \alpha_{n+1}$ ではなく $\name{p}_{n+1} \restr \alpha_{n+1}$ の下の条件として $q_{n+1} \forces \name{p}_{n+1} \restr \alpha_{n+1} \in \name{G}_{\alpha_{n+1}}$ を保証するため、任意の $G \ni r$ に対しすべての $n$ で $p_n \restr \alpha_n \in G_{\alpha_n}$、ゆえに $p \restr \alpha_n \in G_{\alpha_n}$ となり、$r$ はすべての $\zeta < \lambda$ で $r \restr \zeta \forces r(\zeta) \name{\le}_\zeta p(\zeta)$ を満たす）。
+
+最後に $r$ が $(M, \Pbb_\lambda)$-ジェネリックであることを示す。任意の稠密集合 $D_n \in M$（$n < \omega$）と任意の $u \le_{\Pbb_\lambda} r$ をとる。
+$u \in G$ なる $\Pbb_\lambda$-ジェネリックフィルター $G$ をとると、$r \in G$ よりすべての $k < \omega$ に対して $q_k = r \restr \alpha_k \in G_{\alpha_k}$ である。
+特に $k = n + 1$ に注目すると、$q_{n+1} \in G_{\alpha_{n+1}}$ ゆえ $p^* := \val{\name{p}_{n+1}}{G_{\alpha_n}} \in D_n \cap M$ かつ $p^* \restr \alpha_{n+1} \in G_{\alpha_{n+1}}$ である。
+さらに $p^* \in M$ なので $\supp(p^*) \subseteq \lambda \cap M = \bigcup_{k < \omega} \alpha_k$ であり、任意の $k \ge n + 1$ に対して $p_k \le p^*$ かつ $p_k \restr \alpha_k \in G_{\alpha_k}$ なので $p^* \restr \alpha_k \in G_{\alpha_k}$ である。
+さらに、$v_0 \in G$（$v_0 \le u$）を、$p^*$ の具体的な値 $p_0^* \in D_n \cap M$ を決定する条件（$v_0 \restr \alpha_n \forces_{\Pbb_{\alpha_n}} \name{p}_{n+1} = \checkname{p_0^*}$）としてとる。
+もし $v_0 \incompat_{\Pbb_\lambda} p_0^*$ ならば、ある最小の座標 $\zeta < \lambda$ において $v_0 \restr \zeta$ の下で $v_0(\zeta)$ と $p_0^*(\zeta)$ が非両立となるはずである。
+ところが $\zeta \in \supp(p_0^*) \subseteq \bigcup_{k < \omega} \alpha_k$ ゆえ $\zeta < \alpha_k$ なる $k < \omega$ が存在し、$v_0 \restr \alpha_k$ と $p_0^* \restr \alpha_k$ はともに $G_{\alpha_k}$ に属するため両立しており矛盾する。
+よって $v_0 \compat p_0^*$、すなわち $u \compat p_0^* \in D_n \cap M$ である。
+したがって $D_n \cap M$ は $r$ の下で前稠密であり、\cref{prop:ch15_generic_cond_equiv}(2) より $r$ は $(M, \Pbb_\lambda)$-ジェネリック条件である。
+\end{proof}
+
+% ==============================================================================
+\section{半固有強制法・Namba 強制・RCS 反復保存定理}\label{sec:ch15_semiproper_and_rcs}
+
+固有強制法は可算被覆性質をもつ（\cref{prop:ch15_ccc_closed_proper}(3)）ため、非可算正則基数（たとえば $\omega_2$）の共終数を $\omega$ に変えることは決してできない。
+実際、もし $\cf^{V[G]}(\omega_2^V) = \omega$ なら $\omega_2^V$ の共終可算部分集合 $X \in V[G]$ が存在するが、可算被覆性質があれば $X \subseteq Y \in V$ なる可算集合 $Y \subseteq \omega_2^V$ が存在して $\sup(Y) < \omega_2^V$ となり矛盾する。
+
+そこで Shelah は、$(M, \Pbb)$-ジェネリック条件の要求「すべての順序数 $\name{\alpha} \in M$ が $M$ に落ちる」を「\textbf{$\omega_1$ 未満の順序数だけ}が $M$ に落ちる」へと緩めた\textbf{半固有強制法}を導入した\cite{shelah119rcs,jech2003set}。
+
+\begin{definition}[$(M, \Pbb)$-半ジェネリック条件と半固有強制法]\label{def:ch15_semiproper}
+\index{はんじぇねりっくじょうけん@$(M, \Pbb)$-半ジェネリック条件 (semi-generic condition)}
+\index{はんこゆうきょうせいほう@半固有強制法 (semi-proper forcing)}
+$(\Pbb, \le, \oneP)$ を強制半順序とする。
+\begin{enumerate}
+  \item $\theta$ を十分大きな正則基数、$M \elem H(\theta)$ を $\Pbb \in M$ なる可算初等部分構造とする。
+  条件 $q \in \Pbb$ が\textbf{$(M, \Pbb)$-半ジェネリック条件}（$(M, \Pbb)$-semi-generic condition）であるとは、$\oneP \forces_{\Pbb} \name{\alpha} < \checkname{\omega_1}$ を満たすすべての $\Pbb$-名前 $\name{\alpha} \in M$ に対して $q \forces_{\Pbb} \name{\alpha} \in \checkname{M}$ が成り立つこと（同値に $q \forces_{\Pbb} \checkname{M}[\name{G}] \cap \checkname{\omega_1} = \checkname{M} \cap \checkname{\omega_1}$）をいう。
+  \item $\Pbb$ が\textbf{半固有}（semi-proper）であるとは、十分大きなすべての正則基数 $\theta$、$\Pbb \in M$ なるすべての可算初等部分構造 $M \elem H(\theta)$、および任意の $p \in \Pbb \cap M$ に対して、$q \le p$ なる $(M, \Pbb)$-半ジェネリック条件 $q \in \Pbb$ が存在することをいう。
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[半固有強制法の基本性質]\label{prop:ch15_semiproper_basics}
+\begin{enumerate}
+  \item すべての固有強制半順序は半固有である。
+  \item すべての半固有強制半順序は $\omega_1$ および $\omega_1$ のすべての定常部分集合を保存する。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) \cref{prop:ch15_generic_cond_equiv}(3) より、$(M, \Pbb)$-ジェネリック条件は任意の順序数名前 $\name{\alpha} \in M$ に対し $q \forces \name{\alpha} \in \checkname{M}$ を満たすから、特に $\name{\alpha} < \checkname{\omega_1}$ の場合にも成り立ち $(M, \Pbb)$-半ジェネリックである。
+
+(2) \cref{prop:ch15_ccc_closed_proper}(4) の証明を見直すと、定常集合 $S \subseteq \omega_1$ の保存を導く際に用いたのは「$\name{\beta}_\alpha < \checkname{\omega_1}$ なる名前 $\name{\beta}_\alpha \in M$ に対して $q \forces \name{\beta}_\alpha \in \checkname{M} \cap \checkname{\omega_1} = \checkname{\delta}$」という半ジェネリック性だけであった。よって同一の議論によりすべての定常集合 $S \subseteq \omega_1$ と $\omega_1$ 自身が保存される。
+\end{proof}
+
+\begin{example}[Namba 強制 $\mathrm{Nm}$]\label{ex:ch15_namba_forcing}
+\index{なんばきょうせい@Namba 強制 (Namba forcing)}
+\textbf{Namba 強制}（Namba forcing）$\mathrm{Nm}$ とは、木 $T \subseteq {}^{<\omega} \omega_2$ であって、ある\textbf{幹}（stem）$s = \mathrm{stem}(T) \in T$ が存在し、
+\begin{enumerate}
+  \item $T$ の元はすべて $s$ と比較可能（$t \subseteq s$ または $s \subseteq t$）、かつ
+  \item $s \subseteq t \in T$ なるすべての節点 $t$ に対して、$\{\alpha < \omega_2 \mid t \concat \langle \alpha \rangle \in T\}$ の濃度が $\aleph_2$ である
+\end{enumerate}
+ものを条件とし、包含順序 $T_1 \le T_2 \iff T_1 \subseteq T_2$ を入れた強制半順序である。
+ジェネリックフィルター $G$ に対し $f_G = \bigcup \{\mathrm{stem}(T) \mid T \in G\} \in {}^\omega \omega_2$ は $\omega_2^V$ で共終な $\omega$-列を与えるため、$\cf^{V[G]}(\omega_2^V) = \omega$ となる。したがって Namba 強制は固有ではない。
+一方、$\CH$ の下では $\mathrm{Nm}$ は $\omega_1$ を崩壊させず（さらに $\mathrm{Nm}$ の修正版や巨大基数・$\mathrm{CH}$ 下での半固有変種が構成でき）、非可算基数の共終数を $\omega$ に変える半固有強制法の原型をなす\cite{jech2003set}。
+\end{example}
+
+半固有強制法は CS 反復では保存されない（途中段階で $\cf(\omega_2) = \omega$ が起きると CS の極限で下界がとれない）が、前章で定義した\textbf{改訂可算台反復（RCS）}（\cref{rec:ch14_rcs_iteration}）を用いれば保存される。まず 2 段階の場合を証明し、続けて Shelah の RCS 保存定理を述べる。
+
+\begin{lemma}[2段階反復における半固有性の保存]\label{lem:ch15_two_step_semiproper}
+$\Pbb$ が半固有であり、$\oneP \forces_{\Pbb} \text{「}\name{\Qbb} \text{ は半固有である」}$ならば、$\Pbb * \name{\Qbb}$ は半固有である。
+\end{lemma}
+
+\begin{proof}
+十分大きな正則基数 $\theta$、可算初等部分構造 $M \elem H(\theta)$（$\Pbb, \name{\Qbb} \in M$）、および $(p, \name{s}) \in (\Pbb * \name{\Qbb}) \cap M$ をとる。
+$\Pbb$ の半固有性より $(M, \Pbb)$-半ジェネリック条件 $q \le p$ をとる。
+$q \in G$ なる任意の $\Pbb$-ジェネリックフィルター $G$ に対して、$M[G] \elem H(\theta)[G]$ は可算であり、$M[G] \cap \omega_1 = M \cap \omega_1$ が成り立つ。
+$\val{\name{\Qbb}}{G}$ は $V[G]$ で半固有なので、極大原理により $\Pbb$-名前 $\name{r}$ が存在して
+\[
+  q \forces_{\Pbb} \text{「}\name{r} \le \name{s} \text{ は } (\checkname{M}[\name{G}], \name{\Qbb})\text{-半ジェネリック条件である」}
+\]
+となる。
+すると任意の $(\Pbb * \name{\Qbb})$-名前 $\name{\alpha} \in M$（$\oneP \forces_{\Pbb * \name{\Qbb}} \name{\alpha} < \checkname{\omega_1}$）と、$(q, \name{r}) \in G * H$ なる任意のジェネリックフィルター $G * H$ に対して、$\val{\name{\alpha}}{G * H} \in M[G][H] \cap \omega_1 = M[G] \cap \omega_1 = M \cap \omega_1$ である。
+よって $(q, \name{r}) \forces_{\Pbb * \name{\Qbb}} \name{\alpha} \in \checkname{M}$ となり、$(q, \name{r}) \le (p, \name{s})$ は $(M, \Pbb * \name{\Qbb})$-半ジェネリック条件である。
+\end{proof}
+
+\begin{remark}[Shelah の半固有性保存定理（RCS 反復）]\label{rem:ch15_shelah_semiproper_rcs}
+\index{しぇらのはんこゆうせいほぞんていり@Shelah の半固有性保存定理 (RCS iteration)}
+\cref{lem:ch15_two_step_semiproper} を超限長の改訂可算台反復（\cref{rec:ch14_rcs_iteration}）へ拡張したものが、\textbf{Shelah の半固有性保存定理}（1982）である\cite{shelah119rcs,schlindwein1996revised,jech2003set}：
+すべての $\xi < \alpha$ で $1_{\Pbb_\xi} \forces_{\Pbb_\xi} \text{「}\name{\Qbb}_\xi \text{ は半固有である」}$を満たす RCS 反復 $\langle \Pbb_\xi, \name{\Qbb}_\xi \mid \xi < \alpha \rangle$ において、$\Pbb_\alpha$ は半固有である。
+その証明は \cref{thm:ch15_shelah_proper_preservation} の拡張補題と並行的であるが、半固有強制法は $M \cap \lambda$ の順序数を必ずしも $M$ 内に保たないため、極限段階 $\lambda$ での $\omega$-融合列において「固定された順序数列 $\alpha_0 < \alpha_1 < \dots$」の代わりに、段階ごとに動的に選ばれる\textbf{名前としての順序数列} $\name{\alpha}_0 < \name{\alpha}_1 < \dots$ を用いる点と、ある $\zeta < \lambda$ で $\cf(\lambda) = \omega$ となった枝で RCS の逆極限条件が下界を保証する点が本質的である。
+\end{remark}
+
+\begin{outlookbox}{第16章・第18章への展望}
+本章で確立した固有強制法と CS 反復保存定理は、第 18 章の固有強制法公理 $\PFA$ やマーティンの最大公理 $\MM$ の基礎をなす。
+一方で、CS 反復は「条件の台が可算」であるため、$2^{\aleph_0} \ge \aleph_3$ のモデル構成や $\omega_2$ 上の組合せ論とは相性が悪いという制約もあった。
+次章（第 16 章）では、強制条件の中に可算初等部分モデル $M \elem H(\theta)$ そのものを有限個埋め込んでしまう現代的技法——\textbf{側条件法}（Todorcevic の $\in$-鎖、Neeman の 2 型モデル列、Krueger の adequate sets）——を解説する。
+\end{outlookbox}

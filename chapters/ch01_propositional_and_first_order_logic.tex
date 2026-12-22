@@ -1,0 +1,617 @@
+\chapter{命題論理と一階述語論理}
+\label{ch:ch01}
+
+公理的集合論を厳密に展開するためには、まず「数学の主張（論理式）」と「その証明（演繹）」および「主張が成り立つ世界（構造・モデル）」を、曖昧さのない対象として形式化する必要がある。日常の数学では自然言語で論理推論を行うが、ある命題が公理系から証明できないこと（独立性）を論じるには、証明そのものを有限の記号列として客観的に分析できなければならない。
+
+本章では、数理論理学の出発点として命題論理の基礎を導入したのち、一階述語論理の構文（言語・項・論理式・代入）、意味論（構造と Tarski の充足関係）、およびヒルベルト式演繹体系を自己完結的に構築し、一意解読定理、一致補題、代入補題、健全性定理、演繹定理を完全証明する\cite{olp2026slc,enderton2001logic,fuchino2021logic,vandendries2007logic}。
+
+\begin{outlookbox}{メタ数学と対象理論の区別}
+本章および第2・第3章では、対象となる形式言語を観察・操作する立場（メタ言語）として、素朴な自然数 $\mathbb{N} = \{0, 1, 2, \dots\}$、有限列、関数、および自然数に関する数学的帰納法を用いる。第II部では一階述語論理の枠組みの中で $\ZFC$ 公理系を定式化し、自然数集合 $\omega$ や再帰定理そのものを集合論の内部で厳密に再構成する。
+\end{outlookbox}
+
+% ==============================================================================
+\section{メタ言語の立場と命題論理}
+\label{sec:ch01_metalanguage_and_prop}
+% ==============================================================================
+
+論理推論の最も単純な骨格は、個別の主張の内部構造（「すべての $x$ について」など）に立ち入らず、「〜でない」「〜ならば〜」といった命題間の結合のみを扱う\textbf{命題論理}\index{めいだいろんり@命題論理}である。たとえば「雨が降れば地面が濡れる」と「雨が降る」から「地面が濡れる」を導く推論は、個別の内容によらず結合子の構造だけで正当化される。
+
+本節以降の記述では、メタ言語の基本記法として以下を用いる。空でない記号の集まり（アルファベット）$\Sigma$ に対し、$\Sigma$ の元を有限個（$0$ 個以上）並べた列を\textbf{有限列}（または\textbf{語}）と呼び、列 $w$ の長さを $\len(w) \in \mathbb{N}$ で表す\index{ゆうげんれつ@有限列}。長さ $0$ の列を空列と呼び、列 $w_1$ の直後に列 $w_2$ を連結した列を $w_1 w_2$ と記す。列 $u$ が列 $w$ の\textbf{初期切片}\index{しょきせっぺん@初期切片}であるとは、ある列 $v$ が存在して $w = uv$ となることをいい、さらに $u \neq w$（すなわち $\len(u) < \len(w)$）のとき\textbf{真の初期切片}と呼ぶ。また、写像 $f \colon X \to Y$ と部分集合 $S \subseteq X$ に対し、$f$ の定義域を $S$ に制限した写像を $f \restr S \colon S \to Y$ と記す。
+
+\begin{definition}[命題変数と命題論理式]\label{def:ch01_prop_formula}
+可算無限個の互いに異なる記号からなる集合 $\PropVar = \{p_0, p_1, p_2, \dots\}$ を固定し、その元を\textbf{命題変数}\index{めいだいへんすう@命題変数}と呼ぶ。また、$\PropVar$ と互いに素な 4 つの記号 $\neg, \to, (, )$ を固定する。記号集合 $\PropVar \cup \{\neg, \to, (, )\}$ 上の有限列の集合 $\FmlProp$（\textbf{命題論理式}\index{めいだいろんりしき@命題論理式}の集合）を、次の生成規則を満たす最小の集合として帰納的に定義する：
+\begin{enumerate}
+  \item 各 $p \in \PropVar$ について、長さ $1$ の列 $p$ は $\FmlProp$ に属する。
+  \item $\varphi \in \FmlProp$ ならば、列 $(\neg \varphi)$ は $\FmlProp$ に属する。
+  \item $\varphi, \psi \in \FmlProp$ ならば、列 $(\varphi \to \psi)$ は $\FmlProp$ に属する。
+\end{enumerate}
+厳密には、自然数 $n \in \mathbb{N}$ に関する帰納法で
+\begin{align*}
+  \FmlProp^{(0)} &= \PropVar, \\
+  \FmlProp^{(n+1)} &= \FmlProp^{(n)} \cup \{(\neg \varphi) \mid \varphi \in \FmlProp^{(n)}\} \\
+                   &\quad \cup \{(\varphi \to \psi) \mid \varphi, \psi \in \FmlProp^{(n)}\}
+\end{align*}
+とおき、$\FmlProp = \bigcup_{n \in \mathbb{N}} \FmlProp^{(n)}$ と定める。
+\end{definition}
+
+他の結合子（連言 $\land$、選言 $\lor$、同値 $\leftrightarrow$）は、以下では論理式の\textbf{省略記法}として導入する（ここで記号 $\equiv$ は構文上の省略記法の定義を表すメタ記号である）：
+\begin{align*}
+  (\varphi \land \psi) &\;\equiv\; (\neg(\varphi \to (\neg \psi))), \\
+  (\varphi \lor \psi) &\;\equiv\; ((\neg \varphi) \to \psi), \\
+  (\varphi \leftrightarrow \psi) &\;\equiv\; ((\varphi \to \psi) \land (\psi \to \varphi)).
+\end{align*}
+また、誤解の恐れがない範囲では最外殻の括弧を省略して書くことがあるが、構文上の厳密な証明においては常に\cref{def:ch01_prop_formula}の完全括弧付けされた記号列を対象とする。
+
+命題論理式に「真 ($1$)」「偽 ($0$)」という意味を与えるには、各論理式の分解が一意であることを確認しておく必要がある。任意の有限列 $w$ に対し、$w$ に現れる左括弧 ``$($'' の個数を $L(w)$、右括弧 ``$)$'' の個数を $R(w)$ と記す。
+
+\begin{lemma}[命題論理式の括弧バランス]\label{lem:ch01_prop_paren}
+任意の $\varphi \in \FmlProp$ について、次が成り立つ：
+\begin{enumerate}
+  \item $L(\varphi) = R(\varphi)$。
+  \item $\varphi$ の任意の空でない真の初期切片 $u$ について、$L(u) > R(u)$。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+$\varphi \in \FmlProp^{(n)}$ となる最小の $n \in \mathbb{N}$ に関する帰納法で示す。
+
+$n = 0$ のとき、$\varphi = p \in \PropVar$ は長さ $1$ の列である。ゆえに $L(\varphi) = 0 = R(\varphi)$ であり、空でない真の初期切片は存在しないので (1), (2) はともに成立する。
+
+$n = k + 1$ とし、$\FmlProp^{(k)}$ のすべての元に対して (1), (2) が成り立つと仮定する。$\varphi \in \FmlProp^{(k+1)} \setminus \FmlProp^{(k)}$ であるから、次の 2 つの場合がある。
+
+\emph{場合 1：$\varphi = (\neg \psi)$（$\psi \in \FmlProp^{(k)}$）のとき。}
+帰納法の仮定より $L(\psi) = R(\psi)$ であるから、
+\[
+  L(\varphi) = 1 + L(\psi) = 1 + R(\psi) = R(\varphi)
+\]
+となり (1) が成り立つ。次に $u$ を $\varphi$ の空でない真の初期切片とする。$u$ が ``$($'' または ``$(\neg$'' であるときは $L(u) = 1 > 0 = R(u)$ である。それ以外の場合は $u = (\neg v$ と書け、ここで $v$ は $\psi$ の空でない初期切片である。$v$ が $\psi$ の真の初期切片なら帰納法の仮定より $L(v) > R(v)$ ゆえ $L(u) = 1 + L(v) > R(v) = R(u)$ となる。$v = \psi$ のときは $L(v) = R(v)$ ゆえ $L(u) = 1 + L(\psi) = 1 + R(\psi) > R(\psi) = R(u)$ となる。よって (2) が成り立つ。
+
+\emph{場合 2：$\varphi = (\psi_1 \to \psi_2)$（$\psi_1, \psi_2 \in \FmlProp^{(k)}$）のとき。}
+帰納法の仮定より $L(\psi_1) = R(\psi_1)$ および $L(\psi_2) = R(\psi_2)$ であるから、
+\[
+  L(\varphi) = 1 + L(\psi_1) + L(\psi_2) = 1 + R(\psi_1) + R(\psi_2) = R(\varphi)
+\]
+となり (1) が成り立つ。$u$ を $\varphi$ の空でない真の初期切片とする。$u$ の長さに応じて次の 5 ケースに分ける：
+\begin{itemize}
+  \item $u = ($ のとき：$L(u) = 1 > 0 = R(u)$。
+  \item $u = (v$（$v$ は $\psi_1$ の空でない真の初期切片）のとき：帰納法の仮定より $L(v) > R(v)$ なので $L(u) = 1 + L(v) > R(v) = R(u)$。
+  \item $u = (\psi_1$ または $u = (\psi_1 \to$ のとき：$L(\psi_1) = R(\psi_1)$ なので $L(u) = 1 + L(\psi_1) > R(\psi_1) = R(u)$。
+  \item $u = (\psi_1 \to v$（$v$ は $\psi_2$ の空でない真の初期切片）のとき：$L(\psi_1) = R(\psi_1)$ かつ $L(v) > R(v)$ なので $L(u) = 1 + L(\psi_1) + L(v) > R(\psi_1) + R(v) = R(u)$。
+  \item $u = (\psi_1 \to \psi_2$ のとき：$L(u) = 1 + L(\psi_1) + L(\psi_2) > R(\psi_1) + R(\psi_2) = R(u)$。
+\end{itemize}
+以上すべてのケースで $L(u) > R(u)$ が成立する。
+\end{proof}
+
+\begin{proposition}[命題論理式の一意解読]\label{prop:ch01_prop_unique}
+任意の $\varphi \in \FmlProp$ は、次の 3 つの型のうちちょうど 1 つに属し、構成要素も一意に定まる：
+\begin{enumerate}
+  \item $\varphi \in \PropVar$。
+  \item $\varphi = (\neg \psi)$ を満たす $\psi \in \FmlProp$ がただ 1 つ存在する。
+  \item $\varphi = (\psi_1 \to \psi_2)$ を満たす組 $(\psi_1, \psi_2) \in \FmlProp \times \FmlProp$ がただ 1 つ存在する。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+存在は\cref{def:ch01_prop_formula}による。3 つの型の排他性を確認する。型 (1) の列は長さ $1$ であり先頭記号が命題変数であるのに対し、型 (2), (3) の列は先頭記号が ``$($'' であり長さが $4$ 以上である。さらに、型 (2) の 2 文字目は $\neg$ であるのに対し、型 (3) の 2 文字目はある $\psi_1 \in \FmlProp$ の先頭記号（すなわち命題変数または ``$($''）であって $\neg$ ではない。よって 3 つの型は互いに排他的である。
+
+構成要素の一意性を確認する。型 (2) で $(\neg \psi) = (\neg \psi')$ ならば、両端の ``$(\neg$'' と ``$)$'' を取り除いて $\psi = \psi'$ を得る。型 (3) で $(\psi_1 \to \psi_2) = (\psi_1' \to \psi_2')$ とする。先頭の ``$($'' を除くと $\psi_1 \to \psi_2) = \psi_1' \to \psi_2')$ となる。もし $\psi_1 \neq \psi_1'$ であれば、長さを比較して一方が他方の空でない真の初期切片になる。対称性を損なわず $\psi_1$ が $\psi_1'$ の空でない真の初期切片とすると、\cref{lem:ch01_prop_paren}(1) より $L(\psi_1) = R(\psi_1)$ であるが、同補題(2) より $L(\psi_1) > R(\psi_1)$ となり矛盾する。したがって $\psi_1 = \psi_1'$ であり、残りの文字列を比較して $\psi_2 = \psi_2'$ も従う。
+\end{proof}
+
+\begin{proposition}[付値の一意拡張]\label{prop:ch01_prop_valuation_ext}
+任意の写像 $v \colon \PropVar \to \{0, 1\}$ に対し、次の 3 条件を満たす写像 $\bar{v} \colon \FmlProp \to \{0, 1\}$ がただ 1 つ存在する：
+\begin{align*}
+  \bar{v}(p) &= v(p) && (p \in \PropVar), \\
+  \bar{v}((\neg \varphi)) &= 1 - \bar{v}(\varphi) && (\varphi \in \FmlProp), \\
+  \bar{v}((\varphi \to \psi)) &= \begin{cases} 0 & (\bar{v}(\varphi) = 1 \text{ かつ } \bar{v}(\psi) = 0), \\ 1 & (\text{それ以外}) \end{cases} && (\varphi, \psi \in \FmlProp).
+\end{align*}
+\end{proposition}
+
+\begin{proof}
+自然数 $n \in \mathbb{N}$ に関する帰納法で、各 $\FmlProp^{(n)}$ 上に上記 3 条件を満たす写像 $v_n \colon \FmlProp^{(n)} \to \{0, 1\}$ が一意に存在し、かつ $m \le n$ ならば $v_n \restr \FmlProp^{(m)} = v_m$ であることを示す。$n = 0$ では $\FmlProp^{(0)} = \PropVar$ ゆえ $v_0 = v$ が唯一である。$v_n$ が一意に定まったと仮定する。任意の $\chi \in \FmlProp^{(n+1)} \setminus \FmlProp^{(n)}$ は\cref{prop:ch01_prop_unique}により $(\neg \varphi)$ または $(\varphi \to \psi)$ のうちちょうど一方の形に一意分解され、構成要素 $\varphi, \psi$ は $\FmlProp^{(n)}$ に属する。ゆえに $v_{n+1}(\chi)$ の値が $v_n$ の値から一意に定まり、$\FmlProp^{(n)}$ 上では $v_n$ と一致する。したがって $\bar{v} = \bigcup_{n \in \mathbb{N}} v_n$ が求める写像であり、一意性は任意の拡張 $w$ に対し $w \restr \FmlProp^{(n)} = v_n$ が $n$ に関する帰納法で従うことによる。
+\end{proof}
+
+\begin{definition}[付値・恒真式・命題的帰結]\label{def:ch01_prop_semantics}
+写像 $v \colon \PropVar \to \{0, 1\}$ を\textbf{付値}（または\textbf{真理値割り当て}）\index{ふち@付値}と呼び、\cref{prop:ch01_prop_valuation_ext}により定まる一意な拡張を $\bar{v} \colon \FmlProp \to \{0, 1\}$ と記す。すべての付値 $v$ に対して $\bar{v}(\varphi) = 1$ となるとき、$\varphi$ を\textbf{恒真式}（\textbf{トートロジー}）\index{こうしんしき@恒真式}と呼ぶ。命題論理式の集合 $\Sigma \subseteq \FmlProp$ と $\varphi \in \FmlProp$ に対し、「すべての $\sigma \in \Sigma$ について $\bar{v}(\sigma) = 1$ となる任意の付値 $v$ に対して $\bar{v}(\varphi) = 1$ である」とき、$\Sigma \ModelsProp \varphi$ と書き、$\varphi$ は $\Sigma$ の\textbf{命題的帰結}\index{めいだいてききけつ@命題的帰結}であるという。
+\end{definition}
+
+\begin{example}[恒真式の検証]\label{ex:ch01_prop_tautology}
+任意の $\varphi, \psi \in \FmlProp$ に対し、$\varphi \to (\psi \to \varphi)$ は恒真式である。実際、任意の付値 $v$ について、$\bar{v}(\varphi) = 0$ ならば\cref{def:ch01_prop_semantics}より $\bar{v}(\varphi \to (\psi \to \varphi)) = 1$ であり、$\bar{v}(\varphi) = 1$ ならば $\bar{v}(\psi \to \varphi) = 1$ ゆえ再び $\bar{v}(\varphi \to (\psi \to \varphi)) = 1$ となる。
+\end{example}
+
+% ==============================================================================
+\section{一階述語論理の言語・項・論理式}
+\label{sec:ch01_fol_syntax}
+% ==============================================================================
+
+命題論理では「すべての集合 $x$ について $\emptyset \subseteq x$ である」といった個体の量化や関係を表現できない。そこで、対象領域の要素を指す\textbf{変数}・\textbf{定数記号}・\textbf{関数記号}と、要素間の関係を表す\textbf{関係記号}、および全称量記号 $\forall$ を導入した体系が\textbf{一階述語論理}\index{いっかいじゅつごろんり@一階述語論理}である。
+
+\begin{definition}[一階言語]\label{def:ch01_language}
+\textbf{一階言語}（または\textbf{シグネチャ}）$\Lang$\index{いっかいげんご@一階言語}とは、互いに素な 3 つの記号集合 $\mathcal{C}$（\textbf{定数記号}\index{ていすうきごう@定数記号}）、$\mathcal{F}$（\textbf{関数記号}\index{かんすうきごう@関数記号}）、$\mathcal{R}$（\textbf{関係記号}\index{かんけいきごう@関係記号}）と、各 $f \in \mathcal{F}$ および各 $R \in \mathcal{R}$ に正の整数 $\arity(f) \ge 1, \arity(R) \ge 1$（\textbf{アリティ}または\textbf{項数}\index{ありてぃ@アリティ}）を割り当てる写像 $\arity$ の組 $\Lang = (\mathcal{C}, \mathcal{F}, \mathcal{R}, \arity)$ である。
+
+これら\textbf{非論理記号}とは別に、すべての言語に共通して、可算無限個の\textbf{変数記号}\index{へんすうきごう@変数記号}の集合 $\Var = \{v_0, v_1, v_2, \dots\}$ と、\textbf{論理記号} $\neg, \to, \forall, =, (, ), \text{``},\text{''}$ を固定する（非論理記号、変数記号、論理記号は互いに素とする）。
+\end{definition}
+
+\begin{example}[代表的な一階言語]\label{ex:ch01_languages}
+\begin{enumerate}
+  \item \textbf{集合論の言語} $\LangSet$\index{しゅうごうろんのげんご@集合論の言語}：定数記号も関数記号もなく、唯一の $2$ 項関係記号 $\in$ のみを持つ言語 $\LangSet = (\emptyset, \emptyset, \{\in\}, \arity(\in) = 2)$。本書全体を通じて、公理的集合論のすべての公理と定理はこの極めて簡素な言語 $\LangSet$ 上で記述される。
+  \item \textbf{群の言語} $\Lang_{\mathrm{grp}}$：定数記号 $e$、$2$ 項関数記号 $\cdot$、$1$ 項関数記号 ${}^{-1}$ を持ち、関係記号を持たない言語。
+  \item \textbf{順序環の言語} $\Lang_{\mathrm{or}}$：定数記号 $0, 1$、$2$ 項関数記号 $+, \cdot$、$2$ 項関係記号 $<$ を持つ言語。
+\end{enumerate}
+\end{example}
+
+以下、変数記号を表すメタ変数として $x, y, z, w$ 等を用いる。
+
+\begin{definition}[項]\label{def:ch01_term}
+一階言語 $\Lang$ の\textbf{項}\index{こう@項}の集合 $\Term(\Lang)$ を、次を満たす有限列の最小の集合として帰納的に定義する：
+\begin{enumerate}
+  \item 各変数 $x \in \Var$ および各定数記号 $c \in \mathcal{C}$ は $\Term(\Lang)$ に属する。
+  \item $f \in \mathcal{F}$ が $\arity(f) = n$ であり、$t_1, \dots, t_n \in \Term(\Lang)$ ならば、列 $f(t_1, \dots, t_n)$ は $\Term(\Lang)$ に属する。
+\end{enumerate}
+厳密には、自然数 $k \in \mathbb{N}$ に関する帰納法で
+\begin{align*}
+  \Term^{(0)}(\Lang) &= \Var \cup \mathcal{C}, \\
+  \Term^{(k+1)}(\Lang) &= \Term^{(k)}(\Lang) \cup \{f(t_1, \dots, t_n) \mid f \in \mathcal{F},\, \arity(f)=n,\, t_1,\dots,t_n \in \Term^{(k)}(\Lang)\}
+\end{align*}
+とおき、$\Term(\Lang) = \bigcup_{k \in \mathbb{N}} \Term^{(k)}(\Lang)$ と定める。
+\end{definition}
+
+\begin{definition}[原子論理式と論理式]\label{def:ch01_formula}
+言語 $\Lang$ の\textbf{原子論理式}\index{げんしろんりしき@原子論理式}とは、次のいずれかの形の有限列である：
+\begin{enumerate}
+  \item $(t_1 = t_2)$（ただし $t_1, t_2 \in \Term(\Lang)$）。
+  \item $R(t_1, \dots, t_n)$（ただし $R \in \mathcal{R}$, $\arity(R) = n$, $t_1, \dots, t_n \in \Term(\Lang)$）。
+\end{enumerate}
+$\Lang$ の\textbf{論理式}\index{ろんりしき@論理式}の集合 $\Fml(\Lang)$ を、次を満たす有限列の最小の集合として帰納的に定義する：
+\begin{enumerate}
+  \item すべての原子論理式は $\Fml(\Lang)$ に属する。
+  \item $\varphi \in \Fml(\Lang)$ ならば、$(\neg \varphi) \in \Fml(\Lang)$。
+  \item $\varphi, \psi \in \Fml(\Lang)$ ならば、$(\varphi \to \psi) \in \Fml(\Lang)$。
+  \item $\varphi \in \Fml(\Lang)$ かつ $x \in \Var$ ならば、$(\forall x\,\varphi) \in \Fml(\Lang)$。
+\end{enumerate}
+厳密には、$\Fml^{(0)}(\Lang)$ を原子論理式全体の集合とし、自然数 $k \in \mathbb{N}$ に関して
+\begin{align*}
+  \Fml^{(k+1)}(\Lang) &= \Fml^{(k)}(\Lang) \cup \{(\neg \varphi) \mid \varphi \in \Fml^{(k)}(\Lang)\} \\
+                      &\quad \cup \{(\varphi \to \psi) \mid \varphi, \psi \in \Fml^{(k)}(\Lang)\} \\
+                      &\quad \cup \{(\forall x\,\varphi) \mid x \in \Var,\, \varphi \in \Fml^{(k)}(\Lang)\}
+\end{align*}
+とおき、$\Fml(\Lang) = \bigcup_{k \in \mathbb{N}} \Fml^{(k)}(\Lang)$ と定める。
+\end{definition}
+
+命題論理と同様、$\land, \lor, \leftrightarrow$ は省略記法として定め、さらに存在量記号 $\exists$\index{そんざいりょうきごう@存在量記号}を
+\[
+  (\exists x\,\varphi) \;\equiv\; (\neg(\forall x\,(\neg \varphi)))
+\]
+と定義する。また $\LangSet$ における原子論理式 $\in(x, y)$ は慣例に従い $x \in y$ と中置記法で書く（厳密な構文上は 2 項関係記号の適用である）。
+
+一階言語においても、項と論理式の構造的分解が一意であることを厳密に証明する。関数記号や関係記号は複数の引数をカンマで区切るため、括弧のバランスを項と論理式の双方で確立しておく。
+
+\begin{lemma}[項および論理式の括弧バランス]\label{lem:ch01_paren_balance}
+任意の記号列 $w$ に対し $L(w)$ を左括弧 ``$($'' の個数、$R(w)$ を右括弧 ``$)$'' の個数とする。
+\begin{enumerate}
+  \item 任意の項 $t \in \Term(\Lang)$ について、$L(t) = R(t)$ であり、$t$ が複合項 $f(t_1, \dots, t_n)$ であるとき、$t$ の長さ $2$ 以上の任意の真の初期切片 $u$ は $L(u) > R(u)$ を満たす。さらに、項 $t$ が別の項 $t'$ の真の初期切片になることはない。
+  \item 任意の論理式 $\varphi \in \Fml(\Lang)$ について、$L(\varphi) = R(\varphi)$ であり、$\varphi$ が $R(t_1,\dots,t_n)$ 以外の論理式であるとき任意の空でない真の初期切片 $u$ は $L(u) > R(u)$ を満たす。また $\varphi = R(t_1,\dots,t_n)$ のとき、長さ $2$ 以上の任意の真の初期切片 $u$ は $L(u) > R(u)$ を満たす。さらに、論理式 $\varphi$ が別の論理式 $\varphi'$ の真の初期切片になることはない。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) 項の構成段階 $k \in \mathbb{N}$（すなわち $t \in \Term^{(k)}(\Lang)$）に関する帰納法で括弧の主張を示す。$k = 0$（変数 $x$ または定数 $c$）のときは長さ $1$ で $L(t) = 0 = R(t)$ であり、長さ $2$ 以上の真の初期切片は存在しない。$t = f(t_1, \dots, t_n) \in \Term^{(k+1)}(\Lang) \setminus \Term^{(k)}(\Lang)$ とし、各 $t_i \in \Term^{(k)}(\Lang)$ で $L(t_i) = R(t_i)$ および $t_i$ の任意の初期切片 $v$ で $L(v) \ge R(v)$ が成り立つと仮定する（実際、$v$ が空または長さ $1$ なら $L(v) = R(v) = 0$、長さ $2$ 以上の真の初期切片なら帰納法の仮定より $L(v) > R(v)$、$v = t_i$ なら $L(v) = R(v)$ である）。このとき
+\[
+  L(t) = 1 + \sum_{i=1}^{n} L(t_i) = 1 + \sum_{i=1}^{n} R(t_i) = R(t)
+\]
+である。また $u$ を $t$ の長さ $2$ 以上の真の初期切片とすると、$u$ は先頭に ``$f($'' を含み、その後にいくつかの完全な引数 $t_1, \dots, t_{j-1}$（カンマ含む）と、場合によっては $t_j$ の初期切片 $v$（あるいはカンマ）が続く形になる。各 $t_i$ で $L(t_i) = R(t_i)$、$v$ で $L(v) \ge R(v)$ であるから、先頭の ``$($'' の寄与 $+1$ により必ず $L(u) \ge 1 + R(u) > R(u)$ となる。
+
+次に、項 $t$ が別の項 $t'$ の真の初期切片であると仮定して矛盾を導く。$t$ の先頭記号が変数または定数なら、$t'$ の先頭記号も同じ変数または定数となるため $t'$ は長さ $1$ でなければならず、$t$ が真の初期切片であることに反する。$t$ の先頭記号が関数記号 $f$ なら、$t$ は長さ $2$ 以上（最小でも $f(x)$ で長さ $4$）であり、$t'$ も $f$ で始まる複合項である。ゆえに $t$ は $t'$ の長さ $2$ 以上の真の初期切片であるから $L(t) > R(t)$ となるが、すでに示した $L(t) = R(t)$ に矛盾する。
+
+(2) 論理式の構成段階 $k \in \mathbb{N}$（すなわち $\varphi \in \Fml^{(k)}(\Lang)$）に関する帰納法で示す。まず $k = 0$（原子論理式）を確認する。$\varphi = (t_1 = t_2)$ については (1) より各 $t_i$ で $L(t_i) = R(t_i)$ かつ任意の初期切片 $v$ で $L(v) \ge R(v)$ であるから、$L((t_1 = t_2)) = 1 + L(t_1) + L(t_2) = 1 + R(t_1) + R(t_2) = R((t_1 = t_2))$ となり、任意の空でない真の初期切片 $u$ は先頭の ``$($'' の寄与 $+1$ により $L(u) \ge 1 + R(u) > R(u)$ を満たす。$\varphi = R(t_1, \dots, t_n)$ については、(1) より各 $t_i$ で $L(t_i) = R(t_i)$ かつ任意の初期切片 $v$ で $L(v) \ge R(v)$ であるから、
+\[
+  L(\varphi) = 1 + \sum_{i=1}^{n} L(t_i) = 1 + \sum_{i=1}^{n} R(t_i) = R(\varphi)
+\]
+が成り立ち、長さ $2$ 以上の任意の真の初期切片 $u$ は先頭に ``$R($'' を含み、その後に完全な引数 $t_1, \dots, t_{j-1}$ と高々 1 個の引数 $t_j$ の初期切片 $v$（およびカンマ）が続くため、先頭の ``$($'' の寄与 $+1$ により $L(u) \ge 1 + R(u) > R(u)$ となる。
+
+次に $k+1$ 段階の複合論理式 $(\neg \psi)$, $(\psi_1 \to \psi_2)$, $(\forall x\,\psi)$（構成要素は $\Fml^{(k)}(\Lang)$ に属する）を考える。帰納法の仮定より各構成要素 $\psi, \psi_1, \psi_2$ で左括弧と右括弧の数が等しく、任意の初期切片 $v$ で $L(v) \ge R(v)$ が成り立つ（長さ $1$ の初期切片は ``$($'' または関係記号 $R$ なので $L(v) \ge 0 = R(v)$ である）。ゆえに最外殻の ``$($'' と ``$)$'' を加えることで $L(\varphi) = R(\varphi)$ となり、任意の空でない真の初期切片 $u$ は先頭の ``$($'' の寄与 $+1$ により $L(u) \ge 1 + R(u) > R(u)$ を満たす。
+
+最後に、論理式 $\varphi$ が別の論理式 $\varphi'$ の真の初期切片であると仮定する。$\varphi$ の長さは最小でも $4$（$R(x)$ 等）であるから、$\varphi$ は $\varphi'$ の長さ $2$ 以上の真の初期切片である。したがって先ほどの結果より $L(\varphi) > R(\varphi)$ となるが、$L(\varphi) = R(\varphi)$ に矛盾する。
+\end{proof}
+
+\begin{theorem}[一意解読定理]\label{thm:ch01_unique_readability}
+\index{いちいかいどくていり@一意解読定理}
+\begin{enumerate}
+  \item 任意の項 $t \in \Term(\Lang)$ は、(a) $t \in \Var$、(b) $t \in \mathcal{C}$、(c) $t = f(t_1, \dots, t_n)$（$f \in \mathcal{F}$, $\arity(f) = n$, $t_i \in \Term(\Lang)$）のちょうど 1 つの型に属し、(c) のとき $f$ および組 $(t_1, \dots, t_n)$ は一意に定まる。
+  \item 任意の論理式 $\varphi \in \Fml(\Lang)$ は、(a) $(t_1 = t_2)$、(b) $R(t_1, \dots, t_n)$、(c) $(\neg \psi)$、(d) $(\psi_1 \to \psi_2)$、(e) $(\forall x\,\psi)$ のちょうど 1 つの型に属し、構成要素もすべて一意に定まる。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) $\Var, \mathcal{C}, \mathcal{F}$ は互いに素であるため、先頭記号を見れば (a), (b), (c) の区別および (c) の関数記号 $f$ は一意に定まる。次に $f(t_1, \dots, t_n) = f(t_1', \dots, t_n')$ とする。もし $t_i \neq t_i'$ となる添字があれば、最小の添字 $k$ をとる。先頭から ``$f($'' および $t_1, \dots, t_{k-1}$ とカンマを削り落とすと、$t_k$ と $t_k'$ が同一の文字列の初期切片として現れるため、一方が他方の真の初期切片となるが、これは\cref{lem:ch01_paren_balance}(1) に矛盾する。よってすべての $i$ で $t_i = t_i'$ である。
+
+(2) 型の排他性を先頭 2 記号で分類する：
+\begin{itemize}
+  \item 先頭記号が関係記号 $R \in \mathcal{R}$ ならば型 (b) に限られる。
+  \item 先頭記号が ``$($'' のとき、2 文字目が $\neg$ なら型 (c)、$\forall$ なら型 (e) である。
+  \item 2 文字目が変数・定数・関数記号なら、項で始まる型 (a) に限られる。
+  \item 2 文字目が ``$($'' または関係記号 $R$ なら、論理式 $\psi_1$ で始まる型 (d) に限られる（項の先頭記号は変数・定数・関数記号のいずれかであり、``$($'' や関係記号にはなり得ないため、型 (a) と型 (d) は排他的である）。
+\end{itemize}
+構成要素の一意性を各型で確認する。型 (b) で $R(t_1, \dots, t_n) = R'(t_1', \dots, t_{n'}')$ とすると、先頭記号の比較より $R = R'$（したがって $n = \arity(R) = n'$）である。もし $t_i \neq t_i'$ となる添字があれば最小の添字 $k$ をとると、``$R($'' と $t_1, \dots, t_{k-1}$ およびカンマを削り落とした文字列において $t_k$ と $t_k'$ の一方が他方の真の初期切片となり\cref{lem:ch01_paren_balance}(1) に矛盾するため、すべての $i$ で $t_i = t_i'$ である。型 (a) で $(t_1 = t_2) = (t_1' = t_2')$ ならば、先頭の ``$($'' を除いて $t_1$ と $t_1'$ を比較すると、\cref{lem:ch01_paren_balance}(1) より一方が他方の真の初期切片になり得ないので $t_1 = t_1'$ であり、残りの比較から $t_2 = t_2'$ を得る。型 (c) で $(\neg \psi) = (\neg \psi')$ ならば両端を除いて $\psi = \psi'$ である。型 (e) で $(\forall x\,\psi) = (\forall x'\,\psi')$ ならば 3 文字目の比較から $x = x'$、残りの比較から $\psi = \psi'$ を得る。型 (d) で $(\psi_1 \to \psi_2) = (\psi_1' \to \psi_2')$ ならば、先頭の ``$($'' を除いて $\psi_1$ と $\psi_1'$ を比較すると、\cref{lem:ch01_paren_balance}(2) より一方が他方の真の初期切片になり得ないので $\psi_1 = \psi_1'$ であり、残りの比較から $\psi_2 = \psi_2'$ を得る。
+\end{proof}
+
+\begin{proposition}[構造帰納法と構造再帰の原理]\label{prop:ch01_structural_recursion}
+\begin{enumerate}
+  \item \textbf{（構造帰納法）}\index{こうぞうきのうほう@構造帰納法} $\Term(\Lang)$（または $\Fml(\Lang)$）の部分集合 $S$ が基礎対象（変数・定数、または原子論理式）をすべて含み、すべての生成規則について閉じていれば、$S = \Term(\Lang)$（または $S = \Fml(\Lang)$）である。
+  \item \textbf{（構造再帰）}\index{こうぞうさいき@構造再帰} 任意の集合 $A$ に対し、各基礎対象での値と各生成規則に対する結合操作を定めれば、それに従う写像 $h \colon \Term(\Lang) \to A$（または $h \colon \Fml(\Lang) \to A$）がただ 1 つ存在する。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $\Term(\Lang)$ について、仮定より $\Term^{(0)}(\Lang) \subseteq S$ であり、$\Term^{(k)}(\Lang) \subseteq S$ ならば生成規則の閉性より $\Term^{(k+1)}(\Lang) \subseteq S$ である。よって $k \in \mathbb{N}$ に関する帰納法によりすべての $k$ で $\Term^{(k)}(\Lang) \subseteq S$ となり、$\Term(\Lang) = \bigcup_{k \in \mathbb{N}} \Term^{(k)}(\Lang) \subseteq S$ を得る。$\Fml(\Lang)$ についても $\Fml^{(k)}(\Lang) \subseteq S$ を $k \in \mathbb{N}$ に関する帰納法で示せば、同様に $\Fml(\Lang) \subseteq S$ を得る。
+
+(2) まず $\Term(\Lang)$ について示す。構成段階 $\Term^{(k)}(\Lang)$ に関する数学的帰納法により、各 $k \in \mathbb{N}$ に対して定義条件を満たす写像 $h_k \colon \Term^{(k)}(\Lang) \to A$ が一意に存在し、かつ $m \le k$ ならば $h_k \restr \Term^{(m)}(\Lang) = h_m$ であることを示す。$k = 0$ では $\Term^{(0)}(\Lang) = \Var \cup \mathcal{C}$ であり $\Var \cap \mathcal{C} = \emptyset$ ゆえ、各基礎対象での指定値により $h_0$ が一意に定まる。$h_k$ が一意に定まったと仮定するとき、任意の $t \in \Term^{(k+1)}(\Lang) \setminus \Term^{(k)}(\Lang)$ は\cref{thm:ch01_unique_readability}(1) により $t = f(t_1, \dots, t_n)$ の形に一意分解され、各引数 $t_i$ は $\Term^{(k)}(\Lang)$ に属する。ゆえに $f$ に対する結合操作を $(h_k(t_1), \dots, h_k(t_n))$ に適用した値として $h_{k+1}(t)$ が矛盾なく一意に定まり、$\Term^{(k)}(\Lang)$ 上では $h_k$ と一致する。したがって $h = \bigcup_{k \in \mathbb{N}} h_k \colon \Term(\Lang) \to A$ が存在し、一意性は任意の解 $g$ に対して $g \restr \Term^{(k)}(\Lang) = h_k$ が $k$ の帰納法で従うことによる。
+
+次に $\Fml(\Lang)$ について示す。構成段階 $\Fml^{(k)}(\Lang)$ に関する数学的帰納法により、各 $k \in \mathbb{N}$ に対して定義条件を満たす写像 $h_k \colon \Fml^{(k)}(\Lang) \to A$ が一意に存在し、かつ $m \le k$ ならば $h_k \restr \Fml^{(m)}(\Lang) = h_m$ であることを示す。$k = 0$（原子論理式）では\cref{thm:ch01_unique_readability}(2) により各原子論理式の型と引数が一意に定まるため $h_0$ が一意に定まる。$h_k$ が一意に定まったと仮定するとき、$\varphi \in \Fml^{(k+1)}(\Lang) \setminus \Fml^{(k)}(\Lang)$ は\cref{thm:ch01_unique_readability}(2) により $(\neg \psi)$, $(\psi_1 \to \psi_2)$, $(\forall x\,\psi)$ のうちただ 1 つの形に一意分解され、構成要素はすべて $\Fml^{(k)}(\Lang)$ に属する。ゆえに $h_{k+1}(\varphi)$ の値が重複や矛盾なく一意に定まり、$\Fml^{(k)}(\Lang)$ 上では $h_k$ と一致する。最後に $h = \bigcup_{k \in \mathbb{N}} h_k \colon \Fml(\Lang) \to A$ とおけば、これが求める一意の写像である。
+\end{proof}
+
+% ==============================================================================
+\section{自由変数・文・代入}
+\label{sec:ch01_free_vars_and_sub}
+% ==============================================================================
+
+論理式 $\forall x\,(x = y)$ において、$x$ は全称量記号 $\forall x$ によって束縛されており、この主張は $y$ についての性質（「すべての対象が $y$ に等しい」）を述べている。このように、量記号に束縛されていない変数が\textbf{自由変数}である。\cref{prop:ch01_structural_recursion}(2) の構造再帰を用いて、自由変数と代入を厳密に定義する。
+
+\begin{definition}[自由変数と文]\label{def:ch01_free_vars}
+\begin{enumerate}
+  \item 項 $t \in \Term(\Lang)$ に現れる変数の集合 $\Var(t) \subseteq \Var$ を構造再帰で次により定める：
+  \begin{align*}
+    \Var(x) &= \{x\} \quad (x \in \Var), \qquad \Var(c) = \emptyset \quad (c \in \mathcal{C}), \\
+    \Var(f(t_1, \dots, t_n)) &= \Var(t_1) \cup \dots \cup \Var(t_n).
+  \end{align*}
+  \item 論理式 $\varphi \in \Fml(\Lang)$ の\textbf{自由変数}\index{じゆうへんすう@自由変数}の集合 $\FV(\varphi) \subseteq \Var$ を構造再帰で次により定める：
+  \begin{align*}
+    \FV((t_1 = t_2)) &= \Var(t_1) \cup \Var(t_2), \\
+    \FV(R(t_1, \dots, t_n)) &= \Var(t_1) \cup \dots \cup \Var(t_n), \\
+    \FV((\neg \psi)) &= \FV(\psi), \\
+    \FV((\psi_1 \to \psi_2)) &= \FV(\psi_1) \cup \FV(\psi_2), \\
+    \FV((\forall x\,\psi)) &= \FV(\psi) \setminus \{x\}.
+  \end{align*}
+  \item $\FV(\varphi) = \emptyset$ を満たす論理式 $\varphi$ を\textbf{文}（または\textbf{閉論理式}）\index{ぶん@文}と呼び、$\Lang$ の文全体の集合を $\Sent(\Lang)$ と記す。
+\end{enumerate}
+\end{definition}
+
+次に、変数 $x$ の自由な出現を項 $t$ で置き換える\textbf{代入}を定義する。ここで初心者が最も陥りやすい罠は\textbf{変数の捕獲}\index{へんすうのほかく@変数の捕獲}（variable capture）である。たとえば算術の文脈で $\varphi$ を $\exists y\,(x \neq y)$（「$x$ と異なる元 $y$ が存在する」）とする。もし $x$ に $y$ を無造作に代入すると $\exists y\,(y \neq y)$ という偽の主張に変わってしまう。これは代入した項 $t = y$ の中の変数が、論理式内の量記号 $\exists y$（すなわち $\forall y$）に捕獲されたためである。この現象を防ぐ条件が「代入可能性」である。
+
+\begin{definition}[代入と代入可能性]\label{def:ch01_substitution}
+変数 $x \in \Var$ と項 $t \in \Term(\Lang)$ を固定する。
+\begin{enumerate}
+  \item 項 $u \in \Term(\Lang)$ における $x$ への $t$ の\textbf{代入}\index{だいにゅう@代入} $u[t/x] \in \Term(\Lang)$ を構造再帰で次により定める：
+  \begin{align*}
+    y[t/x] &= \begin{cases} t & (y = x), \\ y & (y \neq x), \end{cases} \qquad c[t/x] = c, \\
+    f(u_1, \dots, u_n)[t/x] &= f(u_1[t/x], \dots, u_n[t/x]).
+  \end{align*}
+  \item 論理式 $\varphi \in \Fml(\Lang)$ における $x$ への $t$ の代入 $\varphi[t/x] \in \Fml(\Lang)$ を構造再帰で次により定める：
+  \begin{align*}
+    (u_1 = u_2)[t/x] &= (u_1[t/x] = u_2[t/x]), \\
+    R(u_1, \dots, u_n)[t/x] &= R(u_1[t/x], \dots, u_n[t/x]), \\
+    (\neg \psi)[t/x] &= (\neg (\psi[t/x])), \\
+    (\psi_1 \to \psi_2)[t/x] &= (\psi_1[t/x] \to \psi_2[t/x]), \\
+    (\forall y\,\psi)[t/x] &= \begin{cases} (\forall y\,\psi) & (y = x), \\ (\forall y\,(\psi[t/x])) & (y \neq x). \end{cases}
+  \end{align*}
+  \item 項 $t$ が論理式 $\varphi$ において変数 $x$ に\textbf{代入可能}\index{だいにゅうかのう@代入可能}である（$t$ is free for $x$ in $\varphi$）ことを、$\varphi$ に関する構造再帰で次により定義する：
+  \begin{itemize}
+    \item $\varphi$ が原子論理式ならば、常に代入可能である。
+    \item $\varphi = (\neg \psi)$ ならば、$t$ が $\psi$ において $x$ に代入可能であるとき、かつそのときに限り代入可能である。
+    \item $\varphi = (\psi_1 \to \psi_2)$ ならば、$t$ が $\psi_1$ と $\psi_2$ の双方において $x$ に代入可能であるとき、かつそのときに限り代入可能である。
+    \item $\varphi = (\forall y\,\psi)$ ならば、次のいずれかが成り立つとき、かつそのときに限り代入可能である：
+    \begin{enumerate}
+      \item[(i)] $x \notin \FV(\forall y\,\psi)$（すなわち $x = y$ または $x \notin \FV(\psi)$）、または
+      \item[(ii)] $y \notin \Var(t)$ かつ $t$ が $\psi$ において $x$ に代入可能である。
+    \end{enumerate}
+  \end{itemize}
+\end{enumerate}
+\end{definition}
+
+次節の代入補題に先立ち、自由出現しない変数への代入が項・論理式を不変に保つことを明示的に確認しておく。
+
+\begin{lemma}[空虚な代入の不変性]\label{lem:ch01_vacuous_sub}
+$x \in \Var$ および $t \in \Term(\Lang)$ とする。
+\begin{enumerate}
+  \item 任意の項 $u \in \Term(\Lang)$ について、$x \notin \Var(u)$ ならば $u[t/x] = u$ である。
+  \item 任意の論理式 $\varphi \in \Fml(\Lang)$ について、$x \notin \FV(\varphi)$ ならば $\varphi[t/x] = \varphi$ である。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) $u$ に関する構造帰納法で示す。$u = y \in \Var$ のとき $x \notin \{y\}$ ゆえ $y \neq x$ であり、\cref{def:ch01_substitution}(1) より $y[t/x] = y$ である。$u = c \in \mathcal{C}$ のときは $c[t/x] = c$ である。$u = f(u_1, \dots, u_n)$ のとき、$x \notin \Var(u) = \bigcup_{i=1}^n \Var(u_i)$ ゆえすべての $i$ で $x \notin \Var(u_i)$ であり、帰納法の仮定より $u_i[t/x] = u_i$ となるため、
+\[
+  u[t/x] = f(u_1[t/x], \dots, u_n[t/x]) = f(u_1, \dots, u_n) = u
+\]
+を得る。
+
+(2) $\varphi$ に関する構造帰納法で示す。$\varphi = (u_1 = u_2)$ のとき $x \notin \Var(u_1) \cup \Var(u_2)$ ゆえ (1) より $u_1[t/x] = u_1, u_2[t/x] = u_2$ であり $\varphi[t/x] = \varphi$ となる。$\varphi = R(u_1, \dots, u_n)$ のときもすべての $i$ で $x \notin \Var(u_i)$ ゆえ (1) より $u_i[t/x] = u_i$ となり $\varphi[t/x] = \varphi$ である。$\varphi = (\neg \psi)$ のとき $x \notin \FV(\psi)$ ゆえ帰納法の仮定より $\psi[t/x] = \psi$ となり $(\neg \psi)[t/x] = (\neg \psi)$ である。$\varphi = (\psi_1 \to \psi_2)$ のとき $x \notin \FV(\psi_1) \cup \FV(\psi_2)$ ゆえ帰納法の仮定より $\psi_i[t/x] = \psi_i$（$i = 1, 2$）となり $(\psi_1 \to \psi_2)[t/x] = (\psi_1 \to \psi_2)$ である。最後に $\varphi = (\forall y\,\psi)$ とする。$y = x$ ならば\cref{def:ch01_substitution}(2) より直接 $(\forall y\,\psi)[t/x] = (\forall y\,\psi)$ である。$y \neq x$ のときは $x \notin \FV(\forall y\,\psi) = \FV(\psi) \setminus \{y\}$ より $x \notin \FV(\psi)$ であり、帰納法の仮定より $\psi[t/x] = \psi$ となるから、$(\forall y\,\psi)[t/x] = (\forall y\,(\psi[t/x])) = (\forall y\,\psi)$ を得る。
+\end{proof}
+
+% ==============================================================================
+\section{構造と Tarski の意味論}
+\label{sec:ch01_semantics}
+% ==============================================================================
+
+ここまで定義した項や論理式は、単なる記号の並び（構文）に過ぎない。これらに具体的な数学的意味を与える器が\textbf{構造}であり、構造の中で論理式が真か偽かを定める厳密な定義が\textbf{Tarski の充足関係}である。
+
+\begin{definition}[$\Lang$-構造]\label{def:ch01_structure}
+一階言語 $\Lang = (\mathcal{C}, \mathcal{F}, \mathcal{R}, \arity)$ に対する\textbf{$\Lang$-構造}\index{こうぞう@構造} $\Mfrak$ とは、空でない集合 $M$（\textbf{台集合}\index{だいしゅうごう@台集合}または領域と呼ぶ）と、次の解釈の族の組である：
+\begin{itemize}
+  \item 各定数記号 $c \in \mathcal{C}$ に対し、要素 $c^{\Mfrak} \in M$。
+  \item 各関数記号 $f \in \mathcal{F}$（$\arity(f) = n$）に対し、写像 $f^{\Mfrak} \colon M^n \to M$。
+  \item 各関係記号 $R \in \mathcal{R}$（$\arity(R) = n$）に対し、部分集合 $R^{\Mfrak} \subseteq M^n$。
+\end{itemize}
+たとえば集合論の言語 $\LangSet = \{\in\}$ の構造は、空でない集合 $M$ と $M$ 上の二項関係 $E \subseteq M \times M$ の組 $\Mfrak = (M, E)$ である。
+\end{definition}
+
+\begin{definition}[変数割り当て・項の解釈・充足関係]\label{def:ch01_tarski_satisfaction}
+$\Mfrak$ を台集合 $M$ を持つ $\Lang$-構造とする。写像 $s \colon \Var \to M$ を $\Mfrak$ における\textbf{変数割り当て}\index{へんすうわりあて@変数割り当て}と呼ぶ。任意の $x \in \Var$ と $a \in M$ に対し、$x$ での値のみを $a$ に変更した割り当て $s[x \mapsto a] \colon \Var \to M$ を
+\[
+  (s[x \mapsto a])(y) = \begin{cases} a & (y = x), \\ s(y) & (y \neq x) \end{cases}
+\]
+と定義する。
+\begin{enumerate}
+  \item 各項 $t \in \Term(\Lang)$ の $s$ の下での値 $t^{\Mfrak}[s] \in M$ を構造再帰で次により定める：
+  \begin{align*}
+    x^{\Mfrak}[s] &= s(x) \quad (x \in \Var), \qquad c^{\Mfrak}[s] = c^{\Mfrak} \quad (c \in \mathcal{C}), \\
+    (f(t_1, \dots, t_n))^{\Mfrak}[s] &= f^{\Mfrak}(t_1^{\Mfrak}[s], \dots, t_n^{\Mfrak}[s]).
+  \end{align*}
+  \item 論理式 $\varphi \in \Fml(\Lang)$ が構造 $\Mfrak$ と割り当て $s$ において\textbf{充足される}\index{じゅうそくかんけい@充足関係}こと（記号 $\Mfrak \Models \varphi[s]$、これが成り立たないことを $\Mfrak \not\Models \varphi[s]$ と記す）を、$\varphi$ の構造再帰（メタレベルでの $\Fml(\Lang) \to \{0,1\}$ 関数定義と同一視できる）で次により定める：
+  \begin{align*}
+    \Mfrak \Models (t_1 = t_2)[s] &\iff t_1^{\Mfrak}[s] = t_2^{\Mfrak}[s], \\
+    \Mfrak \Models R(t_1, \dots, t_n)[s] &\iff (t_1^{\Mfrak}[s], \dots, t_n^{\Mfrak}[s]) \in R^{\Mfrak}, \\
+    \Mfrak \Models (\neg \psi)[s] &\iff \Mfrak \not\Models \psi[s], \\
+    \Mfrak \Models (\psi_1 \to \psi_2)[s] &\iff (\Mfrak \Models \psi_1[s] \text{ ならば } \Mfrak \Models \psi_2[s]), \\
+    \Mfrak \Models (\forall x\,\psi)[s] &\iff \text{すべての } a \in M \text{ について } \Mfrak \Models \psi[s[x \mapsto a]].
+  \end{align*}
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[構造における真・妥当式・論理的帰結]\label{def:ch01_semantic_consequence}
+$\Mfrak$ を $\Lang$-構造、$\varphi \in \Fml(\Lang)$、$\Gamma \subseteq \Fml(\Lang)$ とする。
+\begin{enumerate}
+  \item すべての変数割り当て $s \colon \Var \to M$ に対して $\Mfrak \Models \varphi[s]$ が成り立つとき、$\Mfrak \Models \varphi$ と書き、$\varphi$ は $\Mfrak$ で\textbf{真}である（または $\Mfrak$ は $\varphi$ の\textbf{モデル}\index{もでる@モデル}である）という。
+  \item すべての $\gamma \in \Gamma$ に対して $\Mfrak \Models \gamma$ が成り立つとき、$\Mfrak \Models \Gamma$ と書き、$\Mfrak$ は $\Gamma$ のモデルであるという。
+  \item すべての $\Lang$-構造 $\Mfrak$ に対して $\Mfrak \Models \varphi$ となるとき、$\Models \varphi$ と書き、$\varphi$ を\textbf{妥当式}（\textbf{論理的恒真式}）\index{だとうしき@妥当式}と呼ぶ。
+  \item $\Mfrak \Models \Gamma$ を満たすすべての $\Lang$-構造 $\Mfrak$ に対して $\Mfrak \Models \varphi$ が成り立つとき、$\Gamma \Models \varphi$ と書き、$\varphi$ は $\Gamma$ の\textbf{論理的帰結}\index{ろんりてききけつ@論理的帰結}であるという。
+\end{enumerate}
+\end{definition}
+
+論理式の真偽はそこに現れる自由変数の値のみに依存する。これを次の補題で確認する。
+
+\begin{lemma}[一致補題]\label{lem:ch01_coincidence}
+\index{いっちほだい@一致補題}
+$\Mfrak$ を $\Lang$-構造とし、$s, s' \colon \Var \to M$ を 2 つの変数割り当てとする。
+\begin{enumerate}
+  \item 項 $t \in \Term(\Lang)$ に対し、すべての $x \in \Var(t)$ で $s(x) = s'(x)$ ならば、$t^{\Mfrak}[s] = t^{\Mfrak}[s']$ である。
+  \item 論理式 $\varphi \in \Fml(\Lang)$ に対し、すべての $x \in \FV(\varphi)$ で $s(x) = s'(x)$ ならば、$\Mfrak \Models \varphi[s] \iff \Mfrak \Models \varphi[s']$ である。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) $t$ に関する構造帰納法で示す。$t = x \in \Var$ のとき $x \in \Var(t)$ ゆえ $x^{\Mfrak}[s] = s(x) = s'(x) = x^{\Mfrak}[s']$。$t = c \in \mathcal{C}$ のとき $c^{\Mfrak}[s] = c^{\Mfrak} = c^{\Mfrak}[s']$。$t = f(t_1, \dots, t_n)$ のとき、各 $i$ について $\Var(t_i) \subseteq \Var(t)$ ゆえ帰納法の仮定より $t_i^{\Mfrak}[s] = t_i^{\Mfrak}[s']$ となり、
+\[
+  t^{\Mfrak}[s] = f^{\Mfrak}(t_1^{\Mfrak}[s], \dots, t_n^{\Mfrak}[s]) = f^{\Mfrak}(t_1^{\Mfrak}[s'], \dots, t_n^{\Mfrak}[s']) = t^{\Mfrak}[s']
+\]
+を得る。
+
+(2) $\varphi$ に関する構造帰納法で示す。原子論理式 $(t_1 = t_2)$ および $R(t_1, \dots, t_n)$ については、各 $t_i$ の変数が $\FV(\varphi)$ に含まれるため (1) より $t_i^{\Mfrak}[s] = t_i^{\Mfrak}[s']$ となり、\cref{def:ch01_tarski_satisfaction}(2) から直ちに同値性が従う。
+
+$\varphi = (\neg \psi)$ のとき $\FV(\psi) = \FV(\varphi)$ ゆえ、帰納法の仮定より $\Mfrak \Models \psi[s] \iff \Mfrak \Models \psi[s']$ であり、否定を取って $\Mfrak \Models (\neg \psi)[s] \iff \Mfrak \Models (\neg \psi)[s']$ を得る。
+
+$\varphi = (\psi_1 \to \psi_2)$ のとき $\FV(\psi_1), \FV(\psi_2) \subseteq \FV(\varphi)$ ゆえ、帰納法の仮定より $\Mfrak \Models \psi_i[s] \iff \Mfrak \Models \psi_i[s']$（$i = 1, 2$）となり、含意の定義から $\Mfrak \Models (\psi_1 \to \psi_2)[s] \iff \Mfrak \Models (\psi_1 \to \psi_2)[s']$ を得る。
+
+$\varphi = (\forall y\,\psi)$ のとき、任意の $a \in M$ をとる。すべての $z \in \FV(\psi)$ について、$z = y$ なら $(s[y \mapsto a])(z) = a = (s'[y \mapsto a])(z)$ であり、$z \neq y$ なら $z \in \FV(\psi) \setminus \{y\} = \FV(\varphi)$ ゆえ $(s[y \mapsto a])(z) = s(z) = s'(z) = (s'[y \mapsto a])(z)$ である。したがって $s[y \mapsto a]$ と $s'[y \mapsto a]$ は $\FV(\psi)$ 上で一致する。帰納法の仮定より、すべての $a \in M$ に対して
+\[
+  \Mfrak \Models \psi[s[y \mapsto a]] \iff \Mfrak \Models \psi[s'[y \mapsto a]]
+\]
+が成り立つから、$\Mfrak \Models (\forall y\,\psi)[s] \iff \Mfrak \Models (\forall y\,\psi)[s']$ を得る。
+\end{proof}
+
+\begin{corollary}[文の真偽の割り当て独立性]\label{cor:ch01_sentence_truth}
+$\sigma \in \Sent(\Lang)$ を文とする。任意の $\Lang$-構造 $\Mfrak$ について、ある割り当て $s_0$ に対して $\Mfrak \Models \sigma[s_0]$ が成り立つことと、$\Mfrak \Models \sigma$（すべての割り当てで充足されること）は同値である。
+\end{corollary}
+
+\begin{proof}
+$\FV(\sigma) = \emptyset$ であるから、任意の 2 つの割り当て $s_0, s$ は $\FV(\sigma)$ 上で空虚に一致する。ゆえに\cref{lem:ch01_coincidence}(2) より $\Mfrak \Models \sigma[s_0] \iff \Mfrak \Models \sigma[s]$ がすべての $s$ について成り立つ。
+\end{proof}
+
+次に、構文的な代入操作 $\varphi[t/x]$ と、意味論的な割り当ての変更 $s[x \mapsto t^{\Mfrak}[s]]$ が正確に一致することを保証する極めて重要な補題を証明する。
+
+\begin{lemma}[代入補題]\label{lem:ch01_substitution}
+\index{だいにゅうほだい@代入補題}
+$\Mfrak$ を $\Lang$-構造、$s \colon \Var \to M$ を割り当て、$x \in \Var$、$t \in \Term(\Lang)$ とし、$a = t^{\Mfrak}[s]$ とおく。
+\begin{enumerate}
+  \item 任意の項 $u \in \Term(\Lang)$ について、$(u[t/x])^{\Mfrak}[s] = u^{\Mfrak}[s[x \mapsto a]]$。
+  \item 論理式 $\varphi \in \Fml(\Lang)$ において $t$ が $x$ に代入可能ならば、
+  \[
+    \Mfrak \Models (\varphi[t/x])[s] \iff \Mfrak \Models \varphi[s[x \mapsto a]].
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) $u$ に関する構造帰納法で示す。$u = y \in \Var$ のとき、$y = x$ ならば $(x[t/x])^{\Mfrak}[s] = t^{\Mfrak}[s] = a = x^{\Mfrak}[s[x \mapsto a]]$ であり、$y \neq x$ ならば $(y[t/x])^{\Mfrak}[s] = y^{\Mfrak}[s] = s(y) = (s[x \mapsto a])(y) = y^{\Mfrak}[s[x \mapsto a]]$ である。$u = c \in \mathcal{C}$ のときは双方とも $c^{\Mfrak}$ に等しい。$u = f(u_1, \dots, u_n)$ のとき、帰納法の仮定より各 $i$ で $(u_i[t/x])^{\Mfrak}[s] = u_i^{\Mfrak}[s[x \mapsto a]]$ であるから、
+\begin{align*}
+  (u[t/x])^{\Mfrak}[s] &= f^{\Mfrak}((u_1[t/x])^{\Mfrak}[s], \dots, (u_n[t/x])^{\Mfrak}[s]) \\
+                       &= f^{\Mfrak}(u_1^{\Mfrak}[s[x \mapsto a]], \dots, u_n^{\Mfrak}[s[x \mapsto a]]) = u^{\Mfrak}[s[x \mapsto a]]
+\end{align*}
+となる。
+
+(2) $\varphi$ に関する構造帰納法で示す。原子論理式 $(u_1 = u_2)$ および $R(u_1, \dots, u_n)$ の場合は (1) と\cref{def:ch01_tarski_satisfaction}(2) から直ちに同値性が従う。
+
+$\varphi = (\neg \psi)$ のとき、$t$ は $\psi$ において $x$ に代入可能であるから、帰納法の仮定より $\Mfrak \Models (\psi[t/x])[s] \iff \Mfrak \Models \psi[s[x \mapsto a]]$ が成り立ち、両辺の否定を取ればよい。$\varphi = (\psi_1 \to \psi_2)$ のときも、$t$ は $\psi_1, \psi_2$ の双方において $x$ に代入可能であるから、帰納法の仮定を両辺に適用して含意の定義から従う。
+
+$\varphi = (\forall y\,\psi)$ のとき、$t$ が $\varphi$ において $x$ に代入可能であるという仮定（\cref{def:ch01_substitution}(3)）により、次の 2 つの場合に分ける。
+
+\emph{場合 1：$x \notin \FV(\forall y\,\psi)$ のとき。}
+\cref{lem:ch01_vacuous_sub}(2) より $\varphi[t/x] = \varphi$ である。さらに $x \notin \FV(\varphi)$ ゆえ $s$ と $s[x \mapsto a]$ は $\FV(\varphi)$ 上で一致する。したがって\cref{lem:ch01_coincidence}(2) より
+\[
+  \Mfrak \Models (\varphi[t/x])[s] \iff \Mfrak \Models \varphi[s] \iff \Mfrak \Models \varphi[s[x \mapsto a]]
+\]
+が成り立つ。
+
+\emph{場合 2：$x \in \FV(\forall y\,\psi)$ のとき。}
+このとき $x \neq y$ であり、代入可能性の定義より $y \notin \Var(t)$ かつ $t$ は $\psi$ において $x$ に代入可能である。\cref{def:ch01_substitution}(2) より $\varphi[t/x] = (\forall y\,(\psi[t/x]))$ である。任意の $b \in M$ に対し、割り当て $s_b = s[y \mapsto b]$ を考える。$y \notin \Var(t)$ であるから $s$ と $s_b$ は $\Var(t)$ 上で一致し、\cref{lem:ch01_coincidence}(1) より $t^{\Mfrak}[s_b] = t^{\Mfrak}[s] = a$ を得る。また $x \neq y$ より $s_b[x \mapsto a] = (s[x \mapsto a])[y \mapsto b]$ である。よって帰納法の仮定を $\psi$ と割り当て $s_b$ に適用すると、すべての $b \in M$ に対して
+\begin{align*}
+  \Mfrak \Models (\psi[t/x])[s[y \mapsto b]] &\iff \Mfrak \Models \psi[(s[y \mapsto b])[x \mapsto t^{\Mfrak}[s_b]]] \\
+                                             &\iff \Mfrak \Models \psi[(s[x \mapsto a])[y \mapsto b]]
+\end{align*}
+が成り立つ。両辺をすべての $b \in M$ について全称化すれば、
+\[
+  \Mfrak \Models (\forall y\,(\psi[t/x]))[s] \iff \Mfrak \Models (\forall y\,\psi)[s[x \mapsto a]]
+\]
+を得る。
+\end{proof}
+
+% ==============================================================================
+\section{ヒルベルト式演繹体系・健全性定理・演繹定理}
+\label{sec:ch01_hilbert_deduction}
+% ==============================================================================
+
+意味論（$\Gamma \Models \varphi$）は「すべての可能な構造 $\Mfrak$ を渡る」という非有限的な概念である。これに対し、有限の記号操作のみによって推論を捉える枠組みが\textbf{演繹体系}\index{えんえきたいけい@演繹体系}である。本書では、メタ定理（健全性・演繹定理・不完全性定理）の証明が最も見通しよく行える\textbf{ヒルベルト式演繹体系} $\Hilb$\index{ひるべるとしきえんえきたいけい@ヒルベルト式演繹体系}を採用する。
+
+\begin{definition}[ヒルベルト式演繹体系 $\Hilb$]\label{def:ch01_hilbert_system}
+一階言語 $\Lang$ の\textbf{論理公理}\index{ろんりこうり@論理公理}とは、任意の $\varphi, \psi, \chi \in \Fml(\Lang)$、$x, y, z, x_1, \dots, x_n, y_1, \dots, y_n \in \Var$、$t \in \Term(\Lang)$、$f \in \mathcal{F}$（$\arity(f)=n$）、$R \in \mathcal{R}$（$\arity(R)=n$）に対する次の各形の論理式である（最外殻の括弧は第1.1節の規約に従い省略して記す）：
+\begin{enumerate}
+  \item[\textbf{(A1)}] $\varphi \to (\psi \to \varphi)$
+  \item[\textbf{(A2)}] $(\varphi \to (\psi \to \chi)) \to ((\varphi \to \psi) \to (\varphi \to \chi))$
+  \item[\textbf{(A3)}] $(\neg \psi \to \neg \varphi) \to (\varphi \to \psi)$
+  \item[\textbf{(Q1)}] $(\forall x\,\varphi) \to \varphi[t/x]$（ただし $t$ が $\varphi$ において $x$ に代入可能なとき）
+  \item[\textbf{(Q2)}] $(\forall x\,(\varphi \to \psi)) \to (\varphi \to \forall x\,\psi)$（ただし $x \notin \FV(\varphi)$ のとき）
+  \item[\textbf{(E1)}] $x = x$
+  \item[\textbf{(E2)}] $x = y \to y = x$
+  \item[\textbf{(E3)}] $x = y \to (y = z \to x = z)$
+  \item[\textbf{(E4a)}] $x_1 = y_1 \to (\cdots \to (x_n = y_n \to f(x_1,\dots,x_n) = f(y_1,\dots,y_n))\cdots)$
+  \item[\textbf{(E4b)}] $x_1 = y_1 \to (\cdots \to (x_n = y_n \to (R(x_1,\dots,x_n) \to R(y_1,\dots,y_n)))\cdots)$
+\end{enumerate}
+また、\textbf{推論規則}\index{すいろんきそく@推論規則}は次の 2 つである：
+\begin{itemize}
+  \item \textbf{Modus Ponens (MP)}\index{もーだすぽねんす@Modus Ponens}：$\varphi$ と $\varphi \to \psi$ から $\psi$ を導く。
+  \item \textbf{一般化規則 (Gen)}\index{いっぱんかきそく@一般化規則}：$\varphi$ と任意の変数 $x \in \Var$ から $\forall x\,\varphi$ を導く。
+\end{itemize}
+\end{definition}
+
+\begin{definition}[形式証明と証明可能性]\label{def:ch01_proof}
+$\Gamma \subseteq \Fml(\Lang)$ を論理式の集合（仮定の集合）、$\varphi \in \Fml(\Lang)$ とする。$\Gamma$ からの $\varphi$ の\textbf{形式証明}\index{けいしきしょうめい@形式証明}とは、論理式の有限列 $\langle \varphi_1, \varphi_2, \dots, \varphi_m \rangle$（$m \ge 1$）であって $\varphi_m = \varphi$ であり、各 $k \in \{1, \dots, m\}$ について次のいずれかが成り立つものをいう：
+\begin{enumerate}
+  \item $\varphi_k$ は論理公理（\cref{def:ch01_hilbert_system}）である。
+  \item $\varphi_k \in \Gamma$ である。
+  \item ある $i, j < k$ が存在して $\varphi_j = (\varphi_i \to \varphi_k)$ である（MP の適用）。
+  \item ある $i < k$ と $x \in \Var$ が存在して $\varphi_k = (\forall x\,\varphi_i)$ である（Gen の適用）。
+\end{enumerate}
+$\Gamma$ からの $\varphi$ の形式証明が存在するとき、$\Gamma \Proves \varphi$ と記す\index{しょうめいかのうせい@証明可能性}。$\Gamma = \emptyset$ のときは単に $\Proves \varphi$ と書く。
+\end{definition}
+
+演繹定理の証明に先立ち、最も基本的な導出である同一律を体系 $\Hilb$ 内で直接確認しておく。
+
+\begin{lemma}[同一律の導出]\label{lem:ch01_self_implication}
+任意の論理式 $\varphi \in \Fml(\Lang)$ に対し、$\Proves \varphi \to \varphi$ が成り立つ。
+\end{lemma}
+
+\begin{proof}
+以下の長さ $5$ の列が $\emptyset$ からの $\varphi \to \varphi$ の形式証明である：
+\begin{enumerate}
+  \item $\varphi \to ((\varphi \to \varphi) \to \varphi)$ \hfill (A1)
+  \item $(\varphi \to ((\varphi \to \varphi) \to \varphi)) \to ((\varphi \to (\varphi \to \varphi)) \to (\varphi \to \varphi))$ \hfill (A2)
+  \item $(\varphi \to (\varphi \to \varphi)) \to (\varphi \to \varphi)$ \hfill (1, 2 より MP)
+  \item $\varphi \to (\varphi \to \varphi)$ \hfill (A1)
+  \item $\varphi \to \varphi$ \hfill (4, 3 より MP)
+\end{enumerate}
+よって $\Proves \varphi \to \varphi$ である。
+\end{proof}
+
+次に、体系 $\Hilb$ が意味論的に誤った結論を決して導かないこと（\textbf{健全性定理}\index{けんぜんせいていり@健全性定理}）を証明する。
+
+\begin{theorem}[健全性定理]\label{thm:ch01_soundness}
+任意の $\Gamma \subseteq \Fml(\Lang)$ および $\varphi \in \Fml(\Lang)$ に対し、$\Gamma \Proves \varphi$ ならば $\Gamma \Models \varphi$ である。
+\end{theorem}
+
+\begin{proof}
+$\Mfrak$ を $\Mfrak \Models \Gamma$ を満たす任意の $\Lang$-構造（台集合 $M$）とする。$\Gamma$ からの $\varphi$ の形式証明 $\langle \varphi_1, \dots, \varphi_m \rangle$ の長さに関する帰納法により、すべての $k \in \{1, \dots, m\}$ で $\Mfrak \Models \varphi_k$（すなわちすべての割り当て $s \colon \Var \to M$ で $\Mfrak \Models \varphi_k[s]$）であることを示す。
+
+任意の $k \in \{1, \dots, m\}$ をとり、すべての $i < k$ で $\Mfrak \Models \varphi_i$ が成り立つと仮定する。\cref{def:ch01_proof}の 4 つの場合を検証する。
+
+\emph{場合 1：$\varphi_k \in \Gamma$ のとき。}
+仮定 $\Mfrak \Models \Gamma$ より直ちに $\Mfrak \Models \varphi_k$ である。
+
+\emph{場合 2：$\varphi_k$ が論理公理のとき。}
+任意の割り当て $s \colon \Var \to M$ を固定する。
+\begin{itemize}
+  \item \textbf{(A1)}: $\Mfrak \Models \varphi[s]$ ならば、任意の $\psi$ について「$\Mfrak \Models \psi[s]$ ならば $\Mfrak \Models \varphi[s]$」が成り立つので $\Mfrak \Models (\psi \to \varphi)[s]$。ゆえに $\Mfrak \Models (\varphi \to (\psi \to \varphi))[s]$。
+  \item \textbf{(A2)}: $\Mfrak \Models (\varphi \to (\psi \to \chi))[s]$ かつ $\Mfrak \Models (\varphi \to \psi)[s]$ かつ $\Mfrak \Models \varphi[s]$ と仮定する。第 2 仮定と第 3 仮定より $\Mfrak \Models \psi[s]$、第 1 仮定と第 3 仮定より $\Mfrak \Models (\psi \to \chi)[s]$、ゆえに $\Mfrak \Models \chi[s]$。したがって (A2) は $s$ で充足される。
+  \item \textbf{(A3)}: $\Mfrak \Models (\neg \psi \to \neg \varphi)[s]$ かつ $\Mfrak \Models \varphi[s]$ と仮定する。もし $\Mfrak \not\Models \psi[s]$ ならば $\Mfrak \Models (\neg \psi)[s]$ ゆえ第 1 仮定から $\Mfrak \Models (\neg \varphi)[s]$ すなわち $\Mfrak \not\Models \varphi[s]$ となり矛盾する。よって $\Mfrak \Models \psi[s]$ であり (A3) は $s$ で充足される。
+  \item \textbf{(Q1)}: $\Mfrak \Models (\forall x\,\varphi)[s]$ と仮定する。$a = t^{\Mfrak}[s] \in M$ とおけば全称量化の定義より $\Mfrak \Models \varphi[s[x \mapsto a]]$ である。$t$ は $\varphi$ において $x$ に代入可能であるから、\cref{lem:ch01_substitution}(2) より $\Mfrak \Models (\varphi[t/x])[s]$ を得る。
+  \item \textbf{(Q2)}: $\Mfrak \Models (\forall x\,(\varphi \to \psi))[s]$ かつ $\Mfrak \Models \varphi[s]$ と仮定する（$x \notin \FV(\varphi)$）。任意の $a \in M$ に対し、$s$ と $s[x \mapsto a]$ は $\FV(\varphi)$ 上で一致するため\cref{lem:ch01_coincidence}(2) より $\Mfrak \Models \varphi[s[x \mapsto a]]$ となる。また第 1 仮定より $\Mfrak \Models (\varphi \to \psi)[s[x \mapsto a]]$ なので $\Mfrak \Models \psi[s[x \mapsto a]]$ を得る。$a \in M$ は任意であるから $\Mfrak \Models (\forall x\,\psi)[s]$ である。
+  \item \textbf{(E1)–(E3)}: $M$ 上のメタレベルの等号関係 $=$ の反射律（$s(x)=s(x)$）、対称律（$s(x)=s(y)$ ならば $s(y)=s(x)$）、推移律（$s(x)=s(y)$ かつ $s(y)=s(z)$ ならば $s(x)=s(z)$）より充足される。
+  \item \textbf{(E4a), (E4b)}: 含意の充足定義を $n$ 回繰り返し適用すれば、すべての $i = 1, \dots, n$ で $\Mfrak \Models (x_i = y_i)[s]$ すなわち $s(x_i) = s(y_i)$ が成り立つと仮定したとき、後件が $s$ で充足されることを示せばよい。この仮定の下では $n$-組 $(s(x_1),\dots,s(x_n))$ と $(s(y_1),\dots,s(y_n))$ が一致するため、写像 $f^{\Mfrak}$ の一意性より $f^{\Mfrak}(s(x_1),\dots,s(x_n)) = f^{\Mfrak}(s(y_1),\dots,s(y_n))$ となり (E4a) の後件が充足される。また $(s(x_1),\dots,s(x_n)) \in R^{\Mfrak}$ ならば $(s(y_1),\dots,s(y_n)) \in R^{\Mfrak}$ ゆえ (E4b) の後件も充足される。
+\end{itemize}
+
+\emph{場合 3：MP により $\varphi_i$ と $\varphi_j = (\varphi_i \to \varphi_k)$ から導かれたとき（$i, j < k$）。}
+帰納法の仮定より、任意の $s$ について $\Mfrak \Models \varphi_i[s]$ かつ $\Mfrak \Models (\varphi_i \to \varphi_k)[s]$ であるから、含意の定義より $\Mfrak \Models \varphi_k[s]$ を得る。
+
+\emph{場合 4：Gen により $\varphi_k = (\forall x\,\varphi_i)$（$i < k$）と導かれたとき。}
+任意の $s \colon \Var \to M$ と任意の $a \in M$ をとる。帰納法の仮定 $\Mfrak \Models \varphi_i$ はすべての割り当てに対して成立するので、割り当て $s[x \mapsto a]$ に対しても $\Mfrak \Models \varphi_i[s[x \mapsto a]]$ が成り立つ。$a \in M$ は任意ゆえ $\Mfrak \Models (\forall x\,\varphi_i)[s]$、すなわち $\Mfrak \Models \varphi_k$ である。
+
+以上より $\Mfrak \Models \varphi_m = \varphi$ となり、$\Gamma \Models \varphi$ が証明された。
+\end{proof}
+
+ヒルベルト式体系の最大の利便性を支えるのが、仮定 $\varphi$ を含意の前件へ移す\textbf{演繹定理}\index{えんえきていり@演繹定理}である。
+
+\begin{theorem}[演繹定理]\label{thm:ch01_deduction}
+$\Gamma \subseteq \Fml(\Lang)$、$\varphi, \psi \in \Fml(\Lang)$ とする。$\Gamma \cup \{\varphi\} \Proves \psi$ であり、その形式証明の中で $\varphi$ の自由変数 $x \in \FV(\varphi)$ に対する一般化規則 (Gen) が一度も適用されていないならば、$\Gamma \Proves \varphi \to \psi$ である。特に、$\varphi \in \Sent(\Lang)$ が文であるときは、$\Gamma \cup \{\varphi\} \Proves \psi \iff \Gamma \Proves \varphi \to \psi$ が無条件に成り立つ。
+\end{theorem}
+
+\begin{proof}
+後半の逆向き（$\Gamma \Proves \varphi \to \psi \implies \Gamma \cup \{\varphi\} \Proves \psi$）は、$\Gamma$ からの $\varphi \to \psi$ の証明の末尾に仮定 $\varphi$ を追加し、MP を 1 回適用すれば直ちに得られる。
+
+主主張を証明する。条件を満たす $\Gamma \cup \{\varphi\}$ からの $\psi$ の形式証明を $\langle \psi_1, \dots, \psi_m \rangle$（$\psi_m = \psi$）とする。$k = 1, \dots, m$ に関する帰納法により、すべての $k$ に対して $\Gamma \Proves \varphi \to \psi_k$ であることを示す。ある $k$ を固定し、すべての $i < k$ で $\Gamma \Proves \varphi \to \psi_i$ が成り立つと仮定する。
+
+\emph{場合 1：$\psi_k$ が論理公理または $\psi_k \in \Gamma$ のとき。}
+$\Gamma \Proves \psi_k$ であり、公理 (A1) より $\Gamma \Proves \psi_k \to (\varphi \to \psi_k)$ であるから、MP により $\Gamma \Proves \varphi \to \psi_k$ を得る。
+
+\emph{場合 2：$\psi_k = \varphi$ のとき。}
+\cref{lem:ch01_self_implication} より $\Proves \varphi \to \varphi$、したがって $\Gamma \Proves \varphi \to \psi_k$ である。
+
+\emph{場合 3：MP により $\psi_i$ と $\psi_j = (\psi_i \to \psi_k)$ から導かれたとき（$i, j < k$）。}
+帰納法の仮定より $\Gamma \Proves \varphi \to \psi_i$ かつ $\Gamma \Proves \varphi \to (\psi_i \to \psi_k)$ である。公理 (A2) のインスタンス
+\[
+  (\varphi \to (\psi_i \to \psi_k)) \to ((\varphi \to \psi_i) \to (\varphi \to \psi_k))
+\]
+に MP を 2 回適用すれば、$\Gamma \Proves \varphi \to \psi_k$ を得る。
+
+\emph{場合 4：Gen により $\psi_k = (\forall x\,\psi_i)$（$i < k$）と導かれたとき。}
+定理の仮定より、この Gen の適用変数 $x$ は $x \notin \FV(\varphi)$ を満たす。帰納法の仮定より $\Gamma \Proves \varphi \to \psi_i$ であるから、これに Gen を適用して $\Gamma \Proves \forall x\,(\varphi \to \psi_i)$ を得る。さらに $x \notin \FV(\varphi)$ ゆえ公理 (Q2) のインスタンス
+\[
+  (\forall x\,(\varphi \to \psi_i)) \to (\varphi \to \forall x\,\psi_i)
+\]
+が利用可能であり、MP を適用すれば $\Gamma \Proves \varphi \to \forall x\,\psi_i$ すなわち $\Gamma \Proves \varphi \to \psi_k$ を得る。
+
+以上より $k = m$ で $\Gamma \Proves \varphi \to \psi$ が成り立つ。$\varphi \in \Sent(\Lang)$ のときは $\FV(\varphi) = \emptyset$ ゆえ Gen の制限条件は常に満たされる。
+\end{proof}
+
+最後に、次章の完全性定理の証明で頻繁に用いる基本演繹規則を\cref{thm:ch01_deduction}と命題公理 (A1)–(A3) から完全導出しておく。
+
+\begin{proposition}[命題論理の基本演繹規則]\label{prop:ch01_basic_deductions}
+任意の $\Gamma \subseteq \Fml(\Lang)$ および $\varphi, \psi, \chi \in \Fml(\Lang)$ に対し、次が成り立つ：
+\begin{enumerate}
+  \item \textbf{（三段論法）} $\Gamma \Proves \varphi \to \psi$ かつ $\Gamma \Proves \psi \to \chi$ ならば $\Gamma \Proves \varphi \to \chi$。
+  \item \textbf{（爆発律）} $\Proves \neg \varphi \to (\varphi \to \psi)$、ゆえに $\{\varphi, \neg\varphi\} \Proves \psi$。
+  \item \textbf{（二重否定除去）} $\Proves \neg\neg\varphi \to \varphi$、および\textbf{（二重否定導入）} $\Proves \varphi \to \neg\neg\varphi$。
+  \item \textbf{（背理法）} $\varphi \in \Sent(\Lang)$ が文であり、$\Gamma \cup \{\neg\varphi\} \Proves \psi$ かつ $\Gamma \cup \{\neg\varphi\} \Proves \neg\psi$ ならば、$\Gamma \Proves \varphi$ である。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $\Gamma \cup \{\varphi\}$ から $\varphi$ と $\varphi \to \psi$ に MP を適用して $\psi$ を得、さらに $\psi \to \chi$ と MP を適用して $\chi$ を得る。この証明では Gen を一度も使っていないため、\cref{thm:ch01_deduction}より $\Gamma \Proves \varphi \to \chi$ である。
+
+(2) 仮定 $\{\neg\varphi, \varphi\}$ から公理 (A1) $\neg\varphi \to (\neg\psi \to \neg\varphi)$ と MP により $\neg\psi \to \neg\varphi$ を得る。さらに公理 (A3) $(\neg\psi \to \neg\varphi) \to (\varphi \to \psi)$ に MP を適用して $\varphi \to \psi$ を得、仮定 $\varphi$ との MP により $\psi$ を得る。この証明では Gen を一度も用いていないので、\cref{thm:ch01_deduction}によりまず仮定 $\varphi$ を外して $\{\neg\varphi\} \Proves \varphi \to \psi$ を得、続けて仮定 $\neg\varphi$ を外して（この導出も Gen 未使用である）$\Proves \neg\varphi \to (\varphi \to \psi)$ を得る。後半の $\{\varphi, \neg\varphi\} \Proves \psi$ はすでに得られている。
+
+(3) まず (2) により $\Proves \neg\neg\varphi \to (\neg\varphi \to \neg\neg\neg\varphi)$ である。また (A3) より $\Proves (\neg\varphi \to \neg\neg\neg\varphi) \to (\neg\neg\varphi \to \varphi)$ である。仮定 $\{\neg\neg\varphi\}$ から MP を 3 回適用すれば $\varphi$ が得られ（Gen 未使用）、\cref{thm:ch01_deduction}より $\Proves \neg\neg\varphi \to \varphi$ を得る。次に、いま示した二重否定除去を $\neg\varphi$ に適用すると $\Proves \neg\neg\neg\varphi \to \neg\varphi$ となる。これと (A3) のインスタンス $(\neg\neg\neg\varphi \to \neg\varphi) \to (\varphi \to \neg\neg\varphi)$ に MP を適用すれば、$\Proves \varphi \to \neg\neg\varphi$ を得る。
+
+(4) 仮定より $\Gamma \cup \{\neg\varphi\} \Proves \psi$ かつ $\Gamma \cup \{\neg\varphi\} \Proves \neg\psi$ である。(2) より $\Proves \neg\psi \to (\psi \to \neg(\varphi \to \varphi))$ なので、MP を 2 回用いて $\Gamma \cup \{\neg\varphi\} \Proves \neg(\varphi \to \varphi)$ を得る。$\neg\varphi \in \Sent(\Lang)$ は文であるから\cref{thm:ch01_deduction}より $\Gamma \Proves \neg\varphi \to \neg(\varphi \to \varphi)$ である。公理 (A3) $(\neg\varphi \to \neg(\varphi \to \varphi)) \to ((\varphi \to \varphi) \to \varphi)$ と MP により $\Gamma \Proves (\varphi \to \varphi) \to \varphi$ を得、最後に\cref{lem:ch01_self_implication}の $\Proves \varphi \to \varphi$ と MP を適用して $\Gamma \Proves \varphi$ を得る。
+\end{proof}
+
+\begin{outlookbox}{第2章（完全性定理）と第II部（ZFC 公理系）への展望}
+本章の\cref{thm:ch01_soundness}（健全性定理）は「証明できれば真である（$\Gamma \Proves \varphi \implies \Gamma \Models \varphi$）」ことを保証した。第2章ではその逆方向である\textbf{Gödel の完全性定理}（$\Gamma \Models \varphi \implies \Gamma \Proves \varphi$）を Henkin 構成によって完全証明し、コンパクト性定理と Löwenheim–Skolem 定理を導く。さらに第II部では、集合論の言語 $\LangSet = \{\in\}$ 上に $\ZFC$ 公理系を記述し、本章でメタ数学として用いた自然数や再帰定理そのものを集合論の内部に厳密に構築していく。
+\end{outlookbox}

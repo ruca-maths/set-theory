@@ -1,0 +1,220 @@
+\chapter{基盤モデル・基盤モデル定義可能性定理・基盤公理}
+\label{ch:ch24_grounds}
+
+\section{集合論的地質学の視点：外への拡張から内への掘削へ}
+\label{sec:ch24_intro}
+
+第~\ref{ch:ch11}〜\ref{ch:ch23}~章で展開してきた強制法は、与えられた集合論の宇宙 $V$ から出発し、ジェネリックフィルター $G$ を添加して「外側」の拡大宇宙 $V[G]$ を構成する技法であった。これに対して2000年代後半以降、Laver・Woodin・Hamkins・Reitz・Fuchs らによって拓かれた\textbf{集合論的地質学}\index{しゅうごうろんてきちしつがく@集合論的地質学}（set-theoretic geology）は、視点を180度反転させる。すなわち、現在の宇宙 $V$ がすでに何らかの小さな内部モデル $W$ からの集合強制拡大 $V = W[G]$ として生じている可能性を想定し、$V$ の内部を「下方へ掘削」して、$V$ の\textbf{基盤モデル}（ground）全体の構造を解明しようとする学問である~\cite{reitz2006ga,fuchs2015geology,reitz2016geometry}。
+
+直観的には、現在の宇宙 $V$ を構成する「地層」を1枚ずつ剥がしていったとき、どのような古代の内部モデル $W$ が埋まっているかを調べることに相当する。ところが、この発想を $\ZFC$ の一階述語論理の中で厳密に定式化しようとすると、直ちに深刻な障害に突き当たる。「$V$ はある推移クラス $W \Models \ZFC$ の集合強制拡大 $W[G]$ である」という主張は、一見するとクラス $W$ に対する二階量化（$\exists W$）を要するように見えるからである。
+
+この障害を根底から打破したのが、Laver および Woodin によって独立に証明され、Hamkins の近似・被覆性質によって精密化された\textbf{基盤モデル定義可能性定理}（Ground Model Definability Theorem）である。本章では、まず Hamkins の $\delta$-被覆性質と $\delta$-近似性質を導入し、小強制拡大がこれらを満たすことを証明する。続いて、Hamkins の一意性補題を経て、Laver--Woodin の基盤モデル定義可能性定理と全基盤モデルの一様パラメータ定義可能性を完全に証明し、さらに\textbf{基盤公理 $\GA$} および\textbf{岩盤公理 $\BA$} を導入する。
+
+\section{\texorpdfstring{$\delta$}{delta}-被覆性質と \texorpdfstring{$\delta$}{delta}-近似性質}
+\label{sec:ch24_approx_covering}
+
+基盤モデルを $V$ 内部から「認識」するための鍵は、拡大 $W \subseteq V$ において $W$ の外から持ち込まれた集合が $W$ によってどの程度「覆われ」「近似される」かを定量化する2つの組合せ論的性質にある。
+
+\begin{definition}[基盤モデル・$\delta$-被覆性質・$\delta$-近似性質]
+\label{def:ch24_ground_approx_covering}
+\leavevmode
+\begin{enumerate}
+  \item $V$ の推移クラス $W \subseteq V$ が $V$ の\textbf{基盤モデル}\index{きばんもでる@基盤モデル（ground）}（ground）であるとは、$W \Models \ZFC$ であり、ある強制半順序 $\Pbb \in W$ と $W$-ジェネリックフィルター $G \subseteq \Pbb$ が存在して $V = W[G]$ が成り立つことをいう。$|\Pbb| = 1$（すなわち1点半順序）のとき $W = V$ であり、$V$ 自身は常に $V$ の基盤モデルである。$W \subsetneq V$ であるとき、$W$ を\textbf{真の基盤モデル}（proper ground）と呼ぶ。
+  \item $W \subseteq U$ を推移モデル（集合モデルまたはクラスモデル）の対とし、$\delta$ を $U$ の基数とする。
+  \begin{enumerate}
+    \item 対 $(W, U)$ が\textbf{$\delta$-被覆性質}\index{でるたひふくせいしつ@$\delta$-被覆性質}（$\delta$-covering property）を満たすとは、$A \subseteq W$ かつ $|A|^U < \delta$ を満たす任意の $A \in U$ に対して、$A \subseteq B$ かつ $|B|^W < \delta$ を満たす $B \in W$ が存在することをいう。
+    \item 対 $(W, U)$ が\textbf{$\delta$-近似性質}\index{でるたきんじせいしつ@$\delta$-近似性質}（$\delta$-approximation property）を満たすとは、$A \subseteq W$ を満たす任意の $A \in U$ について、$|a|^W < \delta$ を満たすすべての $a \in W$ に対して $A \cap a \in W$ が成り立つならば、$A \in W$ となることをいう。
+  \end{enumerate}
+\end{enumerate}
+\end{definition}
+
+まず、任意の集合強制拡大 $V = W[G]$ が、強制半順序 $\Pbb$ の濃度より大きい任意の正則基数 $\delta$ に対して $\delta$-被覆性質と $\delta$-近似性質の双方を満たすことを厳密に証明する。
+
+\begin{proposition}[小強制拡大における $\delta$-被覆性質と $\delta$-近似性質]
+\label{prop:ch24_small_forcing_approx_covering}
+$W \Models \ZFC$、$\Pbb \in W$ を強制半順序、$G \subseteq \Pbb$ を $W$-ジェネリックフィルターとし、$V = W[G]$ とおく。$\delta$ が $W$ の正則基数で $|\Pbb|^W < \delta$ を満たすならば、$\delta$ は $V$ でも正則基数であり、対 $(W, V)$ は $\delta$-被覆性質と $\delta$-近似性質の双方を満たす。
+\end{proposition}
+
+\begin{proof}
+$|\Pbb|^W < \delta$ より $\Pbb$ の任意の反鎖は濃度 $<\delta$ を持つため、$\Pbb$ は $W$ で $\delta$-c.c.\ を満たす。\cref{thm:ch12_cc_preserves_cardinals} により $\Pbb$ は $\ge \delta$ のすべての共終数と基数を保存するので、$\delta$ は $V$ でも正則基数である。
+
+\textbf{($\delta$-被覆性質の証明)}
+$A \in V$ が $A \subseteq W$ かつ $|A|^V = \gamma < \delta$ を満たすとする。階数の絶対性（\cref{thm:ch08_wf_and_recursion_abs}）より、ある順序数 $\alpha$ に対して $A \subseteq V_\alpha^W$ である。$X = V_\alpha^W \in W$ とおく。$V$ において全射 $f \colon \gamma \to A$ をとり、$\name{f} \in W^{\Pbb}$ を $f$ の $\Pbb$-名前とする。\cref{thm:ch11_fundamental_forcing} より、ある $p_0 \in G$ が存在して
+\[
+  p_0 \forces_{\Pbb} \text{「}\name{f} \colon \checkname{\gamma} \to \checkname{X}\text{ は関数である」}
+\]
+を満たす。$W$ 内で集合
+\[
+  B = \{\, x \in X \mid \exists \xi < \gamma\,\exists p \le p_0\,(p \forces_{\Pbb} \name{f}(\checkname{\xi}) = \checkname{x}) \,\}
+\]
+を定義する（強制関係の定義可能性（\cref{thm:ch11_fundamental_forcing}）および $W$ での分出公理 \cref{ax:ch04_separation} により $B \in W$）。各 $\xi < \gamma$ に対して $f(\xi) \in A \subseteq X$ なので、ある $p \in G$ で $p \le p_0$ かつ $p \forces_{\Pbb} \name{f}(\checkname{\xi}) = \checkname{f(\xi)}$ となるものが存在し、よって $A = \ran(f) \subseteq B$ である。また、固定された $(\xi, p) \in \gamma \times \Pbb$ に対して $p \forces_{\Pbb} \name{f}(\checkname{\xi}) = \checkname{x}$ を満たす $x \in X$ は高々1個しか存在しないため、$W$ 内で $|B|^W \le |\gamma \times \Pbb|^W$ である。\cref{cor:ch06_card_add_mul} と $\gamma < \delta$, $|\Pbb|^W < \delta$ より $|B|^W < \delta$ が従う。
+
+\textbf{($\delta$-近似性質の証明)}
+$A \in V$ が $A \subseteq W$ を満たし、$|a|^W < \delta$ なるすべての $a \in W$ に対して $A \cap a \in W$ であると仮定する。背理法により $A \notin W$ と仮定しよう。階数の絶対性よりある順序数 $\alpha$ に対して $A \subseteq X = V_\alpha^W \in W$ であり、$Y = \power(X)^W \in W$ とおけば $A \notin Y$ である。また $\mathcal{C} = \Pkappa{\delta}{X}^W = \{a \in \power(X)^W \mid |a|^W < \delta\} \in W$ とおく。仮定より $V$ において
+\[
+  A \subseteq X \land A \notin Y \land \forall a \in \mathcal{C}\,(A \cap a \in Y)
+\]
+が成り立つ。$\name{A} \in W^{\Pbb}$ を $A$ の $\Pbb$-名前とすると、\cref{thm:ch11_fundamental_forcing} により、ある $p_0 \in G$ が存在して
+\[
+  p_0 \forces_{\Pbb} \bigl(\name{A} \subseteq \checkname{X} \land \name{A} \notin \checkname{Y} \land \forall a \in \checkname{\mathcal{C}}\,(\name{A} \cap a \in \checkname{Y})\bigr)
+\]
+を満たす。
+
+ここで $W$ 内で作業する。$P_0 = \{p \in \Pbb \mid p \le p_0\}$ とおく。各対 $(p, q) \in P_0 \times P_0$ に対して、もしある $x \in X$ が存在して
+\[
+  p \forces_{\Pbb} \checkname{x} \in \name{A} \quad \text{かつ} \quad q \forces_{\Pbb} \checkname{x} \notin \name{A}
+\]
+を満たすならば、$W$ の選択公理（\cref{ax:ch04_choice}）によりそのような $x \in X$ を1つ選んで $x_{p,q}$ とおく。選ばれた元の全体を
+\[
+  a = \{\, x_{p,q} \mid (p, q) \in P_0 \times P_0 \text{ が上の条件を満たす} \,\} \subseteq X
+\]
+とおく。置換公理（\cref{ax:ch04_replacement}）により $a \in W$ であり、$|P_0 \times P_0|^W \le |\Pbb \times \Pbb|^W < \delta$（\cref{cor:ch06_card_add_mul} および $\delta$ の正則性）なので $|a|^W < \delta$、すなわち $a \in \mathcal{C}$ である。
+
+したがって $p_0 \forces_{\Pbb} \name{A} \cap \checkname{a} \in \checkname{Y}$ である。真理補題（\cref{thm:ch11_fundamental_forcing}）により、ある $p_1 \in G$ と $B \in Y$ が存在して $p_1 \le p_0$ かつ $p_1 \forces_{\Pbb} \name{A} \cap \checkname{a} = \checkname{B}$ を満たす。
+
+一方、$p_1 \le p_0$ より $p_1 \forces_{\Pbb} \name{A} \notin \checkname{Y}$ である。もしすべての $x \in X$ に対して $p_1$ が $\checkname{x} \in \name{A}$ か $\checkname{x} \notin \name{A}$ のいずれかを強制するならば、$C = \{x \in X \mid p_1 \forces_{\Pbb} \checkname{x} \in \name{A}\} \in Y$ とおいたとき、任意の $p \le p_1$ と $x \in X$ について $x \in C \implies p \forces_{\Pbb} \checkname{x} \in \name{A}$ かつ $x \notin C \implies p \forces_{\Pbb} \checkname{x} \notin \name{A}$ となるため $p_1 \forces_{\Pbb} \name{A} = \checkname{C} \in \checkname{Y}$ となり矛盾する。ゆえに、ある $x_0 \in X$ と $p, q \le p_1$ が存在して $p \forces_{\Pbb} \checkname{x_0} \in \name{A}$ かつ $q \forces_{\Pbb} \checkname{x_0} \notin \name{A}$ となる。
+
+すると対 $(p, q) \in P_0 \times P_0$ は $x_0$ によって条件を満たすため、$a$ の定義より $x_{p,q} \in a$ が選ばれており、
+\[
+  p \forces_{\Pbb} \checkname{x_{p,q}} \in \name{A} \quad \text{かつ} \quad q \forces_{\Pbb} \checkname{x_{p,q}} \notin \name{A}
+\]
+である。ところが $p \le p_1$ かつ $p_1 \forces_{\Pbb} \name{A} \cap \checkname{a} = \checkname{B}$ なので、$p \forces_{\Pbb} \checkname{x_{p,q}} \in \checkname{B}$ となり、標準名前の絶対性から $x_{p,q} \in B$ である。同じ推論を $q \le p_1$ に適用すれば、 $q \forces_{\Pbb} \checkname{x_{p,q}} \notin \checkname{B}$ となり $x_{p,q} \notin B$ が導かれる（$B \in Y$ は確定した集合であり $x_{p,q} \in B$ と $x_{p,q} \notin B$ は両立しない）。この矛盾により $A \in W$ が証明された。
+\end{proof}
+
+\section{Hamkins の一意性補題と基盤モデル定義可能性定理}
+\label{sec:ch24_gmd}
+
+基盤モデル $W$ を $V$ の中で一階定義するためには、$W$ の初期切片 $V_\theta^W$ を「$\delta$-被覆性質と $\delta$-近似性質を満たす $V_\theta$ の推移部分モデル」として特徴づけ、その一意性を保証する必要がある。そのために、Reitz~\cite{reitz2006ga} および Fuchs--Hamkins--Reitz~\cite{fuchs2015geology} に従い、初期切片 $V_\theta$ が満たす部分理論 $\ZFC_\delta$ を定義する。
+
+\begin{definition}[部分理論 $\ZFC_\delta$]
+\label{def:ch24_zfc_delta}
+定数記号 $\delta$ を加えた言語 $\LangSet \cup \{\delta\}$ における理論 $\ZFC_\delta$\index{ZFCでるた@$\ZFC_\delta$} とは、以下の公理からなる理論である：
+\begin{enumerate}
+  \item ツェルメロ集合論の諸公理（外延・空集合・対・和集合・冪集合・分出公理図式・無限・基礎）および選択公理 $\AC$。
+  \item 「$\delta$ は正則基数である」。
+  \item \textbf{$\le\delta$-置換公理図式}：定義域の濃度が $\le\delta$ である関数（あるいは定義域が $\delta$ である関数）に対する置換公理のすべての例。
+  \item \textbf{順序数集合による符号化公理 $(*)$}：任意の集合 $x$ に対して、ある順序数 $\alpha$ と関係 $E \subseteq \alpha \times \alpha$ が存在して $(\alpha, E) \cong (\tc(\{x\}), \in)$ となる。
+\end{enumerate}
+\end{definition}
+
+$\ZFC$ の宇宙 $V$ において、$\delta$ を正則基数、$\theta = \beth_\theta > \delta$ を $\cf(\theta) > \delta$ なる $\beth$-不動点（このような $\theta$ は任意の順序数より上に存在する；超限再帰で $\theta_0 = \delta^+$、$\theta_{\xi+1} = \beth_{\theta_\xi}$、極限で上限をとり $\theta = \theta_{\delta^+}$ とおけば $\theta = \beth_\theta$ かつ $\cf(\theta) = \delta^+ > \delta$）とすれば、$V_\theta \Models \ZFC_\delta$ である。実際、極限順序数 $\theta > \omega$ に対して $V_\theta$ はツェルメロ集合論と $\AC$ を満たし、$\cf(\theta) > \delta$ より $\delta$ からの任意の写像の像はある $V_\beta$（$\beta < \theta$）に有界であるため $\le\delta$-置換が成り立ち、さらに $\theta = \beth_\theta$ より任意の $x \in V_\theta$ は $|\tc(\{x\})| < \theta$ を満たすので $(*)$ が成立する。
+
+次の定理が、集合論的地質学の心臓部である Hamkins の一意性補題である。
+
+\begin{theorem}[Hamkins の一意性補題~\cite{reitz2006ga,fuchs2015geology}]
+\label{thm:ch24_hamkins_uniqueness}
+$W, W', U$ を $\ZFC_\delta$ の推移モデルで $W \subseteq U$ かつ $W' \subseteq U$ なるものとし、$\delta$ は $U$ の正則基数であるとする。以下を仮定する：
+\begin{enumerate}
+  \item 対 $(W, U)$ および $(W', U)$ はいずれも $\delta$-被覆性質と $\delta$-近似性質を満たす。
+  \item $\power(\delta)^W = \power(\delta)^{W'}$（または同値に $({}^{<\delta}2)^W = ({}^{<\delta}2)^{W'}$）。
+  \item $(\delta^+)^W = (\delta^+)^{W'} = (\delta^+)^U$。
+\end{enumerate}
+このとき $W = W'$ が成り立つ。
+\end{theorem}
+
+\begin{proof}
+まず、$({}^{<\delta}2)^W = ({}^{<\delta}2)^{W'}$ の仮定からは直ちに $\power(\delta)^W = \power(\delta)^{W'}$ が導かれることを確認しておく。実際、$A \in \power(\delta)^W$ とし、任意の $a \in W'$ で $a \subseteq \delta$ かつ $|a|^{W'} < \delta$ なるものをとると、$\delta$ の $U$ での正則性から $\beta = \sup(a) < \delta$ である。$A \cap \beta$ の特性関数は $({}^{<\delta}2)^W = ({}^{<\delta}2)^{W'}$ に属するので $A \cap \beta \in W'$ であり、$A \cap a = (A \cap \beta) \cap a \in W'$ となる。よって $(W', U)$ の $\delta$-近似性質により $A \in W'$ である。対称性により $\power(\delta)^W = \power(\delta)^{W'}$ が従う。以下では $\power(\delta)^W = \power(\delta)^{W'}$ を用いる。
+
+さらに、任意の順序数の集合 $A \in W$（あるいは $W'$）に対し、$\delta$-被覆性質と $(\delta^+)^W = (\delta^+)^{W'} = (\delta^+)^U$ により、「$|A| < \delta$」および「$|A| \le \delta$」という条件は $W, W', U$ の間で絶対である（$A \in W$ が $|A|^U < \delta$ を満たすならば、$(W, U)$ の $\delta$-被覆性質により $A \subseteq B$ かつ $|B|^W < \delta$ なる $B \in W$ が存在するため $|A|^W \le |B|^W < \delta$ となる）。
+
+証明を3段階に分ける。
+
+\textbf{第1段階（同時被覆性質）}：順序数の任意の集合 $A \in U$ で $|A|^U < \delta$ なるものに対し、$A \subseteq B$ かつ $|B|^U \le \delta$ を満たす $B \in W \cap W'$ が存在することを示す。
+
+$A \subseteq \alpha$ なる順序数 $\alpha \in U$ をとり、$U$ の選択公理により $\power(\alpha)^U$ 上の整列順序 $\triangleleft$ を1つ固定する。$U$ 内で $\delta$ 未満の順序数上の超限再帰（\cref{thm:ch05_transfinite_recursion} および $U$ の $\le\delta$-置換）により、$\alpha$ の濃度 $<\delta$ の部分集合からなる増加列 $\langle B_\xi \mid \xi < \delta \rangle$ を以下のように定義する：
+\begin{itemize}
+  \item $B_0 = A$。
+  \item $\xi < \delta$ について、$B_\xi \in W$ ならば、$B_\xi \subseteq B_{\xi+1}$ かつ $|B_{\xi+1}|^{W'} < \delta$ を満たす $\triangleleft$-最小の $B_{\xi+1} \in W'$ をとる（$(W', U)$ の $\delta$-被覆性質により存在する）。$B_\xi \notin W$ ならば、$B_\xi \subseteq B_{\xi+1}$ かつ $|B_{\xi+1}|^W < \delta$ を満たす $\triangleleft$-最小の $B_{\xi+1} \in W$ をとる（$(W, U)$ の $\delta$-被覆性質により存在する）。
+  \item 極限順序数 $\xi < \delta$ に対しては $B_\xi = \bigcup_{\beta < \xi} B_\beta$ とおく。$U$ の $\le\delta$-置換と $\delta$ の正則性により $B_\xi \in U$ かつ $|B_\xi|^U < \delta$ である。
+\end{itemize}
+構成が完了したら $B = \bigcup_{\xi < \delta} B_\xi$ とおく。再び $U$ の $\le\delta$-置換と $\delta$ の正則性より $B \in U$ かつ $|B|^U \le \delta$ である。
+
+ここで、$\{\xi < \delta \mid B_\xi \in W\}$ と $\{\xi < \delta \mid B_\xi \in W'\}$ の双方が $\delta$ で共終であることを確かめる。任意の $\xi_0 < \delta$ に対し、$B_{\xi_0} \in W$ ならば $B_{\xi_0+1} \in W'$ である。もし $B_{\xi_0} \notin W$ ならば $B_{\xi_0+1} \in W$ であり、その次の段階では $B_{\xi_0+2} \in W'$ となる。いずれの場合も $\xi_0$ 以上に $W$ の元と $W'$ の元がともに現れるので、両者とも $\delta$ で共終である。
+
+次に $B \in W$ を示す。$(W, U)$ の $\delta$-近似性質より、任意の $C \in W$ で $|C|^W < \delta$ なるものに対して $C \cap B \in W$ を示せば十分である。各 $x \in C \cap B$ に対して $x \in B_{\xi_x}$ なる最小の $\xi_x < \delta$ を対応させると、$|C|^U \le |C|^W < \delta$ と $\delta$ の $U$ での正則性により $\xi^* = \sup\{\xi_x \mid x \in C \cap B\} < \delta$ である。$\{\eta < \delta \mid B_\eta \in W\}$ の共終性より、$\eta \ge \xi^*$ かつ $B_\eta \in W$ なる $\eta < \delta$ をとれる。列の単調性から $C \cap B = C \cap B_\eta \in W$ である。よって $B \in W$ を得る。$W'$ の側の共終性を用いれば、$C \in W'$（$|C|^{W'} < \delta$）に対しても $C \cap B = C \cap B_\eta \in W'$ となる $\eta < \delta$ がとれるので、$(W', U)$ の $\delta$-近似性質より $B \in W'$ である。したがって $B \in W \cap W'$ である。
+
+\textbf{第2段階（濃度 $<\delta$ の順序数集合の一致）}：$A \in W$ が順序数の集合で $|A|^W < \delta$ を満たすならば $A \in W'$ であることを示す。
+
+第1段階により、$A \subseteq B$ かつ $|B|^U \le \delta$ を満たす $B \in W \cap W'$ が存在する。$(\delta^+)^W = (\delta^+)^{W'} = (\delta^+)^U$ より、$B$ の順序型 $\eta = \otp(B)$ は $\eta < (\delta^+)^W$ を満たす。さらに、$(B, <)$ の Mostowski 崩壊写像の逆写像である順序同型 $\pi \colon \eta \to B$ は \cref{thm:ch08_wf_and_recursion_abs} により $W$ と $W'$ の双方に属して一致する。$\eta < (\delta^+)^W$ なので、ある $\delta' \le \delta$ と $W$ 内の全単射 $g \colon \delta' \to \eta$ が存在する。$g$ が $\delta'$ 上に誘導する整列順序 $w = \{(\xi, \zeta) \in \delta' \times \delta' \mid g(\xi) < g(\zeta)\} \subseteq \delta' \times \delta'$ は、標準的な対関数によって $\delta$ の部分集合として符号化される。仮定 $\power(\delta)^W = \power(\delta)^{W'}$ により $w \in W'$ であり、$(\delta', w)$ の Mostowski 崩壊写像 $g \colon \delta' \to \eta$ は \cref{thm:ch08_wf_and_recursion_abs} により $W'$ にも属する（$W'$ の $\le\delta$-置換により像と写像が $W'$ 内に存在する）。したがって合成 $e = \pi \circ g \colon \delta' \to B$ は $W \cap W'$ に属する全単射である。
+
+ここで $I = \{\xi < \delta' \mid e(\xi) \in A\} \subseteq \delta$ とおくと、$I \in \power(\delta)^W = \power(\delta)^{W'}$ である。よって $A = e''I = \{e(\xi) \mid \xi \in I\}$ は $W'$ の元 $e, I$ から置換公理（$\le\delta$-置換）により $W'$ 内で構成でき、$A \in W'$ である。対称性により、$W$ と $W'$ は濃度 $<\delta$ の順序数集合をすべて共有する。
+
+\textbf{第3段階（$W = W'$ の完結）}：任意の順序数集合 $A \in W$ に対して $A \in W'$ であることを示す。$(W', U)$ の $\delta$-近似性質を適用するため、任意の $C \in W'$ で $|C|^{W'} < \delta$ なるものをとる。$\gamma = \sup\{\xi + 1 \mid \xi \in A\}$ とおけば $C_0 = C \cap \gamma \in W'$ は濃度 $<\delta$ の順序数集合なので、第2段階により $C_0 \in W$ である。よって $A \cap C = A \cap C_0 \in W$ は濃度 $<\delta$ の順序数集合であり、再び第2段階により $A \cap C \in W'$ を得る。したがって $(W', U)$ の $\delta$-近似性質から $A \in W'$ である。対称性により $W$ と $W'$ は順序数の部分集合をすべて共有する。
+
+最後に、任意の $x \in W$ に対して、$W \Models \ZFC_\delta$ の符号化公理 $(*)$ より、ある順序数 $\alpha$ と $E \subseteq \alpha \times \alpha$（$E \in W$）が存在して $(\alpha, E) \cong (\tc(\{x\}), \in)$ となる。対関数で $E$ を順序数の部分集合に符号化すれば $E \in W'$ であり、Mostowski 崩壊の絶対性（\cref{thm:ch08_wf_and_recursion_abs}）より $\tc(\{x\}) \in W'$、特に $x \in W'$ である。対称性により $W' \subseteq W$ も成り立ち、$W = W'$ が証明された。
+\end{proof}
+
+Hamkins の一意性補題を用いることで、Laver--Woodin の基盤モデル定義可能性定理および Fuchs--Hamkins--Reitz の一様パラメータ定義可能性定理を完全に証明できる。
+
+\begin{theorem}[Laver--Woodin の基盤モデル定義可能性定理と一様族 $\{W_r \mid r \in V\}$~\cite{reitz2006ga,fuchs2015geology}]
+\label{thm:ch24_laver_woodin_gmd}
+$\LangSet$ のパラメータなしの一階論理式 $\Phi(r, x)$ が存在し、$W_r = \{x \mid \Phi(r, x)\}$ とおくとき、$\ZFC$ において以下が成り立つ：
+\begin{enumerate}
+  \item 任意の集合 $r \in V$ に対して、$W_r$ は $V$ の基盤モデルであり、$r \in W_r$ である。
+  \item $V$ の任意の基盤モデル $W$ に対して、ある $r \in W$ が存在して $W = W_r$ となる。
+  \item 関係「$W_r$ は基盤モデルであり、$\Pbb \in W_r$、$G \subseteq \Pbb$ は $W_r$-ジェネリック、かつ $V = W_r[G]$ である」は $(r, \Pbb, G)$ に関して $V$ で一階定義可能である。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+まず、$V = W[G]$（$G \subseteq \Pbb \in W$ は $W$-ジェネリック）である任意の基盤モデル $W$ を定義する論理式 $\varphi_0(r, x)$ を構成する。$\delta = (|\Pbb|^+)^W$ とおき、パラメータとして $r = (\delta, \power(\delta)^W)$ をとる。\cref{prop:ch24_small_forcing_approx_covering} より $\delta$ は $V$ で正則基数、$(\delta^+)^W = (\delta^+)^V$、かつ $(W, V)$ は $\delta$-被覆性質と $\delta$-近似性質を満たす。
+
+論理式 $\varphi_0(r, x)$ を、以下の主張を表す一階論理式として定義する：
+\begin{quote}
+「$r = (\delta, Z)$ の形であり、$\delta$ は正則基数で $Z \subseteq \power(\delta)$ であり、ある順序数 $\theta = \beth_\theta > \delta$ で $\cf(\theta) > \delta$ なるものと、推移集合 $M \subseteq V_\theta$ が存在して、$x \in M$、$M \Models \ZFC_\delta$、$\power(\delta)^M = Z$、$(\delta^+)^M = (\delta^+)^{V_\theta}$、かつ対 $(M, V_\theta)$ が $\delta$-被覆性質および $\delta$-近似性質を満たす。」
+\end{quote}
+（$M$ は集合なので、$M \Models \ZFC_\delta$ は集合モデル上の充足関係 \cref{prop:ch08_set_model_relativization} として一階論理式で表現できる。）
+
+いま $V = W[G]$ かつ $r = (\delta, \power(\delta)^W)$ のとき、任意の $x \in V$ に対し $x \in W \iff \varphi_0(r, x)$ であることを示す。
+
+($\Rightarrow$) $x \in W$ とする。$\theta > \max(\delta, \rk(x), \rk(\Pbb))$ を $\theta = \beth_\theta$ かつ $\cf(\theta) > \delta$ なる順序数にとり、$M = V_\theta^W$ とおく。$\Pbb \in W$ の大きさが $<\delta$ なので、$V$ と $W$ は $\ge \delta$ の基数・共終数および $\beth_\alpha$（$\alpha \ge \delta$ での不動点）を共有する。したがって $M \Models \ZFC_\delta$、$x \in M$、$\power(\delta)^M = \power(\delta)^W$、$(\delta^+)^M = (\delta^+)^{V_\theta}$ である。また、$(W, V)$ の $\delta$-被覆・$\delta$-近似性質は $(V_\theta^W, V_\theta)$ に遺伝する（任意の $A \in V_\theta$ で $A \subseteq V_\theta^W$, $|A|^{V_\theta} < \delta$ なるものに対し、$A \subseteq V_\beta^W$ なる $\beta < \theta$ をとり、$(W, V)$ の被覆 $B \in W$ との共通部分 $B \cap V_\beta^W \in V_\theta^W$ が被覆を与え、近似性質も同様に $V_\beta^W$ への制限で遺伝する）。ゆえに $\varphi_0(r, x)$ が成り立つ。
+
+($\Leftarrow$) $\varphi_0(r, x)$ が $\theta$ と $M \subseteq V_\theta$ によって証人されているとする。上の議論より $M' = V_\theta^W \subseteq V_\theta$ も $\ZFC_\delta$ の推移モデルであり、$(M', V_\theta)$ は $\delta$-被覆・$\delta$-近似性質を満たし、$\power(\delta)^{M'} = \power(\delta)^W = \power(\delta)^M$ かつ $(\delta^+)^{M'} = (\delta^+)^M = (\delta^+)^{V_\theta}$ である。したがって \cref{thm:ch24_hamkins_uniqueness} を $M, M', V_\theta$ に適用すれば $M = M' = V_\theta^W$ が従い、$x \in M = V_\theta^W \subseteq W$ を得る。
+
+これにより、任意の基盤モデル $W$ はパラメータ $r \in W$ に対して $W = \{x \mid \varphi_0(r, x)\}$ と一階定義されることが示された。
+
+次に、任意の $r \in V$ に対して $U_r = \{x \mid \varphi_0(r, x)\}$ が真に $V$ の基盤モデルであるか否かを一階論理式 $\psi_{\mathrm{ground}}(r)$ で判定できるようにする。まず、クラス $U_r$ が $\ZFC$ の推移内部モデルであることは、単一の一階論理式で表現できる（$U_r$ が推移的で $\Ord \subseteq U_r$、Gödel の有限個の基本演算（\cref{def:ch10_rudimentary} の基礎的演算）で閉じ、概普遍すなわち任意の $A \subseteq U_r$ が $B \in U_r$ に覆われ、かつ $\AC$ を満たすことを述べれば $\ZFC$ の全公理と同値である~\cite[Theorem 13.9]{jech2003set}）。さらに「$\exists \Pbb \in U_r\,\exists G \subseteq \Pbb$（$\Pbb$ は強制半順序、$G$ は $U_r$ 内のすべての稠密部分集合と交わるフィルターであり、任意の $y \in V$ に対し $U_r$ 内の $\Pbb$-名前 $\tau$ が存在して $y = \val{\tau}{G}$ となる）」という主張を連言すれば、$V = U_r[G]$ を表す一階論理式 $\psi_{\mathrm{ground}}(r)$ が得られる（\cref{prop:ch11_MG_basics}）。
+
+そこで論理式 $\Phi(r, x)$ を
+\[
+  \Phi(r, x) \;\equiv\; \bigl(\psi_{\mathrm{ground}}(r) \land \varphi_0(r, x)\bigr) \lor \bigl(\neg\psi_{\mathrm{ground}}(r) \land x = x\bigr)
+\]
+と定義する。すなわち、$U_r$ が基盤モデルならば $W_r = U_r$、そうでなければ $W_r = V$ とおく。このとき：
+\begin{enumerate}
+  \item 任意の $r$ に対し $W_r$ は基盤モデルであり、$U_r$ が基盤モデルのときは $r = (\delta, \power(\delta)^{U_r}) \in U_r = W_r$、そうでないときは $r \in V = W_r$ である。
+  \item 任意の基盤モデル $W$ は $r = (\delta, \power(\delta)^W) \in W$ に対して $U_r = W$ となり $\psi_{\mathrm{ground}}(r)$ が成り立つので $W = W_r$ である。
+  \item $(r, \Pbb, G)$ に対する「$V = W_r[G]$」は、上の $\psi_{\mathrm{ground}}$ における $\Pbb, G$ の量化を外した一階論理式そのものである。
+\end{enumerate}
+以上ですべての主張が証明された。
+\end{proof}
+
+\section{基盤公理 \texorpdfstring{$\GA$}{GA} と岩盤公理 \texorpdfstring{$\BA$}{BA}}
+\label{sec:ch24_ga_ba}
+
+\cref{thm:ch24_laver_woodin_gmd} により、すべての基盤モデルにわたる量化 $\forall W$・$\exists W$ が、集合パラメータ $r \in V$ にわたる一階量化 $\forall r$・$\exists r$ に還元された。これにより、集合論的地質学の二大公理が一階言語 $\LangSet$ の文として厳密に定式化される。
+
+\begin{definition}[基盤公理 $\GA$・岩盤・岩盤公理 $\BA$・堅固な岩盤]
+\label{def:ch24_GA_BA}
+\cref{thm:ch24_laver_woodin_gmd} の一様族 $\{W_r \mid r \in V\}$ を固定する。
+\begin{enumerate}
+  \item \textbf{基盤公理}\index{きばんこうり@基盤公理（$\GA$）}（Ground Axiom, $\GA$）とは、$V$ が真の基盤モデルを持たないという一階文
+  \[
+    \GA \;:\; \forall r \in V\,(V = W_r)
+  \]
+  である。
+  \item 基盤モデル $W_r$ が $V$ の\textbf{岩盤}\index{がんばん@岩盤（bedrock）}（bedrock）であるとは、$W_r$ が包含関係（あるいは基盤モデル関係）に関して極小であること、すなわち $\forall s \in V\,(W_s \subseteq W_r \to W_s = W_r)$（同値に $(\GA)^{W_r}$）を満たすことをいう。
+  \item \textbf{岩盤公理}\index{がんばんこうり@岩盤公理（$\BA$）}（Bedrock Axiom, $\BA$）とは、$V$ に岩盤が存在するという一階文
+  \[
+    \BA \;:\; \exists r \in V\,\bigl((\GA)^{W_r}\bigr)
+  \]
+  である。
+  \item 基盤モデル $W_r$ が\textbf{堅固な岩盤}\index{けんごながんばん@堅固な岩盤（solid bedrock）}（solid bedrock）であるとは、$W_r$ が $V$ の最小の基盤モデルであること、すなわち $\forall s \in V\,(W_r \subseteq W_s)$ を満たすことをいう。
+\end{enumerate}
+\end{definition}
+
+構成可能宇宙 $L$ は $\GA$ の最も基本的なモデルである。実際、$L = W[G]$ ならば $L$ の絶対性（\cref{thm:ch09_L_absoluteness}）により $L = L^W \subseteq W \subseteq L$ となるので $W = L$ である。同様に $L[\zeroSharp]$ や $L[U]$ といった標準的な内部モデルも $\GA$ を満たす~\cite{reitz2006ga}。では逆に、$\GA$ は $\GCH$ や $V = \HOD$ のような強い正則性を必然的に強制するのだろうか。
+
+\begin{remark}[Reitz の $\GA$ 無矛盾性定理と Gitman--Johnstone のパラメータ最適性]
+\label{rem:ch24_reitz_ga}
+Reitz~\cite{reitz2006ga} は、任意の $\ZFC$ モデル $V$ と任意の順序数 $\alpha$ に対し、$V_\alpha$ を完全に保存したまま $\GA$ を満たすクラス強制拡大 $V[G]$ が存在することを証明した。その核心は、すべての順序数集合を連続体関数 $\kappa \mapsto 2^\kappa$ の $\GCH$ 成立・不成立パターンに非有界回符号化する\textbf{連続体符号化公理}（Continuum Coding Axiom, $\mathrm{CCA}$）を、$\alpha$ より上の正則基数で Easton 型反復クラス強制によって強制することにある。集合強制は強制半順序の濃度より上の連続体関数を変えないため、$\mathrm{CCA}$ は自動的に $\GA$ を含意する。この結果から、$\GA$ は $\CH$, $\neg\CH$, $\neg\GCH$, 可測基数・超コンパクト基数の存在、さらには $\PFA$ とも無矛盾であり、$\GA$ 単体では $V_\alpha$ 上のいかなる $\Sigma_2$ 命題も制約しないことがわかる。さらに Hamkins--Reitz--Woodin により $\GA + V \neq \HOD$ も相対無矛盾である~\cite{fuchs2015geology}。また、\cref{thm:ch24_laver_woodin_gmd} で基盤モデル $W$ を定義するために用いたパラメータ $r = \power(\delta)^W$（あるいは $({}^{<\delta}2)^W$）の複雑さについては、Gitman--Johnstone~\cite{gitman2013gmd} によって、一般には $W$ の外部のパラメータなし（あるいは順序数パラメータのみ）では $W$ を定義できないこと、および定義論理式の階層最適性が精査されている。
+\end{remark}

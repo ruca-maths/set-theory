@@ -1,0 +1,394 @@
+\chapter{反復強制法（有限台・可算台・改訂可算台 RCS）}\label{ch:ch14}
+
+第 IV 部（\cref{ch:ch13}）では、互いに独立な複数の強制半順序を並列に結合する積強制法を扱った。
+しかし、たとえば $\MA + \neg\CH$ の無矛盾性を証明しようとすると、1 回の強制で新しい実数や新しい c.c.c. 強制半順序が次々と生み出されるため、「前の強制拡大で誕生した対象を用いて、次の強制半順序を定義する」という\textbf{直列}の操作を超限回にわたって繰り返す必要がある。
+これが\textbf{反復強制法}（iterated forcing）である。
+
+反復強制法において最も決定的な設計選択は、極限段階 $\lambda$ で「過去のどの座標に非自明な条件を置くことを許すか（\textbf{台条件}）」にある。
+有限台（FS）は c.c.c. を保存して Solovay--Tennenbaum の定理（$\MA + \neg\CH$ の無矛盾性）を導き、可算台（CS）は $\omega_1$-閉性や次章の固有性を保存する。さらに半固有強制法のためには、共終数が可算に変化した極限段階で台条件を動的に切り替える\textbf{改訂可算台（RCS）}が導入される\cite{kunen1980set,jech2003set,fuchino_iterated,shelah119rcs,schlindwein1996revised}。
+
+% ==============================================================================
+\section{2段階反復強制法と商強制}\label{sec:ch14_two_step_and_quotient}
+
+まず、長さ $2$ の反復強制——基盤モデル $M$ 上で $\Pbb$ により強制し、得られた拡大宇宙 $M[G]$ 内の強制半順序 $\Qbb = \val{\name{\Qbb}}{G}$ でさらに強制する操作——を単一の強制半順序 $\Pbb * \name{\Qbb} \in M$ として定式化する。
+
+\begin{definition}[2段階反復強制半順序 $\Pbb * \name{\Qbb}$]\label{def:ch14_two_step}
+\index{にだんかいはんぷく@2段階反復強制半順序 ($\Pbb * \name{\Qbb}$)}
+$(\Pbb, \le_{\Pbb}, \oneP)$ を強制半順序とし、$\name{\Qbb}, \name{\le}_{\Qbb}, \name{1}_{\Qbb} \in V^{\Pbb}$ を
+\[
+  \oneP \forces_{\Pbb} \text{「}(\name{\Qbb}, \name{\le}_{\Qbb}, \name{1}_{\Qbb}) \text{ は強制半順序である」}
+\]
+を満たす $\Pbb$-名前とする（ここで $\name{1}_{\Qbb} \in \dom(\name{\Qbb})$ となるように $\name{\Qbb}$ をとっておく）。
+このとき\textbf{2段階反復強制半順序}（two-step iteration）$\Pbb * \name{\Qbb}$ を、集合
+\[
+  \Pbb * \name{\Qbb} = \bigl\{ (p, \name{q}) \mid p \in \Pbb \land \name{q} \in \dom(\name{\Qbb}) \land p \forces_{\Pbb} \name{q} \in \name{\Qbb} \bigr\}
+\]
+に擬順序
+\[
+  (p_1, \name{q}_1) \le_{\Pbb * \name{\Qbb}} (p_2, \name{q}_2) \iff p_1 \le_{\Pbb} p_2 \land p_1 \forces_{\Pbb} \name{q}_1 \name{\le}_{\Qbb} \name{q}_2
+\]
+および最大元 $1_{\Pbb * \name{\Qbb}} = (\oneP, \name{1}_{\Qbb})$ を入れた強制半順序として定義する。
+\end{definition}
+
+$\dom(\name{\Qbb})$ は集合なので $\Pbb * \name{\Qbb}$ は $\ZFC$ 内で正しく集合となる。また、任意の $p \in \Pbb$ と任意の $\Pbb$-名前 $\tau$ に対し、$p \forces_{\Pbb} \tau \in \name{\Qbb}$ ならば、解釈の定義（\cref{rec:ch11_val}）から $\{r \le p \mid \exists \name{q} \in \dom(\name{\Qbb})\,(r \forces_{\Pbb} \tau = \name{q})\}$ は $p$ の下で稠密である。
+
+\begin{lemma}[2段階反復補題]\label{lem:ch14_two_step_lemma}
+\index{にだんかいはんぷくほだい@2段階反復補題 (Two-Step Iteration Lemma)}
+$M$ を $\ZFC$ の推移モデル、$\Pbb \in M$ を強制半順序、$\name{\Qbb} \in M^{\Pbb}$ を \cref{def:ch14_two_step} の条件を満たす名前とする。
+\begin{enumerate}
+  \item $G$ が $\Pbb$ 上の $M$-ジェネリックフィルター、$H$ が $\val{\name{\Qbb}}{G}$ 上の $M[G]$-ジェネリックフィルターであるとき、
+  \[
+    G * H = \bigl\{ (p, \name{q}) \in \Pbb * \name{\Qbb} \mid p \in G \land \val{\name{q}}{G} \in H \bigr\}
+  \]
+  は $\Pbb * \name{\Qbb}$ 上の $M$-ジェネリックフィルターであり、$M[G * H] = M[G][H]$ が成り立つ。
+  \item 逆に、$K$ が $\Pbb * \name{\Qbb}$ 上の $M$-ジェネリックフィルターであるとき、
+  \[
+    G = \{ p \in \Pbb \mid (p, \name{1}_{\Qbb}) \in K \}, \qquad
+    H = \{ \val{\name{q}}{G} \mid \exists p \in G\,((p, \name{q}) \in K) \}
+  \]
+  とおくと、$G$ は $\Pbb$ 上の $M$-ジェネリックフィルター、$H$ は $\val{\name{\Qbb}}{G}$ 上の $M[G]$-ジェネリックフィルターであり、$K = G * H$ かつ $M[K] = M[G][H]$ が成り立つ。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) まず $G * H$ がフィルターであることを確認する。$(\oneP, \name{1}_{\Qbb}) \in G * H$ より空でない。
+上方閉性：$(p_1, \name{q}_1) \in G * H$ かつ $(p_1, \name{q}_1) \le (p_2, \name{q}_2)$ とすると、$p_1 \le p_2$ より $p_2 \in G$ であり、$p_1 \forces \name{q}_1 \name{\le}_{\Qbb} \name{q}_2$ と $p_1 \in G$ より $M[G] \Models \val{\name{q}_1}{G} \le \val{\name{q}_2}{G}$ なので $H$ の上方閉性から $\val{\name{q}_2}{G} \in H$、ゆえに $(p_2, \name{q}_2) \in G * H$ である。
+下方有向性：$(p_1, \name{q}_1), (p_2, \name{q}_2) \in G * H$ とする。$H$ はフィルターなのである $r \in H$ が存在して $r \le \val{\name{q}_1}{G}, \val{\name{q}_2}{G}$ である。
+$r \in \val{\name{\Qbb}}{G}$ なのである $\name{r} \in \dom(\name{\Qbb})$ が存在して $\val{\name{r}}{G} = r$ である。
+真理補題と $G$ の下方有向性より、ある $p_3 \in G$ が存在して $p_3 \le p_1, p_2$ かつ $p_3 \forces \name{r} \in \name{\Qbb} \land \name{r} \name{\le}_{\Qbb} \name{q}_1 \land \name{r} \name{\le}_{\Qbb} \name{q}_2$ となる。
+このとき $(p_3, \name{r}) \in G * H$ かつ $(p_3, \name{r}) \le (p_1, \name{q}_1), (p_2, \name{q}_2)$ である。
+
+次に $M$-ジェネリック性を示す。$D \in M$ を $\Pbb * \name{\Qbb}$ の稠密集合とし、$M[G]$ において
+\[
+  D_G = \bigl\{ \val{\name{q}}{G} \in \val{\name{\Qbb}}{G} \mid \exists p \in G\,((p, \name{q}) \in D) \bigr\}
+\]
+とおく。任意の $q_0 = \val{\name{q}_0}{G} \in \val{\name{\Qbb}}{G}$（$\name{q}_0 \in \dom(\name{\Qbb})$）をとり、$p_0 \in G$ を $p_0 \forces \name{q}_0 \in \name{\Qbb}$ となるように選ぶ。
+$M$ の集合
+\[
+  E = \bigl\{ p \in \Pbb \mid (p \le p_0 \land \exists \name{q} \in \dom(\name{\Qbb})\,((p, \name{q}) \in D \land p \forces \name{q} \name{\le}_{\Qbb} \name{q}_0)) \lor p \incompat p_0 \bigr\}
+\]
+を考える。任意の $p \in \Pbb$ に対し、$p \incompat p_0$ なら $p \in E$ である。$p \compat p_0$ なら共通の拡張 $p' \le p, p_0$ をとると $(p', \name{q}_0) \in \Pbb * \name{\Qbb}$ なので、$D$ の稠密性から $(p'', \name{q}) \le (p', \name{q}_0)$ なる $(p'', \name{q}) \in D$ が存在し、$p'' \le p$ かつ $p'' \in E$ である。
+よって $E$ は $\Pbb$ で稠密であり、$p_0 \in G$ よりある $p'' \in G \cap E$ が $p'' \le p_0$ を満たす。対応する $\name{q}$ に対し $\val{\name{q}}{G} \in D_G$ かつ $\val{\name{q}}{G} \le q_0$ である。
+ゆえに $D_G$ は $\val{\name{\Qbb}}{G}$ で稠密であり、$H$ の $M[G]$-ジェネリック性から $H \cap D_G \neq \emptyset$ を得る。
+その元 $\val{\name{q}}{G} \in H \cap D_G$ に対応する $p \in G$ をとれば $(p, \name{q}) \in (G * H) \cap D$ となる。
+
+最後に $M[G * H] = M[G][H]$ を示す。$G = \{p \in \Pbb \mid (p, \name{1}_{\Qbb}) \in G * H\} \in M[G * H]$ なので \cref{prop:ch11_MG_basics}(5) より $M[G] \subseteq M[G * H]$ であり、ゆえに解釈写像も $M[G * H]$ で実行できて $H = \{\val{\name{q}}{G} \mid \exists p \in G\,((p, \name{q}) \in G * H)\} \in M[G * H]$ となる。再び最小性より $M[G][H] \subseteq M[G * H]$ である。
+逆に $G, H \in M[G][H]$ より $G * H \in M[G][H]$ なので $M[G * H] \subseteq M[G][H]$ を得る。
+
+(2) $K$ を $\Pbb * \name{\Qbb}$ 上の $M$-ジェネリックフィルターとし、$G, H$ を主張の通り定める。
+$G$ が $\Pbb$ のフィルターであり、任意の稠密集合 $D_1 \in M$（$D_1 \subseteq \Pbb$）に対し $D_1^* = \{(p, \name{q}) \in \Pbb * \name{\Qbb} \mid p \in D_1\}$ が $\Pbb * \name{\Qbb}$ で稠密であることから $G \cap D_1 \neq \emptyset$ となる。よって $G$ は $M$-ジェネリックである。
+同様に、$H$ は $\val{\name{\Qbb}}{G}$ のフィルターである（上方閉性は $\val{\name{q}_1}{G} \le \val{\name{q}_2}{G}$ を強制する $p' \in G$ と $(p, \name{q}_1) \in K$ の共通拡張 $(p'', \name{q}_1) \le (p'', \name{q}_2)$ により、下方有向性は $K$ の下方有向性から直ちに従う）。
+$D_2 \in M[G]$ を $\val{\name{\Qbb}}{G}$ の稠密集合とし、$\val{\name{D}_2}{G} = D_2$、$p_0 \in G$ が「$\name{D}_2$ は $\name{\Qbb}$ で稠密」を強制するとする。
+$M$ の集合
+\[
+  \tilde{D} = \bigl\{ (p, \name{q}) \in \Pbb * \name{\Qbb} \mid (p \le p_0 \land p \forces \name{q} \in \name{D}_2) \lor p \incompat p_0 \bigr\}
+\]
+は $\Pbb * \name{\Qbb}$ で稠密である（$(p, \name{q})$ に対し $p \compat p_0$ なら $p' \le p, p_0$ をとり、$p' \forces \exists y \in \name{D}_2\,(y \name{\le}_{\Qbb} \name{q})$ からある $p'' \le p'$ と $\name{q}' \in \dom(\name{\Qbb})$ が存在して $p'' \forces \name{q}' \in \name{D}_2 \land \name{q}' \name{\le}_{\Qbb} \name{q}$ となるため $(p'', \name{q}') \le (p, \name{q})$ かつ $(p'', \name{q}') \in \tilde{D}$）。
+$K \cap \tilde{D}$ の元 $(p, \name{q})$ は $p \in G$ ゆえ $p \le p_0$ であり、$\val{\name{q}}{G} \in H \cap D_2$ を得る。よって $H$ は $M[G]$-ジェネリックである。
+$K \subseteq G * H$ は定義から従い、逆に $(p, \name{q}) \in G * H$ ならある $p_1 \in G$ と $(p_1, \name{q}_1) \in K$ があって $\val{\name{q}_1}{G} = \val{\name{q}}{G}$ であり、これを強制する $p_2 \in G$ と $p, p_1$ の共通拡張 $p_3 \in G$ をとれば $(p_3, \name{q}_1) \in K$ かつ $(p_3, \name{q}_1) \le (p, \name{q})$ なので上方閉性より $(p, \name{q}) \in K$ である。よって $K = G * H$、および (1) より $M[K] = M[G][H]$ である。
+\end{proof}
+
+2段階反復の逆の視点——「ある大きな強制拡大 $M[K]$ の中に中間強制拡大 $M[G]$ が含まれるとき、残りの拡大 $M[G] \subseteq M[K]$ を $M[G]$ 上の強制法として表現する」——を与えるのが\textbf{完全埋め込み}と\textbf{商強制}である。
+
+\begin{definition}[完全埋め込みと商強制]\label{def:ch14_complete_embedding_quotient}
+\index{かんぜんうめこみ@完全埋め込み (complete embedding)}
+\index{しょうきょうせい@商強制 (quotient forcing, $\Rbb / G$)}
+$(\Pbb, \le_{\Pbb}, \oneP)$ と $(\Rbb, \le_{\Rbb}, 1_{\Rbb})$ を強制半順序とする。
+\begin{enumerate}
+  \item 写像 $i \colon \Pbb \to \Rbb$ が\textbf{完全埋め込み}（complete embedding）であるとは、次を満たすことをいう：
+  \begin{enumerate}
+    \item $p_1 \le_{\Pbb} p_2 \implies i(p_1) \le_{\Rbb} i(p_2)$（順序保存）；
+    \item $p_1 \incompat_{\Pbb} p_2 \iff i(p_1) \incompat_{\Rbb} i(p_2)$（両立性・非両立性の保存）；
+    \item $\Pbb$ の任意の極大反鎖 $A \subseteq \Pbb$ に対して、像 $i''A$ は $\Rbb$ の極大反鎖である。
+  \end{enumerate}
+  \item $M$ を $\ZFC$ の推移モデル、$i \colon \Pbb \to \Rbb$ を $M$ に属する完全埋め込み、$G$ を $\Pbb$ 上の $M$-ジェネリックフィルターとする。$M[G]$ において\textbf{商強制半順序}（quotient forcing）$\Rbb / G$ を、
+  \[
+    \Rbb / G = \bigl\{ r \in \Rbb \mid \forall p \in G\,(i(p) \compat_{\Rbb} r) \bigr\}
+  \]
+  に $\Rbb$ から誘導される順序と最大元 $1_{\Rbb}$ を入れた強制半順序として定義する。
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[商強制定理（Quotient Lemma）]\label{thm:ch14_quotient_lemma}
+\index{しょうきょうせいていり@商強制定理 (Quotient Lemma)}
+$M$ を $\ZFC$ の推移モデル、$i \colon \Pbb \to \Rbb$ を $M$ に属する完全埋め込みとする。
+\begin{enumerate}
+  \item $K$ が $\Rbb$ 上の $M$-ジェネリックフィルターならば、$G = i^{-1}[K] = \{p \in \Pbb \mid i(p) \in K\}$ は $\Pbb$ 上の $M$-ジェネリックフィルター、$K$ は $\Rbb / G$ 上の $M[G]$-ジェネリックフィルターであり、$M[K] = M[G][K]$ である。
+  \item 逆に、$G$ が $\Pbb$ 上の $M$-ジェネリックフィルターかつ $H$ が $\Rbb / G$ 上の $M[G]$-ジェネリックフィルターならば、$H$ は $\Rbb$ 上の $M$-ジェネリックフィルターであり $i^{-1}[H] = G$ が成り立つ。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+まず完全埋め込みの基本補題を確認する：任意の $r \in \Rbb$ に対して、ある $p \in \Pbb$（$r$ の\textbf{還元}、reduction）が存在して、すべての $p' \le_{\Pbb} p$ に対し $i(p') \compat_{\Rbb} r$ となる。
+実際、$S = \{p \in \Pbb \mid i(p) \incompat_{\Rbb} r\}$ とおき、Zorn の補題で $S$ 内の極大反鎖 $A_0 \subseteq S$ をとる。
+もし $A_0$ が $\Pbb$ 全体で極大反鎖なら、完全埋め込みの条件 (c) より $i''A_0$ は $\Rbb$ の極大反鎖であり、ある $a \in A_0$ に対し $i(a) \compat_{\Rbb} r$ となるが、$a \in S$ より $i(a) \incompat_{\Rbb} r$ なので矛盾する。
+よって $A_0$ のすべての元と非両立な $p \in \Pbb$ が存在する。任意の $p' \le p$ も $A_0$ の全元と非両立なので $A_0$ の極大性から $p' \notin S$、すなわち $i(p') \compat_{\Rbb} r$ である。
+
+(1) $K$ を $\Rbb$ 上の $M$-ジェネリックフィルターとし、$G = i^{-1}[K]$ とおく。
+$i(\oneP) \ge i(p)$ かつ $K \neq \emptyset$ より $1_{\Rbb} \in K$、また $i$ が順序と両立性を保存するので $G$ はフィルターである（$p_1, p_2 \in G$ に対し $i(p_1), i(p_2) \in K$ は共通拡張 $r \in K$ をもつので $i(p_1) \compat i(p_2)$、ゆえに $p_1 \compat p_2$ であり、さらに $r \in K$ の還元をとる代わりに $E = \{p \in \Pbb \mid p \le p_1, p_2\} \cup \{p \in \Pbb \mid p \incompat p_1 \lor p \incompat p_2\}$ の極大反鎖 $A \subseteq E$ をとると $i''A$ が $\Rbb$ の極大反鎖ゆえ $K \cap i''A \neq \emptyset$、その元 $i(p)$ は $i(p_1), i(p_2) \in K$ と両立するため $p \le p_1, p_2$ かつ $p \in G$ である）。
+$\Pbb$ の任意の稠密集合 $D \in M$ に対し極大反鎖 $A \subseteq D$ をとれば、$i''A$ は $\Rbb$ の極大反鎖なので $K \cap i''A \neq \emptyset$、すなわち $G \cap D \neq \emptyset$ である。よって $G$ は $M$-ジェネリックである。
+任意の $r \in K$ と $p \in G$ に対し $r, i(p) \in K$ より $r \compat i(p)$ なので $K \subseteq \Rbb / G$ であり、$K$ は $\Rbb / G$ のフィルターである。
+$D \in M[G]$ を $\Rbb / G$ の稠密集合とし、$\val{\name{D}}{G} = D$、$p_0 \in G$ が「$\name{D}$ は $\checkname{\Rbb} / \name{G}$ で稠密」を強制するとする。
+$M$ において集合
+\[
+  \tilde{D} = \bigl\{ r \in \Rbb \mid (\exists p \le_{\Pbb} p_0\,(r \le_{\Rbb} i(p) \land p \forces_{\Pbb} \checkname{r} \in \name{D})) \lor r \incompat_{\Rbb} i(p_0) \bigr\}
+\]
+が $\Rbb$ で稠密であることを示す。任意の $r_0 \in \Rbb$ に対し $r_0 \incompat i(p_0)$ なら $r_0 \in \tilde{D}$ である。
+$r_0 \compat i(p_0)$ なら共通拡張 $r_1 \le r_0, i(p_0)$ をとり、$r_1$ の還元 $p_1 \in \Pbb$ をとる。
+$i(p_1) \compat r_1 \le i(p_0)$ より $p_1 \compat p_0$ なので共通拡張 $p_2 \le p_1, p_0$ をとる。すると任意の $p' \le p_2$ に対し $i(p') \compat r_1$ なので $p_2 \forces_{\Pbb} \checkname{r_1} \in \checkname{\Rbb} / \name{G}$ である。
+$p_2 \le p_0$ ゆえ $p_2 \forces_{\Pbb} \exists r \in \name{D}\,(r \le_{\Rbb} \checkname{r_1})$ となり、ある $p_3 \le p_2$ と $r_2 \le r_1$ が存在して $p_3 \forces_{\Pbb} \checkname{r_2} \in \name{D}$ となる。
+$r_2$ の還元 $p_4$ をとると、$p_3 \forces \checkname{r_2} \in \checkname{\Rbb} / \name{G}$ より $i(p_3) \compat r_2$ であり、$r_3 \le r_2, i(p_3)$ をとれば $r_3 \le r_0$ かつ $r_3 \in \tilde{D}$（witness $p_3 \le p_0$）となる。
+$K$ は $M$-ジェネリックかつ $i(p_0) \in K$ なので、$r \in K \cap \tilde{D}$ は $r \le i(p)$ かつ $p \forces \checkname{r} \in \name{D}$ なる $p \le p_0$ をもつ。$r \in K$ より $i(p) \in K$ すなわち $p \in G$ であり、ゆえに $r \in K \cap D$ となる。したがって $K$ は $\Rbb / G$ 上の $M[G]$-ジェネリックフィルターである。
+
+(2) $G$ を $\Pbb$ 上の $M$-ジェネリックフィルター、$H$ を $\Rbb / G$ 上の $M[G]$-ジェネリックフィルターとする。
+まず任意の $p \in G$ に対し、$D_p = \{r \in \Rbb / G \mid r \le_{\Rbb} i(p)\}$ は $\Rbb / G$ で稠密である（任意の $r \in \Rbb / G$ は $i(p)$ と両立するため、共通拡張 $r' \le r, i(p)$ をとるとき、$r'$ の任意の還元 $p'$ でなくとも $r \in \Rbb / G$ の元のすべてに対して $r'$ が $\Rbb / G$ に属するとは限らないため、$G$ のジェネリック性で直接確認する：任意の $r \in \Rbb / G$ に対し $r_1 \le r, i(p)$ をとる代わりに、$M$ 内で $E_r = \{u \in \Pbb \mid \exists w \le r, i(p)\,(u \text{ は } w \text{ の還元})\} \cup \{u \in \Pbb \mid i(u) \incompat r \lor i(u) \incompat i(p)\}$ が稠密であることを用いる。実際、任意の $u_0 \in \Pbb$ に対し $i(u_0) \compat r$ かつ $i(u_0) \compat i(p)$ のとき、さらに $i(u_0), r, i(p)$ の 3 つが同時両立しない場合は $u_0$ の拡張で非両立になるものがある；$u_0 \in G$ なら $p \in G$ と共通拡張 $u_1 \le u_0, p$ が $G$ にあり $i(u_1) \compat r$ なので $w \le r, i(u_1) \le i(p)$ をとり $w$ の還元 $u_2$ をとれば $u_2 \compat u_1$ ゆえ $u_3 \le u_2, u_1$ が $u_3 \in E_r$ を満たす！）。
+したがって $G \cap E_r \neq \emptyset$ により、任意の $r \in \Rbb / G$ に対し $w \le r, i(p)$ かつ $w \in \Rbb / G$ なる $w$ が存在し、$D_p$ は $\Rbb / G$ で稠密である。
+よって $H \cap D_p \neq \emptyset$、上方閉性より $i(p) \in H$ であり $G \subseteq i^{-1}[H]$ を得る。
+逆向きの包含 $i^{-1}[H] \subseteq G$ は、$p \notin G$ ならば $G$ が極大フィルターゆえある $p' \in G$ が $p \incompat p'$ を満たし、$i(p) \incompat i(p') \in H$ より $i(p) \notin H$ となることから従う。
+最後に $E \in M$ を $\Rbb$ の稠密集合とすると、$E \cap (\Rbb / G)$ は $\Rbb / G$ で稠密である（任意の $r \in \Rbb / G$ に対し、上の論法と同様に $E'_r = \{u \in \Pbb \mid \exists w \in E\,(w \le r \land u \text{ は } w \text{ の還元})\} \cup \{u \in \Pbb \mid i(u) \incompat r\}$ が $\Pbb$ で稠密なので、$u \in G \cap E'_r$ に対応する $w \in E$ が $w \le r$ かつ $w \in \Rbb / G$ を満たす）。
+ゆえに $H \cap E \neq \emptyset$ となり、$H$ は $\Rbb$ 上の $M$-ジェネリックフィルターである。
+\end{proof}
+
+% ==============================================================================
+\section{超限長反復強制法：有限台・可算台・改訂可算台（RCS）}\label{sec:ch14_transfinite_iterations}
+
+2段階反復を超限順序数 $\alpha$ へと一般化する。極限段階 $\lambda \le \alpha$ での台条件の取り方によって、\textbf{有限台反復}（FS）と\textbf{可算台反復}（CS）が統一的に定義される。
+
+\begin{transfinitedef}[label={rec:ch14_fs_cs_iteration}]{有限台反復（FS）および可算台反復（CS）の超限構成}
+\index{ゆうげんだいはんぷく@有限台反復 (FS iteration)}
+\index{かさんだいはんぷく@可算台反復 (CS iteration)}
+\recbasis{順序数上の超限再帰定理（\cref{thm:ch05_transfinite_recursion}）。}
+\recclassfn{順序数 $\alpha$ と、各段階 $\xi < \alpha$ で $\Pbb_\xi$-名前 $(\name{\Qbb}_\xi, \name{\le}_\xi, \name{1}_\xi)$（$\oneP \forces_{\Pbb_\xi}$「強制半順序」かつ $\name{1}_\xi \in \dom(\name{\Qbb}_\xi)$）を指定する規則 $\Phi$ が与えられたとする。
+台パラメータ $\kappa \in \{\omega, \omega_1\}$（$\kappa = \omega$ が\textbf{有限台反復（FS）}、$\kappa = \omega_1$ が\textbf{可算台反復（CS）}）に対し、順序数 $\xi \le \alpha$ 上の列 $\langle \Pbb_\xi \mid \xi \le \alpha \rangle$ を単一のクラス関数 $G$ による超限再帰で次のように定義する：
+\[
+  \Pbb_\xi = G\bigl(\langle \Pbb_\zeta \mid \zeta < \xi \rangle\bigr) =
+  \begin{cases}
+    \{\emptyset\} & (\xi = 0), \\
+    \Bigl\{ p \mid \dom(p) = \beta + 1 \land p \restr \beta \in \Pbb_\beta \land p(\beta) \in \dom(\name{\Qbb}_\beta) \\
+    \qquad \land\; p \restr \beta \forces_{\Pbb_\beta} p(\beta) \in \name{\Qbb}_\beta \Bigr\} & (\xi = \beta + 1), \\
+    \Bigl\{ p \mid \dom(p) = \xi \land \forall \zeta < \xi\,(p \restr \zeta \in \Pbb_\zeta) \\
+    \qquad \land\; |\supp(p)| < \kappa \Bigr\} & (\xi \in \Lim),
+  \end{cases}
+\]
+ここで $\supp(p) = \{\zeta \in \dom(p) \mid p(\zeta) \neq \name{1}_\zeta\}$ とし、各 $\Pbb_\xi$ 上の擬順序を
+\[
+  p \le_{\Pbb_\xi} q \iff \forall \zeta < \xi\,\bigl(p \restr \zeta \forces_{\Pbb_\zeta} p(\zeta) \name{\le}_\zeta q(\zeta)\bigr),
+\]
+最大元を $1_{\Pbb_\xi} = \langle \name{1}_\zeta \mid \zeta < \xi \rangle$ で定める。}
+\recwelldef{各段階 $\xi$ において、$\Pbb_\xi$ の元は $\xi$ から集合 $\bigcup_{\zeta < \xi} \dom(\name{\Qbb}_\zeta)$ への関数であり、置換公理・和集合公理・冪集合公理・分出公理により各 $\Pbb_\xi$ は集合として一意に定まる。また各 $\xi \le \alpha$ について $1_{\Pbb_\xi} \in \Pbb_\xi$ かつ $\le_{\Pbb_\xi}$ が擬順序であることは $\xi$ に関する超限帰納法で直ちに検証される。}
+\end{transfinitedef}
+
+\begin{proposition}[反復強制の完全埋め込みと分解]\label{prop:ch14_iteration_factoring}
+$\langle \Pbb_\xi, \name{\Qbb}_\xi \mid \xi < \alpha \rangle$ を FS または CS 反復強制列とする。
+任意の $\xi < \eta \le \alpha$ に対して、写像 $i_{\xi,\eta} \colon \Pbb_\xi \to \Pbb_\eta$ を
+\[
+  i_{\xi,\eta}(p)(\zeta) =
+  \begin{cases}
+    p(\zeta) & (\zeta < \xi), \\
+    \name{1}_\zeta & (\xi \le \zeta < \eta)
+  \end{cases}
+\]
+と定めると、$i_{\xi,\eta}$ は完全埋め込みである。さらに、任意の $r \in \Pbb_\eta$ に対して $r \restr \xi \in \Pbb_\xi$ は $r$ の還元であり、$\Pbb_\eta$ 上の $M$-ジェネリックフィルター $G$ に対して $G_\xi = \{r \restr \xi \mid r \in G\} = i_{\xi,\eta}^{-1}[G]$ は $\Pbb_\xi$ 上の $M$-ジェネリックフィルターとなる。
+\end{proposition}
+
+\begin{proof}
+$p \in \Pbb_\xi$ に対し $\supp(i_{\xi,\eta}(p)) = \supp(p)$ なので台条件は保存され $i_{\xi,\eta}(p) \in \Pbb_\eta$ である。
+$p_1 \le_{\Pbb_\xi} p_2 \implies i_{\xi,\eta}(p_1) \le_{\Pbb_\eta} i_{\xi,\eta}(p_2)$ および $p_1 \compat_{\Pbb_\xi} p_2 \implies i_{\xi,\eta}(p_1) \compat_{\Pbb_\eta} i_{\xi,\eta}(p_2)$ は定義から直ちに従う。
+逆に $r \le_{\Pbb_\eta} i_{\xi,\eta}(p_1), i_{\xi,\eta}(p_2)$ ならば $r \restr \xi \le_{\Pbb_\xi} p_1, p_2$ なので非両立性も保存される。
+さらに任意の $r \in \Pbb_\eta$ と任意の $p' \le_{\Pbb_\xi} r \restr \xi$ に対し、関数 $w$ を $w \restr \xi = p'$ かつ $\zeta \in [\xi, \eta)$ では $w(\zeta) = r(\zeta)$ と定義すると、$\supp(w) \subseteq \supp(p') \cup \supp(r)$ は台条件を満たし、超限帰納法により $w \in \Pbb_\eta$ かつ $w \le_{\Pbb_\eta} i_{\xi,\eta}(p'), r$ となる（各 $\zeta \in [\xi, \eta)$ で $w \restr \zeta \le r \restr \zeta$ ゆえ $w \restr \zeta \forces r(\zeta) \in \name{\Qbb}_\zeta \land r(\zeta) \name{\le}_\zeta r(\zeta)$）。
+よって $r \restr \xi$ は $r$ の還元である。これより任意の極大反鎖 $A \subseteq \Pbb_\xi$ と任意の $r \in \Pbb_\eta$ に対し、ある $a \in A$ が $r \restr \xi$ と両立して共通拡張 $p' \le a, r \restr \xi$ をもち、上の $w$ が $i_{\xi,\eta}(a)$ と $r$ の共通拡張を与えるため、$i_{\xi,\eta}''A$ は $\Pbb_\eta$ の極大反鎖となる。
+後半は \cref{thm:ch14_quotient_lemma}(1) から従う。
+\end{proof}
+
+次に、ある非可算正則基数の共終数を可算に変える強制法を反復する際に必須となる\textbf{改訂可算台反復（RCS）}を定義する。
+通常の CS 反復では、$\cf^V(\lambda) > \omega$ なる極限段階 $\lambda$ において条件の台は $\lambda$ 未満に有界でなければならない。しかし、もし途中の段階 $\xi < \lambda$ で $\cf(\lambda) = \omega$ へ変化した場合、$V[G_\xi]$ では $\lambda$ に共終な長さ $\omega$ の列が存在するため、CS 反復では $\lambda$ に共終な台をもつ下界をとれず破綻する。
+RCS 反復はこの障害を解消するため、「ある $\xi < \lambda$ で $p \restr \xi \forces_{\Pbb_\xi} \cf(\checkname{\lambda}) = \omega$ となる枝では $\lambda$ 上の無制限な台（逆極限）を許可する」という動的な台条件を採用する\cite{shelah119rcs,schlindwein1996revised,jech2003set}。
+
+\begin{transfinitedef}[label={rec:ch14_rcs_iteration}]{改訂可算台反復（RCS iteration）}
+\index{かいていかさんだいはんぷく@改訂可算台反復 (RCS iteration)}
+\recbasis{順序数上の超限再帰定理（\cref{thm:ch05_transfinite_recursion}）。}
+\recclassfn{順序数 $\alpha$ と各段階の強制名前指定規則 $\Phi$ に対し、改訂可算台反復 $\langle \Pbb_\xi \mid \xi \le \alpha \rangle$ を単一のクラス関数 $G_{\mathrm{RCS}}$ による超限再帰で次のように定義する：
+\[
+  \Pbb_\xi = G_{\mathrm{RCS}}\bigl(\langle \Pbb_\zeta \mid \zeta < \xi \rangle\bigr) =
+  \begin{cases}
+    \{\emptyset\} & (\xi = 0), \\
+    \Bigl\{ p \mid \dom(p) = \beta + 1 \land p \restr \beta \in \Pbb_\beta \land p(\beta) \in \dom(\name{\Qbb}_\beta) \\
+    \qquad \land\; p \restr \beta \forces_{\Pbb_\beta} p(\beta) \in \name{\Qbb}_\beta \Bigr\} & (\xi = \beta + 1), \\
+    \Bigl\{ p \mid \dom(p) = \xi \land \forall \zeta < \xi\,(p \restr \zeta \in \Pbb_\zeta) \\
+    \qquad \land\; \bigl(\sup(\supp(p)) < \xi \\
+    \qquad\quad \lor\; \exists \zeta < \xi\,(p \restr \zeta \forces_{\Pbb_\zeta} \cf(\checkname{\xi}) = \omega)\bigr) \Bigr\} & (\xi \in \Lim),
+  \end{cases}
+\]
+順序 $\le_{\Pbb_\xi}$ と最大元 $1_{\Pbb_\xi}$ は \cref{rec:ch14_fs_cs_iteration} と同様に定める。}
+\recwelldef{極限段階 $\xi$ の条件は $\prod_{\zeta < \xi} \dom(\name{\Qbb}_\zeta)$ の部分集合として分出公理により集合となり、強制関係の定義可能性（\cref{thm:ch11_fundamental_forcing}(1)）により $p \restr \zeta \forces_{\Pbb_\zeta} \cf(\checkname{\xi}) = \omega$ は集合論的論理式で表される。また各 $p \in \Pbb_\xi$ の拡張 $i_{\xi,\eta}(p)$ は $\supp(i_{\xi,\eta}(p)) \subseteq \xi < \eta$（有界台）を満たすため常に $\Pbb_\eta$ に属し、\cref{prop:ch14_iteration_factoring} と同様の還元構成（任意の $r \in \Pbb_\eta$ に対する $r \restr \xi$ への制限と後半座標の貼り合わせ）により $i_{\xi,\eta}$ は完全埋め込みとなる。}
+\end{transfinitedef}
+
+% ==============================================================================
+\section{有限台反復と c.c.c. 保存・Solovay--Tennenbaum の定理}\label{sec:ch14_fs_ccc_solovay_tennenbaum}
+
+有限台反復（FS）の最大の美点は、可算鎖条件（c.c.c.）を任意の超限長にわたって完全に保存することである。まず 2 段階の場合を証明する。
+
+\begin{lemma}[2段階反復における c.c.c. 保存]\label{lem:ch14_two_step_ccc}
+$\Pbb$ が c.c.c. を満たし、$\oneP \forces_{\Pbb} \text{「}\name{\Qbb} \text{ は c.c.c. を満たす」}$ならば、$\Pbb * \name{\Qbb}$ は c.c.c. を満たす。
+\end{lemma}
+
+\begin{proof}
+背理法により、$\Pbb * \name{\Qbb}$ に非可算反鎖 $A = \{(p_\alpha, \name{q}_\alpha) \mid \alpha < \omega_1\}$ が存在すると仮定する。
+$\Pbb$-名前 $\name{S} = \{(\checkname{\alpha}, p_\alpha) \mid \alpha < \omega_1\}$ を考える。
+まず、ある条件 $p^* \in \Pbb$ が存在して $p^* \forces_{\Pbb} |\name{S}| = \checkname{\omega_1}$ であることを示す。
+実際、もし $\oneP \forces_{\Pbb} |\name{S}| < \checkname{\omega_1}$ ならば、$\Pbb$ は c.c.c. ゆえ $\omega_1$ を保存するから（\cref{thm:ch12_cc_preserves_cardinals}(3)）、$\oneP \forces_{\Pbb} \exists \beta < \checkname{\omega_1}\,(\name{S} \subseteq \beta)$ である。
+すると極大反鎖 $\{r_n \mid n < \omega\}$（c.c.c. により高々可算）と $\beta_n < \omega_1$ が存在して $r_n \forces \name{S} \subseteq \checkname{\beta_n}$ となる。
+$\beta^* = \sup_{n < \omega} \beta_n < \omega_1$ とおくと $\oneP \forces \name{S} \subseteq \checkname{\beta^*}$ となるが、$\alpha = \beta^*$ に対して $p_\alpha \forces \checkname{\alpha} \in \name{S}$ なので矛盾する。
+
+したがって、ある $p^* \in \Pbb$ が $p^* \forces_{\Pbb} |\name{S}| = \checkname{\omega_1}$ を満たす。
+$p^* \in G$ なる $M$-ジェネリックフィルター $G$（ここでは $V$ 上の議論として、任意の可算推移モデルあるいは意味論的強制で解釈する）をとると、$V[G]$ において $S = \val{\name{S}}{G} = \{\alpha < \omega_1 \mid p_\alpha \in G\}$ は非可算である。
+しかも相異なる $\alpha, \beta \in S$ に対して、$\val{\name{q}_\alpha}{G}$ と $\val{\name{q}_\beta}{G}$ は $\val{\name{\Qbb}}{G}$ で非両立である。
+なぜなら、もし共通の拡張 $r = \val{\name{r}}{G} \le \val{\name{q}_\alpha}{G}, \val{\name{q}_\beta}{G}$ が存在すれば、$p_\alpha, p_\beta \in G$ と合わせてある $p \in G$ が存在して $p \le p_\alpha, p_\beta$ かつ $p \forces \name{r} \in \name{\Qbb} \land \name{r} \name{\le}_{\Qbb} \name{q}_\alpha \land \name{r} \name{\le}_{\Qbb} \name{q}_\beta$ となり、$(p, \name{r}) \le (p_\alpha, \name{q}_\alpha), (p_\beta, \name{q}_\beta)$ となって $A$ が反鎖であることに反するからである。
+よって $\{\val{\name{q}_\alpha}{G} \mid \alpha \in S\}$ は $\val{\name{\Qbb}}{G}$ における非可算反鎖となり、$\oneP \forces_{\Pbb} \text{「}\name{\Qbb} \text{ は c.c.c.」}$に矛盾する。
+\end{proof}
+
+\begin{theorem}[FS 反復における c.c.c. 保存定理]\label{thm:ch14_fs_preserves_ccc}
+\index{さなじょうけんほぞん@FS 反復における c.c.c. 保存定理}
+$\langle \Pbb_\xi, \name{\Qbb}_\xi \mid \xi < \alpha \rangle$ を有限台反復（FS）とし、すべての $\xi < \alpha$ に対して $1_{\Pbb_\xi} \forces_{\Pbb_\xi} \text{「}\name{\Qbb}_\xi \text{ は c.c.c. を満たす」}$と仮定する。
+このとき、すべての $\xi \le \alpha$ に対して $\Pbb_\xi$ は c.c.c. を満たす。
+\end{theorem}
+
+\begin{proof}
+$\xi \le \alpha$ に関する超限帰納法で証明する。
+$\xi = 0$ のとき $\Pbb_0 = \{\emptyset\}$ は c.c.c. である。
+後続順序数 $\xi = \beta + 1$ のときは、帰納法の仮定より $\Pbb_\beta$ は c.c.c. であり、$\Pbb_{\beta+1} \cong \Pbb_\beta * \name{\Qbb}_\beta$ なので \cref{lem:ch14_two_step_ccc} より $\Pbb_{\beta+1}$ は c.c.c. である。
+
+極限順序数 $\lambda \le \alpha$ とし、すべての $\xi < \lambda$ で $\Pbb_\xi$ が c.c.c. であると仮定する。
+背理法により、$\Pbb_\lambda$ に非可算反鎖 $A = \{p_\gamma \mid \gamma < \omega_1\}$ が存在すると仮定する。
+各 $\gamma < \omega_1$ に対し、有限台条件より $s_\gamma = \supp(p_\gamma)$ は $\lambda$ の有限部分集合である。
+有限集合版の $\Delta$-システム補題（\cref{thm:ch07_delta_system}）を族 $\{s_\gamma \mid \gamma < \omega_1\}$ に適用すると、非可算部分集合 $W \subseteq \omega_1$ と有限集合 $r \subseteq \lambda$ が存在して、相異なる $\gamma, \delta \in W$ に対して $s_\gamma \cap s_\delta = r$ が成り立つ（もし $s_\gamma$ の重複があれば同じ集合を共有する非可算部分集合 $W$ をとればやはり $r = s_\gamma$ を根とする $\Delta$-システムとなる）。
+$r$ は $\lambda$ の有限部分集合なので、ある $\xi < \lambda$ が存在して $r \subseteq \xi$ である。
+すると相異なる $\gamma, \delta \in W$ に対して、$p_\gamma \restr \xi$ と $p_\delta \restr \xi$ は $\Pbb_\xi$ において非両立でなければならない。
+実際、もし共通の拡張 $u \in \Pbb_\xi$（$u \le_{\Pbb_\xi} p_\gamma \restr \xi, p_\delta \restr \xi$）が存在すれば、$v \in \Pbb_\lambda$ を
+\[
+  v(\zeta) =
+  \begin{cases}
+    u(\zeta) & (\zeta < \xi), \\
+    p_\gamma(\zeta) & (\zeta \in s_\gamma \setminus \xi), \\
+    p_\delta(\zeta) & (\zeta \in s_\delta \setminus \xi), \\
+    \name{1}_\zeta & (\text{その他})
+  \end{cases}
+\]
+と定義できる（$(s_\gamma \setminus \xi) \cap (s_\delta \setminus \xi) = \emptyset$ なので矛盾なく定義され、$\supp(v)$ は有限である）。
+すると超限帰納法により $v \in \Pbb_\lambda$ かつ $v \le_{\Pbb_\lambda} p_\gamma, p_\delta$ となり、$A$ が反鎖であることに矛盾する。
+したがって $\{p_\gamma \restr \xi \mid \gamma \in W\}$ は $\Pbb_\xi$ における非可算反鎖となり、帰納法の仮定に反する。
+よって $\Pbb_\lambda$ は c.c.c. を満たす。
+\end{proof}
+
+いまや、強制法理論の記念碑的成果である \textbf{Solovay--Tennenbaum の定理}を完全証明できる。
+まず、$\MA(\kappa)$ を検証する際、c.c.c. 強制半順序の台集合を濃度 $\le \kappa$ のものに限定してよいことを補題として確認する。
+
+\begin{lemma}[$\MA(\kappa)$ の小半順序への還元]\label{lem:ch14_MA_reduction}
+無限基数 $\kappa$ に対し、次の 2 条件は同値である：
+\begin{enumerate}
+  \item $\MA(\kappa)$ が成り立つ。
+  \item 台集合が $\kappa$（あるいは濃度 $\le \kappa$ の順序数）である任意の c.c.c. 強制半順序 $(\Qbb, \le, 1_{\Qbb})$ と、$|\mathcal{D}| \le \kappa$ なる稠密集合族 $\mathcal{D}$ に対して、すべての $D \in \mathcal{D}$ と交わるフィルター $G \subseteq \Qbb$ が存在する。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1)$\implies$(2) は定義から直ちに従う。(2)$\implies$(1) を示す。
+任意の c.c.c. 強制半順序 $(\Pbb, \le, \oneP)$ と $|\mathcal{D}| \le \kappa$ なる稠密集合族 $\mathcal{D}$ をとる。
+選択公理により、各 $D \in \mathcal{D}$ に対し写像 $f_D \colon \Pbb \to D$ を $f_D(p) \le p$ となるように選び、また 2 変数関数 $g \colon \Pbb \times \Pbb \to \Pbb$ を「$p \compat q$ ならば $g(p, q) \le p, q$、そうでなければ $g(p, q) = \oneP$」と定める。
+$\Pbb_0 \subseteq \Pbb$ を $\{\oneP\}$ を含み、すべての $f_D$（$D \in \mathcal{D}$）および $g$ の下で閉じた最小の部分集合（$\omega$ 段階の閉包 $\bigcup_{n < \omega} X_n$）とする。
+$|\mathcal{D}| \le \kappa$ より $|\Pbb_0| \le \kappa$ である。
+$g$ の閉性から、任意の $p, q \in \Pbb_0$ に対し $p \compat_{\Pbb_0} q \iff p \compat_{\Pbb} q$ が成り立つため、$\Pbb_0$ の反鎖は $\Pbb$ の反鎖でもあり、$\Pbb_0$ は c.c.c. を満たす。
+また $f_D$ の閉性から、各 $D \in \mathcal{D}$ に対し $D \cap \Pbb_0$ は $\Pbb_0$ で稠密である。
+必要なら孤立点を付け加えて（あるいは単射同型により）$\Pbb_0$ を濃度 $\le \kappa$ の順序数上の半順序と同一視し、(2) を適用すると、すべての $D \cap \Pbb_0$ と交わるフィルター $G_0 \subseteq \Pbb_0$ が得られる。
+$G = \{p \in \Pbb \mid \exists q \in G_0\,(q \le p)\}$ とおけば、$G$ はすべての $D \in \mathcal{D}$ と交わる $\Pbb$ のフィルターである。
+\end{proof}
+
+\begin{theorem}[Solovay--Tennenbaum の定理（$\MA + \neg\CH$ の相対無矛盾性）]\label{thm:ch14_solovay_tennenbaum}
+\index{そろヴぇいてねんばうむのていり@Solovay--Tennenbaum の定理}
+$M$ を $\ZFC + \GCH$ の可算推移モデルとする。
+このとき、$M$ に属する長さ $\omega_2^M$ の c.c.c. 有限台反復強制半順序 $\Pbb_{\omega_2}$ が存在して、任意の $M$-ジェネリックフィルター $G \subseteq \Pbb_{\omega_2}$ に対して
+\[
+  M[G] \Models \ZFC + \MA + (2^{\aleph_0} = \aleph_2)
+\]
+が成り立つ。したがって $\Con(\ZFC) \implies \Con(\ZFC + \MA + 2^{\aleph_0} = \aleph_2)$ であり、特に $\Con(\ZFC + \mathrm{SH})$（Suslin 仮説の相対無矛盾性）が成り立つ。
+\end{theorem}
+
+\begin{proof}
+$M$ の内部で作業し、$\kappa = \omega_2^M$ とおく。$M \Models \GCH$ より、$M$ で $\kappa^{\aleph_1} = \kappa$ かつ $2^{\aleph_0} = \aleph_1, 2^{\aleph_1} = \aleph_2 = \kappa$ である。
+全射 $h \colon \kappa \to \kappa \times \kappa$ を、各 $(\alpha, \beta) \in \kappa \times \kappa$ の逆像 $h^{-1}(\{(\alpha, \beta)\})$ が $\kappa$ で非有界であり、かつ $h(\xi) = (\alpha, \beta) \implies \alpha \le \xi$ を満たすように固定する（たとえば標準対関数と余剰添字による簿記関数）。
+
+\cref{rec:ch14_fs_cs_iteration} に従い、長さ $\kappa$ の有限台反復 $\langle \Pbb_\xi, \name{\Qbb}_\xi \mid \xi < \kappa \rangle$ を次の帰納的仕様で定義する（各 $\xi < \kappa$ で $|\Pbb_\xi|^M \le \kappa$ を保ちながら進める）：
+\begin{enumerate}
+  \item 段階 $\xi < \kappa$ において $\Pbb_\xi$ がすでに定義され、$\Pbb_\xi$ が c.c.c. かつ $|\Pbb_\xi|^M \le \kappa$ であるとする。
+  $\Pbb_\xi$ のよい名前（\cref{def:ch12_nice_name}）として表される「$\omega_1 \times \omega_1$ の部分集合（二項関係）の名前」の全体の濃度は、\cref{prop:ch12_counting_nice_names} より高々 $((\kappa^{<\aleph_1})^{\aleph_1})^M = (\kappa^{\aleph_1})^M = \kappa$ である。
+  したがって、そのようなよい名前（$\omega_1$ 上の強制半順序の候補）すべてを長さ $\kappa$ の列 $\langle \name{R}_{\xi, \beta} \mid \beta < \kappa \rangle$ に枚挙できる。
+  \item $h(\xi) = (\alpha, \beta)$（$\alpha \le \xi$）とし、$\name{R}_{\alpha, \beta} \in M^{\Pbb_\alpha} \subseteq M^{\Pbb_\xi}$ を取り出す。
+  もし $1_{\Pbb_\xi} \forces_{\Pbb_\xi}$「$(\checkname{\omega_1}, \name{R}_{\alpha, \beta})$ は c.c.c. 強制半順序である」が成り立てば $\name{\Qbb}_\xi$ をその強制半順序の名前とし、そうでなければ $\name{\Qbb}_\xi$ を $\checkname{\Fn(\omega, 2)}$（単元半順序の代わりに、常に新しい実数を 1 個追加する Cohen 強制）とする。
+\end{enumerate}
+すべての $\xi < \kappa$ に対し $1_{\Pbb_\xi} \forces_{\Pbb_\xi} \text{「}\name{\Qbb}_\xi \text{ は c.c.c. かつ } |\name{\Qbb}_\xi| \le \aleph_1\text{」}$が成り立つから、\cref{thm:ch14_fs_preserves_ccc} よりすべての $\xi \le \kappa$ に対して $\Pbb_\xi$ は c.c.c. である。
+また、各 $\dom(\name{\Qbb}_\xi)$ の濃度は $\le \kappa$ にとれるため、超限帰納法によりすべての $\xi \le \kappa$ に対して $|\Pbb_\xi|^M \le \kappa$ である。
+
+$G$ を $\Pbb_\kappa$ 上の $M$-ジェネリックフィルターとする。
+\cref{thm:ch12_cc_preserves_cardinals}(3) より $M$ と $M[G]$ は同じ基数・共終数をもち、特に $\omega_1^{M[G]} = \omega_1^M$ かつ $\omega_2^{M[G]} = \kappa$ である。
+まず $(2^{\aleph_0})^{M[G]} = \aleph_2$ を検証する。
+上界：$\Pbb_\kappa$ は c.c.c. かつ $|\Pbb_\kappa|^M \le \kappa$ なので、\cref{prop:ch12_counting_nice_names} より $(2^{\aleph_0})^{M[G]} \le ((\kappa^{<\aleph_1})^{\aleph_0})^M = \kappa = \aleph_2^{M[G]}$ である。
+下界：$\MA(\omega_1)$ が $M[G]$ で成り立てば \cref{prop:ch12_MA_basics}(3) より $(2^{\aleph_0})^{M[G]} > \aleph_1$ なので自動的に $(2^{\aleph_0})^{M[G]} \ge \aleph_2$ を得る。
+
+よって $M[G] \Models \MA(\omega_1)$ を示せば、$\MA$（$\kappa < 2^{\aleph_0} = \aleph_2$ は $\aleph_0, \aleph_1$ のみ）と $2^{\aleph_0} = \aleph_2$ が同時に完了する。
+\cref{lem:ch14_MA_reduction} により、$M[G]$ における台集合 $\omega_1$ の任意の c.c.c. 強制半順序 $\Qbb = (\omega_1, \le_{\Qbb})$ と、$|\mathcal{D}| \le \aleph_1$ なる稠密集合族 $\mathcal{D} = \{D_\gamma \mid \gamma < \omega_1\}$ をとる。
+関係 $\le_{\Qbb} \subseteq \omega_1 \times \omega_1$ および各 $D_\gamma \subseteq \omega_1$ はそれぞれよい名前 $\name{\le}_{\Qbb}$ および $\name{D}_\gamma$ で表される。
+各よい名前は高々 $\aleph_1$ 個の反鎖（各々高々可算、各条件は有限台）から成るため、これら $\aleph_1$ 個のよい名前に現れるすべての条件の台の和集合 $S \subseteq \kappa$ は $|S|^M \le \aleph_1$ である。
+$\kappa = \omega_2^M$ は正則なので、ある $\alpha < \kappa$ が存在して $S \subseteq \alpha$ となる。
+したがって $\name{\le}_{\Qbb}$ と $\langle \name{D}_\gamma \mid \gamma < \omega_1 \rangle$ はすべて $M^{\Pbb_\alpha}$ に属する（特に $\Qbb, \mathcal{D} \in M[G_\alpha]$ である）。
+また、$\Qbb$ は $M[G]$ で c.c.c. を満たし、$M[G_\alpha] \subseteq M[G]$ かつ $M[G_\alpha]$ と $M[G]$ で $\omega_1$ が一致するので、$\Qbb$ は $M[G_\alpha]$（さらには任意の $\xi \in [\alpha, \kappa)$ の $M[G_\xi]$）でも c.c.c. を満たす（非可算反鎖は上方絶対的）。
+よってある $p_0 \in G_\alpha$ が存在して $p_0 \forces_{\Pbb_\alpha} \text{「}(\checkname{\omega_1}, \name{\le}_{\Qbb}) \text{ は c.c.c. 強制半順序である」}$となる。
+この $\name{\le}_{\Qbb}$ を、$p_0$ の下では $\name{\le}_{\Qbb}$ に一致し、$p_0$ と非両立な条件の下では $\Fn(\omega, 2)$ に一致するよう修正したよい名前 $\name{R}^* \in M^{\Pbb_\alpha}$ をとれば、$1_{\Pbb_\alpha} \forces_{\Pbb_\alpha} \text{「}(\checkname{\omega_1}, \name{R}^*) \text{ は c.c.c.」}$かつ $\val{(\name{R}^*)}{G_\alpha} = \le_{\Qbb}$ である。
+
+簿記列の定義より、ある $\beta < \kappa$ に対して $\name{R}^* = \name{R}_{\alpha, \beta}$ であり、$h$ の性質からある $\xi \ge \alpha$ が存在して $h(\xi) = (\alpha, \beta)$ となる。
+すると段階 $\xi$ において $\name{\Qbb}_\xi = (\checkname{\omega_1}, \name{R}^*)$ が採用されており、$M[G_{\xi+1}] = M[G_\xi][H_\xi] \subseteq M[G]$ において $H_\xi$ は $\val{\name{\Qbb}_\xi}{G_\xi} = \Qbb$ 上の $M[G_\xi]$-ジェネリックフィルターである。
+各 $D_\gamma \in \mathcal{D}$ は $M[G_\alpha] \subseteq M[G_\xi]$ に属する $\Qbb$ の稠密集合なので、すべての $\gamma < \omega_1$ に対して $H_\xi \cap D_\gamma \neq \emptyset$ である。
+$H_\xi \in M[G]$ より $M[G] \Models \MA(\omega_1)$ が示された。
+相対無矛盾性の主張は \cref{cor:ch09_rel_con_ac_gch}, \cref{thm:ch11_rel_con_forcing}, および \cref{thm:ch12_MA_implies_SH} から直ちに従う。
+\end{proof}
+
+% ==============================================================================
+\section{可算台反復における \texorpdfstring{$\omega_1$}{omega1}-閉性の保存}\label{sec:ch14_cs_closed}
+
+最後に、可算台反復（CS）の基本保存定理——各段階が $\omega_1$-閉（すなわち任意の可算降下列が下界をもつ；$\sigma$-閉とも呼ばれる）であれば、任意の長さの CS 反復全体も $\omega_1$-閉になること——を証明する。
+
+\begin{theorem}[CS 反復における $\omega_1$-閉性の保存]\label{thm:ch14_cs_preserves_omega1_closed}
+\index{へいせいほぞん@CS 反復における $\omega_1$-閉性保存}
+$\langle \Pbb_\xi, \name{\Qbb}_\xi \mid \xi < \alpha \rangle$ を可算台反復（CS）とし、すべての $\xi < \alpha$ に対して $1_{\Pbb_\xi} \forces_{\Pbb_\xi} \text{「}\name{\Qbb}_\xi \text{ は } \omega_1\text{-閉である」}$と仮定する。
+このとき、すべての $\xi \le \alpha$ に対して $\Pbb_\xi$ は $\omega_1$-閉である。
+\end{theorem}
+
+\begin{proof}
+$\xi \le \alpha$ に関する超限帰納法で次のやや強い主張を示す：任意の降下列 $\langle p_n \mid n < \omega \rangle$ in $\Pbb_\xi$ に対し、下界 $q \in \Pbb_\xi$ であって $\supp(q) \subseteq \bigcup_{n < \omega} \supp(p_n)$ を満たすものが存在する。
+
+$\xi = 0$ のときは $q = \emptyset$ で成り立つ。
+$\xi = \beta + 1$ とする。$\langle p_n \restr \beta \mid n < \omega \rangle$ は $\Pbb_\beta$ の降下列なので、帰納法の仮定より下界 $q^* \in \Pbb_\beta$ で $\supp(q^*) \subseteq \bigcup_{n < \omega} \supp(p_n \restr \beta)$ を満たすものが存在する。
+もしすべての $n < \omega$ に対し $p_n(\beta) = \name{1}_\beta$ ならば、$q = q^* \cup \{(\beta, \name{1}_\beta)\}$ が求める下界である。
+そうでなければ、すべての $n < \omega$ に対し $q^* \le_{\Pbb_\beta} p_{n+1} \restr \beta \le_{\Pbb_\beta} p_n \restr \beta$ なので、
+\[
+  q^* \forces_{\Pbb_\beta} \text{「}\langle p_n(\beta) \mid n < \omega \rangle \text{ は } \name{\Qbb}_\beta \text{ の降下列である」}
+\]
+となる。$1_{\Pbb_\beta} \forces_{\Pbb_\beta} \text{「}\name{\Qbb}_\beta \text{ は } \omega_1\text{-閉」}$ゆえ、
+\[
+  q^* \forces_{\Pbb_\beta} \exists y \in \name{\Qbb}_\beta\,\forall n < \checkname{\omega}\,(y \name{\le}_\beta p_n(\beta))
+\]
+である。極大原理（\cref{lem:ch11_max_principle}）を $q^*$ の下（および $q^*$ と非両立な条件の下では $\name{1}_\beta$ と合成した名前）に適用することで、名前 $\name{r} \in \dom(\name{\Qbb}_\beta)$（正確には $\dom(\name{\Qbb}_\beta)$ 内の代表元で置き換えるか、\cref{def:ch14_two_step} において $\name{\Qbb}_\beta$ を極大原理で閉じた名前としてとる；あるいは $\Pbb_\beta$ の極大反鎖 $\{u_i \mid i \in I\}$ 上で $\name{r}_i \in \dom(\name{\Qbb}_\beta)$ を貼り合わせた名前を $\name{\Qbb}_\beta$ に含めておく標準規約の下で）が得られ、$q^* \forces_{\Pbb_\beta} \name{r} \in \name{\Qbb}_\beta \land \forall n < \checkname{\omega}\,(\name{r} \name{\le}_\beta p_n(\beta))$ を満たす。
+よって $q = q^* \cup \{(\beta, \name{r})\} \in \Pbb_{\beta+1}$ が求める下界である。
+
+$\xi = \lambda$ が極限順序数のとき、降下列 $\langle p_n \mid n < \omega \rangle$ in $\Pbb_\lambda$ をとる。
+$S = \bigcup_{n < \omega} \supp(p_n)$ とおくと、各 $\supp(p_n)$ は高々可算なので $S$ は高々可算である。
+各 $\zeta < \lambda$ に対して $\zeta$ に関する超限再帰で $q(\zeta)$ を次のように定める：
+$\zeta \notin S$ ならば $q(\zeta) = \name{1}_\zeta$ とする。
+$\zeta \in S$ ならば、すでに定まった $q \restr \zeta \in \Pbb_\zeta$ はすべての $n < \omega$ に対し $q \restr \zeta \le_{\Pbb_\zeta} p_n \restr \zeta$ を満たすので、後続段階と同じ手順で極大原理を $q \restr \zeta$ に適用し $q \restr \zeta \forces_{\Pbb_\zeta} q(\zeta) \in \name{\Qbb}_\zeta \land \forall n < \checkname{\omega}\,(q(\zeta) \name{\le}_\zeta p_n(\zeta))$ を満たす $q(\zeta)$ を選ぶ。
+こうして定まった $q$ は $\supp(q) \subseteq S$（ゆえに高々可算）を満たし、すべての $\zeta < \lambda$ で $q \restr \zeta \in \Pbb_\zeta$ であるから $q \in \Pbb_\lambda$ であり、すべての $n < \omega$ に対し $q \le_{\Pbb_\lambda} p_n$ である。
+\end{proof}
+
+\begin{outlookbox}{第15章への展望}
+本章では、FS 反復による c.c.c. 保存（Solovay--Tennenbaum の定理）と CS 反復による $\omega_1$-閉性保存を確立した。
+しかし、c.c.c. 強制法（実数を加え $\omega_1$ を守る）と $\omega_1$-閉強制法（実数を加えず $\omega_1$ を守る）を\emph{同じ反復列の中に混在}させようとすると、FS 反復は極限段階で Cohen 実数を追加して $\omega_1$-閉性を壊し、一方 CS 反復は c.c.c. を保存しない（どころか極限で $\omega_1$ を崩壊させる危険がある）。
+次章（第 15 章）では、c.c.c. と $\omega_1$-閉の双方を統一的に包含し、しかも CS 反復で保存される画期的概念——Shelah の\textbf{固有強制法}（proper forcing）および RCS 反復で保存される\textbf{半固有強制法}（semi-proper forcing）——を展開する。
+\end{outlookbox}

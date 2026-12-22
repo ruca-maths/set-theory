@@ -1,0 +1,593 @@
+% ==============================================================================
+% 第8章：絶対性・Lévy 階層・反映定理
+% ==============================================================================
+\chapter{絶対性・Lévy 階層・反映定理}\label{ch:ch08}
+
+第II部までに我々は、$\ZFC$ の公理系から出発して順序数・超限再帰・基数算術・組合せ集合論を展開した。
+しかし、第3章で証明した Gödel の第二不完全性定理（\cref{thm:ch03_godel_second}）が教えるように、$\ZFC$ が無矛盾であっても、$\ZFC$ の内部で $\ZFC$ 自身の無矛盾性を証明することはできない。
+したがって、連続体仮説 $\CH$ や選択公理 $\AC$ などの命題が $\ZF$ や $\ZFC$ から独立であることを示すには、与えられた集合論の宇宙 $V$ の内部に別の部分クラス（あるいは集合）$M$ を構成し、「$M$ の立場から見たとき $\ZFC$ や対象とする命題が成り立つ」という\emph{相対無矛盾性}を示す戦略をとることになる。
+
+ここで本質的な問いが生じる。
+ある性質 $\varphi(x)$ が「外側の宇宙 $V$ から見て成り立つこと」と、「内側のモデル $M$ の中だけで判定して成り立つこと」は、いつ一致し、いつ食い違うのだろうか。
+たとえば、「$x$ は空集合である」「$x$ は順序数である」といった性質は、$M$ が推移的であれば $M$ の中でも外でも変わらない。
+これに対して、「$x$ は非可算である」「$y = \power(x)$ である」といった性質は、モデル $M$ が全単射や部分集合をどれだけ持っているかに依存するため、$M$ と $V$ のあいだで真偽が食い違い得る。
+
+本章では、この「モデルの内外での真偽の一致とズレ」を精密に制御する枠組みである\textbf{相対化}・\textbf{Lévy 階層}・\textbf{絶対性}を定式化し、さらに宇宙全体 $V$ の性質を集合モデル $V_\alpha$ へと写し取る\textbf{Lévy--Montague の反映定理}、および以後の議論の標準舞台となる集合 $H(\theta)$ の理論を確立する。
+本章の記述は \cite{kunen1980set, kunen2011set, jech2003set, devlin1984constructibility} の標準的構成を踏まえつつ、本書の記法と依存順序に従って自己完結的に構成する。
+
+% ------------------------------------------------------------------------------
+\section{論理式の相対化と推移モデル}\label{sec:ch08_relativization}
+% ------------------------------------------------------------------------------
+
+あるクラス $M$ を「ひとつの小さな宇宙」と見なして集合論の主張を解釈するとき、論理式に現れるすべての量化子 $\forall x, \exists x$ の動く範囲を $M$ の元だけに制限する必要がある。
+この操作を論理式の\emph{相対化}という。
+
+\begin{definition}[論理式の相対化]\label{def:ch08_relativization}
+\index{そうたいか@相対化 (relativization)}
+クラス $M = \{x \mid \mu(x, \vec{c})\}$（ただし $\mu$ は $\LangSet$-論理式、$\vec{c}$ はパラメータ）が与えられたとする。
+任意の $\LangSet$-論理式 $\varphi$ に対し、その $M$ への\textbf{相対化}（relativization）$\varphi^M$ を、論理式の構造に関する再帰（\cref{prop:ch01_structural_recursion}）によって次のように定義する（ただし束縛変数は必要に応じて $\vec{c}$ および $\mu$ の自由変数と衝突しないように改名しておく）：
+\begin{enumerate}
+  \item $\varphi$ が原子論理式 $x = y$ または $x \in y$ のとき、$\varphi^M \equiv \varphi$。
+  \item $(\neg \psi)^M \equiv \neg(\psi^M)$、$(\psi \to \chi)^M \equiv (\psi^M \to \chi^M)$。
+  \item $(\forall x\,\psi)^M \equiv \forall x\,(x \in M \to \psi^M)$。
+\end{enumerate}
+省略記法 $\land, \lor, \leftrightarrow, \exists$ についてはこれに従い、
+\[
+  (\psi \land \chi)^M \equiv (\psi^M \land \chi^M),\qquad
+  (\exists x\,\psi)^M \equiv \exists x\,(x \in M \land \psi^M)
+\]
+となる。
+また、文 $\sigma \in \Sent(\LangSet)$ に対し、$\sigma^M$ が成り立つことを「$M$ は $\sigma$ を満たす」といい、しばしば $M \Models \sigma$ と略記する。
+特に $M$ が空でない集合であるとき、$\LangSet$-構造 $(M, \in_M)$（ただし $\in_M = \{(a,b) \in M \times M \mid a \in b\}$）における Tarski の充足関係（\cref{def:ch01_tarski_satisfaction}）と相対化は、任意の $a_1, \dots, a_n \in M$ に対し
+\[
+  (M, \in_M) \Models \varphi[a_1, \dots, a_n] \iff \varphi^M(a_1, \dots, a_n)
+\]
+を満たす。
+\end{definition}
+
+\begin{proposition}[集合モデルにおける充足関係と相対化の一致]\label{prop:ch08_set_model_relativization}
+空でない集合 $M$ と $\LangSet$-構造 $\Mfrak = (M, \in_M)$ に対し、任意の $\LangSet$-論理式 $\varphi(v_1, \dots, v_n)$ と任意の $a_1, \dots, a_n \in M$ について、
+\[
+  \Mfrak \Models \varphi[a_1, \dots, a_n] \iff \varphi^M(a_1, \dots, a_n)
+\]
+が成り立つ。
+\end{proposition}
+
+\begin{proof}
+$\varphi$ の構造に関する帰納法（\cref{prop:ch01_structural_recursion}）で示す。
+\begin{itemize}
+  \item 原子論理式 $v_i = v_j$ および $v_i \in v_j$ については、$\in_M$ の定義と \cref{def:ch01_tarski_satisfaction} より、
+  $\Mfrak \Models (v_i = v_j)[a_1,\dots,a_n] \iff a_i = a_j \iff (v_i = v_j)^M(a_1,\dots,a_n)$、および
+  $\Mfrak \Models (v_i \in v_j)[a_1,\dots,a_n] \iff (a_i, a_j) \in {\in_M} \iff a_i \in a_j \iff (v_i \in v_j)^M(a_1,\dots,a_n)$ である。
+  \item $\varphi \equiv \neg \psi$ または $\varphi \equiv (\psi \to \chi)$ の場合は、帰納法の仮定と \cref{def:ch01_tarski_satisfaction,def:ch08_relativization} の論理結合子節から直ちに同値性が従う。
+  \item $\varphi \equiv \forall x\,\psi(x, v_1, \dots, v_n)$ のとき、\cref{def:ch01_tarski_satisfaction} より $\Mfrak \Models (\forall x\,\psi)[a_1,\dots,a_n]$ は「すべての $b \in M$ に対して $\Mfrak \Models \psi[b, a_1, \dots, a_n]$」と同値である。
+  帰納法の仮定によりこれは「すべての $b \in M$ に対して $\psi^M(b, a_1, \dots, a_n)$」、すなわち $\forall x\,(x \in M \to \psi^M(x, a_1, \dots, a_n)) \equiv (\forall x\,\psi)^M(a_1,\dots,a_n)$ と同値である。
+\end{itemize}
+以上によりすべての $\LangSet$-論理式に対して主張が示された。
+\end{proof}
+
+\begin{definition}[推移クラス・推移モデル・内部モデル]\label{def:ch08_transitive_inner_model}
+\index{すいいくらす@推移クラス (transitive class)}
+\index{すいいもでる@推移モデル (transitive model)}
+\index{ないぶもでる@内部モデル (inner model)}
+空でないクラス $M$ が\textbf{推移クラス}（transitive class）であるとは、任意の $x \in M$ と任意の $y \in x$ に対して $y \in M$ が成り立つこと、すなわち $\forall x \in M\,(x \subseteq M)$ が成り立つことをいう。
+推移的な集合（\cref{def:ch05_ordinal}）は集合である推移クラスにほかならない。
+\begin{enumerate}
+  \item 理論 $T \subseteq \Sent(\LangSet)$ に対し、推移クラス（特に推移集合）$M$ がすべての $\sigma \in T$ について $\sigma^M$ を満たすとき、$M$ を $T$ の\textbf{推移モデル}（transitive model）という。
+  \item 推移クラス $M$ がすべての順序数を含み（$\Ord \subseteq M$）、かつ $\ZF$ のすべての公理の相対化を満たすとき、$M$ を $\ZF$ の\textbf{内部モデル}（inner model）という。さらに $\AC^M$ も満たすとき、$\ZFC$ の内部モデルという。
+\end{enumerate}
+\end{definition}
+
+推移クラス $M$ においては、外延性の公理が自動的に成り立つ。
+
+\begin{proposition}[推移クラスにおける外延性の公理]\label{prop:ch08_trans_extensionality}
+任意の推移クラス $M$ に対し、外延性の公理（\cref{ax:ch04_extensionality}）の相対化が成り立つ。
+\end{proposition}
+
+\begin{proof}
+外延性の公理の相対化は
+\[
+  \forall x \in M\,\forall y \in M\,\bigl(\forall z \in M\,(z \in x \leftrightarrow z \in y) \to x = y\bigr)
+\]
+である。任意の $x, y \in M$ をとり、$\forall z \in M\,(z \in x \leftrightarrow z \in y)$ を仮定する。
+$M$ は推移的であるから $x \subseteq M$ かつ $y \subseteq M$ である。
+よって任意の集合 $z$ に対し、$z \in x$ ならば $z \in M$ ゆえ仮定より $z \in y$ であり、逆に $z \in y$ ならば $z \in M$ ゆえ仮定より $z \in x$ である。
+したがって $\forall z\,(z \in x \leftrightarrow z \in y)$ が成り立つので、外延性の公理（\cref{ax:ch04_extensionality}）により $x = y$ を得る。
+\end{proof}
+
+% ------------------------------------------------------------------------------
+\section{Lévy 階層と絶対性の基本定理}\label{sec:ch08_levy_absoluteness}
+% ------------------------------------------------------------------------------
+
+どの論理式が推移モデル間で真偽を変えないかを系統的に分類するのが、Lévy による論理式の階層である。
+第3章で算術の言語に対して導入した有界量化子（\cref{def:ch03_sigma1_representability}）の集合論版を定義しよう。
+
+\begin{definition}[有界量化子と Lévy 階層]\label{def:ch08_levy_hierarchy}
+\index{ゆうかいりょうかし@有界量化子 (bounded quantifier)}
+\index{れヴぃかいそう@Lévy 階層 (Lévy hierarchy)}
+\index{でるた0ろんりしき@$\Delta_0$-論理式}
+$\LangSet$-論理式において、$x$ と $y$ が異なる変数のとき、
+\[
+  \forall x \in y\,\varphi \;\equiv\; \forall x\,(x \in y \to \varphi),\qquad
+  \exists x \in y\,\varphi \;\equiv\; \exists x\,(x \in y \land \varphi)
+\]
+を\textbf{有界量化子}（bounded quantifier）という。
+$\LangSet$-論理式のクラス $\Sigma_n, \Pi_n$（$n \in \mathbb{N}$）を帰納的に次のように定義する：
+\begin{enumerate}
+  \item $\Delta_0 = \Sigma_0 = \Pi_0$ は、原子論理式（$x = y$, $x \in y$）から論理結合子 $\neg, \to, \land, \lor, \leftrightarrow$ および有界量化子 $\forall x \in y, \exists x \in y$ のみを有限回適用して得られる $\LangSet$-論理式全体の集合とする。
+  \item 各 $n \in \mathbb{N}$ に対し、$\varphi$ が $\Sigma_{n+1}$-論理式であるとは、$\varphi$ が $\exists x_1 \dots \exists x_k\,\psi$（$k \ge 0$、$\psi \in \Pi_n$）の形であることをいい、$\varphi$ が $\Pi_{n+1}$-論理式であるとは、$\varphi$ が $\forall x_1 \dots \forall x_k\,\psi$（$k \ge 0$、$\psi \in \Sigma_n$）の形であることをいう。
+\end{enumerate}
+また、集合論の理論 $T \subseteq \Sent(\LangSet)$（たとえば $T = \ZF$ や $T = \ZFC$）に対し、$\LangSet$-論理式 $\varphi(\vec{x})$ が\textbf{$T$ 上で $\Sigma_n$}（resp.\ $\Pi_n$）であるとは、ある $\Sigma_n$-論理式（resp.\ $\Pi_n$-論理式）$\psi(\vec{x})$ が存在して $T \Proves \forall \vec{x}\,(\varphi(\vec{x}) \leftrightarrow \psi(\vec{x}))$ となることをいう。
+$\varphi(\vec{x})$ が $T$ 上で $\Sigma_n$ かつ $\Pi_n$ であるとき、$\varphi$ は\textbf{$T$ 上で $\Delta_n$}（$\Delta_n^T$）であるという。
+特に $\Delta_1^T$ は、$T$ 上で $\Sigma_1$-論理式とも $\Pi_1$-論理式とも同値な論理式を表す。
+\end{definition}
+
+次に、2つのクラス間における論理式の絶対性を定義する。
+
+\begin{definition}[上方・下方・完全絶対性]\label{def:ch08_absoluteness}
+\index{ぜったいせい@絶対性 (absoluteness)}
+\index{じょうほうぜったい@上方絶対 (upward absolute)}
+\index{かほうぜったい@下方絶対 (downward absolute)}
+$M \subseteq N$ を空でないクラスとし、$\varphi(v_1, \dots, v_n)$ を自由変数が $v_1, \dots, v_n$ の中にある $\LangSet$-論理式とする。
+\begin{enumerate}
+  \item 任意の $a_1, \dots, a_n \in M$ に対し $\varphi^M(a_1, \dots, a_n) \to \varphi^N(a_1, \dots, a_n)$ が成り立つとき、$\varphi$ は $M$ から $N$ へ\textbf{上方絶対}（upward absolute）であるという。
+  \item 任意の $a_1, \dots, a_n \in M$ に対し $\varphi^N(a_1, \dots, a_n) \to \varphi^M(a_1, \dots, a_n)$ が成り立つとき、$\varphi$ は $M$ と $N$ の間で\textbf{下方絶対}（downward absolute）であるという。
+  \item $\varphi$ が上方絶対かつ下方絶対であるとき、すなわち任意の $a_1, \dots, a_n \in M$ に対し
+  \[
+    \varphi^M(a_1, \dots, a_n) \leftrightarrow \varphi^N(a_1, \dots, a_n)
+  \]
+  が成り立つとき、$\varphi$ は\textbf{$M$ と $N$ の間で絶対}（absolute between $M$ and $N$）であるという。特に $N = V$ のとき、単に「$M$ に対して絶対」という。
+\end{enumerate}
+また、論理式 $\theta(v_1, \dots, v_n, y)$ によって定義される関数演算 $F(v_1, \dots, v_n) = y$ が $M, N$ 間で絶対であるとは、定義論理式 $\theta$ が $M, N$ 間で絶対かつ $M$ が $F$ で閉じている（任意の $\vec{a} \in M$ に対し $F^N(\vec{a}) \in M$）ことをいう。
+\end{definition}
+
+絶対性理論の最も重要な出発点が、次の $\Delta_0$-絶対性定理である。
+
+\begin{theorem}[$\Delta_0, \Sigma_1, \Pi_1$ 論理式の絶対性]\label{thm:ch08_delta0_absoluteness}
+\index{でるた0ぜったいせい@$\Delta_0$-絶対性}
+$M \subseteq N$ を推移クラスとする。このとき以下が成り立つ：
+\begin{enumerate}
+  \item すべての $\Delta_0$-論理式は $M$ と $N$ の間で絶対である。
+  \item すべての $\Sigma_1$-論理式は $M$ から $N$ へ上方絶対である。
+  \item すべての $\Pi_1$-論理式は $M$ と $N$ の間で下方絶対である。
+  \item 理論 $T$ に対し $M, N$ がともに $T$ のモデルであり、$\varphi$ が $\Delta_1^T$ ならば、$\varphi$ は $M$ と $N$ の間で絶対である。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) $\varphi \in \Delta_0$ の構造に関する帰納法で示す。
+\begin{itemize}
+  \item 原子論理式 $x = y$, $x \in y$ については $\varphi^M \equiv \varphi \equiv \varphi^N$ であるから、任意の $a, b \in M$ に対し $\varphi^M(a,b) \leftrightarrow \varphi^N(a,b)$ が成り立つ。
+  \item $\varphi \equiv \neg \psi$ または $\varphi \equiv (\psi \to \chi)$ の場合は、帰納法の仮定と相対化の定義（\cref{def:ch08_relativization}）から直ちに絶対性が保存される。
+  \item $\varphi \equiv \forall x \in y\,\psi(x, y, \vec{z})$ の場合を考える。任意の $b, \vec{c} \in M$ をとる。
+  $M$ と $N$ はともに推移クラスであり $b \in M \subseteq N$ であるから、$b \subseteq M$ かつ $b \subseteq N$ である。
+  よって任意の集合 $a$ に対し、
+  \[
+    (a \in M \land a \in b) \iff a \in b \iff (a \in N \land a \in b)
+  \]
+  が成り立つ。これと帰納法の仮定（任意の $a \in b \subseteq M$ に対し $\psi^M(a,b,\vec{c}) \leftrightarrow \psi^N(a,b,\vec{c})$）を合わせると、
+  \begin{align*}
+    (\forall x \in y\,\psi)^M(b, \vec{c})
+    &\iff \forall x\,(x \in M \land x \in b \to \psi^M(x, b, \vec{c})) \\
+    &\iff \forall x \in b\,\psi^M(x, b, \vec{c}) \\
+    &\iff \forall x \in b\,\psi^N(x, b, \vec{c}) \\
+    &\iff \forall x\,(x \in N \land x \in b \to \psi^N(x, b, \vec{c})) \\
+    &\iff (\forall x \in y\,\psi)^N(b, \vec{c})
+  \end{align*}
+  を得る。$\exists x \in y\,\psi \equiv \neg\forall x \in y\,\neg\psi$ についても同じ同値性から従う。
+\end{itemize}
+以上で (1) が証明された。
+
+(2) $\varphi(\vec{z}) \equiv \exists x_1 \dots \exists x_k\,\psi(x_1, \dots, x_k, \vec{z})$（$\psi \in \Delta_0$）とし、$\vec{c} \in M$ に対し $\varphi^M(\vec{c})$ が成り立つとする。
+するとある $a_1, \dots, a_k \in M$ が存在して $\psi^M(a_1, \dots, a_k, \vec{c})$ が成り立つ。
+$M \subseteq N$ なので $a_1, \dots, a_k \in N$ であり、(1) より $\psi^N(a_1, \dots, a_k, \vec{c})$ が成り立つ。
+したがって $\exists x_1 \in N \dots \exists x_k \in N\,\psi^N(x_1, \dots, x_k, \vec{c})$、すなわち $\varphi^N(\vec{c})$ を得る。
+
+(3) $\varphi(\vec{z}) \equiv \forall x_1 \dots \forall x_k\,\psi(x_1, \dots, x_k, \vec{z})$（$\psi \in \Delta_0$）とし、$\vec{c} \in M$ に対し $\varphi^N(\vec{c})$ が成り立つとする。
+任意の $a_1, \dots, a_k \in M$ をとると、$M \subseteq N$ より $a_1, \dots, a_k \in N$ なので $\psi^N(a_1, \dots, a_k, \vec{c})$ が成り立つ。
+(1) により $\psi^M(a_1, \dots, a_k, \vec{c})$ を得るから、$\varphi^M(\vec{c})$ が成り立つ。
+
+(4) $T \Proves \forall \vec{z}\,(\varphi(\vec{z}) \leftrightarrow \sigma(\vec{z}))$ かつ $T \Proves \forall \vec{z}\,(\varphi(\vec{z}) \leftrightarrow \pi(\vec{z}))$ を満たす $\sigma \in \Sigma_1, \pi \in \Pi_1$ をとる。
+一階論理の健全性（\cref{thm:ch01_soundness}）を相対化に適用すれば（すなわち、$T$ の公理がすべて $M$ で成り立つなら $T$ から証明可能な文の相対化も $M$ で成り立ち、$N$ についても同様である）、任意の $\vec{c} \in M$ に対し
+\[
+  \varphi^M(\vec{c}) \iff \sigma^M(\vec{c}) \implies \sigma^N(\vec{c}) \iff \varphi^N(\vec{c})
+\]
+（(2) を使用）および
+\[
+  \varphi^N(\vec{c}) \iff \pi^N(\vec{c}) \implies \pi^M(\vec{c}) \iff \varphi^M(\vec{c})
+\]
+（(3) を使用）が成り立つ。ゆえに $\varphi^M(\vec{c}) \leftrightarrow \varphi^N(\vec{c})$ である。
+\end{proof}
+
+次の補題は、$\Delta_0$-論理式を組み合わせて複雑な述語・演算の絶対性を検証する際の基本道具となる。
+
+\begin{lemma}[絶対な演算の合成]\label{lem:ch08_abs_composition}
+$M \subseteq N$ を推移クラスとする。
+\begin{enumerate}
+  \item $\varphi(x_1, \dots, x_n)$ と $\psi(x_1, \dots, x_n)$ が $M, N$ 間で絶対ならば、$\neg \varphi$ および $\varphi \to \psi$（ゆえに $\land, \lor, \leftrightarrow$）も $M, N$ 間で絶対であり、さらに有界量化 $\forall x \in y\,\varphi$ および $\exists x \in y\,\varphi$ も $M, N$ 間で絶対である。
+  \item 関数演算 $F_1, \dots, F_k$ が $M, N$ 間で絶対（特に $M$ が $F_1, \dots, F_k$ で閉じている）であり、関係 $\varphi(y_1, \dots, y_k)$ が $M, N$ 間で絶対ならば、合成述語 $\varphi(F_1(\vec{x}), \dots, F_k(\vec{x}))$ も $M, N$ 間で絶対である。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) 結合子については \cref{def:ch08_relativization} より直ちに従う。有界量化については、$M, N$ が推移的であるため任意の $b \in M$ に対し $b \subseteq M \subseteq N$ となり、\cref{thm:ch08_delta0_absoluteness}(1) の証明と同一の同値変形により絶対性が保存される。
+
+(2) 簡単のため $k = 1$ の場合を明示する（一般の $k$ は $k$ に関する帰納法で直ちに従う）。
+$F_1(\vec{x}) = y$ を定義する論理式を $\theta(\vec{x}, y)$ とすると、$\varphi(F_1(\vec{x}))$ は
+\[
+  \exists y\,(\theta(\vec{x}, y) \land \varphi(y))
+\]
+および $\forall y\,(\theta(\vec{x}, y) \to \varphi(y))$ の両方に同値である。
+任意の $\vec{a} \in M$ をとり、$b = F_1^N(\vec{a})$ とおく。
+仮定より $M$ は $F_1$ で閉じているので $b \in M$ であり、$\theta$ の絶対性から $\theta^M(\vec{a}, b)$ かつ任意の $y \in M$ に対し $\theta^M(\vec{a}, y) \iff \theta^N(\vec{a}, y) \iff y = b$ である。
+したがって
+\[
+  (\exists y\,(\theta(\vec{x}, y) \land \varphi(y)))^M(\vec{a})
+  \iff \varphi^M(b)
+  \iff \varphi^N(b)
+  \iff (\exists y\,(\theta(\vec{x}, y) \land \varphi(y)))^N(\vec{a})
+\]
+が成り立つ。
+\end{proof}
+
+% ------------------------------------------------------------------------------
+\section{基本集合論的概念の絶対性と非絶対性}\label{sec:ch08_basic_absoluteness}
+% ------------------------------------------------------------------------------
+
+第II部で導入した基礎概念が推移モデル間で絶対であることを、$\Delta_0$ 性および $\Delta_1^{\ZFCm}$ 性によって一覧的に検証する。
+ここで $\ZFCm$ とは、$\ZFC$ から冪集合公理を除いた理論（あるいは後節で用いる十分な有限部分理論）を指す。より正確には、以下で必要な集合論の有限個の公理（外延・空・対・和・分出・置換・基礎・無限）を明示して扱う。
+
+\begin{proposition}[$\Delta_0$-定義可能な基本概念の絶対性]\label{prop:ch08_delta0_concepts}
+次の各述語および演算のグラフはすべて $\Delta_0$-論理式で定義可能であり、したがって任意の推移クラス $M \subseteq N$ 間で絶対である（演算が $M$ の内部で値をとることも、$M$ が対・和集合などで閉じている場合に保証される）：
+\begin{enumerate}
+  \item $x \subseteq y$、$x = \emptyset$、$z = \{x, y\}$、$z = \{x\}$、$z = x \cup y$、$z = x \cap y$、$z = x \setminus y$、$z = \bigcup x$、$z = x^+ = x \cup \{x\}$。
+  \item $z = (x, y)$（Kuratowski 順序対）、$z$ は順序対である、$z = A \times B$。
+  \item $R$ は関係である、$x = \dom(R)$、$y = \ran(R)$、$f$ は関数である、$y = f(x)$、$f$ は単射である、$g = f \restr A$、$f \colon A \to B$（および全射・全単射）。
+  \item $x$ は推移集合である、$x$ は順序数である（$x \in \Ord$）、$x$ は後続順序数である、$x$ は極限順序数である、$x$ は有限順序数（自然数）である、$x = \omega$。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+各述語が有界量化子のみで表せることを順に確認する。
+\begin{enumerate}
+  \item $x \subseteq y \iff \forall u \in x\,(u \in y)$、$x = \emptyset \iff \forall u \in x\,(u \neq u)$、$z = \{x, y\} \iff x \in z \land y \in z \land \forall u \in z\,(u = x \lor u = y)$ である。
+  和集合 $z = \bigcup x$ は
+  \[
+    \bigl(\forall u \in x\,\forall v \in u\,(v \in z)\bigr) \land \bigl(\forall v \in z\,\exists u \in x\,(v \in u)\bigr)
+  \]
+  と $\Delta_0$ に書ける。$x \cup y = \bigcup \{x, y\}$、$z = x \cap y \iff \forall u \in z\,(u \in x \land u \in y) \land \forall u \in x\,(u \in y \to u \in z)$、$x \setminus y$、$x^+ = x \cup \{x\}$ も同様に $\Delta_0$ である。
+  \item $z = (x, y) \iff z = \{\{x\}, \{x, y\}\}$ は
+  \[
+    \exists u \in z\,\exists v \in z\,\bigl(z = \{u, v\} \land u = \{x\} \land v = \{x, y\}\bigr)
+  \]
+  と有界量化子のみで書ける。
+  「$z$ は順序対である」ことは、順序対 $z = \{\{x\},\{x,y\}\}$ の成分 $x, y$ がいずれも $\bigcup z = \{x, y\}$ の元であることから、
+  \[
+    \exists x \in \bigcup z\,\exists y \in \bigcup z\,(z = (x, y))
+  \]
+  すなわち $\exists w \in z\,\exists x \in w\,\exists w' \in z\,\exists y \in w'\,(z = (x, y))$ として $\Delta_0$ に表せる。
+  直積 $z = A \times B$ も、$\forall p \in z\,\exists a \in A\,\exists b \in B\,(p = (a,b))$ かつ $\forall a \in A\,\forall b \in B\,\exists p \in z\,(p = (a,b))$ であり $\Delta_0$ である。
+  \item 「$R$ は関係である」ことは $\forall p \in R\,(p\text{ は順序対})$ なので $\Delta_0$。
+  $x = \dom(R)$ は、任意の $(a, b) \in R$ に対し $a \in \bigcup p \in \bigcup\bigcup R$ を満たすので、
+  \[
+    \forall a \in x\,\exists p \in R\,\exists b \in \bigcup p\,(p = (a,b))
+    \;\land\;
+    \forall p \in R\,\forall u \in p\,\forall a \in u\,\forall v \in p\,\forall b \in v\,(p = (a,b) \to a \in x)
+  \]
+  と $\Delta_0$ に書ける。同様に $y = \ran(R)$ も $\forall b \in y\,\exists p \in R\,\exists a \in \bigcup p\,(p=(a,b)) \land \forall p \in R\,\forall u \in p\,\forall a \in u\,\forall v \in p\,\forall b \in v\,(p=(a,b) \to b \in y)$ と $\Delta_0$ に書ける（有界量化の範囲を $\bigcup p$ に制限できる点が鍵である）。
+  「$f$ は関数である」ことは「$f$ は関係であり、かつ $\forall p \in f\,\forall q \in f\,\forall a \in \bigcup p\,\forall b \in \bigcup p\,\forall c \in \bigcup q\,(p = (a,b) \land q = (a,c) \to b = c)$」として $\Delta_0$ である。
+  $y = f(x) \iff (x, y) \in f$（$f$ が関数のとき）は $\exists p \in f\,(p = (x, y))$ で $\Delta_0$ であり、単射・制限 $g = f \restr A$・全射・全単射もすべて $f, A, B$ 内の有界量化子のみで書ける。
+  \item 「$x$ は推移集合である」ことは $\forall y \in x\,\forall z \in y\,(z \in x)$ なので $\Delta_0$。
+  基礎の公理（\cref{ax:ch04_foundation}）を仮定すれば（あるいは推移クラス $M \subseteq V$ の元は $V$ で基礎の公理を満たすため）、$\in$ は任意の集合上で自動的に整礎かつ非反射的である。
+  よって $x \in \Ord$ は「$x$ は推移集合であり、$\forall u \in x\,\forall v \in x\,(u \in v \lor u = v \lor v \in u)$」（推移集合であって $\in$ で狭義全順序となること）と同値であり、$\Delta_0$ である。
+  $x \in \Succ \iff x \in \Ord \land \exists y \in x\,(x = y^+)$、$x \in \Lim \iff x \in \Ord \land x \neq \emptyset \land \neg(x \in \Succ)$ も $\Delta_0$ である。
+  「$x$ は有限順序数（自然数）」は $x \in \Ord \land \neg(x \in \Lim) \land \forall y \in x\,\neg(y \in \Lim)$ で $\Delta_0$ であり、
+  $x = \omega$ は「$x \in \Lim \land \forall y \in x\,\neg(y \in \Lim)$」（最小の極限順序数）として $\Delta_0$ に書ける。
+\end{enumerate}
+よって \cref{thm:ch08_delta0_absoluteness}(1) により、これらはすべて推移クラス間で絶対である。
+\end{proof}
+
+次に、$\Delta_0$ ではないが $\ZF$ の基本公理（冪集合公理を含まない $\ZF - \text{冪集合}$、あるいは推移閉包や超限再帰を許す有限部分理論 $\ZFCm$）の下で $\Delta_1$ となり絶対性を保つ重要概念を確認する。
+
+\begin{definition}[有限部分理論 $\ZFCm$ と $\ZF^-$]\label{def:ch08_zfcm}
+\index{ZFCマイナス@$\ZFCm$ ($\ZFC - \text{冪集合}$)}
+\index{ZFマイナス@$\ZF^-$ ($\ZF - \text{冪集合}$)}
+$\ZF$ から冪集合公理（\cref{ax:ch04_powerset}）を除いた公理系を $\ZF^-$ と記し、これに選択公理（または整列可能定理）を加えた公理系を $\ZFCm$ と記す。
+（なお、冪集合公理のない文脈では置換公理の代わりに集約公理（Collection）を採る流儀もあるが、本書の第III部以降で扱うモデル $H(\theta)$ や $L_\alpha$ では置換公理・分出公理・基礎・無限・対・和・外延がすべて成り立ち、特に $H(\theta)$（$\theta$ は非可算正則基数）は集約公理と整列可能定理も満たす。）
+\end{definition}
+
+\begin{theorem}[超限再帰・整礎性・Mostowski 崩壊・有限性の絶対性]\label{thm:ch08_wf_and_recursion_abs}
+\index{せいそせいのぜったいせい@整礎性の絶対性}
+\index{もすとうすきほうかいのぜったいせい@Mostowski 崩壊の絶対性}
+$M \subseteq N$ を $\ZF^-$ の推移モデルとする（あるいは $N = V$ とし $M$ を $\ZF^-$ の推移モデルとする）。このとき以下が成り立つ：
+\begin{enumerate}
+  \item 集合 $x$ が有限集合であること、および推移閉包の関数 $x \mapsto \tc(x)$ は $M$ と $N$ の間で絶対である。
+  \item $A$ 上の関係 $R$ が整礎的（well-founded）であることは、$M$ と $N$ の間で絶対である。特に、$(A, R)$ が整列集合であることも絶対である。
+  \item クラス関数 $G$ が $M, N$ 間で絶対であり、かつ $M$ が $G$ で閉じているならば、超限再帰（\cref{thm:ch05_transfinite_recursion}）によって $F(\alpha) = G(\alpha, F \restr \alpha)$ と定義される関数 $F$（および整礎再帰 \cref{thm:ch05_wf_recursion} による関数）も $M$ と $N$ の間で絶対である。
+  \item 特に、順序数算術（$\alpha + \beta, \alpha \cdot \beta, \alpha^\beta$）、整列集合の順序型 $\otp(A, R)$、階数関数 $\rk(x)$、および外延的整礎構造の Mostowski 崩壊写像 $\pi$ は $M$ と $N$ の間で絶対である。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 「$x$ は有限である」ことは $\exists n \in \omega\,\exists f\,(f \colon n \to x \text{ は全単射})$ と書ける。$\omega \in M$（無限公理が $M$ で成り立ち $\omega$ は $\Delta_0$-絶対ゆえ）であり、この式は $\Sigma_1$ なので上方絶対である。
+一方、下方絶対性を示すため、$x \in M$ が $N$ において有限、すなわち $N$ 内に全単射 $f \colon n \to x$（$n \in \omega$）が存在するとする。
+$n$ に関する帰納法で「任意の $k \le n$ に対し $f \restr k \in M$」を示す：$k = 0$ では $f \restr 0 = \emptyset \in M$ である。$f \restr k \in M$ を仮定すると、$k \in \omega \subseteq M$ かつ $f(k) \in x \subseteq M$（$M$ の推移性）より順序対 $(k, f(k)) \in M$ であり、対と和集合の公理が $M$ で成り立つため $f \restr (k+1) = (f \restr k) \cup \{(k, f(k))\} \in M$ となる。
+よって $f = f \restr n \in M$ であり、全単射性は $\Delta_0$-絶対なので $M$ でも $x$ は有限である。
+
+推移閉包 $y = \tc(x)$ については、\cref{prop:ch05_tc_basic} より「$y$ は $x$ を含む最小の推移集合」であり、これは
+\[
+  \exists s\,\bigl(s \text{ は }\omega\text{ 上の関数} \land s(0) = x \land \forall n \in \omega\,(s(n+1) = \bigcup s(n)) \land y = \bigcup \ran(s)\bigr)
+\]
+という $\Sigma_1$-論理式で特徴づけられる。
+同時に「$y$ は $x \subseteq y$ なる推移集合であり、任意の推移集合 $z$ について $x \subseteq z \to y \subseteq z$」という $\Pi_1$-論理式とも $\ZF^-$ 上で同値である。
+よって $y = \tc(x)$ は $\Delta_1^{\ZF^-}$ であり、\cref{thm:ch08_delta0_absoluteness}(4) により $M, N$ 間で絶対である（$M \Models \ZF^-$ より各 $x \in M$ に対し $\tc^M(x) \in M$ が存在するので $M$ は $\tc$ で閉じている）。
+
+(2) 関係 $R \subseteq A \times A$（$A, R \in M$）が整礎的であるとは、$\forall X\,(X \subseteq A \land X \neq \emptyset \to \exists y \in X\,\forall z \in X\,((z,y) \notin R))$ である。これは $\Pi_1$-論理式なので、\cref{thm:ch08_delta0_absoluteness}(3) により直ちに下方絶対である（すなわち $N$ で整礎なら $M$ でも整礎）。
+上方絶対性を示すため、$M$ において $(A, R)$ が整礎的であると仮定する。
+$M \Models \ZF^-$ なので、$M$ の内部で整礎再帰（\cref{thm:ch05_wf_recursion}）を適用して、階数関数 $r \colon A \to \Ord^M$ を $r(a) = \sup\{r(b)+1 \mid (b,a) \in R\}$ によって構成できる。
+すると $r \in M$ は $A$ からある順序数 $\alpha \in M$ への関数であり、任意の $a, b \in A$ に対し $(b, a) \in R \implies r(b) \in r(a)$ を満たす（この条件は $\Delta_0$-論理式なので $N$ でも成り立つ）。
+いま $N$ 内に空でない部分集合 $X \subseteq A$ があったとすると、$\{r(a) \mid a \in X\}$ は $N$ 内の空でない順序数集合であるから最小元 $\gamma$ を持つ。$r(a_0) = \gamma$ なる $a_0 \in X$ をとれば、任意の $b \in X$ に対し $(b, a_0) \in R$ ならば $r(b) \in r(a_0) = \gamma$ となって最小性に反する。ゆえに $a_0$ は $X$ の $R$-極小元であり、$(A, R)$ は $N$ でも整礎的である。
+整列集合は「狭義全順序（$\Delta_0$）かつ整礎的」なので、同様に絶対である。
+
+(3) $y = F(\alpha)$ の定義論理式は、超限再帰定理（\cref{thm:ch05_transfinite_recursion}）の一意性により、
+\[
+  \exists h\,\bigl(h \text{ は }\alpha+1\text{ 上の関数} \land \forall \xi \in \alpha+1\,(h(\xi) = G(\xi, h \restr \xi)) \land h(\alpha) = y\bigr)
+\]
+と表せる。$G$ が $M, N$ 間で絶対であり $M \Models \ZF^-$ なので、任意の $\alpha \in \Ord \cap M$ に対し $M$ 内でこのような近似関数 $h \in M$ が一意に存在する。
+この近似条件 $\forall \xi \in \alpha+1\,(h(\xi) = G(\xi, h \restr \xi))$ は \cref{lem:ch08_abs_composition} により $M, N$ 間で絶対であるから、$h$ は $N$ においても同じ漸化式を満たす。
+$N$ における超限再帰の一意性により $h(\alpha) = F^N(\alpha)$ であるから、$F^M(\alpha) = h(\alpha) = F^N(\alpha)$ を得る。
+整礎再帰（\cref{thm:ch05_wf_recursion}）についても、$\cl_R(x)$ 上の近似関数 $h \in M$ の存在と一意性から同一の論法で絶対性が従う。
+
+(4) 順序数算術（\cref{rec:ch05_ord_add,rec:ch05_ord_mul,rec:ch05_ord_exp}）、順序型写像（\cref{rec:ch05_otp}）、階数関数（\cref{rec:ch05_rank}）、Mostowski 崩壊写像（\cref{rec:ch05_mostowski_collapse}）は、いずれも $\Delta_0$-絶対な規定クラス関数 $G$ による超限再帰または整礎再帰で定義されているため、(3) よりすべて $M, N$ 間で絶対である。
+\end{proof}
+
+では逆に、絶対では\emph{ない}代表的概念は何だろうか。
+それは、すべての部分集合や全単射にわたる非有界量化子を含む\textbf{冪集合}・\textbf{濃度（基数性）}・\textbf{共終数}である。
+
+\begin{proposition}[冪集合と基数性の半絶対性と非絶対性]\label{prop:ch08_non_absoluteness}
+$M \subseteq N$ を $\ZF^-$ の推移モデルとする。このとき以下が成り立つ：
+\begin{enumerate}
+  \item $x, y \in M$ に対し、$y = \power^M(x) \iff y = \power^N(x) \cap M$ である。よって $y = \power(x)$ は一般には下方絶対でも上方絶対でもないが、$y \subseteq \power(x)$ は $\Delta_0$-絶対である。
+  \item 順序数 $\kappa \in M$ に対し、「$\kappa$ は基数である」ことは $\Pi_1$-論理式 $\forall \alpha \in \kappa\,\forall f\,\neg(f \colon \alpha \to \kappa \text{ は全単射})$ で表せるため\textbf{下方絶対}である。すなわち、$N$ で基数ならば $M$ でも基数である。
+  \item 「$\kappa$ は正則基数である」ことも同様に下方絶対であり、任意の極限順序数 $\alpha \in M$ に対し $\cf^N(\alpha) \le \cf^M(\alpha)$ が成り立つ。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $y = \power(x)$ の $M$ への相対化は $\forall z \in M\,(z \in y \leftrightarrow z \subseteq x)$ である。$M$ の推移性より $y \subseteq M$ なので、これは $y = \{z \in M \mid z \subseteq x\} = \power^N(x) \cap M$ と同値である。
+
+(2) 「$\kappa$ は基数である」ことは「$\kappa \in \Ord$ かつ $\forall \alpha \in \kappa\,\forall f\,\neg(f \colon \alpha \to \kappa\text{ は全射})$」と同値であり、全射性は \cref{prop:ch08_delta0_concepts}(3) より $\Delta_0$ なので、全体として $\Pi_1$-論理式である。したがって \cref{thm:ch08_delta0_absoluteness}(3) により下方絶対である。
+
+(3) 共終数 $\cf^M(\alpha) = \gamma$ を証人する共終写像 $f \colon \gamma \to \alpha$（$f \in M$）は $N$ にも属し、共終写像であることは $\Delta_0$-絶対なので、$N$ における最小の共終順序数 $\cf^N(\alpha)$ は $\gamma = \cf^M(\alpha)$ 以下である。
+特に $\kappa$ が $N$ で正則ならば $\kappa = \cf^N(\kappa) \le \cf^M(\kappa) \le \kappa$ より $\cf^M(\kappa) = \kappa$ となり、$M$ でも正則である。
+\end{proof}
+
+\begin{example}[Skolem のパラドックスと非絶対性の具体例]\label{ex:ch08_skolem_paradox}
+\index{すこーれむのぱらどっくす@Skolem のパラドックス}
+もし $\ZFC$ の可算推移モデル $M$ が存在するとすれば、$M$ 自身は外側の宇宙 $V$ から見ると可算集合（$|M| = \aleph_0$）であるから、$M$ に属するすべての元 $x \in M$ も $V$ では可算集合である。
+それにもかかわらず、$M \Models \ZFC$ なので、$M$ の内部には「$M$ が非可算基数だと認識する順序数」$\omega_1^M \in M$ および「$M$ が $\omega$ の冪集合だと認識する集合」$\power^M(\omega) = \power(\omega) \cap M \in M$ が存在する。
+これは矛盾ではない。$V$ には $\omega$ から $\omega_1^M$ への全単射が存在するが、その全単射が $M$ の元になっていないだけであり、$M$ の内部からは $\omega_1^M$ が非可算に見えるのである。
+このように、「非可算性」や「冪集合の全体」はモデルに依存して変動する（非絶対である）。
+\end{example}
+
+% ------------------------------------------------------------------------------
+\section{Lévy--Montague の反映定理}\label{sec:ch08_reflection}
+% ------------------------------------------------------------------------------
+
+第3章の不完全性定理により、$\ZFC$ の中で「$\ZFC$ 全体の集合モデルが存在する」ことを証明することはできない。
+しかし、任意の\emph{有限個}の $\LangSet$-論理式 $\varphi_1, \dots, \varphi_m$ を固定するならば、宇宙 $V$ 全体での真偽と完全に一致する集合モデル $V_\alpha$ が（しかも $\Ord$ 上に非有界にいくらでも大きく）存在することを $\ZF$ の中で証明できる。
+これが\textbf{反映定理}（Reflection Theorem）であり、集合論におけるモデル理論的技法の根幹をなす。
+
+\begin{definition}[累積クラス階層]\label{def:ch08_cumulative_class_hierarchy}
+\index{るいせきくらすかいそう@累積クラス階層}
+各順序数 $\alpha \in \Ord$ に対して集合 $W(\alpha)$ を割り当てるクラス関数 $W$ が次の 2 条件を満たすとき、$\langle W(\alpha) \mid \alpha \in \Ord \rangle$ を\textbf{累積クラス階層}という：
+\begin{enumerate}
+  \item 単調性：$\alpha \le \beta \implies W(\alpha) \subseteq W(\beta)$。
+  \item 連続性：極限順序数 $\lambda \in \Lim$ に対し $W(\lambda) = \bigcup_{\alpha < \lambda} W(\alpha)$。
+\end{enumerate}
+このとき $W = \bigcup_{\alpha \in \Ord} W(\alpha)$ とおく。最も基本的な例は von Neumann 累積階層 $V_\alpha$（\cref{rec:ch05_V_alpha}）であり、$V = \bigcup_{\alpha \in \Ord} V_\alpha$（\cref{thm:ch05_foundation_equiv_V}）を満たす。
+\end{definition}
+
+反映定理の証明では、与えられた論理式の部分論理式に対する存在証人を次々に集めて極限をとる。この $\omega$ 段階の順序数上昇列を、規約に従い超限再帰定義として明示しよう。
+
+\begin{theorem}[Lévy--Montague の反映定理]\label{thm:ch08_reflection}
+\index{れヴぃもんたぎゅーのはんえいていり@Lévy--Montague の反映定理 (Reflection Theorem)}
+$\langle W(\alpha) \mid \alpha \in \Ord \rangle$ を累積クラス階層とし、$W = \bigcup_{\alpha \in \Ord} W(\alpha)$ とおく。
+任意の有限個の $\LangSet$-論理式 $\varphi_1, \dots, \varphi_m$（各 $\varphi_i$ の自由変数は $v_1, \dots, v_k$ の中に含まれるとする）に対し、$\ZF$ は次を証明する：
+任意の順序数 $\alpha_0 \in \Ord$ に対し、ある極限順序数 $\beta > \alpha_0$ が存在して、すべての $i \in \{1, \dots, m\}$ とすべての $a_1, \dots, a_k \in W(\beta)$ について
+\[
+  \varphi_i^{W(\beta)}(a_1, \dots, a_k) \iff \varphi_i^{W}(a_1, \dots, a_k)
+\]
+が成り立つ。
+\end{theorem}
+
+\begin{proof}
+まず、$\{\varphi_1, \dots, \varphi_m\}$ にそれらのすべての部分論理式を追加し、部分論理式で閉じた有限集合 $\{\psi_1, \dots, \psi_r\}$ を作る（各 $\psi_j$ は基本結合子 $\neg, \to$ と存在量化子 $\exists$ のみで書かれているとして一般性を失わない；$\forall x\,\chi \equiv \neg\exists x\,\neg\chi$ を展開し、その部分論理式も含める）。
+各 $j \in \{1, \dots, r\}$ について、$\psi_j$ が存在量化の形 $\exists x\,\theta_j(x, y_1, \dots, y_{k_j})$ であるとき、任意の $a_1, \dots, a_{k_j} \in W$ に対して順序数 $F_j(a_1, \dots, a_{k_j})$ を次のように定める：
+\begin{itemize}
+  \item $\exists x \in W\,\theta_j^W(x, a_1, \dots, a_{k_j})$ が成り立つとき、$F_j(a_1, \dots, a_{k_j})$ は $\exists x \in W(\gamma)\,\theta_j^W(x, a_1, \dots, a_{k_j})$ を満たす最小の順序数 $\gamma \in \Ord$ とする。
+  \item そうでないとき、$F_j(a_1, \dots, a_{k_j}) = 0$ とする。
+\end{itemize}
+$\psi_j$ が存在量化の形でなければ、便宜上 $F_j(\vec{a}) = 0$ と定める。
+各順序数 $\xi \in \Ord$ に対し、集合 $W(\xi)^{k_j}$（$k_j = 0$ のときは一点集合 $\{\emptyset\}$ と規約する）の上で $F_j$ の値を集めた像 $\{F_j(\vec{a}) \mid \vec{a} \in W(\xi)^{k_j}\}$ は、置換公理図式（\cref{ax:ch04_replacement}）により順序数からなる集合である。
+したがって、クラス関数 $H \colon \Ord \to \Ord$ を
+\[
+  H(\xi) = \max\Bigl(\{\xi + 1\} \cup \Bigl\{\sup_{\vec{a} \in W(\xi)^{k_j}} F_j(\vec{a}) \;\Big|\; 1 \le j \le r\Bigr\}\Bigr)
+\]
+と定義できる。ここで有限個の順序数の最大値と各 $j$ に対する順序数集合の上限は和集合公理により順序数である（\cref{lem:ch05_ordinal_basics}）。
+
+次に、与えられた $\alpha_0 \in \Ord$ から出発して、$\omega$ 上の再帰により順序数列 $\langle \alpha_n \mid n \in \omega \rangle$ を構成する。
+
+\begin{transfinitedef}[label={rec:ch08_reflection_seq}]{反映順序数列 $\langle \alpha_n \mid n \in \omega \rangle$}
+\recbasis{$\omega$ 上の再帰定理（\cref{thm:ch04_omega_recursion}、または順序数上の超限再帰定理 \cref{thm:ch05_transfinite_recursion} の $\omega$ への制限）を用いる。}
+\recclassfn{関数 $f \colon \omega \to \Ord$ を、初期値 $f(0) = \alpha_0$、後続段階 $f(n+1) = H(f(n))$（すなわち規定クラス関数 $G(0, \emptyset) = \alpha_0$、$G(n+1, s) = H(s(n))$）によって定める。}
+\recwelldef{各 $\xi \in \Ord$ に対し $H(\xi)$ は置換公理と和集合公理により一意な順序数として確定する。したがって $\omega$ 上の再帰定理により列 $\langle \alpha_n \mid n \in \omega \rangle$（$\alpha_n = f(n)$）が集合として一意に存在する。}
+\end{transfinitedef}
+
+すべての $n \in \omega$ に対し $\alpha_{n+1} = H(\alpha_n) \ge \alpha_n + 1 > \alpha_n$ であるから、$\langle \alpha_n \mid n \in \omega \rangle$ は狭義単調増加列である。
+そこで $\beta = \sup_{n \in \omega} \alpha_n = \bigcup_{n \in \omega} \alpha_n$ とおく。
+$\alpha_0 < \alpha_1 < \dots$ より $\beta > \alpha_0$ かつ $\beta \in \Lim$ である。
+また、階層 $W$ の連続性により $W(\beta) = \bigcup_{\xi < \beta} W(\xi) = \bigcup_{n \in \omega} W(\alpha_n)$ である。
+
+いま、すべての $j \in \{1, \dots, r\}$ とすべての $a_1, \dots, a_k \in W(\beta)$ に対して
+\[
+  \psi_j^{W(\beta)}(a_1, \dots, a_k) \iff \psi_j^{W}(a_1, \dots, a_k)
+\]
+が成り立つことを、$\psi_j$ の構造（部分論理式の複雑度）に関する帰納法で証明する。
+\begin{itemize}
+  \item $\psi_j$ が原子論理式 $v_p = v_q$ または $v_p \in v_q$ のときは、$\psi_j^{W(\beta)} \equiv \psi_j \equiv \psi_j^W$ より直ちに同値である。
+  \item $\psi_j \equiv \neg \psi_l$ または $\psi_j \equiv (\psi_l \to \psi_{l'})$ のときは、帰納法の仮定と相対化の定義（\cref{def:ch08_relativization}）から直ちに同値である。
+  \item $\psi_j \equiv \exists x\,\theta_j(x, y_1, \dots, y_{k_j})$ のとき、任意の $\vec{a} = (a_1, \dots, a_{k_j}) \in W(\beta)^{k_j}$ をとる。
+  まず $\psi_j^{W(\beta)}(\vec{a})$ が成り立つならば、ある $b \in W(\beta) \subseteq W$ が存在して $\theta_j^{W(\beta)}(b, \vec{a})$ が成り立つ。
+  $\theta_j$ は $\psi_j$ の真の部分論理式なので帰納法の仮定より $\theta_j^W(b, \vec{a})$ が成り立ち、ゆえに $\psi_j^W(\vec{a})$ を得る。
+  逆に $\psi_j^W(\vec{a})$ が成り立つと仮定する。
+  $W(\beta) = \bigcup_{n \in \omega} W(\alpha_n)$ かつ $k_j$ は有限なので、十分大きい $n \in \omega$ をとれば $a_1, \dots, a_{k_j} \in W(\alpha_n)$ である（階層の単調性を用いた）。
+  このとき $F_j(\vec{a})$ の定義より、ある $b \in W(F_j(\vec{a}))$ が存在して $\theta_j^W(b, \vec{a})$ が成り立つ。
+  一方、$H$ の定義から $F_j(\vec{a}) \le H(\alpha_n) = \alpha_{n+1} < \beta$ であるから、単調性より $b \in W(F_j(\vec{a})) \subseteq W(\beta)$ である。
+  よって帰納法の仮定により $\theta_j^{W(\beta)}(b, \vec{a})$ が成り立ち、$\exists x \in W(\beta)\,\theta_j^{W(\beta)}(x, \vec{a})$、すなわち $\psi_j^{W(\beta)}(\vec{a})$ を得る。
+\end{itemize}
+$\{\varphi_1, \dots, \varphi_m\} \subseteq \{\psi_1, \dots, \psi_r\}$ であるから、定理が証明された。
+\end{proof}
+
+\begin{remark}[選択公理の不要性と反映する順序数のクラブ性]\label{rem:ch08_reflection_club}
+\cref{thm:ch08_reflection} の証明では、証人 $x$ を一つ選ぶ代わりに「証人が最初に現れる最小の階層番号 $F_j(\vec{a})$」を用いることで選択公理を完全に回避しており、$\ZF$ のみで成り立つ。
+さらに、任意の非可算正則基数 $\kappa$（$\cf(\kappa) > \omega$）に対し、上の証明で $\alpha_0 < \kappa$ かつ「すべての $\xi < \kappa$ について $H(\xi) < \kappa$」が成り立つとき、$\beta = \sup_{n \in \omega} \alpha_n < \kappa$ となる。
+実際、$\varphi_1, \dots, \varphi_m$ を $W$ と同じ真偽で反映する順序数 $\beta$ のクラスは、$\Ord$ 上で閉かつ非有界（任意の増大列の極限でも閉じており、いくらでも大きく取れる）である。
+\end{remark}
+
+反映定理の直接の帰結として、$\ZF$ および $\ZFC$ が有限個の公理では公理化できないことが得られる。
+
+\begin{corollary}[$\ZF$・$\ZFC$ の有限公理化不可能性]\label{cor:ch08_non_finite_axiomatizability}
+\index{ゆうげんこうりかふかのうせい@有限公理化不可能性}
+$\ZF$（または $\ZFC$）が無矛盾ならば、$\ZF$（または $\ZFC$）と論理的に同値な有限の文の集合 $S \subseteq \Sent(\LangSet)$ は存在しない。
+\end{corollary}
+
+\begin{proof}
+背理法により、ある有限個の $\ZFC$ の定理の連言 $\sigma \in \Sent(\LangSet)$ が存在して $\ZFC$ と同値であるとする（$\ZF$ の場合も選択公理を除いた公理群に同じ背理法を適用すればよい）。
+$V = \bigcup_{\alpha \in \Ord} V_\alpha$ に対し \cref{thm:ch08_reflection} を単一の文 $\sigma$ に適用すると、$\ZFC$ は「$\exists \beta \in \Ord\,(\sigma^{V_\beta})$」を証明する。
+ここで空でない集合 $V_\beta$ に対する $\sigma^{V_\beta}$ は、\cref{prop:ch08_set_model_relativization} より構造 $(V_\beta, \in_{V_\beta}) \Models \sigma$ と同値である。
+さて、$\ZFC$ の内部で $\sigma$ を満たす $V_\beta$ が存在するので、そのような最小の順序数 $\beta_0$ をとる。
+$\sigma$ は $\ZFC$ 全体と同値であるから、$V_{\beta_0}$ 自身も $\ZFC$ のモデルであり、したがって $\ZFC$ の定理である「$\exists \gamma \in \Ord\,(\sigma^{V_\gamma})$」が $V_{\beta_0}$ の中で成り立つ。
+すなわち、ある $\gamma \in \Ord \cap V_{\beta_0} = \beta_0$ が存在して $(\sigma^{V_\gamma})^{V_{\beta_0}}$ が成り立つ。
+ここで $V_{\beta_0} \Models \ZFC$ ゆえ $\beta_0 > 0$ は極限順序数である（もし $\beta_0 = \delta + 1$ なら $V_\delta \in V_{\beta_0}$ だが $\power(V_\delta) = V_{\beta_0} \notin V_{\beta_0}$ となり冪集合公理に反する）。よって任意の $\xi < \beta_0$ に対し $\xi + 1 < \beta_0$ かつ $V_{\xi+1} \subseteq V_{\beta_0}$ であるため、$\power^{V_{\beta_0}}(V_\xi) = \power(V_\xi) \cap V_{\beta_0} = V_{\xi+1}$ が成り立つ。したがって $\gamma < \beta_0$ に関する超限帰納法により $(V_\gamma)^{V_{\beta_0}} = V_\gamma$ を得る。
+ゆえに $\sigma^{V_\gamma}$ が成り立つが、$\gamma < \beta_0$ であるから $\beta_0$ の最小性に矛盾する。
+\end{proof}
+
+なお、$\ZFC$ の任意の有限部分理論 $T \subseteq \ZFC$ に対しては、反映定理により $V_\beta \Models T$ となる推移集合 $V_\beta$ が存在し、さらに下方 Löwenheim--Skolem 定理（\cref{thm:ch02_downward_ls}）と Mostowski 崩壊補題（\cref{thm:ch05_mostowski}）を組み合わせることで、\textbf{$T$ の可算推移モデル $M$ の存在}が $\ZFC$ 自身の中で証明できる。
+
+\begin{corollary}[$\ZFC$ の任意の有限部分理論の可算推移モデルの存在]\label{cor:ch08_ctm_finite_fragment}
+\index{かさんすいいもでる@可算推移モデル (countable transitive model)}
+$\ZFC$ の任意の有限部分集合 $T = \{\sigma_1, \dots, \sigma_m\} \subseteq \ZFC$ に対し、$\ZFC$ は「$T$ のすべての文を満たす可算な推移集合 $M$ が存在する」ことを証明する。
+\end{corollary}
+
+\begin{proof}
+$T$ に外延性の公理（\cref{ax:ch04_extensionality}）を加えておく。
+\cref{thm:ch08_reflection} を $V = \bigcup_{\alpha \in \Ord} V_\alpha$ と $T$ に適用すると、ある $\beta > 0$ が存在して $(V_\beta, \in) \Models T$ である。
+$\LangSet$ は可算言語なので、下方 Löwenheim--Skolem 定理（\cref{thm:ch02_downward_ls}）により、可算な初等部分構造 $(X, \in) \elem (V_\beta, \in)$ が存在する。
+このとき $(X, \in) \Models T$ であり、特に $(X, \in)$ は外延性の公理を満たすため、関係 $\in \cap (X \times X)$ は $X$ 上で外延的かつ整礎的である。
+よって Mostowski 崩壊補題（\cref{thm:ch05_mostowski}）により、ある推移集合 $M$ と同型写像 $\pi \colon (X, \in) \xrightarrow{\cong} (M, \in)$ が存在する。
+同型写像はすべての $\LangSet$-論理式の充足を保存するため $(M, \in) \Models T$ であり、$|M| = |X| = \aleph_0$ より $M$ は求める可算推移モデルである。
+\end{proof}
+
+\begin{outlookbox}{可算推移モデルと強制法・相対無矛盾性}
+第IV部（強制法）では、$\ZFC$ の可算推移モデル $M$ を出発点として強制拡大 $M[G]$ を構成し、$\neg\CH$ などの独立性を示す。
+$\ZFC$ 自身の内部では $\ZFC$ 全体の可算推移モデルの存在は証明できないが、任意の形式証明には有限個の公理しか使われないため、\cref{cor:ch08_ctm_finite_fragment} によって任意の有限部分理論 $T \subseteq \ZFC$ の可算推移モデルを $\ZFC$ 内で構成できることが、相対無矛盾性証明を完全に正当化する。
+\end{outlookbox}
+
+% ------------------------------------------------------------------------------
+\section{遺伝的濃度 \texorpdfstring{$< \theta$}{< θ} の集合 \texorpdfstring{$H(\theta)$}{H(θ)}}\label{sec:ch08_H_theta}
+% ------------------------------------------------------------------------------
+
+累積階層 $V_\alpha$ は冪集合演算を繰り返すため、基数の観点からは急激に巨大化する。
+これに対して、集合論のモデル理論や強制法、特に正則基数 $\theta$ 上の初等部分構造を扱う場面では、「自身および推移閉包の濃度が $\theta$ 未満である集合全体」$H(\theta)$ が極めて扱いやすい標準モデルとなる。
+
+\begin{definition}[集合 $H(\theta)$]\label{def:ch08_H_theta}
+\index{Hしーた@$H(\theta)$（遺伝的濃度 $< \theta$ の集合）}
+無限基数 $\theta$ に対し、
+\[
+  H(\theta) = \{x \mid |\tc(x)| < \theta\}
+\]
+を\textbf{遺伝的濃度が $\theta$ 未満の集合全体}（the set of sets of hereditary cardinality less than $\theta$）という。
+特に $H(\omega) = H(\aleph_0)$ を\textbf{遺伝的有限集合全体}（hereditarily finite sets）、$H(\omega_1) = H(\aleph_1)$ を\textbf{遺伝的可算集合全体}（hereditarily countable sets）という。
+\end{definition}
+
+まず、$H(\theta)$ が真のクラスではなく確かに集合であり、$V_\theta$ に含まれる推移集合であることを確認しよう。
+
+\begin{proposition}[$H(\theta)$ の集合性と基本性質]\label{prop:ch08_H_theta_basics}
+任意の無限基数 $\theta$ に対し、以下が成り立つ：
+\begin{enumerate}
+  \item $H(\theta) \subseteq V_\theta$。特に $H(\theta)$ は集合である。
+  \item $H(\theta)$ は推移集合であり、$H(\theta) \cap \Ord = \theta$ である。
+  \item 任意の集合 $x$ に対し、$x \in H(\theta) \iff (x \subseteq H(\theta) \land |x| < \theta)$（ただし $\theta$ が正則基数の場合）。
+  \item $H(\omega) = V_\omega$ である。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $x \in H(\theta)$ とする。$t = \tc(x)$ とおくと $|t| < \theta$ である。
+階数関数 $\rk$（\cref{rec:ch05_rank}）による像 $R = \{\rk(y) \mid y \in t\}$ を考える。
+まず、任意の集合 $y$ について「すべての $\alpha < \rk(y)$ に対してある $w \in \tc(y)$ が存在し $\rk(w) = \alpha$ となる」ことを $\rk(y)$ に関する超限帰納法（\cref{thm:ch05_transfinite_induction_ord}）で示す。$\alpha < \rk(y) = \sup\{\rk(z)+1 \mid z \in y\}$ とすると、ある $z \in y$ が存在して $\alpha < \rk(z)+1$、すなわち $\alpha \le \rk(z) < \rk(y)$ となる。$\alpha = \rk(z)$ ならば $w = z \in y \subseteq \tc(y)$ が求める元である。$\alpha < \rk(z)$ ならば $\rk(z) < \rk(y)$ より帰納法の仮定を $z$ に適用でき、ある $w \in \tc(z) \subseteq \tc(y)$ が存在して $\rk(w) = \alpha$ となる。いま $t = \tc(x)$ は推移集合なので任意の $y \in t$ に対し $\tc(y) \subseteq t$ であり、ゆえに $R = \{\rk(y) \mid y \in t\}$ は下に閉じた順序数の集合、すなわち順序数である。
+したがって $\gamma = R$ は順序数であり、全射 $y \mapsto \rk(y)$（$t \to \gamma$）が存在するため $|\gamma| \le |t| < \theta$ となる。$\theta$ は基数なので $\gamma < \theta$ である。
+よって $\rk(x) = \sup\{\rk(y)+1 \mid y \in x\} \le \gamma < \theta$ となり、\cref{thm:ch05_foundation_equiv_V} より $x \in V_{\rk(x)+1} \subseteq V_\theta$ を得る。
+したがって $H(\theta) = \{x \in V_\theta \mid |\tc(x)| < \theta\}$ は分出公理図式（\cref{ax:ch04_separation}）により集合である。
+
+(2) $x \in H(\theta)$ かつ $y \in x$ とすると、$\tc(y) \subseteq \tc(x)$ なので $|\tc(y)| \le |\tc(x)| < \theta$ となり $y \in H(\theta)$ である。よって $H(\theta)$ は推移集合である。
+順序数 $\alpha$ については $\alpha$ 自身が推移的なので $\tc(\alpha) = \alpha$ であり、$\alpha \in H(\theta) \iff |\alpha| < \theta \iff \alpha < \theta$ である。よって $H(\theta) \cap \Ord = \theta$。
+
+(3) $\theta$ を正則基数とする。$x \in H(\theta)$ ならば (2) より $x \subseteq H(\theta)$ であり、また $x \subseteq \tc(x)$ より $|x| \le |\tc(x)| < \theta$ である。
+逆に $x \subseteq H(\theta)$ かつ $|x| < \theta$ とする。
+推移閉包の定義より $\tc(x) = x \cup \bigcup_{y \in x} \tc(y)$ である。
+各 $y \in x$ に対し $|\tc(y)| < \theta$ であり、添字集合 $x$ の濃度も $|x| < \theta$ である。
+$\theta$ は正則基数なので、\cref{prop:ch06_cf_properties} と選択公理による基数和の評価から
+\[
+  |\tc(x)| \le |x| \oplus \sum_{y \in x} |\tc(y)| < \theta
+\]
+を得る（$\theta$ 未満個の $\theta$ 未満の基数の和は $\theta$ 未満である）。ゆえに $x \in H(\theta)$ である。
+
+(4) (1) より $H(\omega) \subseteq V_\omega$ である。逆の包含は $n \in \omega$ に関する帰納法で $V_n \subseteq H(\omega)$ を示す：$V_0 = \emptyset \subseteq H(\omega)$ である。$V_n \subseteq H(\omega)$ とし、$V_n$ が有限集合であると仮定する。すると $V_{n+1} = \power(V_n)$ も有限集合であり、任意の $x \in V_{n+1}$ に対し $x \subseteq V_n \subseteq H(\omega)$ かつ $|x| \le |V_n| < \omega$ である。$\omega$ は正則基数なので (3) より $x \in H(\omega)$ となり、$V_{n+1} \subseteq H(\omega)$ を得る。よって $V_\omega = \bigcup_{n \in \omega} V_n \subseteq H(\omega)$ である。
+\end{proof}
+
+次の定理は、非可算正則基数 $\theta$ に対する $H(\theta)$ が冪集合公理を除く $\ZFC$ のすべての公理を満たす標準モデルであることを保証する。
+
+\begin{theorem}[$H(\theta)$ は $\ZFCm$ の推移モデル]\label{thm:ch08_H_theta_model_ZFCm}
+\index{HしーたとZFCマイナス@$H(\theta) \Models \ZFCm$}
+$\theta$ を非可算な正則基数（$\theta > \omega, \theta \in \Reg$）とする。このとき $H(\theta)$ は $\ZFCm$（$\ZFC$ から冪集合公理を除いた全公理）の推移モデルである。
+さらに、任意の $x \in H(\theta)$ に対し $H(\theta)$ が $\power(x)$ を含むための必要十分条件は、すべての基数 $\kappa < \theta$ に対して $2^\kappa < \theta$ が成り立つこと（すなわち $\theta$ が強極限基数であること）である。
+\end{theorem}
+
+\begin{proof}
+$H(\theta)$ は空でない推移集合である（\cref{prop:ch08_H_theta_basics}(2)）。$\ZFCm$ の各公理が $H(\theta)$ で成り立つことを順次検証する。
+\begin{itemize}
+  \item \textbf{外延性の公理}：$H(\theta)$ が推移的であるため \cref{prop:ch08_trans_extensionality} により直ちに成り立つ。
+  \item \textbf{空集合の公理}：$\tc(\emptyset) = \emptyset$ の濃度は $0 < \theta$ なので $\emptyset \in H(\theta)$ であり、$x = \emptyset$ は $\Delta_0$-絶対である。
+  \item \textbf{対の公理}：$a, b \in H(\theta)$ に対し $\{a, b\} \subseteq H(\theta)$ かつ $|\{a, b\}| \le 2 < \theta$ なので、\cref{prop:ch08_H_theta_basics}(3) より $\{a, b\} \in H(\theta)$ である。
+  \item \textbf{和集合の公理}：$a \in H(\theta)$ に対し $\bigcup a \subseteq \tc(a)$ である。よって $\tc(\bigcup a) \subseteq \tc(a)$ となり $|\tc(\bigcup a)| \le |\tc(a)| < \theta$、すなわち $\bigcup a \in H(\theta)$ を得る。
+  \item \textbf{無限公理}：$\theta > \omega$ なので $|\tc(\omega)| = |\omega| = \aleph_0 < \theta$ より $\omega \in H(\theta)$ であり、$\omega$ の帰納的集合性は $\Delta_0$-絶対である。
+  \item \textbf{基礎の公理}：任意の空でない $a \in H(\theta)$ は $V$ で $\in$-極小元 $b \in a$ を持ち、$H(\theta)$ の推移性より $b \in H(\theta)$ かつ $b \cap a = \emptyset$ である。
+  \item \textbf{分出公理図式}：$a \in H(\theta)$ および任意の $\LangSet$-論理式 $\varphi(x, \vec{p})$（$\vec{p} \in H(\theta)$）に対し、$V$ において集合 $b = \{x \in a \mid \varphi^{H(\theta)}(x, \vec{p})\}$ を分出公理で作る。$b \subseteq a \subseteq H(\theta)$ かつ $|b| \le |a| < \theta$ なので、\cref{prop:ch08_H_theta_basics}(3) により $b \in H(\theta)$ である。
+  \item \textbf{置換公理図式}：$a \in H(\theta)$ および $\LangSet$-論理式 $\varphi(x, y, \vec{p})$（$\vec{p} \in H(\theta)$）が $H(\theta)$ において「すべての $x \in a$ に対し一意な $y \in H(\theta)$ が存在して $\varphi^{H(\theta)}(x, y, \vec{p})$」を満たすとする。
+  $V$ における置換公理により、像の集合 $b = \{y \in H(\theta) \mid \exists x \in a\,\varphi^{H(\theta)}(x, y, \vec{p})\}$ が存在する。
+  すると $b \subseteq H(\theta)$ かつ全射 $a \twoheadrightarrow b$ が存在するので $|b| \le |a| < \theta$ である。
+  再び \cref{prop:ch08_H_theta_basics}(3) により $b \in H(\theta)$ を得る。
+  \item \textbf{選択公理}：任意の空でない集合族 $a \in H(\theta)$（各 $x \in a$ は空でない）に対し、$V$ における選択公理（\cref{prop:ch04_ac_choice_fn}）より選択関数 $f \colon a \to \bigcup a$ が存在する。
+  任意の $x \in a$ に対し $x \in H(\theta)$ かつ $f(x) \in x \subseteq H(\theta)$ なので、各順序対 $(x, f(x)) \in H(\theta)$ となり、したがって $f \subseteq H(\theta)$ である。
+  また $|f| = |a| < \theta$ なので、\cref{prop:ch08_H_theta_basics}(3) より $f \in H(\theta)$ であり、$f$ が $a$ の選択関数であることは $\Delta_0$-絶対である。
+\end{itemize}
+最後に冪集合公理の成立条件を示す。
+まず任意の $\kappa < \theta$ に対し $2^\kappa < \theta$ とする。任意の $x \in H(\theta)$ について $\kappa = |x| < \theta$ とおくと、各 $y \subseteq x$ は $y \subseteq x \subseteq H(\theta)$ かつ $|y| \le |x| < \theta$ より $y \in H(\theta)$ である。よって $\power(x) \subseteq H(\theta)$ かつ $|\power(x)| = 2^\kappa < \theta$ なので、\cref{prop:ch08_H_theta_basics}(3) より $\power(x) \in H(\theta)$ となり、$H(\theta)$ は冪集合公理を満たす（さらにこのとき $H(\theta) = V_\theta$ である）。
+逆に、ある基数 $\kappa < \theta$ に対して $2^\kappa \ge \theta$ であるとすると、$\kappa \in H(\theta)$ であるにもかかわらず、$\power(\kappa)$ の各元は $H(\theta)$ に属する（$\power(\kappa) \subseteq H(\theta)$）ため、$\power^{H(\theta)}(\kappa)$ の候補となる集合 $y \in H(\theta)$ はすべて $y \subseteq \power(\kappa)$ かつ $|y| < \theta \le |\power(\kappa)|$ を満たし、$\power(\kappa)$ 全体を覆えない。ゆえに $H(\theta)$ で冪集合公理は成り立たない。
+\end{proof}
+
+\begin{remark}[$H(\theta)$ における $\Delta_1$-絶対性と $\Sigma_1$-反映]\label{rem:ch08_H_theta_sigma1}
+非可算正則基数 $\theta$ に対して $H(\theta)$ は $\ZFCm$ の推移モデルであるから、\cref{thm:ch08_delta0_absoluteness,thm:ch08_wf_and_recursion_abs} により、すべての $\Delta_0$-論理式、推移閉包、整礎性、順序数算術、Mostowski 崩壊などが $H(\theta)$ と $V$ の間で絶対である。
+さらに $H(\omega_1)$ については、実数集合 $\power(\omega)$ の各元が $H(\omega_1)$ に属するため、可算集合・実数に関する算術的・解析的性質の多くが $H(\omega_1)$ に反映される。
+\end{remark}
+
+\begin{outlookbox}{第9章・第10章および第IV–VI部への展望}
+本章で確立した絶対性と反映定理は、次章以降で直ちに次の3つの大きな理論の土台となる：
+\begin{enumerate}
+  \item \textbf{構成可能宇宙 $L$（第9章）}：一階定義可能性 $\Def(X)$ を集合論内で定式化し、その絶対性と凝縮補題を用いて $L \Models \ZFC + \GCH + \diamondsuit$ を証明する。
+  \item \textbf{順序数定義可能集合 $\HOD$（第10章）}：反映定理（\cref{thm:ch08_reflection}）によって「$V$ で順序数パラメータから定義可能」というメタ概念を「ある $V_\alpha$ で定義可能」という集合論内の単一論理式へ還元する。
+  \item \textbf{固有強制法と巨大基数（第V–VI部）}：十分大きな正則基数 $\theta$ に対する可算初等部分構造 $M \elem H(\theta)$ が固有強制法の定義の舞台となり、また強極限かつ正則な非可算基数（到達不能基数）$\theta$ では \cref{thm:ch08_H_theta_model_ZFCm} により $H(\theta) = V_\theta \Models \ZFC$ が成り立つ。
+\end{enumerate}
+\end{outlookbox}

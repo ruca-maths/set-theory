@@ -1,0 +1,131 @@
+% ==============================================================================
+% macros.tex — Axiomatic Set Theory Textbook Project
+% ==============================================================================
+% 【強制順序の規約（Kunen 流に固定）】
+%   強制半順序 (P, <=, 1_P) において、p <= q は
+%   「p の方が q よりも強い条件（p extends q / より多くの情報を持つ）」ことを表す。
+%   最大元を 1_P（最も弱い条件、自明条件）と記す。
+%   この規約は全章および 00_meta/style_and_conventions.md で完全に統一する。
+% ==============================================================================
+
+% --- 公理系・理論 ---
+\newcommand{\ZF}{\mathrm{ZF}}
+\newcommand{\ZFC}{\mathrm{ZFC}}
+\newcommand{\ZFCm}{\mathrm{ZFC}^-}
+\newcommand{\AC}{\mathrm{AC}}
+\newcommand{\DC}{\mathrm{DC}}
+\newcommand{\CH}{\mathrm{CH}}
+\newcommand{\GCH}{\mathrm{GCH}}
+\newcommand{\PA}{\mathrm{PA}}
+\newcommand{\MA}{\mathrm{MA}}
+\newcommand{\PFA}{\mathrm{PFA}}
+\newcommand{\SPFA}{\mathrm{SPFA}}
+\newcommand{\MM}{\mathrm{MM}}
+\newcommand{\MMpp}{\mathrm{MM}^{++}}
+\newcommand{\UA}{\mathrm{UA}}
+\newcommand{\GA}{\mathrm{GA}}
+\newcommand{\BA}{\mathrm{BA}}
+\newcommand{\DDG}{\mathrm{DDG}}
+\newcommand{\AD}{\mathrm{AD}}
+\newcommand{\PD}{\mathrm{PD}}
+
+% --- クラス・階層・内部モデル ---
+\newcommand{\Ord}{\mathrm{Ord}}
+\newcommand{\Card}{\mathrm{Card}}
+\newcommand{\Reg}{\mathrm{Reg}}
+\newcommand{\Lim}{\mathrm{Lim}}
+\newcommand{\Succ}{\mathrm{Succ}}
+\newcommand{\WF}{\mathrm{WF}}
+\newcommand{\HOD}{\mathrm{HOD}}
+\newcommand{\OD}{\mathrm{OD}}
+\newcommand{\Def}{\mathrm{Def}}
+\newcommand{\Mantle}{\mathbb{M}}
+\newcommand{\gMantle}{g\mathbb{M}}
+\newcommand{\gHOD}{g\HOD}
+
+% --- 集合論的基本演算子 ---
+\DeclareMathOperator{\dom}{dom}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\fld}{fld}
+\DeclareMathOperator{\tc}{trcl}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\cf}{cf}
+\DeclareMathOperator{\otp}{otp}
+\DeclareMathOperator{\crit}{crit}
+\DeclareMathOperator{\Ult}{Ult}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\pred}{pred}
+\DeclareMathOperator{\cl}{cl}
+\DeclareMathOperator{\Add}{Add}
+\DeclareMathOperator{\Col}{Col}
+\DeclareMathOperator{\Coll}{Coll}
+\DeclareMathOperator{\NS}{NS}
+\DeclareMathOperator{\Club}{Club}
+\DeclareMathOperator{\Stat}{Stat}
+\DeclareMathOperator{\Fn}{Fn}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Sat}{Sat}
+\DeclareMathOperator{\rud}{rud}
+\DeclareMathOperator{\EM}{EM}
+\DeclareMathOperator{\Hull}{Hull}
+
+% --- 関係・写像・制限 ---
+\newcommand{\restr}{\upharpoonright}
+\newcommand{\power}{\mathcal{P}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\concat}{{}^\smallfrown}
+\newcommand{\elem}{\prec}
+\newcommand{\elemeq}{\preceq}
+
+% --- 強制法（Kunen 流: p <= q は p がより強い条件） ---
+\newcommand{\forces}{\Vdash}
+\newcommand{\nforces}{\nVdash}
+\newcommand{\compat}{\parallel}
+\newcommand{\incompat}{\perp}
+\newcommand{\oneP}{1_{\mathbb{P}}}
+\newcommand{\name}[1]{\dot{#1}}
+\newcommand{\checkname}[1]{\check{#1}}
+\newcommand{\val}[2]{#1^{#2}}
+\newcommand{\Pbb}{\mathbb{P}}
+\newcommand{\Qbb}{\mathbb{Q}}
+\newcommand{\Rbb}{\mathbb{R}}
+\newcommand{\BoolB}{\mathbb{B}}
+\newcommand{\Cbb}{\mathbb{C}}
+\newcommand{\Pmax}{\mathbb{P}_{\max}}
+
+% --- 論理学・モデル理論・メタ数学 ---
+\newcommand{\Lang}{\mathcal{L}}
+\newcommand{\LangSet}{\mathcal{L}_{\in}}
+\newcommand{\LangAr}{\mathcal{L}_{\mathrm{ar}}}
+\newcommand{\Proves}{\vdash}
+\newcommand{\nProves}{\nvdash}
+\newcommand{\Models}{\models}
+\newcommand{\ModelsProp}{\models_{\mathrm{prop}}}
+\newcommand{\PropVar}{\mathrm{Prop}}
+\newcommand{\FmlProp}{\mathrm{Fml}_{\mathrm{prop}}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\FV}{\mathrm{FV}}
+\newcommand{\Fml}{\mathrm{Fml}}
+\newcommand{\Sent}{\mathrm{Sent}}
+\newcommand{\Term}{\mathrm{Term}}
+\newcommand{\Th}{\mathrm{Th}}
+\newcommand{\DiagEl}{\mathrm{Diag}_{\mathrm{el}}}
+\newcommand{\Sk}{\mathrm{Sk}}
+\newcommand{\Hilb}{\mathsf{H}}
+\newcommand{\numeral}[1]{\overline{#1}}
+\newcommand{\gn}[1]{\ulcorner #1 \urcorner}
+\newcommand{\Prv}{\mathrm{Prv}}
+\newcommand{\Prf}{\mathrm{Prf}}
+\newcommand{\Con}{\mathrm{Con}}
+\DeclareMathOperator{\arity}{ar}
+\DeclareMathOperator{\len}{len}
+\newcommand{\Mfrak}{\mathfrak{M}}
+\newcommand{\Nfrak}{\mathfrak{N}}
+\newcommand{\Afrak}{\mathfrak{A}}
+\newcommand{\Bfrak}{\mathfrak{B}}
+
+% --- 巨大基数・超冪 ---
+\newcommand{\jmap}{j \colon V \to M}
+\newcommand{\zeroSharp}{0^{\#}}
+\newcommand{\Pkappa}[2]{\mathcal{P}_{#1}(#2)}

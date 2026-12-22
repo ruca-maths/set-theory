@@ -1,0 +1,262 @@
+\chapter{組合せ論的集合論（クラブ・定常集合・木・\texorpdfstring{$\Delta$}{Delta}-システム）}
+\label{ch:ch07}
+
+第6章で確立した非可算正則基数 $\kappa$ の上で、「ほとんどすべての点」を表す集合族が\textbf{クラブ集合}（closed unbounded set）であり、その意味で「無視できない大きさ（測度正の集合論的類似）」を持つ部分集合が\textbf{定常集合}（stationary set）である。クラブ集合と定常集合の理論、とりわけ\textbf{Fodor の押し下げ補題}と\textbf{Solovay の分割定理}は、強制法（第IV–V部）と巨大基数論（第VI–VII部）の隅々にまで浸透する最重要の道具立てである。
+
+本章では $\ZFC$ のもとで、クラブフィルターの $\kappa$-完備性と対角共通部分閉性、Fodor の押し下げ補題、Solovay の定常集合分割定理、強制法の鎖条件証明の要となる \textbf{$\Delta$-システム補題}、無限分割関係（Ramsey の定理と Erdős--Rado の定理）、および無限木の理論（$\omega_1$-Aronszajn 木の $\ZFC$ における構成）を完全に証明する\cite{kunen1980set,kunen2011set,jech2003set,lambiehanson2022delta,soukup2020cst,williams2019part22}。
+
+% ==============================================================================
+\section{クラブ集合・定常集合・対角共通部分}
+\label{sec:ch07_club_stationary}
+% ==============================================================================
+
+\begin{definition}[クラブ集合・定常集合・非定常イデアル・対角共通部分]\label{def:ch07_club_stationary}
+$\kappa$ を非可算正則基数（$\kappa \in \Reg$, $\kappa > \omega$）とする。
+\begin{enumerate}
+  \item 部分集合 $C \subseteq \kappa$ が $\kappa$ において\textbf{非有界}\index{ひゆうかい@非有界（部分集合）}（unbounded）であるとは $\sup C = \kappa$（すなわち $\forall \alpha < \kappa\,\exists \beta \in C\,(\alpha < \beta)$）を満たすことをいう。
+  \item $C \subseteq \kappa$ が $\kappa$ において\textbf{閉}\index{へいしゅうごう@閉集合（順序数）}（closed）であるとは、任意の極限順序数 $\lambda < \kappa$ について $\sup(C \cap \lambda) = \lambda$ ならば $\lambda \in C$ となることをいう。
+  \item 非有界かつ閉である部分集合 $C \subseteq \kappa$ を $\kappa$ の\textbf{クラブ集合}\index{くらぶしゅうごう@クラブ集合}（club set）と呼び、クラブ集合を含む部分集合全体の族を\textbf{クラブフィルター}\index{くらぶふぃるたー@クラブフィルター} $\Club(\kappa) = \{X \subseteq \kappa \mid \exists C \subseteq X\,(C \text{ は } \kappa \text{ のクラブ集合})\}$ と記す。
+  \item 部分集合 $S \subseteq \kappa$ がすべてのクラブ集合 $C \subseteq \kappa$ と交わる（$S \cap C \neq \emptyset$）とき、$S$ を $\kappa$ の\textbf{定常集合}\index{ていじょうしゅうごう@定常集合}（stationary set）と呼び、その族を $\Stat(\kappa)$ と記す。定常でない部分集合全体の族を\textbf{非定常イデアル}\index{ひていじょういである@非定常イデアル} $\NS_\kappa = \power(\kappa) \setminus \Stat(\kappa)$ と記す。
+  \item 族 $\langle A_\alpha \mid \alpha < \kappa \rangle$（各 $A_\alpha \subseteq \kappa$）の\textbf{対角共通部分}\index{たいかくきょうつうぶぶん@対角共通部分}（diagonal intersection）を
+  \[
+    \triangle_{\alpha < \kappa} A_\alpha \;=\; \bigl\{\gamma < \kappa \;\big|\; \forall \alpha < \gamma\,(\gamma \in A_\alpha)\bigr\}
+  \]
+  と定義する。
+\end{enumerate}
+\end{definition}
+
+なお、任意の非有界集合 $A \subseteq \kappa$ に対しその極限点の集合 $A' = \{\gamma < \kappa \mid \gamma \in \Lim \land \sup(A \cap \gamma) = \gamma\}$ は常にクラブ集合である（閉性は定義より従い、非有界性は任意の $\alpha < \kappa$ に対し $\alpha < a_0 < a_1 < \dots$ を $A$ から $\omega$ 個選べば $\kappa > \omega$ の正則性より $\gamma = \sup_{n<\omega} a_n < \kappa$ が $A'$ に属することで確認される）。
+
+クラブフィルターの $\kappa$-完備性を証明するため、$< \kappa$ 個のクラブ集合の共通部分の非有界性を構成する対角化列を \texttt{transfinitedef} で明示する。
+
+\begin{transfinitedef}[label=rec:ch07_club_diag_seq]{クラブ集合族の対角化列 $\langle \beta_n \mid n < \omega \rangle$}
+\recbasis{\cref{thm:ch04_omega_recursion}（$\omega$ 上の再帰定理；$\kappa \in \Reg$、$\mu < \kappa$、クラブ集合族 $\langle C_\xi \mid \xi < \mu \rangle$、および出発点 $\alpha_0 < \kappa$ をパラメータとする）。}
+\recclassfn{各 $\xi < \mu$ と $\eta < \kappa$ に対し $c_\xi(\eta) = \min(C_\xi \setminus (\eta + 1)) < \kappa$ とおく（各 $C_\xi$ は非有界ゆえ一意に定まる）。関数 $g \colon \kappa \times \omega \to \kappa$ を $g(\eta, n) = \sup_{\xi < \mu} c_\xi(\eta)$ と定め、$\beta_0 = \alpha_0$、$\beta_{n+1} = g(\beta_n, n)$ により列 $\langle \beta_n \mid n < \omega \rangle$ を規定する。}
+\recwelldef{$\mu < \kappa$ かつ $\kappa \in \Reg$ より各 $\eta < \kappa$ に対し $\sup_{\xi < \mu} c_\xi(\eta) < \kappa$ が成り立つ。したがって $g \colon \kappa \times \omega \to \kappa$ は全域関数であり、\cref{thm:ch04_omega_recursion}より $\langle \beta_n \mid n < \omega \rangle \in {}^\omega \kappa$ が一意に存在する。}
+\end{transfinitedef}
+
+\begin{theorem}[クラブフィルターの $\kappa$-完備性と対角共通部分閉性]\label{thm:ch07_club_filter}
+$\kappa$ を非可算正則基数とする。
+\begin{enumerate}
+  \item $\mu < \kappa$ かつ各 $\xi < \mu$ で $C_\xi \subseteq \kappa$ がクラブ集合ならば、$C = \bigcap_{\xi < \mu} C_\xi$ も $\kappa$ のクラブ集合である。
+  \item 各 $\alpha < \kappa$ で $C_\alpha \subseteq \kappa$ がクラブ集合ならば、対角共通部分 $D = \triangle_{\alpha < \kappa} C_\alpha$ も $\kappa$ のクラブ集合である。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) \emph{閉性}：$\lambda < \kappa$ を極限順序数とし $\sup(C \cap \lambda) = \lambda$ とする。任意の $\xi < \mu$ に対し $C \subseteq C_\xi$ ゆえ $\sup(C_\xi \cap \lambda) = \lambda$ であり、$C_\xi$ の閉性より $\lambda \in C_\xi$ である。よって $\lambda \in \bigcap_{\xi < \mu} C_\xi = C$。
+
+\emph{非有界性}：任意の $\alpha_0 < \kappa$ を固定し、\cref{rec:ch07_club_diag_seq}の列 $\langle \beta_n \mid n < \omega \rangle$ をとり、$\beta = \sup_{n < \omega} \beta_n$ とおく。$\kappa > \omega$ の正則性より $\beta < \kappa$ であり、$\alpha_0 = \beta_0 < \beta_1 \le \beta$ ゆえ $\alpha_0 < \beta$ である。任意の $\xi < \mu$ と各 $n < \omega$ に対し $\beta_n < c_\xi(\beta_n) \le \beta_{n+1} < \beta$ かつ $c_\xi(\beta_n) \in C_\xi$ であるから、$\sup(C_\xi \cap \beta) = \beta$ である。各 $C_\xi$ の閉性より $\beta \in C_\xi$、したがって $\beta \in \bigcap_{\xi < \mu} C_\xi = C$ を得る。
+
+(2) \emph{閉性}：$\lambda < \kappa$ を極限順序数とし $\sup(D \cap \lambda) = \lambda$ とする。任意の $\alpha < \lambda$ を固定する。任意の $\eta < \lambda$ に対し $\max(\alpha, \eta) < \lambda$ ゆえある $\gamma \in D \cap \lambda$ で $\max(\alpha, \eta) < \gamma < \lambda$ となるものが存在する。$\alpha < \gamma$ かつ $\gamma \in D$ ゆえ定義より $\gamma \in C_\alpha$ である。したがって $\sup(C_\alpha \cap \lambda) = \lambda$ となり、$C_\alpha$ の閉性より $\lambda \in C_\alpha$ を得る。$\alpha < \lambda$ は任意ゆえ $\lambda \in D$ である。
+
+\emph{非有界性}：任意の $\alpha_0 < \kappa$ をとる。(1) より各 $\eta < \kappa$ に対し $E_\eta = \bigcap_{\alpha < \eta} C_\alpha$ はクラブ集合である（$\eta < \kappa$）。\cref{thm:ch04_omega_recursion}により $\gamma_0 = \alpha_0$、$\gamma_{n+1} = \min(E_{\gamma_n} \setminus (\gamma_n + 1)) < \kappa$ と定め、$\gamma = \sup_{n < \omega} \gamma_n < \kappa$ とおく。すると $\alpha_0 < \gamma$ であり、任意の $\alpha < \gamma$ に対しある $n_0 < \omega$ で $\alpha < \gamma_{n_0}$ である。すべての $n \ge n_0$ に対し $\alpha < \gamma_{n_0} \le \gamma_n$ ゆえ $\gamma_{n+1} \in E_{\gamma_n} \subseteq C_\alpha$ である。したがって $\sup(C_\alpha \cap \gamma) = \gamma$、$C_\alpha$ の閉性より $\gamma \in C_\alpha$ を得る。よって $\gamma \in D$ である。
+\end{proof}
+
+% ==============================================================================
+\section{Fodor の押し下げ補題と Solovay の定常集合分割定理}
+\label{sec:ch07_fodor_solovay}
+% ==============================================================================
+
+\begin{definition}[押し下げ関数（退行関数）]\label{def:ch07_regressive}
+順序数の部分集合 $S \subseteq \Ord$ 上の関数 $f \colon S \to \Ord$ がすべての $\alpha \in S \setminus \{0\}$ に対して $f(\alpha) < \alpha$ を満たすとき、$f$ を\textbf{押し下げ関数}\index{おしさげかんすう@押し下げ関数}（退行関数、regressive function）と呼ぶ。
+\end{definition}
+
+\begin{theorem}[Fodor の押し下げ補題（Pressing Down Lemma）]\label{thm:ch07_fodor}
+\index{ふぉーどるのおしさげほだい@Fodor の押し下げ補題}
+$\kappa$ を非可算正則基数、$S \in \Stat(\kappa)$ を定常集合とする。任意の押し下げ関数 $f \colon S \to \kappa$ に対し、ある $\gamma < \kappa$ が存在して $f^{-1}[\{\gamma\}] = \{\alpha \in S \mid f(\alpha) = \gamma\}$ が定常集合となる。
+\end{theorem}
+
+\begin{proof}
+背理法により、すべての $\gamma < \kappa$ に対して $S_\gamma = \{\alpha \in S \mid f(\alpha) = \gamma\}$ が非定常であると仮定する。すると各 $\gamma < \kappa$ ごとに、選択公理により $S_\gamma \cap C_\gamma = \emptyset$ を満たすクラブ集合 $C_\gamma \subseteq \kappa$ を 1 つずつ選べる。\cref{thm:ch07_club_filter}(2) より対角共通部分 $D = \triangle_{\gamma < \kappa} C_\gamma$ は $\kappa$ のクラブ集合である。さらに $D \setminus \{0\}$ もクラブ集合であり $S \in \Stat(\kappa)$ であるから、ある $\alpha \in S \cap (D \setminus \{0\})$ が存在する。
+
+$\gamma = f(\alpha)$ とおくと $f$ は押し下げ関数かつ $\alpha > 0$ ゆえ $\gamma < \alpha$ である。$\alpha \in D = \triangle_{\xi < \kappa} C_\xi$ かつ $\gamma < \alpha$ より $\alpha \in C_\gamma$ である。ところが $\alpha \in S_\gamma$ でもあるため $\alpha \in S_\gamma \cap C_\gamma$ となり、$S_\gamma \cap C_\gamma = \emptyset$ に矛盾する。
+\end{proof}
+
+Fodor の補題の最も鮮烈な応用が、任意の定常集合を $\kappa$ 個の互いに素な定常集合に分解できるという\textbf{Solovay の分割定理}である。
+
+\begin{theorem}[Solovay の定常集合分割定理]\label{thm:ch07_solovay_splitting}
+\index{そろヴぇいのていじょうしゅうごうぶんかつていり@Solovay の定常集合分割定理}
+$\kappa$ を非可算正則基数とする。任意の定常集合 $S \in \Stat(\kappa)$ に対し、互いに素な定常集合の族 $\langle S_\xi \mid \xi < \kappa \rangle$（各 $S_\xi \in \Stat(\kappa)$）が存在して $S = \bigcup_{\xi < \kappa} S_\xi$ を満たす。
+\end{theorem}
+
+\begin{proof}
+$S$ が $\kappa$ 個の互いに素な定常部分集合 $A_\xi \subseteq S$（$\xi < \kappa$）を含めば、残り $S \setminus \bigcup_{\xi < \kappa} A_\xi$ を $A_0$ に併合することで求める分割が得られる。以下、$S_{\mathrm{reg}} = \{\alpha \in S \mid \alpha \text{ は非可算正則基数}\}$ と $S_{\mathrm{sing}} = S \setminus S_{\mathrm{reg}}$ に分け、いずれか定常な方の中で $\kappa$ 個の互いに素な定常部分集合を構成する（$S = S_{\mathrm{reg}} \cup S_{\mathrm{sing}}$ かつ非定常集合 2 個の和は\cref{thm:ch07_club_filter}(1) より非定常なので、少なくとも一方は定常である）。
+
+\emph{場合 1：$S_{\mathrm{sing}} \in \Stat(\kappa)$ のとき。}
+極限順序数全体のクラブ $\Lim \cap \kappa$ と交わらせて $S' = S_{\mathrm{sing}} \cap \Lim$ をとっても定常である。任意の $\alpha \in S'$ は非可算正則基数ではない極限順序数ゆえ $\cf(\alpha) < \alpha$ である。よって関数 $\alpha \mapsto \cf(\alpha)$ は $S'$ 上の押し下げ関数であり、Fodor の補題（\cref{thm:ch07_fodor}）より、ある正則基数 $\theta < \kappa$ が存在して $T = \{\alpha \in S' \mid \cf(\alpha) = \theta\}$ が定常となる。
+
+各 $\alpha \in T$ に対し、\cref{prop:ch06_cf_properties}(2) と選択公理により狭義単調増加な共終列 $\langle a(\alpha, \xi) \mid \xi < \theta \rangle$（$\sup_{\xi < \theta} a(\alpha, \xi) = \alpha$）を 1 つずつ固定する。
+
+\textbf{主張 1}：ある $\xi_0 < \theta$ が存在して、すべての $\eta < \kappa$ に対し $T_{\xi_0, \eta} = \{\alpha \in T \mid a(\alpha, \xi_0) \ge \eta\}$ が定常である。
+実際、もしすべての $\xi < \theta$ に対しある $\eta_\xi < \kappa$ とクラブ集合 $C_\xi \subseteq \kappa$ が存在して $T_{\xi, \eta_\xi} \cap C_\xi = \emptyset$ ならば、$\theta < \kappa$ と $\kappa \in \Reg$ より $\eta = \sup_{\xi < \theta} \eta_\xi < \kappa$ であり、\cref{thm:ch07_club_filter}(1) より $C = \bigcap_{\xi < \theta} C_\xi$ はクラブ集合である。よって $T \cap C$ に $\alpha > \eta$ なる元をとれる。するとすべての $\xi < \theta$ について $\alpha \in T \cap C_\xi$ ゆえ $a(\alpha, \xi) < \eta_\xi \le \eta$ となり、$\sup_{\xi < \theta} a(\alpha, \xi) \le \eta < \alpha$ となって共終性に矛盾する。
+
+主張 1 の $\xi_0 < \theta$ を固定すると、関数 $f(\alpha) = a(\alpha, \xi_0)$ は $T$ 上の押し下げ関数である。超限再帰定理（\cref{thm:ch05_transfinite_recursion}）と選択公理により、狭義単調増加列 $\langle \gamma_\nu \mid \nu < \kappa \rangle$ を次のように構成する：$\nu < \kappa$ に対し $\eta_\nu = \sup\{\gamma_\mu + 1 \mid \mu < \nu\} < \kappa$ とおくと、主張 1 より $T_{\xi_0, \eta_\nu}$ は定常であるから、Fodor の補題を $f \restr T_{\xi_0, \eta_\nu}$ に適用して、ある $\gamma_\nu \ge \eta_\nu$ で $A_\nu = \{\alpha \in T \mid a(\alpha, \xi_0) = \gamma_\nu\} \in \Stat(\kappa)$ となるものを 1 つ選ぶ。構成より $\mu < \nu \implies \gamma_\mu < \gamma_\nu$ ゆえ $\langle A_\nu \mid \nu < \kappa \rangle$ は互いに素な定常部分集合の族である。
+
+\emph{場合 2：$S_{\mathrm{reg}} \in \Stat(\kappa)$ のとき。}
+部分集合 $S_1 = \{\alpha \in S_{\mathrm{reg}} \mid S_{\mathrm{reg}} \cap \alpha \notin \Stat(\alpha)\}$ を考える。まず $S_1 \in \Stat(\kappa)$ を示す。任意のクラブ集合 $C \subseteq \kappa$ をとり、その極限点集合 $C' = \{\beta \in C \mid \beta \in \Lim \land \sup(C \cap \beta) = \beta\} \in \Club(\kappa)$ をとる。$S_{\mathrm{reg}} \cap C' \neq \emptyset$ ゆえ最小元 $\alpha = \min(S_{\mathrm{reg}} \cap C')$ をとる。$\alpha \in S_{\mathrm{reg}}$ は非可算正則基数かつ $\sup(C \cap \alpha) = \alpha$ であるから、任意の $\xi < \alpha$ に対し $C \cap \alpha$ から $\xi < c_0 < c_1 < \dots$ を $\omega$ 個選べば $\sup_{n<\omega} c_n \in C' \cap \alpha$ となり、$C' \cap \alpha$ は $\alpha$ のクラブ集合である。$\alpha$ の最小性より $(C' \cap \alpha) \cap S_{\mathrm{reg}} = \emptyset$ ゆえ $S_{\mathrm{reg}} \cap \alpha \notin \Stat(\alpha)$、すなわち $\alpha \in S_1 \cap C' \subseteq S_1 \cap C$ である。よって $S_1 \in \Stat(\kappa)$ である。
+
+各 $\alpha \in S_1$ に対し、選択公理により $D_\alpha \cap S_{\mathrm{reg}} = \emptyset$ を満たす $\alpha$ のクラブ集合 $D_\alpha \subseteq \alpha$ を 1 つずつ選び、$D_\alpha$ の狭義単調増加列挙を $\langle d(\alpha, \xi) \mid \xi < \alpha \rangle$ とおく（$\alpha \in \Reg$ かつ $D_\alpha$ は非有界ゆえ $\otp(D_\alpha, \in) = \alpha$）。
+
+\textbf{主張 2}：ある $\xi_0 < \kappa$ が存在して、すべての $\eta < \kappa$ に対し $U_{\xi_0, \eta} = \{\alpha \in S_1 \mid \alpha > \xi_0 \land d(\alpha, \xi_0) \ge \eta\}$ が定常である。
+背理法により、すべての $\xi < \kappa$ に対しある $\eta_\xi < \kappa$ とクラブ集合 $E_\xi \subseteq \kappa$ が存在して $U_{\xi, \eta_\xi} \cap E_\xi = \emptyset$ と仮定する。集合 $B = \{\beta < \kappa \mid \forall \xi < \beta\,(\eta_\xi < \beta)\}$ はクラブ集合であり（閉性は直ちに従い、非有界性は $\beta_0 = \alpha_0$, $\beta_{n+1} = \sup_{\xi < \beta_n}(\eta_\xi + 1)$ の $\omega$-上限で得られる）、\cref{thm:ch07_club_filter}より $E = B \cap \triangle_{\xi < \kappa} E_\xi$ は $\kappa$ のクラブ集合である。$S_1 \cap E$ は定常ゆえ非有界であり、$\alpha_1 < \alpha_2$ を満たす 2 元 $\alpha_1, \alpha_2 \in S_1 \cap E$ をとれる。
+
+任意の $\xi < \alpha_1$ に対し、$\xi < \alpha_1 < \alpha_2$ かつ $\alpha_2 \in \triangle_{\zeta < \kappa} E_\zeta$ ゆえ $\alpha_2 \in E_\xi$ であり、仮定より $d(\alpha_2, \xi) < \eta_\xi$ である。さらに $\alpha_1 \in B$ ゆえ $\eta_\xi < \alpha_1$ である。したがってすべての $\xi < \alpha_1$ で $\xi \le d(\alpha_2, \xi) < \alpha_1$（$d(\alpha_2, \cdot)$ は狭義単調ゆえ\cref{lem:ch05_ord_rigidity}(1) より $\xi \le d(\alpha_2, \xi)$）が成り立ち、$\sup_{\xi < \alpha_1} d(\alpha_2, \xi) = \alpha_1$ を得る。ところが $D_{\alpha_2}$ は $\alpha_2$ で閉かつ $\alpha_1 < \alpha_2$ であるから $\alpha_1 \in D_{\alpha_2}$ となる。これは $D_{\alpha_2} \cap S_{\mathrm{reg}} = \emptyset$ と $\alpha_1 \in S_1 \subseteq S_{\mathrm{reg}}$ に矛盾する。
+
+主張 2 の $\xi_0 < \kappa$ を固定すると、関数 $g(\alpha) = d(\alpha, \xi_0)$ は $S_1 \setminus (\xi_0 + 1)$ 上の押し下げ関数である。超限再帰定理と選択公理により各 $\nu < \kappa$ に対し $\eta_\nu = \sup\{\gamma_\mu + 1 \mid \mu < \nu\} < \kappa$ とおき、主張 2 より定常な $U_{\xi_0, \eta_\nu}$ 上の $g$ に Fodor の補題を適用して $\gamma_\nu \ge \eta_\nu$ と定常部分集合 $A_\nu = \{\alpha \in S_1 \mid \alpha > \xi_0 \land d(\alpha, \xi_0) = \gamma_\nu\} \in \Stat(\kappa)$ を選ぶ。$\gamma_\nu$ は狭義単調増加ゆえ $\langle A_\nu \mid \nu < \kappa \rangle$ は互いに素な $\kappa$ 個の定常部分集合である。
+\end{proof}
+
+% ==============================================================================
+\section{\texorpdfstring{$\Delta$}{Delta}-システム補題}
+\label{sec:ch07_delta_system}
+% ==============================================================================
+
+強制法で「ある強制半順序が鎖条件（c.c.c. や $\kappa$-c.c.）を満たすこと」を証明する際、非可算個の有限集合（条件の台）から「どの 2 つも同じ共通部分 $r$ だけで交わる」部分族を抜き出す\textbf{$\Delta$-システム補題}が決定的な役割を果たす。
+
+\begin{definition}[$\Delta$-システム]\label{def:ch07_delta_system}
+集合族 $\mathcal{B}$ に対し、ある集合 $r$（\textbf{根}\index{ね@根（$\Delta$-システム）}、root）が存在して、$\mathcal{B}$ の任意の異なる 2 元 $a, b \in \mathcal{B}$ について $a \cap b = r$ が成り立つとき、$\mathcal{B}$ を\textbf{$\Delta$-システム}\index{でるたしすてむ@$\Delta$-システム}（またはひまわり、sunflower）という。
+\end{definition}
+
+\begin{theorem}[$\Delta$-システム補題（有限集合版および一般正則基数版）]\label{thm:ch07_delta_system}
+\index{でるたしすてむほだい@$\Delta$-システム補題}
+\begin{enumerate}
+  \item \textbf{有限集合版}：$\mathcal{A}$ が有限集合からなる非可算族（$|\mathcal{A}| \ge \aleph_1$）ならば、非可算な部分族 $\mathcal{B} \subseteq \mathcal{A}$（$|\mathcal{B}| = \aleph_1$）であって $\Delta$-システムをなすものが存在する。
+  \item \textbf{一般正則基数版}：$\kappa$ を非可算正則基数、$\theta < \kappa$ を無限基数とし、すべての $\alpha < \kappa$ について $\alpha^{<\theta} = \sup_{\mu < \theta} \alpha^\mu < \kappa$ が成り立つとする（たとえば $\theta = \omega$ かつ任意の $\kappa \in \Reg, \kappa > \omega$）。このとき $|\mathcal{A}| = \kappa$ かつ $\forall a \in \mathcal{A}\,(|a| < \theta)$ を満たす任意の集合族 $\mathcal{A}$ は、$|\mathcal{B}| = \kappa$ なる $\Delta$-システム $\mathcal{B} \subseteq \mathcal{A}$ を含む。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) は (2) の特別な場合（$\kappa = \omega_1$, $\theta = \omega$：任意の可算順序数 $\alpha < \omega_1$ と $n < \omega$ で $|\alpha|^n \le \aleph_0 < \omega_1$ ゆえ $\alpha^{<\omega} \le \aleph_0 < \omega_1$）として直ちに従う。以下、(2) を直接証明する。
+
+$\mathcal{A} = \{a_\alpha \mid \alpha < \kappa\}$ と列挙し、$\bigcup \mathcal{A}$ の濃度は高々 $\kappa \otimes \theta = \kappa$ であるから、全単射で移すことで一般性を失わず $\bigcup \mathcal{A} \subseteq \kappa$ と仮定できる。
+
+各 $\alpha < \kappa$ に対し $|a_\alpha| < \theta$ であるから、順序型 $\otp(a_\alpha, \in)$ は $\theta$ 未満の順序数である。$\theta < \kappa$ かつ $\kappa \in \Reg$ より、ある $\rho < \theta$ が存在して $I_0 = \{\alpha < \kappa \mid \otp(a_\alpha, \in) = \rho\}$ の濃度が $\kappa$ である。
+
+各 $\alpha \in I_0$ に対し、$a_\alpha$ の昇順列挙を $\langle a_\alpha(\xi) \mid \xi < \rho \rangle$ とおく。まず $\xi < \rho$ について $\{a_\alpha(\xi) \mid \alpha \in I_0\}$ が $\kappa$ で有界な場合と非有界な場合を分ける。もしすべての $\xi < \rho$ について $\{a_\alpha(\xi) \mid \alpha \in I_0\}$ が $\kappa$ で有界ならば、$\rho < \theta < \kappa$ と $\kappa \in \Reg$ よりある $\delta < \kappa$ が存在してすべての $\alpha \in I_0$ で $a_\alpha \subseteq \delta$ である。ところが $|\delta|^{<\theta} < \kappa$ ゆえ $\delta$ の濃度 $< \theta$ の部分集合の総数は $\kappa$ 未満であり、$a_\alpha$ がすべて相異なること（$|I_0| = \kappa$）に矛盾する。
+
+したがって $\{a_\alpha(\xi) \mid \alpha \in I_0\}$ が $\kappa$ で非有界となる最小の $\xi_0 < \rho$ が存在する。最小性よりすべての $\xi < \xi_0$ で $\{a_\alpha(\xi) \mid \alpha \in I_0\}$ は $\kappa$ で有界なので、$\kappa \in \Reg$ よりある $\delta < \kappa$ が存在してすべての $\alpha \in I_0$ と $\xi < \xi_0$ について $a_\alpha(\xi) < \delta$ である。すなわち各 $\alpha \in I_0$ の初期切片 $r_\alpha = \{a_\alpha(\xi) \mid \xi < \xi_0\}$ は $\delta$ の濃度 $< \theta$ の部分集合である。
+
+各 $r \in [\delta]^{<\theta}$ に対し $I_r = \{\alpha \in I_0 \mid r_\alpha = r\}$ とおくと $I_0 = \bigcup_{r \in [\delta]^{<\theta}} I_r$ である。$|[\delta]^{<\theta}| \le |\delta|^{<\theta} < \kappa$ かつ $\kappa \in \Reg$ であるから、ある $r \in [\delta]^{<\theta}$ が存在して $\{a_\alpha(\xi_0) \mid \alpha \in I_r\}$ は $\kappa$ で非有界である（もしすべての $r \in [\delta]^{<\theta}$ に対しある $\beta_r < \kappa$ で $\{a_\alpha(\xi_0) \mid \alpha \in I_r\} \subseteq \beta_r$ ならば、$\beta = \sup_{r \in [\delta]^{<\theta}} \beta_r < \kappa$ が $\{a_\alpha(\xi_0) \mid \alpha \in I_0\}$ の上界となり $\xi_0$ の選び方に矛盾する）。
+
+この $r$ に対して $I_1 = I_r$ とおくと、すべての $\alpha \in I_1$ で $r_\alpha = r \subseteq \delta$ であり、かつ任意の $\eta < \kappa$ に対し $a_\alpha(\xi_0) \ge \eta$ を満たす $\alpha \in I_1$ が存在する。最後に超限再帰定理（\cref{thm:ch05_transfinite_recursion}）により、$\langle \alpha_\nu \mid \nu < \kappa \rangle$ を $I_1$ 内から次のように選ぶ：$\nu < \kappa$ に対し $\eta_\nu = \sup\bigl(\{\delta\} \cup \bigcup_{\mu < \nu} a_{\alpha_\mu}\bigr) + 1 < \kappa$（$\nu < \kappa$、各 $|a_{\alpha_\mu}| < \theta < \kappa$、$\kappa \in \Reg$ より $\eta_\nu < \kappa$）とおき、$a_{\alpha_\nu}(\xi_0) \ge \eta_\nu$ を満たす $\alpha_\nu \in I_1$ を 1 つ選ぶ。すると任意の $\mu < \nu < \kappa$ について、$a_{\alpha_\nu} \setminus r$ のすべての元は $\eta_\nu$ 以上である一方 $a_{\alpha_\mu}$ のすべての元は $\eta_\nu$ 未満であるから、$a_{\alpha_\mu} \cap a_{\alpha_\nu} = r$ を得る。よって $\mathcal{B} = \{a_{\alpha_\nu} \mid \nu < \kappa\}$ は濃度 $\kappa$ の $\Delta$-システム（根 $r$）である。
+\end{proof}
+
+% ==============================================================================
+\section{無限分割関係：Ramsey の定理と Erdős--Rado の定理}
+\label{sec:ch07_ramsey_erdos_rado}
+% ==============================================================================
+
+任意の集合 $X$ と自然数 $n \in \omega$ に対し、$X$ のちょうど $n$ 元からなる部分集合全体の集合を $[X]^n = \{s \in \power(X) \mid |s| = n\}$ と記す（また $[X]^{<\kappa} = \{s \in \power(X) \mid |s| < \kappa\}$ と記す）。
+
+\begin{definition}[分割関係（矢印記法）]\label{def:ch07_partition_arrow}
+基数 $\kappa, \lambda, \mu$ と自然数 $n \ge 1$ に対し、\textbf{分割関係}\index{ぶんかつかんけい@分割関係} $\kappa \to (\lambda)^n_\mu$ とは、任意の彩色写像 $c \colon [\kappa]^n \to \mu$ に対して、濃度 $|H| = \lambda$ の部分集合 $H \subseteq \kappa$（\textbf{単色集合}\index{たんしょくしゅうごう@単色集合}、homogeneous set）および色 $i < \mu$ が存在して、すべての $s \in [H]^n$ について $c(s) = i$ となることをいう。
+\end{definition}
+
+\begin{theorem}[無限 Ramsey の定理]\label{thm:ch07_ramsey}
+\index{らむぜーのていり@Ramsey の定理}
+任意の自然数 $n \ge 1$ と $k \ge 1$ に対し、$\omega \to (\omega)^n_k$ が成り立つ。
+\end{theorem}
+
+\begin{proof}
+$n \ge 1$ に関する数学的帰納法で示す。
+
+\emph{基底段階（$n = 1$）：}
+$c \colon [\omega]^1 \to k$ に対し $\omega = \bigcup_{i < k} \{m \in \omega \mid c(\{m\}) = i\}$ である。$k$ は有限ゆえ、ある $i < k$ で $H = \{m \in \omega \mid c(\{m\}) = i\}$ が無限（$|H| = \omega$）である。
+
+\emph{帰納段階（$n \to n+1$）：}
+任意の無限集合 $X \subseteq \omega$ に対し $\omega \to (\omega)^n_k$（ゆえに $X$ 上でも同値に成立）を仮定し、彩色 $c \colon [\omega]^{n+1} \to k$ を任意にとる。\cref{thm:ch04_omega_recursion}と選択公理により、元 $a_m \in \omega$、無限集合 $X_m \subseteq \omega$、および色 $i_m < k$ の列を次のように定義する：
+\begin{itemize}
+  \item $X_0 = \omega$、$a_0 = \min X_0$ とおく。
+  \item $X_m$ と $a_m = \min X_m$ が定まったとき、$Y_m = X_m \setminus \{a_m\}$ 上の $n$ 元組の彩色 $c_m(s) = c(\{a_m\} \cup s)$（$s \in [Y_m]^n$）に帰納法の仮定を適用し、無限な単色部分集合 $X_{m+1} \subseteq Y_m$ およびその単色 $i_m < k$ を選び、$a_{m+1} = \min X_{m+1}$ とおく。
+\end{itemize}
+構成より $a_0 < a_1 < a_2 < \dots$ であり、任意の $m < m_1 < \dots < m_n$ に対して $\{a_{m_1}, \dots, a_{m_n}\} \subseteq X_{m+1}$ ゆえ $c(\{a_m, a_{m_1}, \dots, a_{m_n}\}) = i_m$ である（色は最小元 $a_m$ のみに依存する）。
+
+最後に写像 $m \mapsto i_m$（$\omega \to k$）に基底段階（鳩ノ巣原理）を適用すると、ある色 $i < k$ と無限集合 $M \subseteq \omega$ が存在してすべての $m \in M$ で $i_m = i$ となる。このとき $H = \{a_m \mid m \in M\}$ は $|H| = \omega$ かつすべての $s \in [H]^{n+1}$ について $c(s) = i$ を満たす単色集合である。
+\end{proof}
+
+非可算基数に対する Ramsey の定理の代表的な高階一般化が\textbf{Erdős--Rado の定理}である。
+
+\begin{theorem}[Erdős--Rado の定理]\label{thm:ch07_erdos_rado}
+\index{えるでしゅらどーのていり@Erdős--Rado の定理}
+任意の無限基数 $\kappa$ に対し、
+\[
+  (2^\kappa)^+ \;\to\; (\kappa^+)^2_\kappa.
+\]
+\end{theorem}
+
+\begin{proof}
+$\theta = (2^\kappa)^+$ とおき、彩色 $c \colon [\theta]^2 \to \kappa$ を任意に固定する。まず各 $A \in [\theta]^{\le \kappa}$ と関数 $f \colon A \to \kappa$ に対し、集合
+\[
+  W(A, f) \;=\; \bigl\{\beta \in \theta \setminus A \;\big|\; \forall \alpha \in A\,\bigl(c(\{\alpha, \beta\}) = f(\alpha)\bigr)\bigr\}
+\]
+を考える。選択公理により、$W(A, f) \neq \emptyset$ となるすべての組 $(A, f)$ に対して元 $w(A, f) \in W(A, f)$ を 1 つずつ選んで固定する。
+
+\cref{thm:ch05_transfinite_recursion}により、$\theta$ の部分集合の単調増加列 $\langle H_\xi \mid \xi \le \kappa^+ \rangle$ を次のように構成する：
+\begin{itemize}
+  \item $H_0 = \emptyset$。
+  \item $H_{\xi+1} = H_\xi \cup \bigl\{w(A, f) \;\big|\; A \in [H_\xi]^{\le \kappa},\, f \in {}^A \kappa,\, W(A, f) \neq \emptyset\bigr\}$。
+  \item $\lambda \le \kappa^+$ が極限順序数のとき $H_\lambda = \bigcup_{\xi < \lambda} H_\xi$。
+\end{itemize}
+超限帰納法により、すべての $\xi \le \kappa^+$ で $|H_\xi| \le 2^\kappa$ であることを検証する。$\xi = 0$ は $0 \le 2^\kappa$。$|H_\xi| \le 2^\kappa$ と仮定すると、$H_\xi$ の濃度 $\le \kappa$ の部分集合の個数は高々 $(2^\kappa)^\kappa = 2^\kappa$ であり、各 $A \in [H_\xi]^{\le \kappa}$ に対する関数 $f \in {}^A \kappa$ の個数も高々 $\kappa^\kappa = 2^\kappa$ であるから、$|H_{\xi+1}| \le 2^\kappa \oplus (2^\kappa \otimes 2^\kappa) = 2^\kappa$ である。極限段階 $\lambda \le \kappa^+$ では $|H_\lambda| \le \lambda \otimes 2^\kappa \le \kappa^+ \otimes 2^\kappa = 2^\kappa$（\cref{thm:ch06_cantor}より $\kappa^+ \le 2^\kappa$）である。
+
+よって $H = H_{\kappa^+} \subseteq \theta$ は $|H| \le 2^\kappa < \theta$ を満たすから、ある元 $\beta^* \in \theta \setminus H$ が存在する。
+
+次に超限再帰定理により、$\langle x_\alpha \mid \alpha < \kappa^+ \rangle$ を $H$ 内に次のように構成する：$\alpha < \kappa^+$ に対し $A_\alpha = \{x_\eta \mid \eta < \alpha\} \subseteq H$ とおく。$|A_\alpha| \le \kappa$ かつ $\kappa^+$ は正則基数（\cref{cor:ch06_succ_regular}）であるから、ある $\xi < \kappa^+$ が存在して $A_\alpha \subseteq H_\xi$ である。関数 $f_\alpha \colon A_\alpha \to \kappa$ を $f_\alpha(x_\eta) = c(\{x_\eta, \beta^*\})$ と定めると、$\beta^* \in W(A_\alpha, f_\alpha)$ ゆえ $W(A_\alpha, f_\alpha) \neq \emptyset$ であり、したがって $x_\alpha = w(A_\alpha, f_\alpha) \in H_{\xi+1} \subseteq H$ が定まる。定義より $x_\alpha \notin A_\alpha$（ゆえに $x_\alpha$ たちはすべて相異なる）かつすべての $\eta < \alpha$ で
+\[
+  c(\{x_\eta, x_\alpha\}) \;=\; f_\alpha(x_\eta) \;=\; c(\{x_\eta, \beta^*\})
+\]
+が成り立つ（すなわち $x_\eta$ とそれより後の $x_\alpha$ の間の色は $\eta$ のみに依存する）。
+
+最後に写像 $\eta \mapsto c(\{x_\eta, \beta^*\})$（$\kappa^+ \to \kappa$）に対し、$\kappa^+$ が正則基数かつ $\kappa < \kappa^+$ であるから、ある色 $i < \kappa$ と濃度 $\kappa^+$ の部分集合 $I \subseteq \kappa^+$ が存在してすべての $\eta \in I$ で $c(\{x_\eta, \beta^*\}) = i$ となる。このとき $K = \{x_\eta \mid \eta \in I\}$ は $|K| = \kappa^+$ かつすべての $\eta < \alpha$（$\eta, \alpha \in I$）で $c(\{x_\eta, x_\alpha\}) = i$ を満たす単色集合である。
+\end{proof}
+
+% ==============================================================================
+\section{木と \texorpdfstring{$\omega_1$}{omega\_1}-Aronszajn 木の存在}
+\label{sec:ch07_trees_aronszajn}
+% ==============================================================================
+
+\begin{definition}[木・レベル・枝・Aronszajn 木・Suslin 木・Kurepa 木]\label{def:ch07_trees}
+\begin{enumerate}
+  \item 半順序集合 $(T, <_T)$ がすべての $x \in T$ に対して先行元集合 $\pred_T(x) = \{y \in T \mid y <_T x\}$ が $<_T$ で整列されているとき、$(T, <_T)$ を\textbf{木}\index{き@木（集合論）}（tree）という。
+  \item 各 $x \in T$ の\textbf{高さ}を $\mathrm{ht}_T(x) = \otp(\pred_T(x), <_T) \in \Ord$ と定め、$\alpha$ 番目の\textbf{レベル}を $T_\alpha = \{x \in T \mid \mathrm{ht}_T(x) = \alpha\}$、木の\textbf{高さ}を $\mathrm{ht}(T) = \min\{\alpha \in \Ord \mid T_\alpha = \emptyset\}$ と定める。
+  \item 木 $T$ の極大全順序部分集合を\textbf{枝}\index{えだ@枝（木）}（branch）と呼び、特にすべての $\alpha < \mathrm{ht}(T)$ で $b \cap T_\alpha \neq \emptyset$ となる枝 $b$ を\textbf{共終枝}（cofinal branch）と呼ぶ。またどの 2 元も $<_T$ で比較不能な部分集合 $A \subseteq T$ を\textbf{反鎖}\index{はんさ@反鎖（木）}（antichain）という。
+  \item 無限基数 $\kappa$ に対し、$\mathrm{ht}(T) = \kappa$ かつすべての $\alpha < \kappa$ で $|T_\alpha| < \kappa$ を満たす木 $T$ を\textbf{$\kappa$-木}\index{かっぱき@$\kappa$-木}という。
+  \item $\kappa$-木 $T$ が濃度 $\kappa$ の枝（共終枝）を持たないとき $T$ を\textbf{$\kappa$-Aronszajn 木}\index{あろんしゃいんき@Aronszajn 木}といい、さらに濃度 $\kappa$ の反鎖も持たないとき\textbf{$\kappa$-Suslin 木}\index{すすりんき@Suslin 木}という。また $\kappa$-木 $T$ が $\kappa^+$ 個以上の共終枝を持つとき\textbf{$\kappa$-Kurepa 木}\index{くれぱき@Kurepa 木}という。
+\end{enumerate}
+\end{definition}
+
+$\omega$-木（各レベルが有限な高さ $\omega$ の木）は König の木の補題により必ず無限枝を持つ（ゆえに $\omega$-Aronszajn 木は存在しない）。これに対し、$\omega_1$ では状況が一変し、$\ZFC$ の中で $\omega_1$-Aronszajn 木が常に存在する。
+
+その構成のため、各 $\alpha < \omega_1$ に対するレベル $T_\alpha$ を $\omega$ の有限部分集合を避けて延長できる単射列の可算族として超限再帰で構築する。なお以下では、順序数 $\alpha$ からの関数 $s \colon \alpha \to \omega$ と $\beta > \alpha$ からの関数 $t \colon \beta \to \omega$ の間に $s \subsetneq t$ で木の順序を入れる。
+
+\begin{transfinitedef}[label=rec:ch07_aronszajn_tree]{$\omega_1$-Aronszajn 木のレベル列 $\langle T_\alpha \mid \alpha < \omega_1 \rangle$}
+\recbasis{\cref{thm:ch05_transfinite_recursion}（順序数上の超限再帰定理、$\omega_1$ までの適用）。各 $\alpha < \omega_1$ について次の 3 条件を帰納仮定として保持する：
+\begin{enumerate}
+  \item[(I)] $T_\alpha$ は単射 $s \colon \alpha \to \omega$ であって $\omega \setminus \ran(s)$ が無限集合となるものからなる可算非空集合である。
+  \item[(II)] 任意の $\beta < \alpha$ と $t \in T_\alpha$ に対し $t \restr \beta \in T_\beta$ である。
+  \item[(III)] 任意の $\beta < \alpha$、$s \in T_\beta$、および有限集合 $F \in [\omega]^{<\omega}$ に対し、$s \subseteq t$ かつ $(\ran(t) \setminus \ran(s)) \cap F = \emptyset$ を満たす $t \in T_\alpha$ が存在する。
+\end{enumerate}}
+\recclassfn{選択公理により全宇宙の非空集合族に対する選択関数を固定した上で、$\langle T_\beta \mid \beta < \alpha \rangle$ から $T_\alpha$ を次のように定める：
+\begin{itemize}
+  \item \textbf{$\alpha = 0$}：$T_0 = \{\emptyset\}$。
+  \item \textbf{$\alpha = \gamma + 1$}：$T_{\gamma+1} = \{s \cup \{(\gamma, n)\} \mid s \in T_\gamma,\, n \in \omega \setminus \ran(s)\}$。
+  \item \textbf{$\alpha < \omega_1$ が極限順序数}：$\alpha$ に収束する狭義単調増加列 $\langle \alpha_k \mid k < \omega \rangle$ を 1 つ固定する。各組 $(\beta, s, F)$（$\beta < \alpha$, $s \in T_\beta$, $F \in [\omega]^{<\omega}$）に対し、$\alpha_{k_0} > \beta$ となる $k_0$ をとり、$\omega$ 上の再帰で $s_0 = s$ から始めて $s_{k+1} \in T_{\alpha_{k_0+k}}$ を条件 (III) により $s_k \subseteq s_{k+1}$ かつ $(\ran(s_{k+1}) \setminus \ran(s_k)) \cap F = \emptyset$ となるように選ぶ。ただし途中で $\omega \setminus \ran(\bigcup_k s_k)$ が無限に残るよう、最初に選んだ無限集合 $I \subseteq \omega \setminus (\ran(s) \cup F)$ を $F$ に（1 ステップごとに $I$ の元 $m_k$ を $F_k = F \cup \{m_0, \dots, m_k\}$ に）追加しながら避ける。こうして得た $t_{\beta, s, F} = \bigcup_{k < \omega} s_k \colon \alpha \to \omega$ をすべての組 $(\beta, s, F)$ について集めた集合を $T_\alpha$ と定める。
+\end{itemize}}
+\recwelldef{各 $\alpha < \omega_1$ について (I)–(III) が保持されることを超限帰納法で確認する：$\alpha = 0$ は直ちに成立。$\alpha = \gamma + 1$ では $|T_\gamma| \le \aleph_0$ ゆえ $|T_{\gamma+1}| \le \aleph_0 \otimes \aleph_0 = \aleph_0$、各 $s \in T_\gamma$ で $\omega \setminus \ran(s)$ が無限なので $n \in \omega \setminus (\ran(s) \cup F)$ を選んで延長でき (I)–(III) が成り立つ。極限段階 $\alpha < \omega_1$ では、組 $(\beta, s, F)$ の総数は高々 $|\alpha| \otimes \aleph_0 \otimes \aleph_0 = \aleph_0$ ゆえ $T_\alpha$ は可算であり、構成法により各 $t_{\beta, s, F}$ は単射かつ無限集合 $I$ を値域に含まない（よって $\omega \setminus \ran(t_{\beta, s, F})$ は無限）であり、任意の $\delta < \alpha$ に対しある $k$ で $\delta < \alpha_{k_0+k}$ ゆえ $t_{\beta, s, F} \restr \delta = s_{k+1} \restr \delta \in T_\delta$ となって (I)–(III) がすべて保持される。}
+\end{transfinitedef}
+
+\begin{theorem}[$\omega_1$-Aronszajn 木の存在]\label{thm:ch07_aronszajn_exists}
+$\ZFC$ において、$\omega_1$-Aronszajn 木が存在する。
+\end{theorem}
+
+\begin{proof}
+\cref{rec:ch07_aronszajn_tree}のレベル列を用いて $T = \bigcup_{\alpha < \omega_1} T_\alpha$ に真包含順序 $\subsetneq$ を与える。各 $t \in T_\alpha$ に対し $\pred_T(t) = \{t \restr \beta \mid \beta < \alpha\}$ は条件 (II) により $T$ に属し $(\alpha, \in)$ と順序同型であるから、$(T, \subsetneq)$ は木であり、$\alpha$ 番目のレベルがちょうど $T_\alpha$ である。条件 (I) より各 $\alpha < \omega_1$ で $1 \le |T_\alpha| \le \aleph_0 < \aleph_1$ であるから、$T$ は $\omega_1$-木である。
+
+背理法により $T$ が濃度 $\omega_1$ の枝 $b \subseteq T$ を持つと仮定する。$b$ は包含関係に関して全順序ゆえ $f = \bigcup b$ は関数であり、各 $\alpha < \omega_1$ で $b \cap T_\alpha \neq \emptyset$ より $\dom(f) = \omega_1$、さらに $b$ の各元は単射 $\alpha \to \omega$ であるから $f \colon \omega_1 \to \omega$ は単射となる。これは $\aleph_1 \not\preccurlyeq \aleph_0$ に矛盾する。したがって $T$ は共終枝を持たず、$\omega_1$-Aronszajn 木である。
+\end{proof}
+
+\begin{outlookbox}{第III部への展望：集合論のモデル理論と構成可能宇宙 $L$}
+以上で第II部（$\ZFC$ 公理系・順序数・超限再帰・基数算術・組合せ論的集合論）が完了した。実は、本章の末尾で定義した\textbf{$\omega_1$-Suslin 木}や\textbf{$\omega_1$-Kurepa 木}の存在、さらには第6章の\textbf{連続体仮説 $\CH$}や\textbf{$\GCH$}は、いずれも $\ZFC$ から証明も反証もできない独立命題である。
+
+第III部（第8章〜第10章）では、第I部のモデル理論と第II部の $\ZFC$ を融合させ、推移モデル間の\textbf{絶対性}と\textbf{Lévy--Montague 反映定理}（第8章）を経て、Gödel の\textbf{構成可能宇宙 $L$}（第9章）を構築し、$\Con(\ZF) \implies \Con(\ZFC + \GCH + \text{Suslin 木の存在})$ を完全証明する。
+\end{outlookbox}

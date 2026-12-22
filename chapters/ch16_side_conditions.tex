@@ -1,0 +1,217 @@
+\chapter{側条件法（Side Conditions）}\label{ch:ch16}
+
+前章（\cref{ch:ch15}）では、可算初等部分モデル $M \elem H(\theta)$ に対して $(M, \Pbb)$-ジェネリック条件が存在するという条件によって\textbf{固有強制法}を定式化し、可算台反復（CS）による固有性保存を証明した。
+しかし、条件が $(M, \Pbb)$-ジェネリックであることを証明するたびにモデル $M$ の外側から複雑な融合列を構成するのは手間が大きく、また CS 反復は条件の台が可算であるため、$2^{\aleph_0} \ge \aleph_3$ のモデル構成や $\omega_2$ 上の有限条件強制法とは相性が悪い。
+
+Stevo Todorcevic が 1980 年代に創始し、Itay Neeman や John Krueger らが 2010 年代に大きく発展させた\textbf{側条件法}（forcing with side conditions）は、発想を劇的に転換する：「外側から $(M, \Pbb)$-ジェネリック条件を探すのではなく、\textbf{強制条件そのものの中に可算初等部分モデル $M \elem H(\theta)$ を有限個（側条件として）直接埋め込んでしまう}」のである\cite{neeman2014forcing,krueger2016forcing,foremankanamori2010}。
+本章では、\textbf{強固有性}（strong properness）の概念を軸に、Todorcevic の $\in$-鎖側条件法、Neeman の 2 型モデル列（可算モデルと推移モデルの混合側条件）、および Krueger の adequate sets の基礎理論を厳密に展開する。
+
+% ==============================================================================
+\section{強固有性と Todorcevic の \texorpdfstring{$\in$}{in}-鎖側条件法}\label{sec:ch16_strong_properness_todorcevic}
+
+まず、固有性よりも強く、側条件法において極めて自然に達成される\textbf{強固有性}と\textbf{剰余}（residue）を定義する。
+
+\begin{definition}[強ジェネリック条件・剰余・強固有強制法]\label{def:ch16_strongly_proper}
+\index{きょうじぇねりっくじょうけん@$(M, \Pbb)$-強ジェネリック条件 (strongly generic condition)}
+\index{じょうよ@剰余 (residue)}
+\index{きょうこゆうきょうせいほう@強固有強制法 (strongly proper forcing)}
+$(\Pbb, \le, \oneP)$ を強制半順序、$\theta$ を十分大きな正則基数（$\Pbb, \power(\Pbb) \in H(\theta)$）、$M \elem H(\theta)$ を $\Pbb \in M$ なる初等部分構造（典型的には可算、あるいは推移的）とする。
+\begin{enumerate}
+  \item 条件 $q \in \Pbb$ が\textbf{$(M, \Pbb)$-強ジェネリック条件}（$(M, \Pbb)$-strongly generic condition）であるとは、すべての拡張 $r \le q$ に対して、ある条件 $r|_M \in \Pbb \cap M$（$r$ の $M$ における\textbf{剰余}、residue）が存在し、
+  \[
+    \forall s \in \Pbb \cap M\,\bigl(s \le r|_M \implies s \compat_{\Pbb} r\bigr)
+  \]
+  が成り立つことをいう。
+  \item $\Pbb$ が\textbf{強固有}（strongly proper）であるとは、十分大きなすべての正則基数 $\theta$、$\Pbb \in M$ なるすべての可算初等部分構造 $M \elem H(\theta)$、および任意の $p \in \Pbb \cap M$ に対して、$q \le p$ なる $(M, \Pbb)$-強ジェネリック条件 $q \in \Pbb$ が存在することをいう。
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[強固有性 $\implies$ 固有性]\label{prop:ch16_strongly_proper_implies_proper}
+$M \elem H(\theta)$ を $\Pbb \in M$ なる可算初等部分構造とする。$q \in \Pbb$ が $(M, \Pbb)$-強ジェネリック条件ならば、$q$ は $(M, \Pbb)$-ジェネリック条件である。特に、すべての強固有強制半順序は固有である。
+\end{proposition}
+
+\begin{proof}
+$D \in M$ を $\Pbb$ の任意の稠密部分集合とし、任意の $r \le q$ をとる。
+強ジェネリック性により剰余 $r|_M \in \Pbb \cap M$ が存在する。
+$D \in M$ は $\Pbb$ で稠密かつ $M \elem H(\theta)$ であるから、ある $s \in D \cap M$ が存在して $s \le r|_M$ となる。
+剰余の性質より $s \compat_{\Pbb} r$ である。
+よって $D \cap M$ は $q$ の下で前稠密であり、\cref{prop:ch15_generic_cond_equiv}(2) により $q$ は $(M, \Pbb)$-ジェネリック条件である。
+\end{proof}
+
+次に、Todorcevic による最も純粋な側条件強制半順序——可算初等部分モデルの有限 $\in$-鎖——を定義し、その強固有性と崩壊作用を証明する。
+
+\begin{definition}[Todorcevic の $\in$-鎖側条件強制 $\Pbb_{\mathrm{SC}}(\theta)$]\label{def:ch16_todorcevic_sc}
+\index{そくじょうけんほう@側条件法 (forcing with side conditions)}
+\index{いんさ@$\in$-鎖側条件強制 ($\Pbb_{\mathrm{SC}}(\theta)$)}
+正則基数 $\theta \ge \omega_2$ に対し、\textbf{Todorcevic の純粋側条件強制} $\Pbb_{\mathrm{SC}}(\theta)$ とは、$H(\theta)$ の可算初等部分構造の有限集合 $p$ であって、$\in$ によって線形に順序付けられるもの（すなわち $p = \{M_0, M_1, \dots, M_{k-1}\}$ と並べて $M_0 \in M_1 \in \dots \in M_{k-1}$ となるもの；空集合も含む）の全体に、逆包含順序
+\[
+  p \le q \iff p \supseteq q
+\]
+と最大元 $\oneP = \emptyset$ を入れた強制半順序をいう。
+\end{definition}
+
+\begin{theorem}[Todorcevic 側条件強制の強固有性]\label{thm:ch16_todorcevic_strong_properness}
+正則基数 $\theta \ge \omega_2$ に対して次が成り立つ：
+\begin{enumerate}
+  \item $\Pbb_{\mathrm{SC}}(\theta)$ は強固有であり、特に $\omega_1$ および $\omega_1$ のすべての定常部分集合を保存する。
+  \item $G$ を $\Pbb_{\mathrm{SC}}(\theta)$ 上の $V$-ジェネリックフィルターとするとき、$\mathcal{C}_G = \bigcup G$ は $H(\theta)^V$ を被覆する $\in$-鎖であり、写像 $M \mapsto M \cap \omega_1$ は $\mathcal{C}_G$ から $\omega_1$ への単射を与える。したがって $V[G] \Models |H(\theta)^V| = \aleph_1$ である。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 十分大きな正則基数 $\theta^* > \theta$（$\Pbb_{\mathrm{SC}}(\theta) \in H(\theta^*)$）と、$\theta, \Pbb_{\mathrm{SC}}(\theta) \in M^*$ なる可算初等部分構造 $M^* \elem H(\theta^*)$、および $p \in \Pbb_{\mathrm{SC}}(\theta) \cap M^*$ をとる。
+$M = M^* \cap H(\theta)$ とおくと、$M \elem H(\theta)$ は可算初等部分構造である。
+$p \in M^*$ かつ $p$ は有限集合なので、$p$ のすべての元 $N \in p$ は $N \in M^* \cap H(\theta) = M$ を満たす。
+よって $q = p \cup \{M\}$ は有限 $\in$-鎖であり、$q \in \Pbb_{\mathrm{SC}}(\theta)$ かつ $q \le p$ である。
+
+$q$ が $(M^*, \Pbb_{\mathrm{SC}}(\theta))$-強ジェネリック条件であることを示す。任意の $r \le q$（すなわち $q \subseteq r$）をとる。
+$M \in r$ であり、$r$ は $\in$-鎖なので、$r$ の元は $r|_M := r \cap M = \{N \in r \mid N \in M\}$ と $\{N \in r \mid N = M \lor M \in N\}$ に分割される。
+$r|_M$ は $M$ の元の有限集合なので $r|_M \in M \subseteq M^*$、ゆえに $r|_M \in \Pbb_{\mathrm{SC}}(\theta) \cap M^*$ である。
+ここで $s \in \Pbb_{\mathrm{SC}}(\theta) \cap M^*$ を $s \le r|_M$（すなわち $r|_M \subseteq s$）なる任意の条件とする。
+$s \in M^*$ かつ $s$ は有限なので、すべての $N \in s$ に対し $N \in M$ である。
+また、$M$ は可算なので、$M \in K$ を満たすすべての $K \in r$（$K \elem H(\theta)$）に対して $M \subseteq K$ が成り立つ（$K$ 内に全射 $\omega \to M$ が存在し $\omega \subseteq K$ のため）。
+したがって任意の $N \in s$ と任意の $K \in r \setminus M$ に対し、$K = M$ なら $N \in M = K$、$M \in K$ なら $N \in M \subseteq K$ すなわち $N \in K$ である。
+ゆえに $s \cup r$ は有限 $\in$-鎖であり、$s \cup r \in \Pbb_{\mathrm{SC}}(\theta)$ かつ $s \cup r \le s, r$ となる。
+よって $s \compat r$ が示され、$q$ は $(M^*, \Pbb_{\mathrm{SC}}(\theta))$-強ジェネリック条件である。
+\cref{prop:ch16_strongly_proper_implies_proper} と \cref{prop:ch15_ccc_closed_proper}(4) より $\omega_1$ とその定常集合が保存される。
+
+(2) $G$ はフィルターなので、$\mathcal{C}_G = \bigcup G$ の任意の 2 元 $M, N$ は共通の条件 $p \in G$ に属し、$M \in N$ または $N \in M$（または $M = N$）を満たす。
+$M \in N$ かつ $M$ は可算なので、$M \cap \omega_1 \in N \cap \omega_1$ すなわち $M \cap \omega_1 < N \cap \omega_1$ である。
+よって $M \mapsto M \cap \omega_1$ は $\mathcal{C}_G$ から $\omega_1$ への単射であり、$|\mathcal{C}_G|^{V[G]} \le \aleph_1$ である。
+また任意の $x \in H(\theta)^V$ に対し、$D_x = \{p \in \Pbb_{\mathrm{SC}}(\theta) \mid \exists M \in p\,(x \in M)\}$ は稠密である（任意の $p$ に対し $p \cup \{x\} \subseteq M$ かつ $\max(p) \in M$ なる可算初等部分モデル $M \elem H(\theta)$ をとれば $p \cup \{M\} \in D_x$ かつ $p \cup \{M\} \le p$）。
+ゆえに $H(\theta)^V = \bigcup \mathcal{C}_G$ は高々 $\aleph_1$ 個の可算集合の和として $V[G]$ で濃度 $\aleph_1$ をもつ。
+\end{proof}
+
+% ==============================================================================
+\section{Neeman の 2 型モデル列側条件法}\label{sec:ch16_neeman_two_type}
+
+\cref{thm:ch16_todorcevic_strong_properness}(2) が示すように、すべての可算モデルを 1 本の $\in$-鎖に並べる純粋側条件強制 $\Pbb_{\mathrm{SC}}(\theta)$ は、$\omega_1$ を守りつつ $|H(\theta)|$ を $\aleph_1$ へ崩壊させる。
+では、$\omega_1$ と同時に大きな正則基数 $\kappa$（ひいては $\omega_2$）も保存し、さらに有限台に近い形で固有強制法を反復するにはどうすればよいだろうか。
+Itay Neeman（2014）は、側条件に\textbf{2 種類のモデル}——可算初等部分モデル（small models $\mathcal{S}$）と推移初等部分モデル（transitive models $\mathcal{T}$）——を混在させる\textbf{2 型モデル列側条件法}を考案し、この課題を鮮やかに解決した\cite{neeman2014forcing}。
+
+\begin{definition}[Neeman の 2 型モデル列側条件強制 $\Pbb_{\mathcal{S}, \mathcal{T}}$]\label{def:ch16_neeman_poset}
+\index{にがたもでるれつ@Neeman の 2 型モデル列 ($\Pbb_{\mathcal{S}, \mathcal{T}}$)}
+正則基数 $\kappa > \omega_2$ に対し、
+\begin{align*}
+  \mathcal{S} &= \bigl\{ M \elem H(\kappa) \mid |M| = \aleph_0 \bigr\}, \\
+  \mathcal{T} &= \bigl\{ W = H(\alpha) \mid \omega_2 \le \alpha < \kappa,\; \alpha \in \Reg,\; H(\alpha) \elem H(\kappa) \bigr\}
+\end{align*}
+とおく（$\mathcal{T}$ は $H(\kappa)$ で非有界、すなわち任意の $x \in H(\kappa)$ に対し $x \in W \in \mathcal{T}$ が存在すると仮定する）。
+任意の $N \in \mathcal{S}$ と任意の $W = H(\alpha) \in \mathcal{T}$ に対し、$\alpha \ge \omega_2$ は正則なので $|\tc(N \cap W)| < \alpha$、ゆえに $N \cap W \in W$ かつ $N \cap W \in \mathcal{S}$（$N \cap W \elem W \elem H(\kappa)$）であることに注意する。
+
+\textbf{Neeman の 2 型側条件強制} $\Pbb_{\mathcal{S}, \mathcal{T}}$ とは、$\mathcal{S} \cup \mathcal{T}$ の有限部分集合 $s$ であって次の 2 条件を満たすものの全体に、逆包含順序 $t \le s \iff t \supseteq s$（最大元 $\oneP = \emptyset$）を入れた強制半順序をいう：
+\begin{enumerate}
+  \item 関係 $\in \restr s$ の推移閉包 $\prec_s$ が $s$ 上の狭義線形順序をなす（すなわち $s$ の元は $P_0 \in P_1 \in \dots \in P_{k-1}$ の形の有限 $\in$-鎖に並べられるか、あるいは推移モデル $W \in s \cap \mathcal{T}$ を介して $P \in W \in Q$ により線形に順序付けられる）。
+  \item \textbf{交わり閉性}：任意の $N \in s \cap \mathcal{S}$ と任意の $W \in s \cap \mathcal{T}$ に対して、$W \prec_s N$ ならば $N \cap W \in s$ である。
+\end{enumerate}
+\end{definition}
+
+Neeman の 2 型側条件強制の驚異的な性質は、可算モデル $M \in \mathcal{S}$ と推移モデル $W \in \mathcal{T}$ の\emph{双方}に対して同時に強ジェネリック条件が存在し、しかも剰余がいずれも単純な切断 $r \cap M$・$r \cap W$ で与えられる点にある。
+
+\begin{theorem}[Neeman の 2 型強固有性定理]\label{thm:ch16_neeman_strong_properness}
+\cref{def:ch16_neeman_poset} の設定の下で、次が成り立つ：
+\begin{enumerate}
+  \item 任意の $M \in \mathcal{S}$ と任意の $s \in \Pbb_{\mathcal{S}, \mathcal{T}} \cap M$ に対して、
+  \[
+    q = s \cup \{M\} \cup \{M \cap W \mid W \in s \cap \mathcal{T}\}
+  \]
+  は $\Pbb_{\mathcal{S}, \mathcal{T}}$ に属し、$q \le s$ かつ $(M, \Pbb_{\mathcal{S}, \mathcal{T}})$-強ジェネリック条件である（$r \le q$ の剰余は $r|_M = r \cap M$）。
+  \item 任意の $W \in \mathcal{T}$ と任意の $s \in \Pbb_{\mathcal{S}, \mathcal{T}} \cap W$ に対して、$q = s \cup \{W\}$ は $\Pbb_{\mathcal{S}, \mathcal{T}}$ に属し、$q \le s$ かつ $(W, \Pbb_{\mathcal{S}, \mathcal{T}})$-強ジェネリック条件である（$r \le q$ の剰余は $r|_W = r \cap W$）。
+  \item したがって、$\Pbb_{\mathcal{S}, \mathcal{T}}$ は $\omega_1$ と $\kappa$ の双方を保存し、特に $V[G] \Models \kappa \in \Reg$ である。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(2) を先に証明する。$W \in \mathcal{T}$ と $s \in \Pbb_{\mathcal{S}, \mathcal{T}} \cap W$ をとる。
+$s$ は有限集合なので各 $P \in s$ に対し $P \in W$ であり、ゆえに $q = s \cup \{W\}$ 上で $P \prec_q W$ となって $\prec_q$ は狭義線形順序である。
+また $W \prec_q N$ なる $N \in q$ は存在しないので交わり閉性も保たれ、$q \in \Pbb_{\mathcal{S}, \mathcal{T}}$ である。
+
+次に $r \le q$（ゆえに $W \in r$）とし、$r|_W := r \cap W \in \Pbb_{\mathcal{S}, \mathcal{T}} \cap W$ を考える。
+任意の $t \in \Pbb_{\mathcal{S}, \mathcal{T}} \cap W$（$r \cap W \subseteq t$）に対し、$u = t \cup r$ が $\Pbb_{\mathcal{S}, \mathcal{T}}$ に属することを示す。
+\begin{itemize}
+  \item \textbf{線形順序性}：$t$ の全元 $P$ は $P \in W$ を満たし、$r \setminus W$ の全元 $Q$ は $Q = W$ または $W \prec_r Q$ を満たす。よって $P \in W \prec_r Q$ より $P \prec_u Q$ となり、$\prec_u$ は $u$ 上の狭義線形順序である（$t$ 内と $r \setminus W$ 内はそれぞれ線形順序）。
+  \item \textbf{交わり閉性}：$N \in u \cap \mathcal{S}$ と $W' \in u \cap \mathcal{T}$ が $W' \prec_u N$ を満たすとする。
+  両方が $t$ に属するか両方が $r$ に属するときは、$t, r \in \Pbb_{\mathcal{S}, \mathcal{T}}$ より $N \cap W' \in u$ である。
+  $N \in t$ かつ $W' \in r \setminus W$ は $N \in W \preceq_r W'$ より $W' \prec_u N$ に反するので起こらない。
+  残る場合は $W' \in t$ かつ $N \in r \setminus W$ である。このとき $W \in r \cap \mathcal{T}$ かつ $W \prec_r N$ なので、$r$ の交わり閉性から $N \cap W \in r \cap W \subseteq t$ である。
+  $t$ 上で $W'$ と $N \cap W$ は $\prec_t$-比較可能である：
+  もし $W' \prec_t N \cap W$ ならば、$t$ の交わり閉性より $(N \cap W) \cap W' = N \cap W' \in t \subseteq u$ である（$W' \in W$ かつ $W$ は推移的なので $W' \subseteq W$）。
+  もし $N \cap W \prec_t W'$ ならば、$W'$ は推移的なので $N \cap W \in W'$ かつ $N \cap W \subseteq W' \subseteq W$ であり、ゆえに $N \cap W' = N \cap W \in t \subseteq u$ である。
+\end{itemize}
+よって $u = t \cup r \in \Pbb_{\mathcal{S}, \mathcal{T}}$ かつ $u \le t, r$ であり、(2) が完全に証明された。
+
+(1) $M \in \mathcal{S}$ と $s \in \Pbb_{\mathcal{S}, \mathcal{T}} \cap M$ をとる。
+各 $W \in s \cap \mathcal{T}$ に対し、$s \cap W$ の全元 $P$ は $P \in M$ かつ $P \in W$ なので $P \in M \cap W$ であり、さらに \cref{def:ch16_neeman_poset} の注意より $M \cap W \in W$ である。
+したがって各 $M \cap W$ は $s \cap W$ の直上かつ $W$ の直下に位置し、$q = s \cup \{M\} \cup \{M \cap W \mid W \in s \cap \mathcal{T}\}$ は $\prec_q$ に関して狭義線形順序かつ交わり閉となる。
+
+次に $r \le q$（ゆえに $M \in r$）とし、$r|_M := r \cap M \in \Pbb_{\mathcal{S}, \mathcal{T}} \cap M$、および任意の $t \in \Pbb_{\mathcal{S}, \mathcal{T}} \cap M$（$r \cap M \subseteq t$）をとる。
+集合
+\[
+  u = t \cup r \cup \bigl\{ N \cap W' \mid N \in (r \setminus M) \cap \mathcal{S},\; W' \in t \cap \mathcal{T},\; W' \prec_{t \cup r} N \bigr\}
+\]
+を考える。$t$ の全元 $P$ は $P \in M$ であり、$r \setminus M$ の全元 $Q$ は $M \preceq_r Q$ を満たすから、$P \prec_{t \cup r} Q$ である。
+ここで $N \in (r \setminus M) \cap \mathcal{S}$ と $W' \in t \cap \mathcal{T}$ をとる。
+もし $M$ と $N$ の間に $W \in r \cap \mathcal{T}$（$M \prec_r W \prec_r N$）があれば、$W' \in M \in W$ かつ $N \cap W \in r \cap W$ により (2) の議論に帰着して $N \cap W'$ はすでに $t$ の元と一致するか $W'$ の直下に収まる。
+もし $M$ と $N$ の間に推移モデルがなければ $M \in N$ であり、$M$ は可算なので $M \subseteq N$ である。
+ゆえに $t$ の元 $P \in W'$ はすべて $P \in M \subseteq N$ すなわち $P \in N \cap W'$ を満たし、かつ $N \cap W' \in W'$ である。
+また $M \in N_1 \in N_2$（$N_1, N_2 \in (r \setminus M) \cap \mathcal{S}$）ならば $N_1 \subseteq N_2$ かつ $N_1 \cap W' \in N_2 \cap W' \in W'$ である。
+したがって新たに付け加えられた各 $N \cap W'$ は $t \cap W'$ の直上かつ $W'$ の直下に $\in$-鎖として整列し、$u$ は狭義線形順序 $\prec_u$ と交わり閉性を満たす。
+よって $u \in \Pbb_{\mathcal{S}, \mathcal{T}}$ かつ $u \le t, r$ となり、(1) が証明された。
+
+(3) (1) より $\Pbb_{\mathcal{S}, \mathcal{T}}$ は強固有なので $\omega_1$ を保存する。
+また $\kappa$ の正則性保存を示すため、背理法により $p \forces_{\Pbb_{\mathcal{S}, \mathcal{T}}} \text{「}\name{f} \colon \checkname{\mu} \to \checkname{\kappa} \text{ は共終である」}$（$\mu < \kappa$）と仮定する。
+$\mathcal{T}$ の非有界性から $p, \mu, \name{f}$ を含む推移モデル $W = H(\alpha) \in \mathcal{T}$（$\mu < \alpha < \kappa$）を選び、(2) により $(W, \Pbb_{\mathcal{S}, \mathcal{T}})$-強ジェネリック条件 $q = p \cup \{W\} \le p$ をとる。
+\cref{prop:ch16_strongly_proper_implies_proper} および \cref{prop:ch15_generic_cond_equiv}(3) と同様の論法（可算性を一切使わずに、任意の $D \in W$ 稠密集合に対し $D \cap W$ が $q$ の下で前稠密であることのみを用いる）により、各 $\xi < \mu$（$\xi \in W$）に対して $q \forces \name{f}(\checkname{\xi}) \in \checkname{W} \cap \checkname{\kappa} = \checkname{\alpha}$ が成り立つ。
+よって $q \forces \ran(\name{f}) \subseteq \checkname{\alpha} < \checkname{\kappa}$ となり、$\name{f}$ の共終性に矛盾する。したがって $\kappa$ は $V[G]$ でも正則基数である。
+\end{proof}
+
+\begin{remark}[Neeman による $\PFA$ の有限台型反復構成]\label{rem:ch16_neeman_pfa_iteration}
+\cref{thm:ch16_neeman_strong_properness} の最大の応用は、従来の可算台反復（CS）に代わって、$\Pbb_{\mathcal{S}, \mathcal{T}}$ のモデル列を骨格とする\textbf{有限条件の反復強制法}で固有強制法を反復できることである\cite{neeman2014forcing}。
+各条件は「2 型モデル列 $s \in \Pbb_{\mathcal{S}, \mathcal{T}}$」と「有限個の座標 $\alpha \in \dom(f)$ における強制条件 $f(\alpha)$（$s$ に含まれるモデルと整合的にデコレーションされたもの）」の組 $(s, f)$ から成る。
+この枠組みでは $\mathcal{T}$ のモデルが基数崩壊を防ぎ（$\kappa$ が新しい $\omega_2$ となる）、$\mathcal{S}$ のモデルが固有性を保証するため、Shelah の CS 反復定理を経由せずに $\PFA$ のモデルを構成でき、さらには $2^{\aleph_0} \ge \aleph_3$ との両立性研究にも道を開いた。
+\end{remark}
+
+% ==============================================================================
+\section{Krueger の adequate sets と \texorpdfstring{$\omega_2$}{omega2} 上の有限条件強制法}\label{sec:ch16_krueger_adequate}
+
+最後に、$\CH$ の下で $\omega_1$ と $\omega_2$ の双方を保存する $\omega_2$ 上の有限条件側条件法——John Krueger（2016）の \textbf{adequate sets}（適切集合）の枠組み——の核となるアイデアを紹介する\cite{krueger2016forcing}。
+\cref{thm:ch16_todorcevic_strong_properness}(2) で見たように、同じ高さ $M \cap \omega_1 = N \cap \omega_1$ をもつ 2 つの可算モデル $M, N \elem H(\omega_2)$ は 1 本の $\in$-鎖には同居できない。
+Krueger の着想は、「$\in$-鎖の代わりに、同じ高さ $M \cap \omega_1 = N \cap \omega_1$ のモデル同士が\emph{横に並んで同居する}ことを許し、その代償として交わり点（比較点）の位置に組合せ的条件を課す」ことである。
+
+\begin{definition}[比較点と適切集合（adequate set）]\label{def:ch16_adequate_sets}
+\index{てきせつしゅうごう@適切集合 (adequate set)}
+$\CH$ を仮定し、$\Lambda = \{\beta < \omega_2 \mid \cf(\beta) = \omega_1\}$ とおく。
+$H(\omega_2)$ の可算初等部分モデルの集合に対し、任意の 2 つのモデル $M, N \elem H(\omega_2)$ の\textbf{比較点}（comparison point）を
+\[
+  \beta(M, N) = \sup\bigl(M \cap N \cap \omega_2\bigr)
+\]
+と定義する。また $M \elem H(\omega_2)$ の有限集合 $A$ が\textbf{適切集合}（adequate set）であるとは、$A$ の任意の相異なる 2 元 $M, N \in A$ に対して、次が成り立つことをいう：
+\begin{enumerate}
+  \item もし $M \cap \omega_1 < N \cap \omega_1$ ならば、$\beta(M, N) \in \Lambda$ または $M \cap \omega_2 \subseteq N \cap \omega_2$（より正確には、$M \cap \omega_2 \not\subseteq N \cap \omega_2$ かつ $(N \cap \Lambda) \setminus (\beta(M, N) + 1) \neq \emptyset$ であるとき、$\beta(M, N) < \min((N \cap \Lambda) \setminus (\beta(M, N) + 1))$ として比較点の上方で $N$ の $\Lambda$-切片が分離される）。
+  \item もし $M \cap \omega_1 = N \cap \omega_1$ ならば、$\beta(M, N) \in \Lambda$（すなわち $M$ と $N$ の $\omega_2$ 上の共通部分は $\cf = \omega_1$ の極限順序数の下に分離される）か、または $M \cap N \cap \omega_2 = \emptyset$ である。
+\end{enumerate}
+\end{definition}
+
+適切集合を側条件に用いると、$\Delta$-システム補題と組み合わせた次の\textbf{合併補題}により、$\omega_1$ 保存（強固有性）と $\aleph_2$-c.c.（ゆえに $\omega_2$ 以上の全基数保存）が同時に達成される。
+
+\begin{proposition}[$\CH$ 下での可算モデル族の $\Delta$-システム分離]\label{prop:ch16_adequate_amalgamation}
+$\CH$ を仮定する。$H(\omega_2)$ の可算初等部分モデルの有限集合の族 $\{A_\xi \mid \xi < \omega_2\}$ が与えられたとき、濃度 $\aleph_2$ の部分集合 $S \subseteq \omega_2$、有限の根 $R$、および可算集合 $r_0 \subseteq \omega_2$ が存在して、相異なる $\xi < \eta$ in $S$ に対して次が成り立つ：
+\begin{enumerate}
+  \item $A_\xi \cap A_\eta = R$；
+  \item $\alpha_\xi := \sup\{\sup(M \cap \omega_2) \mid M \in A_\xi\}$ とおくとき、任意の $M \in A_\xi \setminus R$ と任意の $N \in A_\eta \setminus R$ に対して $M \cap N \cap \omega_2 \subseteq r_0$ が成り立ち、さらに $(N \cap \omega_2) \setminus r_0 \neq \emptyset$ である限り $\alpha_\xi < \min((N \cap \omega_2) \setminus r_0)$ を満たす（特に $\sup(M \cap N \cap \omega_2) \le \sup(r_0)$ となり、交わりは共通の可算な根 $r_0$ の内部に固定される）。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+各 $A_\xi$ は有限集合であり、$\omega_2$ は正則基数かつ $\aleph_1^{<\omega} = \aleph_1 < \aleph_2$ なので、有限集合版の $\Delta$-システム補題（\cref{thm:ch07_delta_system}）により、濃度 $\aleph_2$ の $S_1 \subseteq \omega_2$ と根 $R$ が存在して、相異なる $\xi, \eta \in S_1$ に対し $A_\xi \cap A_\eta = R$ である。
+さらに $H(\omega_2)$ の連続増加分解 $\langle H_\gamma \mid \gamma < \omega_2 \rangle$（各 $|H_\gamma| = \aleph_1$ かつ $\gamma \in \Lambda \implies H_\gamma \cap \omega_2 = \gamma$）を固定する（$\CH$ より $|H(\omega_2)| = 2^{\aleph_1}$ ではなく、各 $\gamma < \omega_2$ に対する可算部分集合の個数が $\aleph_1^{\aleph_0} = \aleph_1$ なので $H(\omega_2) = \bigcup_{\gamma < \omega_2} H_\gamma$ と分解できる）。
+各 $\xi \in S_1$ に対し $B_\xi = \bigcup \{M \cap \omega_2 \mid M \in A_\xi\}$ は $\omega_2$ の可算部分集合である。
+$\CH$ より任意の $\alpha < \omega_2$ に対して $|\alpha|^{<\omega_1} \le \aleph_1^{\aleph_0} = \aleph_1 < \omega_2$ であるから、一般正則基数版の $\Delta$-システム補題（\cref{thm:ch07_delta_system}、$\kappa = \omega_1, \theta = \omega_2$）を族 $\{B_\xi \mid \xi \in S_1\}$ に適用すると、濃度 $\aleph_2$ の $S_2 \subseteq S_1$ と可算な根 $r_0 \subseteq \omega_2$ が存在して、相異なる $\xi, \eta \in S_2$ に対し $B_\xi \cap B_\eta = r_0$ となる。
+さらに $\omega_2$ の正則性により、帰納的に $S \subseteq S_2$（$|S| = \aleph_2$）を、$\xi < \eta$ in $S$ かつ $B_\eta \setminus r_0 \neq \emptyset$ ならば $\alpha_\xi < \min(B_\eta \setminus r_0)$ となるように選び出せる（各 $\xi$ に対し $\alpha_\xi < \omega_2$ であり、$\{B_\eta \setminus r_0 \mid \eta \in S_2\}$ は互いに素な集合族ゆえ、$\alpha_\xi$ 以下の元を含む $\eta \in S_2$ は高々 $|\alpha_\xi + 1| \le \aleph_1$ 個しかない）。
+この $S$ において (1) と (2) の双方が成立する（$r_0$ を含む初期切片の上で $A_\xi \setminus R$ と $A_\eta \setminus R$ の交わりはすべて $r_0$ に収まり、特に同じ高さのモデル同士は根 $r_0$ より上で完全に分離される）。
+\end{proof}
+
+\begin{outlookbox}{第17章・第18章への展望}
+本章の側条件法は、強制条件に初等部分モデルを有限個埋め込むことで強固有性と基数保存を透明に制御する現代的技法であった。
+次章（第 17 章）では、まったく異なる角度から基数を守りつつ共終数だけを変化させる古典的かつ現代的な技法——\textbf{Prikry 型強制法}（正規超フィルター仮定下の Prikry 補題・Mathias 特徴づけ・Magidor/Radin 強制法）——を完全証明し、続く第 18 章で強制法公理 $\PFA, \MM, \MMpp$ と Woodin の公理 $(*)$ へ到達する。
+\end{outlookbox}

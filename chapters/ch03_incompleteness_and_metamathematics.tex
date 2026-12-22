@@ -1,0 +1,464 @@
+\chapter{不完全性定理とメタ数学の基礎}
+\label{ch:ch03}
+
+第2章の\cref{thm:ch02_completeness}（Gödel の完全性定理）は、一階述語論理の演繹体系そのものが「すべてのモデルで真な文を残らず証明できる」という意味で完全であることを示した。それでは、一階述語論理の上で自然数論（Peano 算術 $\PA$）や集合論（$\ZFC$）のような特定の数学的公理系 $T$ を書き下したとき、$T$ の公理だけで「標準モデルで真な文をすべて証明する」ことはできるだろうか。
+
+1931 年に Kurt Gödel が証明した\textbf{不完全性定理}は、この問いに対して決定的な「否」を突きつける。自然数の加法と乗法を十分に扱える無矛盾かつ実効的に公理化された理論 $T$ には、必ず $T \nProves \sigma$ かつ $T \nProves \neg\sigma$（ここで $T \nProves \varphi$ は $T \Proves \varphi$ でないことを表す）となる\textbf{決定不能文}\index{けっていふのうぶん@決定不能文} $\sigma$ が存在し（第一不完全性定理）、さらに $T$ 自身の無矛盾性を述べる文 $\Con(T)$ さえも $T$ の中では証明できない（第二不完全性定理）。本章では、Robinson 算術 $Q$ と Peano 算術 $\PA$、原始再帰関数の表現可能性、Gödel 数化、対角線補題、Tarski の真理定義不可能性定理を経て、Gödel--Rosser の第一不完全性定理および Löb の定理・第二不完全性定理を厳密に構築する\cite{godel1931,olp2026ic,smith2013godel,enderton2001logic,kurahashi_incomp}。
+
+% ==============================================================================
+\section{算術の言語・Robinson 算術 \texorpdfstring{$Q$}{Q}・Peano 算術 \texorpdfstring{$\PA$}{PA}}
+\label{sec:ch03_arithmetic_Q_PA}
+% ==============================================================================
+
+形式言語の記号列や形式証明を自然数の計算として取り扱うため、まず自然数の加法・乗法を記述する最小限の一階言語と、2 つの基本公理系（$Q$ と $\PA$）を定義する。
+
+\begin{definition}[算術の言語・標準モデル・数項]\label{def:ch03_lang_ar_numerals}
+\begin{enumerate}
+  \item \textbf{算術の言語}\index{さんじゅつのげんご@算術の言語} $\LangAr = (0, S, +, \cdot)$ とは、定数記号 $0$、$1$ 項関数記号 $S$（後者関数）、$2$ 項関数記号 $+, \cdot$ からなり、関係記号を持たない可算一階言語である。
+  \item 自然数集合 $\mathbb{N} = \{0, 1, 2, \dots\}$ に通常の $0$、後者写像 $n \mapsto n+1$、加法 $+$、乗法 $\cdot$ を与えた $\LangAr$-構造 $\Nfrak = (\mathbb{N}, 0, S, +, \cdot)$ を\textbf{算術の標準モデル}\index{ひょうじゅんもでる@標準モデル}と呼ぶ。
+  \item 各自然数 $n \in \mathbb{N}$ に対応する閉項 $\numeral{n} \in \Term_0(\LangAr)$（\textbf{数項}\index{すうこう@数項}、numeral）を $n$ に関する帰納法で
+  \[
+    \numeral{0} \equiv 0, \qquad \numeral{n+1} \equiv S(\numeral{n})
+  \]
+  と定義する。標準モデルにおいては $(\numeral{n})^{\Nfrak} = n$ である。
+  \item 任意の項 $t_1, t_2 \in \Term(\LangAr)$ に対し、順序の省略記法を（$z$ を $t_1, t_2$ に現れない変数として）
+  \[
+    (t_1 \le t_2) \;\equiv\; \exists z\,(z + t_1 = t_2), \qquad
+    (t_1 < t_2) \;\equiv\; (t_1 \le t_2 \land t_1 \neq t_2)
+  \]
+  と定める。
+\end{enumerate}
+\end{definition}
+
+なお、本章では誤解のない範囲で $S(x)$ を単に $Sx$、$t_1 \neq t_2$ を $\neg(t_1 = t_2)$ と略記し、論理式 $\varphi$ の自由変数が $x_1, \dots, x_k$ に含まれることを明示するとき $\varphi(x_1, \dots, x_k)$ と書き、各 $x_i$ に閉項 $t_i$ を順に代入した結果を $\varphi(t_1, \dots, t_k)$ と記す。
+
+\begin{definition}[Robinson 算術 $Q$ と Peano 算術 $\PA$]\label{def:ch03_robinson_Q_and_PA}
+\begin{enumerate}
+  \item \textbf{Robinson 算術}\index{ろびんそんさんじゅつ@Robinson 算術} $Q \subseteq \Sent(\LangAr)$ とは、次の 7 つの文（各変数を全称閉包したもの）からなる有限公理系である：
+  \begin{enumerate}
+    \item[\textbf{(Q1)}] $\forall x\,(S(x) \neq 0)$
+    \item[\textbf{(Q2)}] $\forall x\,\forall y\,(S(x) = S(y) \to x = y)$
+    \item[\textbf{(Q3)}] $\forall x\,(x \neq 0 \to \exists y\,(x = S(y)))$
+    \item[\textbf{(Q4)}] $\forall x\,(x + 0 = x)$
+    \item[\textbf{(Q5)}] $\forall x\,\forall y\,(x + S(y) = S(x + y))$
+    \item[\textbf{(Q6)}] $\forall x\,(x \cdot 0 = 0)$
+    \item[\textbf{(Q7)}] $\forall x\,\forall y\,(x \cdot S(y) = (x \cdot y) + x)$
+  \end{enumerate}
+  \item \textbf{Peano 算術}\index{ぺあのさんじゅつ@Peano 算術} $\PA \subseteq \Sent(\LangAr)$ とは、公理 (Q1), (Q2), (Q4)–(Q7) に加え、任意の論理式 $\varphi(x, y_1, \dots, y_k) \in \Fml(\LangAr)$ に対する次の\textbf{帰納法公理図式}\index{きのうほうこうりずしき@帰納法公理図式} \textbf{(Ind)} のすべてのインスタンスからなる公理系である：
+  \[
+    \forall y_1 \cdots \forall y_k\,\Bigl(\bigl(\varphi(0, \vec{y}) \land \forall x\,(\varphi(x, \vec{y}) \to \varphi(S(x), \vec{y}))\bigr) \to \forall x\,\varphi(x, \vec{y})\Bigr).
+  \]
+\end{enumerate}
+\end{definition}
+
+$\PA$ は帰納法公理図式を $\varphi(x) \equiv (x = 0 \lor \exists y\,(x = S(y)))$ に適用すれば、$\varphi(0)$ が $0 = 0$ より成立し、任意の $x$ について $\varphi(S(x))$ が $y = x$ を証人として成立するため、直ちに $\PA \Proves \text{(Q3)}$ である。したがって $\PA$ のすべての定理は $Q$ の定理を含み（$\PA \supseteq Q$ の意味で $Q$ の拡大理論であり）、さらに標準モデル $\Nfrak$ は $Q$ と $\PA$ の双方のモデルである。
+
+一見すると極めて弱い有限公理系 $Q$ には結合法則も交換法則も含まれていないが、具体的な数項 $\numeral{n}$ に関する基本算術と順序比較は $Q$ だけで完全に証明できる。
+
+\begin{lemma}[$Q$ における数項の基本性質]\label{lem:ch03_Q_basic_facts}
+任意の自然数 $m, n \in \mathbb{N}$ に対し、以下がすべて $Q$ で証明可能である：
+\begin{enumerate}
+  \item $Q \Proves \numeral{m} + \numeral{n} = \numeral{m+n}$ および $Q \Proves \numeral{m} \cdot \numeral{n} = \numeral{m \cdot n}$。
+  \item $m \neq n$ ならば $Q \Proves \numeral{m} \neq \numeral{n}$。
+  \item $Q \Proves \forall z\,(S(z) + \numeral{n} = S(z + \numeral{n}))$。ゆえに $m \le n$ ならば $Q \Proves \forall w\,(\numeral{n} \le w \to \numeral{m} \le w)$。
+  \item $Q \Proves \forall x\,\bigl(x \le \numeral{n} \leftrightarrow (x = \numeral{0} \lor x = \numeral{1} \lor \dots \lor x = \numeral{n})\bigr)$。
+  \item $Q \Proves \forall x\,(x \le \numeral{n} \lor \numeral{n} \le x)$。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+第2章の完全性定理（\cref{thm:ch02_completeness}(2)）により、$Q \Proves \sigma$ を示すことは、$Q$ の任意のモデル $\Mfrak \Models Q$ において $\Mfrak \Models \sigma$ を示すことと同値である。以下では $Q$ の任意のモデル $\Mfrak$ を固定し、$\Mfrak$ 内で (Q1)–(Q7) のみを用いて各主張を検証する（なお $\Mfrak$ 内での数項 $\numeral{n}^{\Mfrak}$ も混同の恐れがない限り $\numeral{n}$ と書く）。
+
+(1) $n$ に関するメタ帰納法で示す。$n = 0$ のとき、(Q4) より $\numeral{m} + \numeral{0} = \numeral{m} = \numeral{m+0}$、(Q6) より $\numeral{m} \cdot \numeral{0} = \numeral{0} = \numeral{m \cdot 0}$ である。$n$ で成り立つと仮定すると、(Q5) と帰納法の仮定より
+\[
+  \numeral{m} + \numeral{n+1} = \numeral{m} + S(\numeral{n}) = S(\numeral{m} + \numeral{n}) = S(\numeral{m+n}) = \numeral{m+n+1}
+\]
+であり、(Q7) と帰納法の仮定および今示した加法の結果より
+\[
+  \numeral{m} \cdot \numeral{n+1} = \numeral{m} \cdot S(\numeral{n}) = (\numeral{m} \cdot \numeral{n}) + \numeral{m} = \numeral{m \cdot n} + \numeral{m} = \numeral{m \cdot n + m} = \numeral{m(n+1)}
+\]
+を得る。
+
+(2) $m$ に関するメタ帰納法で「すべての $n \neq m$ で $\numeral{m} \neq \numeral{n}$」を示す。$m = 0$ のとき $n \ge 1$ ゆえ $\numeral{n} = S(\numeral{n-1})$ であり、(Q1) より $\numeral{n} \neq \numeral{0}$ である。$m = k + 1$ のとき、$n = 0$ なら (Q1) より $S(\numeral{k}) \neq 0$ である。$n = j + 1$（$j \neq k$）なら、もし $S(\numeral{k}) = S(\numeral{j})$ であれば (Q2) より $\numeral{k} = \numeral{j}$ となり帰納法の仮定に矛盾する。よって $\numeral{m} \neq \numeral{n}$ である。
+
+(3) 前半を $n$ に関するメタ帰納法で示す。$n = 0$ のとき、(Q4) より任意の $z \in M$ で $S(z) + 0 = S(z) = S(z + 0)$ である。$n$ で成り立つと仮定すると、(Q5) と帰納法の仮定より
+\[
+  S(z) + \numeral{n+1} = S(z) + S(\numeral{n}) = S(S(z) + \numeral{n}) = S(S(z + \numeral{n})) = S(z + S(\numeral{n})) = S(z + \numeral{n+1})
+\]
+である。後半は $k = n - m \in \mathbb{N}$ に関するメタ帰納法で示す。$k = 0$（すなわち $m = n$）のときは $\numeral{m} \le w \to \numeral{m} \le w$ が恒真ゆえ成立する。$n = r + 1$ に対して $\numeral{r+1} \le w$ とすると、ある $z \in M$ で $z + S(\numeral{r}) = w$ である。(Q5) と前半より $w = S(z + \numeral{r}) = S(z) + \numeral{r}$ となるから、$S(z)$ を証人として $\numeral{r} \le w$ を得る。これを $n - m$ 回繰り返せば $\numeral{m} \le w$ を得る。
+
+(4) （$\Leftarrow$）$x = \numeral{k}$（$0 \le k \le n$）とすると、$z = \numeral{n-k}$ に対し (1) より $\numeral{n-k} + \numeral{k} = \numeral{n}$ ゆえ $x \le \numeral{n}$ である。
+（$\Rightarrow$）$n$ に関するメタ帰納法で示す。$n = 0$ のとき $x \le \numeral{0}$ すなわち $z + x = 0$ とする。もし $x \neq 0$ ならば (Q3) より $x = S(y)$ となる $y$ が存在し、(Q5) より $0 = z + S(y) = S(z + y)$ となって (Q1) に矛盾する。よって $x = \numeral{0}$ である。$n$ で成り立つと仮定し、$x \le \numeral{n+1}$ すなわち $z + x = S(\numeral{n})$ とする。$x = 0$ なら $x = \numeral{0}$ で成立する。$x \neq 0$ なら (Q3) より $x = S(y)$ となる $y$ が存在し、(Q5) より $S(z + y) = z + S(y) = S(\numeral{n})$、したがって (Q2) より $z + y = \numeral{n}$ すなわち $y \le \numeral{n}$ である。帰納法の仮定より $y = \numeral{0} \lor \dots \lor y = \numeral{n}$ ゆえ $x = S(y) = \numeral{1} \lor \dots \lor x = \numeral{n+1}$ を得る。
+
+(5) $n$ に関するメタ帰納法で示す。$n = 0$ のとき、任意の $x \in M$ に対し (Q4) より $x + 0 = x$ ゆえ $z = x$ を証人として $\numeral{0} \le x$ が成り立つ。$n$ で成り立つと仮定し、任意の $x \in M$ をとる。$x = 0$ ならば (4) より $x \le \numeral{n+1}$ である。$x \neq 0$ ならば (Q3) より $x = S(y)$ となる $y \in M$ が存在する。帰納法の仮定より $y \le \numeral{n}$ または $\numeral{n} \le y$ である。
+\begin{itemize}
+  \item $y \le \numeral{n}$ のとき：ある $z$ で $z + y = \numeral{n}$ ゆえ (Q5) より $z + x = z + S(y) = S(z + y) = S(\numeral{n}) = \numeral{n+1}$、すなわち $x \le \numeral{n+1}$ である。
+  \item $\numeral{n} \le y$ のとき：ある $z$ で $z + \numeral{n} = y$ ゆえ (Q5) より $z + \numeral{n+1} = z + S(\numeral{n}) = S(z + \numeral{n}) = S(y) = x$、すなわち $\numeral{n+1} \le x$ である。
+\end{itemize}
+以上によりすべての $x \in M$ で $x \le \numeral{n+1} \lor \numeral{n+1} \le x$ が成り立つ。
+\end{proof}
+
+% ==============================================================================
+\section{原始再帰関数・\texorpdfstring{$\Sigma_1$}{Sigma1} 論理式・表現可能性}
+\label{sec:ch03_prim_rec_representability}
+% ==============================================================================
+
+論理式の構成や形式証明の正当性検査のような機械的手続きを算術の内部で表現するため、基本的な計算可能関数のクラスである\textbf{原始再帰関数}と、それを $Q$ 内で正確に表現するための\textbf{$\Sigma_1$ 論理式}を導入する。
+
+\begin{definition}[原始再帰関数と原始再帰関係]\label{def:ch03_prim_rec}
+$\mathbb{N}^k \to \mathbb{N}$ の形の関数（$k \ge 1$）のクラスのうち、次の 3 種の\textbf{初期関数}を含み、\textbf{合成}および\textbf{原始再帰}の 2 操作について閉じた最小のクラスを\textbf{原始再帰関数}\index{げんしさいきかんすう@原始再帰関数}のクラスと呼ぶ：
+\begin{enumerate}
+  \item \textbf{初期関数}：零関数 $Z(x) = 0$、後者関数 $S(x) = x + 1$、射影関数 $P^k_i(x_1, \dots, x_k) = x_i$（$1 \le i \le k$）。
+  \item \textbf{合成}：$g_1, \dots, g_m \colon \mathbb{N}^k \to \mathbb{N}$ と $h \colon \mathbb{N}^m \to \mathbb{N}$ が原始再帰関数ならば、$f(\vec{x}) = h(g_1(\vec{x}), \dots, g_m(\vec{x}))$ も原始再帰関数である。
+  \item \textbf{原始再帰}：$g \colon \mathbb{N}^k \to \mathbb{N}$ と $h \colon \mathbb{N}^{k+2} \to \mathbb{N}$ が原始再帰関数ならば、
+  \[
+    f(\vec{x}, 0) = g(\vec{x}), \qquad f(\vec{x}, y + 1) = h(\vec{x}, y, f(\vec{x}, y))
+  \]
+  により一意に定まる関数 $f \colon \mathbb{N}^{k+1} \to \mathbb{N}$ も原始再帰関数である（$k = 0$ の場合 $f(0) = c \in \mathbb{N}$、$f(y+1) = h(y, f(y))$ も含む）。
+\end{enumerate}
+関係 $R \subseteq \mathbb{N}^k$ の特性関数 $\chi_R(\vec{x}) = 1$（$\vec{x} \in R$ のとき）、$0$（$\vec{x} \notin R$ のとき）が原始再帰関数であるとき、$R$ を\textbf{原始再帰関係}\index{げんしさいきかんけい@原始再帰関係}という。
+\end{definition}
+
+\begin{definition}[$\Delta_0$ 論理式・$\Sigma_1$ 論理式・表現可能性]\label{def:ch03_sigma1_representability}
+\begin{enumerate}
+  \item 項 $t \in \Term(\LangAr)$ と $x \notin \Var(t)$ に対し、\textbf{有界量化子}\index{ゆうかいりょうかし@有界量化子}を
+  \[
+    (\forall x \le t\,\varphi) \;\equiv\; \forall x\,(x \le t \to \varphi), \qquad
+    (\exists x \le t\,\varphi) \;\equiv\; \exists x\,(x \le t \land \varphi)
+  \]
+  と定める（$\forall x < t$, $\exists x < t$ も同様に定める）。
+  \item \textbf{$\Delta_0$ 論理式}（\textbf{有界論理式}\index{ゆうかいろんりしき@有界論理式}）の集合を、原子論理式から出発し、$\neg, \to$ および有界量化子 $\forall x \le t, \exists x \le t$（$x \notin \Var(t)$）のみによって生成される論理式の最小の集合と定義する（なお $t_1 \le t_2$ は $x \notin \Var(t_1) \cup \Var(t_2)$ をとれば $\Delta_0$ 論理式 $\exists x \le t_2\,(x = t_1)$ と一階論理的に同値であり、ゆえに $t_1 < t_2$ や $\forall x < t\,\varphi \equiv \forall x \le t\,(x \neq t \to \varphi)$、$\exists x < t\,\varphi \equiv \exists x \le t\,(x \neq t \land \varphi)$ も $\Delta_0$ 論理式と同値である）。
+  \item $\Delta_0$ 論理式 $\psi$ の前に有限個（$0$ 個以上）の存在量化子 $\exists y_1 \cdots \exists y_m$ を冠した形の論理式 $\exists y_1 \cdots \exists y_m\,\psi$ を\textbf{$\Sigma_1$ 論理式}\index{しぐま1ろんりしき@$\Sigma_1$ 論理式}と呼ぶ。
+  \item $T \subseteq \Sent(\LangAr)$ を理論とする。関係 $R \subseteq \mathbb{N}^k$ が $T$ で\textbf{表現可能}\index{ひょうげんかのうせい@表現可能性}（representable）であるとは、論理式 $\varphi(x_1, \dots, x_k) \in \Fml(\LangAr)$ が存在して、すべての $(n_1, \dots, n_k) \in \mathbb{N}^k$ に対し
+  \begin{align*}
+    (n_1, \dots, n_k) \in R &\implies T \Proves \varphi(\numeral{n_1}, \dots, \numeral{n_k}), \\
+    (n_1, \dots, n_k) \notin R &\implies T \Proves \neg\varphi(\numeral{n_1}, \dots, \numeral{n_k})
+  \end{align*}
+  が成り立つことをいう。また、関数 $f \colon \mathbb{N}^k \to \mathbb{N}$ が $T$ で\textbf{表現可能}であるとは、論理式 $\varphi(x_1, \dots, x_k, y) \in \Fml(\LangAr)$ が存在して、すべての $(n_1, \dots, n_k) \in \mathbb{N}^k$ に対し
+  \[
+    T \Proves \forall y\,\bigl(\varphi(\numeral{n_1}, \dots, \numeral{n_k}, y) \leftrightarrow y = \numeral{f(n_1, \dots, n_k)}\bigr)
+  \]
+  が成り立つことをいう。
+\end{enumerate}
+\end{definition}
+
+$Q$ が真な $\Sigma_1$ 文をすべて証明できること（\textbf{$\Sigma_1$-完全性}）を確認する。
+
+\begin{theorem}[$Q$ の $\Sigma_1$-完全性]\label{thm:ch03_sigma1_completeness}
+\index{しぐま1かんぜんせい@$\Sigma_1$-完全性}
+\begin{enumerate}
+  \item 任意の $\Delta_0$ 文 $\sigma \in \Sent(\LangAr)$ に対し、$\Nfrak \Models \sigma$ ならば $Q \Proves \sigma$ であり、$\Nfrak \not\Models \sigma$ ならば $Q \Proves \neg\sigma$ である。
+  \item 任意の $\Sigma_1$ 文 $\sigma \in \Sent(\LangAr)$ に対し、$\Nfrak \Models \sigma$ ならば $Q \Proves \sigma$ である。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+まず、任意の閉項 $t \in \Term_0(\LangAr)$ に対し、$n = t^{\Nfrak} \in \mathbb{N}$ とおくと $Q \Proves t = \numeral{n}$ であることを $t$ の構造帰納法で確認する：$t = 0$ なら $0 = \numeral{0}$、$t = S(u)$ なら帰納法の仮定 $Q \Proves u = \numeral{u^{\Nfrak}}$ より $Q \Proves S(u) = S(\numeral{u^{\Nfrak}}) = \numeral{u^{\Nfrak}+1}$、$t = u_1 + u_2$ および $t = u_1 \cdot u_2$ の場合は帰納法の仮定と\cref{lem:ch03_Q_basic_facts}(1) より直ちに従う。
+
+(1) $\Delta_0$ 文 $\sigma$ の構成に関する帰納法で示す。
+\begin{itemize}
+  \item 原子文 $\sigma = (t_1 = t_2)$ のとき：$m = t_1^{\Nfrak}$, $n = t_2^{\Nfrak}$ とおくと $Q \Proves t_1 = \numeral{m}$ かつ $Q \Proves t_2 = \numeral{n}$ である。$\Nfrak \Models (t_1 = t_2)$ なら $m = n$ ゆえ $Q \Proves t_1 = t_2$ であり、$\Nfrak \not\Models (t_1 = t_2)$ なら $m \neq n$ ゆえ\cref{lem:ch03_Q_basic_facts}(2) より $Q \Proves \numeral{m} \neq \numeral{n}$ したがって $Q \Proves \neg(t_1 = t_2)$ である。
+  \item $\sigma = (\neg \psi)$ および $\sigma = (\psi_1 \to \psi_2)$ のとき：帰納法の仮定と命題論理の導出（\cref{thm:ch02_completeness}(2) により任意の $Q$-モデルで検証すれば十分）から直ちに従う。
+  \item $\sigma = (\forall x \le t\,\psi(x))$ のとき：$n = t^{\Nfrak}$ とおくと $Q \Proves t = \numeral{n}$ である。$\Nfrak \Models \sigma$ ならばすべての $k \in \{0, \dots, n\}$ で $\Nfrak \Models \psi(\numeral{k})$ ゆえ帰納法の仮定より $Q \Proves \psi(\numeral{k})$ である。\cref{lem:ch03_Q_basic_facts}(4) より $Q \Proves x \le \numeral{n} \to (x = \numeral{0} \lor \dots \lor x = \numeral{n})$ なので、$Q$ の任意のモデルで $x \le t$ ならば $x = \numeral{k}$ のいずれかとなり $\psi(x)$ が成り立つ。よって $Q \Proves \forall x \le t\,\psi(x)$ である。逆に $\Nfrak \not\Models \sigma$ ならばある $k \le n$ で $\Nfrak \not\Models \psi(\numeral{k})$ ゆえ帰納法の仮定より $Q \Proves \neg\psi(\numeral{k})$ であり、\cref{lem:ch03_Q_basic_facts}(4) より $Q \Proves \numeral{k} \le t$ であるから、$Q \Proves \neg(\forall x \le t\,\psi(x))$ を得る。
+  \item $\sigma = (\exists x \le t\,\psi(x))$ のとき：$\exists x \le t\,\psi$ は $\neg\forall x \le t\,\neg\psi$ と論理同値であり、$\forall x \le t$ の場合と否定の規則から直ちに従う。
+\end{itemize}
+
+(2) $\sigma = \exists y_1 \cdots \exists y_m\,\psi(y_1, \dots, y_m)$（$\psi$ は $\Delta_0$）が $\Nfrak \Models \sigma$ を満たすとき、ある $n_1, \dots, n_m \in \mathbb{N}$ が存在して $\Nfrak \Models \psi(\numeral{n_1}, \dots, \numeral{n_m})$ である。(1) より $Q \Proves \psi(\numeral{n_1}, \dots, \numeral{n_m})$ であり、第1章の量化公理 (Q1)（$\forall y\,\neg\theta \to \neg\theta[t/y]$）の対偶と二重否定除去から得られる存在導入 $\theta[t/y] \to \exists y\,\theta$ を $m$ 回適用すれば $Q \Proves \sigma$ を得る。
+\end{proof}
+
+原始再帰の定義では、任意の長さ $n$ の計算履歴 $(a_0, a_1, \dots, a_n)$ をただ 2 個の自然数 $(c, d)$ に符号化する必要がある。これを実現するのが\textbf{Gödel の $\beta$ 関数補題}である。
+
+\begin{lemma}[Gödel の $\beta$ 関数補題]\label{lem:ch03_beta_function}
+\index{げーでる@Gödel の $\beta$ 関数補題}
+自然数 $c, d, i \in \mathbb{N}$ に対し、$c$ を $1 + (i + 1)d$ で割った余りを $\beta(c, d, i)$ と定義する。このとき、任意の有限列 $a_0, a_1, \dots, a_n \in \mathbb{N}$ に対し、ある $c, d \in \mathbb{N}$ が存在して、すべての $i \in \{0, 1, \dots, n\}$ について $\beta(c, d, i) = a_i$ となる。
+\end{lemma}
+
+\begin{proof}
+$s = \max(n, a_0, a_1, \dots, a_n) + 1$ とおき、$d = s!$（階乗）、$m_i = 1 + (i + 1)d$（$0 \le i \le n$）と定める。
+
+まず、$0 \le i < j \le n$ に対して $m_i$ と $m_j$ が互いに素であることを示す。もし素数 $p$ が $m_i$ と $m_j$ の双方を割り切るならば、$p$ は差 $m_j - m_i = (j - i)d$ を割り切る。ここで $1 \le j - i \le n < s$ ゆえ $j - i$ は $d = s!$ の約数であるから、$p$ は $d$ を割り切る。ところが $m_i = 1 + (i + 1)d$ ゆえ $p$ は $1$ を割り切ることになり矛盾する。したがって $m_0, m_1, \dots, m_n$ はどの 2 つも互いに素であり、かつすべての $i \le n$ で $a_i < s \le d < m_i$ である。
+
+次に、$c$ を $m > 0$ で割った余りを $\mathrm{rem}(c, m) \in \{0, \dots, m-1\}$ と記し、$M = \prod_{i=0}^n m_i$ に対して各 $c \in \{0, 1, \dots, M-1\}$ へ余りの組 $(\mathrm{rem}(c, m_0), \dots, \mathrm{rem}(c, m_n))$ を対応させる写像 $\Phi \colon \{0, \dots, M-1\} \to \prod_{i=0}^n \{0, \dots, m_i - 1\}$ を考える。もし $\Phi(c) = \Phi(c')$ ならばすべての $i$ で $m_i$ が $c - c'$ を割り切り、$m_0, \dots, m_n$ が互いに素ゆえ積 $M$ が $c - c'$ を割り切る。$|c - c'| < M$ ゆえ $c = c'$ であり、$\Phi$ は単射である。定義域と終域はともに有限濃度 $M$ を持つから $\Phi$ は全射でもある。したがって $(a_0, \dots, a_n)$ に対して $\Phi(c) = (a_0, \dots, a_n)$ を満たす $c \in \{0, \dots, M-1\}$ が存在し、すべての $i \le n$ で $\beta(c, d, i) = \mathrm{rem}(c, m_i) = a_i$ が成り立つ。
+\end{proof}
+
+なお、関係 $\beta(c, d, i) = a$ は算術の言語 $\LangAr$ において
+\[
+  \mathrm{Beta}(c, d, i, a) \;\equiv\; \exists q \le c\,\bigl(c = q \cdot (S(0) + S(i) \cdot d) + a \land a < S(0) + S(i) \cdot d\bigr)
+\]
+という $\Delta_0$ 論理式によって $\Nfrak$ 上で正確に定義される。
+
+\begin{theorem}[原始再帰関数の表現可能性定理]\label{thm:ch03_prim_rec_representable}
+\index{ひょうげんかのうせいていり@表現可能性定理}
+\begin{enumerate}
+  \item すべての原始再帰関数 $f \colon \mathbb{N}^k \to \mathbb{N}$ は、ある $\Sigma_1$ 論理式によって $Q$ で表現可能である。
+  \item すべての原始再帰関係 $R \subseteq \mathbb{N}^k$ は、ある $\Sigma_1$ 論理式によって $Q$ で表現可能である。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) まず一般補題として、関数 $f \colon \mathbb{N}^k \to \mathbb{N}$ のグラフ $\{(\vec{n}, m) \mid f(\vec{n}) = m\}$ が標準モデル $\Nfrak$ においてある $\Sigma_1$ 論理式 $\exists w\,\psi(\vec{x}, y, w)$（$\psi$ は $\Delta_0$）で定義可能ならば、$f$ はある $\Sigma_1$ 論理式 $\varphi^*(\vec{x}, y)$ によって $Q$ で表現可能であることを証明する。実際、$\Delta_0$ 論理式
+\[
+  \psi_1(\vec{x}, y, w) \;\equiv\; y \le w \land \exists w' \le w\,\psi(\vec{x}, y, w')
+\]
+をおき、$\Sigma_1$ 論理式
+\[
+  \varphi^*(\vec{x}, y) \;\equiv\; \exists w\,\Bigl(\psi_1(\vec{x}, y, w) \land \forall u \le w\,\forall v \le w\,\bigl(\psi_1(\vec{x}, u, v) \to u = y\bigr)\Bigr)
+\]
+を定める。以下、$\vec{n} = (n_1, \dots, n_k) \in \mathbb{N}^k$ に対し $\numeral{\vec{n}}$ で $(\numeral{n_1}, \dots, \numeral{n_k})$ を略記する。任意の $\vec{n} \in \mathbb{N}^k$ を固定し、$m = f(\vec{n})$ とおく。$\Nfrak \Models \exists w\,\psi(\numeral{\vec{n}}, \numeral{m}, w)$ ゆえある $w_0 \in \mathbb{N}$ で $\Nfrak \Models \psi(\numeral{\vec{n}}, \numeral{m}, \numeral{w_0})$ である。$M = \max(m, w_0)$ とおけば $\Nfrak \Models \psi_1(\numeral{\vec{n}}, \numeral{m}, \numeral{M})$ である。
+\begin{itemize}
+  \item $Q \Proves \varphi^*(\numeral{\vec{n}}, \numeral{m})$ の検証：$\Nfrak$ において $\psi_1(\numeral{\vec{n}}, u, v)$ が成り立つならば $u = f(\vec{n}) = m$ であるから、$\psi_1(\numeral{\vec{n}}, \numeral{m}, \numeral{M}) \land \forall u \le \numeral{M}\,\forall v \le \numeral{M}\,(\psi_1(\numeral{\vec{n}}, u, v) \to u = \numeral{m})$ は真な $\Delta_0$ 文である。よって\cref{thm:ch03_sigma1_completeness}(1) より $Q$ で証明可能であり、存在導入より $Q \Proves \varphi^*(\numeral{\vec{n}}, \numeral{m})$ を得る。
+  \item $Q \Proves \forall y\,(\varphi^*(\numeral{\vec{n}}, y) \to y = \numeral{m})$ の検証：$Q$ の任意のモデル $\Mfrak$ において、ある $w$ が $\psi_1(\numeral{\vec{n}}, y, w)$ と $\forall u \le w\,\forall v \le w\,(\psi_1(\numeral{\vec{n}}, u, v) \to u = y)$ を満たすと仮定する。\cref{lem:ch03_Q_basic_facts}(5) より $w \le \numeral{M}$ または $\numeral{M} \le w$ である。
+  もし $\numeral{M} \le w$ ならば、$m \le M$ ゆえ\cref{lem:ch03_Q_basic_facts}(3) より $\numeral{m} \le w$ でもあり、$u = \numeral{m}, v = \numeral{M}$ を代入すれば $\psi_1(\numeral{\vec{n}}, \numeral{m}, \numeral{M}) \to \numeral{m} = y$ を得る。真な $\Delta_0$ 文 $\psi_1(\numeral{\vec{n}}, \numeral{m}, \numeral{M})$ は\cref{thm:ch03_sigma1_completeness}(1) より $\Mfrak$ で真なので $y = \numeral{m}$ を得る。
+  一方 $w \le \numeral{M}$ ならば、\cref{lem:ch03_Q_basic_facts}(4) より $w = \numeral{r}$ となる $r \in \{0, \dots, M\}$ が存在する。$\psi_1(\numeral{\vec{n}}, y, \numeral{r})$ より $y \le \numeral{r}$ ゆえ再び\cref{lem:ch03_Q_basic_facts}(4) より $y = \numeral{j}$ となる $j \in \{0, \dots, r\}$ が存在する。もし $j \neq m$ ならば $\neg\psi_1(\numeral{\vec{n}}, \numeral{j}, \numeral{r})$ は真な $\Delta_0$ 文ゆえ\cref{thm:ch03_sigma1_completeness}(1) より $\Mfrak$ で真となり $\psi_1(\numeral{\vec{n}}, \numeral{j}, \numeral{r})$ に矛盾する。したがって $j = m$ すなわち $y = \numeral{m}$ である。
+\end{itemize}
+以上で一般補題が証明された。
+
+あとはすべての原始再帰関数のグラフが $\Nfrak$ で $\Sigma_1$ 論理式により定義可能であることを\cref{def:ch03_prim_rec}の構成に関する帰納法で示せばよい（なお 2 つの $\Sigma_1$ 論理式の連言・有界量化・存在量化は対称的な存在量化子の前方移動と有限和による単一変数への束ね上げにより再び $\Sigma_1$ 論理式と同値になる：すなわち $\exists w_1\,\theta_1 \land \exists w_2\,\theta_2 \iff \exists w\,(\exists w_1 \le w\,\theta_1 \land \exists w_2 \le w\,\theta_2)$、および $\forall i \le y\,\exists w\,\theta(i, w) \iff \exists W\,\forall i \le y\,\exists w \le W\,\theta(i, w)$ である；後者の左から右は各 $i \le y$ の証人 $w_i$ に対して $W = \max_{0 \le i \le y} w_i$ をとることで $\Nfrak$ において成立する）。
+\begin{itemize}
+  \item \textbf{初期関数}：$Z(x) = y \iff y = 0$、$S(x) = y \iff y = S(x)$、$P^k_i(x_1,\dots,x_k) = y \iff y = x_i$ はいずれも原子論理式（ゆえに $\Sigma_1$）である。
+  \item \textbf{合成}：$g_1, \dots, g_m$ と $h$ のグラフが $\Sigma_1$ 論理式 $\gamma_1, \dots, \gamma_m, \eta$ で定義可能ならば、$f(\vec{x}) = y$ は $\exists z_1 \cdots \exists z_m\,(\gamma_1(\vec{x}, z_1) \land \dots \land \gamma_m(\vec{x}, z_m) \land \eta(z_1, \dots, z_m, y))$ で定義され、$\Sigma_1$ 論理式と同値である。
+  \item \textbf{原始再帰}：$g$ と $h$ のグラフが $\Sigma_1$ 論理式 $\gamma(\vec{x}, z)$ と $\eta(\vec{x}, i, u, v)$ で定義可能とする。このとき\cref{lem:ch03_beta_function}（Gödel の $\beta$ 関数補題）より、$f(\vec{x}, y) = z$ は次の論理式と $\Nfrak$ において同値である：
+  \begin{align*}
+    \exists c\,\exists d\,\Bigl(
+      &\exists a_0\,\bigl(\mathrm{Beta}(c, d, 0, a_0) \land \gamma(\vec{x}, a_0)\bigr) \\
+      &\land \forall i < y\,\exists u\,\exists v\,\bigl(\mathrm{Beta}(c, d, i, u) \land \mathrm{Beta}(c, d, S(i), v) \land \eta(\vec{x}, i, u, v)\bigr) \\
+      &\land \mathrm{Beta}(c, d, y, z)\Bigr).
+  \end{align*}
+  これは $\mathrm{Beta}$ が $\Delta_0$、$\gamma, \eta$ が $\Sigma_1$ であるから $\Sigma_1$ 論理式と同値である。
+\end{itemize}
+よってすべての原始再帰関数は $\Sigma_1$ 論理式で $Q$ において表現可能である。
+
+(2) 原始再帰関係 $R \subseteq \mathbb{N}^k$ の特性関数 $\chi_R$ を (1) により $\Sigma_1$ 論理式 $\varphi(\vec{x}, y)$ で $Q$ に表現し、$\rho(\vec{x}) \equiv \varphi(\vec{x}, \numeral{1})$ とおく。$\vec{n} \in R$ なら $\chi_R(\vec{n}) = 1$ ゆえ $Q \Proves \varphi(\numeral{\vec{n}}, \numeral{1})$ すなわち $Q \Proves \rho(\numeral{\vec{n}})$ である。$\vec{n} \notin R$ なら $\chi_R(\vec{n}) = 0$ ゆえ $Q \Proves \forall y\,(\varphi(\numeral{\vec{n}}, y) \leftrightarrow y = \numeral{0})$ であり、$y = \numeral{1}$ を代入して\cref{lem:ch03_Q_basic_facts}(2) の $Q \Proves \numeral{1} \neq \numeral{0}$ と合わせれば $Q \Proves \neg\rho(\numeral{\vec{n}})$ を得る。
+\end{proof}
+
+% ==============================================================================
+\section{Gödel 数化・対角線補題・Tarski の定理}
+\label{sec:ch03_godel_numbering_diagonal}
+% ==============================================================================
+
+算術の論理式を使って「論理式自身や証明についての主張」を記述する鍵が\textbf{Gödel 数化}（算術化、arithmetization）である。
+
+\begin{definition}[Gödel 数化]\label{def:ch03_godel_numbering}
+言語 $\LangAr$ の各記号（論理記号 $\neg, \to, \forall, =, (, ), \text{``},\text{''}$、非論理記号 $0, S, +, \cdot$、および変数 $v_0, v_1, v_2, \dots$）に対し、互いに異なる正の整数コード $\mathrm{code}(s) \ge 1$ を割り当てる（たとえば論理・非論理記号に $1$ から $12$、変数 $v_k$ に $13 + k$ を割り当てる）。
+
+$i$ 番目の素数（$p_0 = 2, p_1 = 3, p_2 = 5, \dots$）を用いて、正の整数の有限列 $\langle a_0, \dots, a_{m-1} \rangle$ を単一の自然数
+\[
+  \langle a_0, \dots, a_{m-1} \rangle^* = \prod_{i=0}^{m-1} p_i^{a_i}
+\]
+に符号化する（素因数分解の一意性より単射である）。この方式により、任意の記号列 $w = s_0 s_1 \cdots s_{m-1}$（項・論理式）に対してその\textbf{Gödel 数}\index{げーでるすう@Gödel 数} $\gn{w} = \prod_{i=0}^{m-1} p_i^{\mathrm{code}(s_i)} \in \mathbb{N}$ を定め、さらに論理式の有限列（形式証明）$\pi = \langle \varphi_1, \dots, \varphi_m \rangle$ の Gödel 数を $\gn{\pi} = \prod_{i=0}^{m-1} p_i^{\gn{\varphi_{i+1}}}$ と定める。
+\end{definition}
+
+素因数分解の指数読み出し、列の長さ・連結、数項 $\numeral{n}$ のコード化、一意解読に基づく構文判定（項・論理式・文・論理公理・MP・Gen の判定）は、すべて有界探索と原始再帰の合成で記述できるため原始再帰的である。特に次の 2 つの原始再帰対象が不完全性定理の核心を担う：
+\begin{enumerate}
+  \item \textbf{対角化関数}\index{たいかくかかんすう@対角化関数} $\mathrm{diag} \colon \mathbb{N} \to \mathbb{N}$：入力 $e$ が $\LangAr$-論理式 $\varphi$ の Gödel 数 $\gn{\varphi}$ であるとき、$\varphi$ の自由変数 $v_0$ に数項 $\numeral{e}$ を代入した論理式 $\varphi[\numeral{e}/v_0]$ の Gödel 数 $\gn{\varphi[\numeral{e}/v_0]}$ を出力し、そうでなければ $0$ を出力する原始再帰関数。
+  \item \textbf{証明関係} $\mathrm{Proof}_T(p, e)$：理論 $T \subseteq \Sent(\LangAr)$ の公理の Gödel 数の集合が原始再帰関係であるとき（このような $T$ を\textbf{原始再帰的に公理化された理論}\index{げんしさいきてきにこうりかされたりろん@原始再帰的に公理化された理論}と呼ぶ；$Q$ と $\PA$ はいずれもこれに該当する）、「$p$ が $T$ からの、Gödel 数 $e$ を持つ文の形式証明の Gödel 数である」という 2 項原始再帰関係。
+\end{enumerate}
+
+対角化関数の表現可能性から、論理式が自分自身の Gödel 数について語ることができるという\textbf{対角線補題}（固定点定理）が直ちに導かれる。
+
+\begin{theorem}[対角線補題（固定点定理）]\label{thm:ch03_diagonal_lemma}
+\index{たいかくせんほだい@対角線補題}
+$T \subseteq \Sent(\LangAr)$ を $Q$ を含む理論（すなわち $Q$ のすべての公理を証明する理論）とする。自由変数が $v_0$ のみ（または空）である任意の論理式 $\psi(v_0) \in \Fml(\LangAr)$ に対し、ある文 $\sigma \in \Sent(\LangAr)$ が存在して
+\[
+  T \Proves \sigma \leftrightarrow \psi(\numeral{\gn{\sigma}})
+\]
+が成り立つ。
+\end{theorem}
+
+\begin{proof}
+対角化関数 $\mathrm{diag} \colon \mathbb{N} \to \mathbb{N}$ は原始再帰関数であるから、\cref{thm:ch03_prim_rec_representable}(1) よりある $\Sigma_1$ 論理式 $\delta(v_0, v_1)$ が存在して、任意の $n \in \mathbb{N}$ に対し
+\[
+  Q \Proves \forall y\,\bigl(\delta(\numeral{n}, y) \leftrightarrow y = \numeral{\mathrm{diag}(n)}\bigr)
+\]
+を満たす。ここで論理式
+\[
+  \theta(v_0) \;\equiv\; \exists y\,\bigl(\delta(v_0, y) \land \psi(y)\bigr)
+\]
+（$y$ は $\psi$ に束縛されず自由変数の衝突がない変数とする）を定め、その Gödel 数を $k = \gn{\theta} \in \mathbb{N}$ とおく。そして文
+\[
+  \sigma \;\equiv\; \theta[\numeral{k}/v_0] \;=\; \exists y\,\bigl(\delta(\numeral{k}, y) \land \psi(y)\bigr)
+\]
+を定義する。$\mathrm{diag}$ の定義より $\mathrm{diag}(k) = \gn{\theta[\numeral{k}/v_0]} = \gn{\sigma}$ であるから、$Q \subseteq T$ において
+\[
+  T \Proves \forall y\,\bigl(\delta(\numeral{k}, y) \leftrightarrow y = \numeral{\gn{\sigma}}\bigr)
+\]
+が成り立つ。したがって $T$ の任意のモデル $\Mfrak$ において、
+\[
+  \Mfrak \Models \sigma \iff \Mfrak \Models \exists y\,\bigl(y = \numeral{\gn{\sigma}} \land \psi(y)\bigr) \iff \Mfrak \Models \psi(\numeral{\gn{\sigma}})
+\]
+が成立する。完全性定理（\cref{thm:ch02_completeness}(2)）より $T \Proves \sigma \leftrightarrow \psi(\numeral{\gn{\sigma}})$ を得る。
+\end{proof}
+
+対角線補題の最初の劇的な帰結が、「算術の真理それ自体は算術の内部で定義できない」という\textbf{Tarski の真理定義不可能性定理}である。
+
+\begin{theorem}[Tarski の真理定義不可能性定理]\label{thm:ch03_tarski_undefinability}
+\index{たるすきーのしんりていぎふかのうせいていり@Tarski の真理定義不可能性定理}
+算術の標準モデル $\Nfrak$ において、すべての文 $\sigma \in \Sent(\LangAr)$ に対して
+\[
+  \Nfrak \Models \sigma \leftrightarrow \mathrm{Tr}(\numeral{\gn{\sigma}})
+\]
+を満たすような $\LangAr$-論理式 $\mathrm{Tr}(v_0)$ は存在しない。
+\end{theorem}
+
+\begin{proof}
+背理法により、そのような論理式 $\mathrm{Tr}(v_0) \in \Fml(\LangAr)$ が存在すると仮定する。理論 $T = \Th(\Nfrak)$ は $\Nfrak \Models Q$ ゆえ $Q \subseteq T$ である。論理式 $\psi(v_0) \equiv \neg\mathrm{Tr}(v_0)$ に対して\cref{thm:ch03_diagonal_lemma}を適用すると、ある文 $\sigma \in \Sent(\LangAr)$ が存在して $T \Proves \sigma \leftrightarrow \neg\mathrm{Tr}(\numeral{\gn{\sigma}})$ となる。$\Nfrak \Models T$ と健全性定理（\cref{thm:ch01_soundness}）より $\Nfrak \Models \sigma \leftrightarrow \neg\mathrm{Tr}(\numeral{\gn{\sigma}})$ である。一方、仮定より $\Nfrak \Models \sigma \leftrightarrow \mathrm{Tr}(\numeral{\gn{\sigma}})$ であるから、$\Nfrak \Models \mathrm{Tr}(\numeral{\gn{\sigma}}) \leftrightarrow \neg\mathrm{Tr}(\numeral{\gn{\sigma}})$ となり矛盾する。
+\end{proof}
+
+% ==============================================================================
+\section{Gödel--Rosser の第一不完全性定理}
+\label{sec:ch03_first_incompleteness}
+% ==============================================================================
+
+真理述語 $\mathrm{Tr}(v_0)$ は定義できないが、\textbf{証明可能性述語} $\Prv_T(v_0)$ は $\Sigma_1$ 論理式として完全に定義できる。この「真理」と「証明可能性」のズレこそが不完全性定理を生む源泉である。
+
+\begin{definition}[証明述語・無矛盾性文・$\omega$-無矛盾性]\label{def:ch03_provability_predicate}
+$T \subseteq \Sent(\LangAr)$ を原始再帰的に公理化された理論とする。
+\begin{enumerate}
+  \item 2 項原始再帰関係 $\mathrm{Proof}_T(p, e)$ を\cref{thm:ch03_prim_rec_representable}(2) により $Q$ で表現する $\Sigma_1$ 論理式を $\Prf_T(y, x)$ と記す。すなわち、すべての $p, e \in \mathbb{N}$ に対し
+  \begin{align*}
+    \mathrm{Proof}_T(p, e) &\implies Q \Proves \Prf_T(\numeral{p}, \numeral{e}), \\
+    \neg\mathrm{Proof}_T(p, e) &\implies Q \Proves \neg\Prf_T(\numeral{p}, \numeral{e})
+  \end{align*}
+  である。
+  \item 論理式 $\Prv_T(x) \equiv \exists y\,\Prf_T(y, x)$ を $T$ の\textbf{証明述語}\index{しょうめいじゅつご@証明述語}（provability predicate）と呼び、文
+  \[
+    \Con(T) \;\equiv\; \neg\Prv_T(\numeral{\gn{0 = S(0)}})
+  \]
+  を $T$ の\textbf{無矛盾性文}\index{むむじゅんせいぶん@無矛盾性文}と呼ぶ。
+  \item $T$ が\textbf{$\omega$-無矛盾}\index{おめがむむじゅん@$\omega$-無矛盾}であるとは、任意の論理式 $\varphi(x) \in \Fml(\LangAr)$ について、すべての $n \in \mathbb{N}$ で $T \Proves \neg\varphi(\numeral{n})$ が成り立つならば $T \nProves \exists x\,\varphi(x)$ が成り立つことをいう。
+\end{enumerate}
+\end{definition}
+
+なお、標準モデル $\Nfrak$ で真な理論（たとえば $Q$ や $\PA$）は健全性定理より自動的に $\omega$-無矛盾である。また $\omega$-無矛盾な理論 $T$ は必ず無矛盾である（もし $T$ が矛盾すれば\cref{lem:ch02_consistency_equiv}(1) よりすべての $\varphi(x)$ に対し $T \Proves \neg\varphi(\numeral{n})$ かつ $T \Proves \exists x\,\varphi(x)$ となり $\omega$-無矛盾性に反する）。
+
+\begin{theorem}[Gödel の第一不完全性定理（$\omega$-無矛盾版）]\label{thm:ch03_godel_first}
+\index{げーでる@Gödel の第一不完全性定理}
+$T \subseteq \Sent(\LangAr)$ を $Q$ を含む原始再帰的に公理化された理論とする。対角線補題（\cref{thm:ch03_diagonal_lemma}）により
+\[
+  T \Proves G \leftrightarrow \neg\Prv_T(\numeral{\gn{G}})
+\]
+を満たす文 $G \in \Sent(\LangAr)$（\textbf{Gödel 文}\index{げーでるぶん@Gödel 文}）をとる。このとき：
+\begin{enumerate}
+  \item $T$ が無矛盾ならば、$T \nProves G$ である。
+  \item $T$ が $\omega$-無矛盾ならば、$T \nProves \neg G$ である。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 背理法により $T \Proves G$ と仮定する。すると $T$ からの $G$ の形式証明 $\pi$ が存在し、$p = \gn{\pi}$ とおくと $\mathrm{Proof}_T(p, \gn{G})$ が成り立つ。したがって\cref{def:ch03_provability_predicate}(1) より $Q \Proves \Prf_T(\numeral{p}, \numeral{\gn{G}})$、存在導入と $Q \subseteq T$ より $T \Proves \Prv_T(\numeral{\gn{G}})$ を得る。一方、$T \Proves G$ と $T \Proves G \leftrightarrow \neg\Prv_T(\numeral{\gn{G}})$ から $T \Proves \neg\Prv_T(\numeral{\gn{G}})$ を得て、$T$ の無矛盾性に矛盾する。よって $T \nProves G$ である。
+
+(2) $T$ を $\omega$-無矛盾とする（ゆえに $T$ は無矛盾）。(1) より $T \nProves G$ であるから、すべての自然数 $p \in \mathbb{N}$ について $\neg\mathrm{Proof}_T(p, \gn{G})$ が成り立つ。したがって\cref{def:ch03_provability_predicate}(1) と $Q \subseteq T$ より、すべての $p \in \mathbb{N}$ で $T \Proves \neg\Prf_T(\numeral{p}, \numeral{\gn{G}})$ である。もし $T \Proves \neg G$ と仮定すると、$T \Proves G \leftrightarrow \neg\Prv_T(\numeral{\gn{G}})$ と二重否定除去（\cref{prop:ch01_basic_deductions}(3)）より $T \Proves \Prv_T(\numeral{\gn{G}})$ すなわち $T \Proves \exists y\,\Prf_T(y, \numeral{\gn{G}})$ となり、$T$ の $\omega$-無矛盾性に矛盾する。よって $T \nProves \neg G$ である。
+\end{proof}
+
+1936 年、J. Barkley Rosser は Gödel 文に「より短い反証が存在しない」という条件を組み込むことで、$\omega$-無矛盾性の仮定を単なる\textbf{無矛盾性}のみに弱めることに成功した。
+
+\begin{theorem}[Gödel--Rosser の第一不完全性定理]\label{thm:ch03_rosser_first}
+\index{ろっさー@Gödel--Rosser の第一不完全性定理}
+$T \subseteq \Sent(\LangAr)$ を $Q$ を含む原始再帰的に公理化された無矛盾な理論とする。このとき、$T \nProves R$ かつ $T \nProves \neg R$ を満たす文 $R \in \Sent(\LangAr)$（\textbf{Rosser 文}\index{ろっさーぶん@Rosser 文}）が存在する。
+\end{theorem}
+
+\begin{proof}
+否定記号を付す操作に対応する原始再帰関数 $\mathrm{neg} \colon \mathbb{N} \to \mathbb{N}$（$\mathrm{neg}(\gn{\varphi}) = \gn{\neg\varphi}$）を\cref{thm:ch03_prim_rec_representable}(1) により $Q$ で表現する論理式を $\mathrm{Neg}(x, u)$ とする。論理式
+\[
+  \psi(x) \;\equiv\; \forall y\,\Bigl(\Prf_T(y, x) \to \exists z \le y\,\exists u\,\bigl(\mathrm{Neg}(x, u) \land \Prf_T(z, u)\bigr)\Bigr)
+\]
+に対して\cref{thm:ch03_diagonal_lemma}を適用し、$T \Proves R \leftrightarrow \psi(\numeral{\gn{R}})$ を満たす文 $R \in \Sent(\LangAr)$ をとる。$\mathrm{Neg}(\numeral{\gn{R}}, u) \leftrightarrow u = \numeral{\gn{\neg R}}$ が $Q \subseteq T$ で証明可能であるから、
+\[
+  T \Proves R \leftrightarrow \forall y\,\bigl(\Prf_T(y, \numeral{\gn{R}}) \to \exists z \le y\,\Prf_T(z, \numeral{\gn{\neg R}})\bigr)
+\]
+が成り立つ。
+
+\emph{ステップ 1：$T \nProves R$ の証明。}
+背理法により $T \Proves R$ と仮定する。$p \in \mathbb{N}$ を $T$ からの $R$ の形式証明の Gödel 数とすると、$\mathrm{Proof}_T(p, \gn{R})$ ゆえ $T \Proves \Prf_T(\numeral{p}, \numeral{\gn{R}})$ である。また $T$ は無矛盾なので $T \nProves \neg R$ であり、すべての $k \in \{0, \dots, p\}$ に対して $\neg\mathrm{Proof}_T(k, \gn{\neg R})$、ゆえに $T \Proves \neg\Prf_T(\numeral{k}, \numeral{\gn{\neg R}})$ である。\cref{lem:ch03_Q_basic_facts}(4) より $T \Proves \forall z \le \numeral{p}\,\neg\Prf_T(z, \numeral{\gn{\neg R}})$、すなわち $T \Proves \neg\exists z \le \numeral{p}\,\Prf_T(z, \numeral{\gn{\neg R}})$ を得る。これと $T \Proves \Prf_T(\numeral{p}, \numeral{\gn{R}})$ を合わせると $T \Proves \neg\forall y\,(\Prf_T(y, \numeral{\gn{R}}) \to \exists z \le y\,\Prf_T(z, \numeral{\gn{\neg R}}))$、すなわち $T \Proves \neg R$ となり、$T$ の無矛盾性に矛盾する。よって $T \nProves R$ である。
+
+\emph{ステップ 2：$T \nProves \neg R$ の証明。}
+背理法により $T \Proves \neg R$ と仮定する。$q \in \mathbb{N}$ を $T$ からの $\neg R$ の形式証明の Gödel 数とすると、$\mathrm{Proof}_T(q, \gn{\neg R})$ ゆえ $T \Proves \Prf_T(\numeral{q}, \numeral{\gn{\neg R}})$ である。また $T$ は無矛盾なので $T \nProves R$ であり、すべての $k \in \{0, \dots, q\}$ に対して $T \Proves \neg\Prf_T(\numeral{k}, \numeral{\gn{R}})$、ゆえに\cref{lem:ch03_Q_basic_facts}(4) より $T \Proves \forall y \le \numeral{q}\,\neg\Prf_T(y, \numeral{\gn{R}})$ である。
+
+ここで $T$ の任意のモデル $\Mfrak$ をとり、任意の元 $y \in M$ が $\Mfrak \Models \Prf_T(y, \numeral{\gn{R}})$ を満たすとする。\cref{lem:ch03_Q_basic_facts}(5) より $y \le \numeral{q}$ または $\numeral{q} \le y$ である。もし $y \le \numeral{q}$ ならば上で得た $\forall y \le \numeral{q}\,\neg\Prf_T(y, \numeral{\gn{R}})$ に矛盾するから、必ず $\numeral{q} \le y$ である。したがって $z = \numeral{q}$ を証人として $\Mfrak \Models \exists z \le y\,\Prf_T(z, \numeral{\gn{\neg R}})$ が成り立つ。$y$ と $\Mfrak$ は任意ゆえ完全性定理（\cref{thm:ch02_completeness}(2)）より $T \Proves \forall y\,(\Prf_T(y, \numeral{\gn{R}}) \to \exists z \le y\,\Prf_T(z, \numeral{\gn{\neg R}}))$、すなわち $T \Proves R$ となり、$T$ の無矛盾性に矛盾する。よって $T \nProves \neg R$ である。
+\end{proof}
+
+% ==============================================================================
+\section{Löb の導出条件と Gödel の第二不完全性定理}
+\label{sec:ch03_second_incompleteness}
+% ==============================================================================
+
+第一不完全性定理の証明のステップ 1（「$T$ が無矛盾ならば $T \nProves G$」）それ自体を理論 $T$ の内部で形式化すると、「$\Con(T) \to \neg\Prv_T(\numeral{\gn{G}})$」、すなわち「$\Con(T) \to G$」が $T$ 内で証明できる。したがって、もし $T \Proves \Con(T)$ ならば $T \Proves G$ となって第一不完全性定理に矛盾する。これが\textbf{Gödel の第二不完全性定理}の本質である。
+
+この形式化を抽象化し、証明述語 $\Prv_T(x)$ が満たすべき 3 つの公理的条件として抽出したのが\textbf{Hilbert--Bernays--Löb の導出条件}である。
+
+\begin{definition}[Hilbert--Bernays--Löb の導出条件]\label{def:ch03_hbl_conditions}
+$T \subseteq \Sent(\LangAr)$ を $Q$ を含む理論とし、$\Prv_T(x)$ を\cref{def:ch03_provability_predicate}の証明述語とする。任意の文 $\sigma, \tau \in \Sent(\LangAr)$ に対して次の 3 条件が成り立つとき、$\Prv_T(x)$ は\textbf{導出条件}\index{どうしゅつじょうけん@導出条件}\index{ひるべるとばーねいずれーぶのどうしゅつじょうけん@Hilbert--Bernays--Löb の導出条件}（derivability conditions）を満たすという：
+\begin{enumerate}
+  \item[\textbf{(D1)}] $T \Proves \sigma \implies T \Proves \Prv_T(\numeral{\gn{\sigma}})$。
+  \item[\textbf{(D2)}] $T \Proves \Prv_T(\numeral{\gn{\sigma \to \tau}}) \to \bigl(\Prv_T(\numeral{\gn{\sigma}}) \to \Prv_T(\numeral{\gn{\tau}})\bigr)$。
+  \item[\textbf{(D3)}] $T \Proves \Prv_T(\numeral{\gn{\sigma}}) \to \Prv_T(\numeral{\gn{\Prv_T(\numeral{\gn{\sigma}})}})$。
+\end{enumerate}
+\end{definition}
+
+条件 (D1) は\cref{def:ch03_provability_predicate}(1) より $Q$ を含むすべての原始再帰的理論で無条件に成り立つ。また (D2) は「$\sigma \to \tau$ の証明列と $\sigma$ の証明列を連結して末尾に $\tau$ を付け加えれば MP による $\tau$ の証明列になる」という原始再帰操作の正当性を、(D3) は\cref{thm:ch03_sigma1_completeness}(2)（$\Sigma_1$-完全性）の帰納的証明を、それぞれ理論 $T$ 内で形式化することで検証される（$\PA$ および $\PA$ を含む任意の原始再帰的に公理化された理論は帰納法公理図式により (D1)–(D3) をすべて満たす\cite{olp2026ic,smith2013godel,kurahashi_incomp}）。
+
+導出条件 (D1)–(D3) と対角線補題のみから、\textbf{Löb の定理}および\textbf{Gödel の第二不完全性定理}が完全に導かれる。
+
+\begin{theorem}[Löb の定理]\label{thm:ch03_lob}
+\index{れーぶのていり@Löb の定理}
+$T \subseteq \Sent(\LangAr)$ を $Q$ を含み、$\Prv_T(x)$ が導出条件 (D1)–(D3) を満たす理論とする。任意の文 $\sigma \in \Sent(\LangAr)$ に対し、
+\[
+  T \Proves \Prv_T(\numeral{\gn{\sigma}}) \to \sigma \implies T \Proves \sigma.
+\]
+\end{theorem}
+
+\begin{proof}
+$T \Proves \Prv_T(\numeral{\gn{\sigma}}) \to \sigma$ と仮定する。論理式 $\psi(x) \equiv (\Prv_T(x) \to \sigma)$ に対して対角線補題（\cref{thm:ch03_diagonal_lemma}）を適用し、
+\begin{equation}\label{eq:ch03_lob_fp}
+  T \Proves L \leftrightarrow \bigl(\Prv_T(\numeral{\gn{L}}) \to \sigma\bigr)
+\end{equation}
+を満たす文 $L \in \Sent(\LangAr)$ をとる。以下、すべて $T$ での導出として段階的に示す：
+\begin{enumerate}
+  \item \eqref{eq:ch03_lob_fp} の左から右の向きより $T \Proves L \to (\Prv_T(\numeral{\gn{L}}) \to \sigma)$ である。
+  \item (D1) を 1. に適用して $T \Proves \Prv_T(\numeral{\gn{L \to (\Prv_T(\numeral{\gn{L}}) \to \sigma)}})$ を得る。
+  \item (D2) と MP を 2. に適用して $T \Proves \Prv_T(\numeral{\gn{L}}) \to \Prv_T(\numeral{\gn{\Prv_T(\numeral{\gn{L}}) \to \sigma}})$ を得る。
+  \item さらに (D2) より $T \Proves \Prv_T(\numeral{\gn{\Prv_T(\numeral{\gn{L}}) \to \sigma}}) \to (\Prv_T(\numeral{\gn{\Prv_T(\numeral{\gn{L}})}}) \to \Prv_T(\numeral{\gn{\sigma}}))$ であるから、3. と三段論法（\cref{prop:ch01_basic_deductions}(1)）で結んで
+  \[
+    T \Proves \Prv_T(\numeral{\gn{L}}) \to \bigl(\Prv_T(\numeral{\gn{\Prv_T(\numeral{\gn{L}})}}) \to \Prv_T(\numeral{\gn{\sigma}})\bigr)
+  \]
+  を得る。
+  \item (D3) より $T \Proves \Prv_T(\numeral{\gn{L}}) \to \Prv_T(\numeral{\gn{\Prv_T(\numeral{\gn{L}})}})$ であるから、4. と公理 (A2) および MP により
+  \[
+    T \Proves \Prv_T(\numeral{\gn{L}}) \to \Prv_T(\numeral{\gn{\sigma}})
+  \]
+  を得る。
+  \item 仮定 $T \Proves \Prv_T(\numeral{\gn{\sigma}}) \to \sigma$ と 5. に三段論法を適用すると $T \Proves \Prv_T(\numeral{\gn{L}}) \to \sigma$ を得る。
+  \item \eqref{eq:ch03_lob_fp} の右から左の向きと 6. に MP を適用すれば $T \Proves L$ を得る。
+  \item 7. に (D1) を適用して $T \Proves \Prv_T(\numeral{\gn{L}})$ を得、最後に 6. との MP により $T \Proves \sigma$ を得る。
+\end{enumerate}
+以上で Löb の定理が証明された。
+\end{proof}
+
+\begin{theorem}[Gödel の第二不完全性定理]\label{thm:ch03_godel_second}
+\index{げーでる@Gödel の第二不完全性定理}
+$T \subseteq \Sent(\LangAr)$ を $Q$ を含む無矛盾な理論とし、$\Prv_T(x)$ が導出条件 (D1)–(D3) を満たすとする（特に $T = \PA$ または $\PA$ の任意の無矛盾な原始再帰的拡大）。このとき、
+\[
+  T \nProves \Con(T)
+\]
+である。
+\end{theorem}
+
+\begin{proof}
+文 $\bot \equiv (0 = S(0))$ とおく。$T \supseteq Q$ であり、公理 (Q1) $\forall x\,(S(x) \neq 0)$ に $x = 0$ を代入して得た $S(0) \neq 0$ と等号の対称律より $T \Proves \neg\bot$ であるから、もし $T \Proves \bot$ であれば $T$ が矛盾してしまう。したがって $T \nProves \bot$ である。
+
+ここで背理法により $T \Proves \Con(T)$ すなわち $T \Proves \neg\Prv_T(\numeral{\gn{\bot}})$ と仮定する。爆発律（\cref{prop:ch01_basic_deductions}(2)）より $\Proves \neg\Prv_T(\numeral{\gn{\bot}}) \to (\Prv_T(\numeral{\gn{\bot}}) \to \bot)$ であるから、MP により
+\[
+  T \Proves \Prv_T(\numeral{\gn{\bot}}) \to \bot
+\]
+を得る。したがって\cref{thm:ch03_lob}（Löb の定理）を $\sigma = \bot$ に適用すれば $T \Proves \bot$ となり、$T \nProves \bot$ に矛盾する。よって $T \nProves \Con(T)$ である。
+\end{proof}
+
+\begin{outlookbox}{第II部（$\ZFC$ 公理系）と相対無矛盾性証明の戦略}
+第II部で構築する公理的集合論 $\ZFC$ は、自然数集合 $\omega$ と加法・乗法を内部に定義し $\PA$ のすべての公理を定理として導くため、原始再帰的に公理化された $\PA$ の解釈理論である。したがって\cref{thm:ch03_godel_second}により、もし $\ZFC$ が無矛盾であっても $\ZFC \nProves \Con(\ZFC)$ である。すなわち、集合論の枠組みの中で「$\ZFC$ は無矛盾である」あるいは「$\ZFC + \CH$ や $\ZFC + \neg\CH$ がモデルを持つ」ことを絶対的に証明することは原理的に不可能である。
+
+このため、第III部（構成可能宇宙 $L$）および第IV部以降（強制法・巨大基数・地質学）では、つねに\textbf{相対無矛盾性}
+\[
+  \Con(\ZFC) \implies \Con(\ZFC + \varphi)
+\]
+（あるいは巨大基数公理 $\mathrm{LC}$ を仮定した $\Con(\ZFC + \mathrm{LC}) \implies \Con(\ZFC + \psi)$）を証明する戦略をとる。第I部で獲得した一階述語論理・完全性定理・コンパクト性・不完全性定理の全体が、次章から始まる公理的集合論の厳密な舞台装置となる。
+\end{outlookbox}

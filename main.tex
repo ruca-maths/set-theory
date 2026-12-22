@@ -1,0 +1,88 @@
+\documentclass[a4paper,10pt]{ltjsbook}
+
+\input{preamble}
+\input{macros}
+
+\title{公理的集合論\\{\large 数理論理学の初歩から巨大基数・強制法・集合論的地質学まで}}
+\author{Axiomatic Set Theory Textbook Project}
+\date{\today}
+
+\begin{document}
+
+\frontmatter
+\maketitle
+
+\tableofcontents
+
+\chapter*{記号一覧}
+\addcontentsline{toc}{chapter}{記号一覧}
+本書全体で統一的に用いる主要記号を示す。なお、強制半順序 $(\Pbb, \le, \oneP)$ の順序の向きは Kunen 流（$p \le q$ は $p$ の方がより強い条件）に固定する。
+
+\begin{longtable}{lll}
+\toprule
+記号 & 意味 & 導入箇所 \\
+\midrule
+\endfirsthead
+\toprule
+記号 & 意味 & 導入箇所 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\symrow{$\ZFC, \ZF$}{ツェルメロ--フレンケル集合論（選択公理あり／なし）}{第II部}
+\symrow{$\Ord, \Card$}{全順序数のクラス、全基数のクラス}{第II部}
+\symrow{$\aleph_\alpha, \beth_\alpha$}{アレフ関数、ベート関数}{第II部}
+\symrow{$f \restr A$}{写像 $f$ の集合 $A$ への制限}{第I--II部}
+\symrow{$L, \HOD$}{構成可能宇宙、遺伝的順序数定義可能集合のクラス}{第III部}
+\symrow{$p \forces_{\Pbb} \varphi$}{強制関係（$p \le q$ は $p$ がより強い条件）}{第IV部}
+\symrow{$\name{x}, \checkname{a}$}{$\Pbb$-名前、標準名前}{第IV部}
+\symrow{$\PFA, \MM, \MMpp$}{固有強制法公理、マーティンの最大公理}{第V部}
+\symrow{$\Ult(V, U), \crit(j)$}{超冪、初等埋め込み $j$ の臨界点}{第VI部}
+\symrow{$\UA$}{超冪公理（Ultrapower Axiom）}{第VI部}
+\symrow{$\Mantle, \gMantle$}{マントル、ジェネリック・マントル}{第VIII部}
+\symrow{$\Mfrak, \LangSet, \power(X)$}{構造、集合論の言語、冪集合}{第I--II部}
+\end{longtable}
+
+\mainmatter
+
+\part{数理論理学の初歩}
+\include{chapters/ch01_propositional_and_first_order_logic}
+\include{chapters/ch02_completeness_and_compactness}
+\include{chapters/ch03_incompleteness_and_metamathematics}
+
+\part{ZFC 公理系と超限再帰}
+\include{chapters/ch04_zfc_axioms_and_relations}
+\include{chapters/ch05_ordinals_and_transfinite_recursion}
+\include{chapters/ch06_cardinals_and_choice}
+\include{chapters/ch07_combinatorial_set_theory}
+\part{集合論のモデル理論と構成可能宇宙 \texorpdfstring{$L$}{L}}
+\include{chapters/ch08_absoluteness_and_reflection}
+\include{chapters/ch09_constructible_universe_L}
+\include{chapters/ch10_fine_structure_HOD_and_0sharp}
+\part{強制法基礎}
+\include{chapters/ch11_forcing_foundations}
+\include{chapters/ch12_independence_of_CH_and_MA}
+\include{chapters/ch13_product_easton_and_collapse_forcing}
+\part{反復強制法・側条件・Prikry 型・強制法公理}
+\include{chapters/ch14_iterated_forcing_FS_CS_RCS}
+\include{chapters/ch15_proper_and_semiproper_forcing}
+\include{chapters/ch16_side_conditions}
+\include{chapters/ch17_prikry_type_forcings}
+\include{chapters/ch18_forcing_axioms_PFA_MM_star}
+\part{巨大基数論と現代最前線}
+\include{chapters/ch19_inaccessible_to_measurable}
+\include{chapters/ch20_strong_woodin_and_supercompact}
+\include{chapters/ch21_extendible_huge_and_rank_into_rank}
+\include{chapters/ch22_ultrapower_axiom_and_exacting_cardinals}
+\part{巨大基数と強制法の相互作用}
+\include{chapters/ch23_lifting_embeddings_and_indestructibility}
+\part{集合論的地質学}
+\include{chapters/ch24_grounds_and_ground_model_definability}
+\include{chapters/ch25_mantle_DDG_and_bedrock}
+\include{chapters/ch26_geology_of_symmetric_extensions}
+
+\backmatter
+\printbibliography[heading=bibintoc, title={参考文献}]
+\printindex
+
+\end{document}
