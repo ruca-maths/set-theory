@@ -1,7 +1,7 @@
 \chapter{組合せ論的集合論（クラブ・定常集合・木・\texorpdfstring{$\Delta$}{Delta}-システム）}
 \label{ch:ch07}
 
-第6章で確立した非可算正則基数 $\kappa$ の上で、「ほとんどすべての点」を表す集合族が\textbf{クラブ集合}（closed unbounded set）であり、その意味で「無視できない大きさ（測度正の集合論的類似）」を持つ部分集合が\textbf{定常集合}（stationary set）である。クラブ集合と定常集合の理論、とりわけ\textbf{Fodor の押し下げ補題}と\textbf{Solovay の分割定理}は、強制法（第IV–V部）と巨大基数論（第VI–VII部）の隅々にまで浸透する最重要の道具立てである。
+\cref{ch:ch06}で確立した非可算正則基数 $\kappa$ の上で、「ほとんどすべての点」を表す集合族が\textbf{クラブ集合}（closed unbounded set）であり、その意味で「無視できない大きさ（測度正の集合論的類似）」を持つ部分集合が\textbf{定常集合}（stationary set）である。クラブ集合と定常集合の理論、とりわけ\textbf{Fodor の押し下げ補題}と\textbf{Solovay の分割定理}は、強制法（第IV–V部）と巨大基数論（第VI–VII部）の隅々にまで浸透する最重要の道具立てである。
 
 本章では $\ZFC$ のもとで、クラブフィルターの $\kappa$-完備性と対角共通部分閉性、Fodor の押し下げ補題、Solovay の定常集合分割定理、強制法の鎖条件証明の要となる \textbf{$\Delta$-システム補題}、無限分割関係（Ramsey の定理と Erdős--Rado の定理）、および無限木の理論（$\omega_1$-Aronszajn 木の $\ZFC$ における構成）を完全に証明する\cite{kunen1980set,kunen2011set,jech2003set,lambiehanson2022delta,soukup2020cst,williams2019part22}。
 
@@ -111,7 +111,7 @@ $S$ が $\kappa$ 個の互いに素な定常部分集合 $A_\xi \subseteq S$（$
 \label{sec:ch07_delta_system}
 % ==============================================================================
 
-強制法で「ある強制半順序が鎖条件（c.c.c. や $\kappa$-c.c.）を満たすこと」を証明する際、非可算個の有限集合（条件の台）から「どの 2 つも同じ共通部分 $r$ だけで交わる」部分族を抜き出す\textbf{$\Delta$-システム補題}が決定的な役割を果たす。
+非可算個の有限集合（あるいは濃度 $<\theta$ の集合）からなる族から「どの 2 つも同じ共通部分 $r$ だけで交わる」部分族を抜き出す\textbf{$\Delta$-システム補題}は、集合論的組合せ論および独立性証明における鎖条件の検証で決定的な役割を果たす。なお以下では、任意の集合 $X$ と基数 $\mu$ に対し、$X$ の濃度 $\mu$（あるいは濃度 $<\mu$）の部分集合全体の集合をそれぞれ $[X]^\mu = \{s \in \power(X) \mid |s| = \mu\}$、$[X]^{<\mu} = \{s \in \power(X) \mid |s| < \mu\}$ と記す。
 
 \begin{definition}[$\Delta$-システム]\label{def:ch07_delta_system}
 集合族 $\mathcal{B}$ に対し、ある集合 $r$（\textbf{根}\index{ね@根（$\Delta$-システム）}、root）が存在して、$\mathcal{B}$ の任意の異なる 2 元 $a, b \in \mathcal{B}$ について $a \cap b = r$ が成り立つとき、$\mathcal{B}$ を\textbf{$\Delta$-システム}\index{でるたしすてむ@$\Delta$-システム}（またはひまわり、sunflower）という。
@@ -136,7 +136,7 @@ $\mathcal{A} = \{a_\alpha \mid \alpha < \kappa\}$ と列挙し、$\bigcup \mathc
 
 したがって $\{a_\alpha(\xi) \mid \alpha \in I_0\}$ が $\kappa$ で非有界となる最小の $\xi_0 < \rho$ が存在する。最小性よりすべての $\xi < \xi_0$ で $\{a_\alpha(\xi) \mid \alpha \in I_0\}$ は $\kappa$ で有界なので、$\kappa \in \Reg$ よりある $\delta < \kappa$ が存在してすべての $\alpha \in I_0$ と $\xi < \xi_0$ について $a_\alpha(\xi) < \delta$ である。すなわち各 $\alpha \in I_0$ の初期切片 $r_\alpha = \{a_\alpha(\xi) \mid \xi < \xi_0\}$ は $\delta$ の濃度 $< \theta$ の部分集合である。
 
-各 $r \in [\delta]^{<\theta}$ に対し $I_r = \{\alpha \in I_0 \mid r_\alpha = r\}$ とおくと $I_0 = \bigcup_{r \in [\delta]^{<\theta}} I_r$ である。$|[\delta]^{<\theta}| \le |\delta|^{<\theta} < \kappa$ かつ $\kappa \in \Reg$ であるから、ある $r \in [\delta]^{<\theta}$ が存在して $\{a_\alpha(\xi_0) \mid \alpha \in I_r\}$ は $\kappa$ で非有界である（もしすべての $r \in [\delta]^{<\theta}$ に対しある $\beta_r < \kappa$ で $\{a_\alpha(\xi_0) \mid \alpha \in I_r\} \subseteq \beta_r$ ならば、$\beta = \sup_{r \in [\delta]^{<\theta}} \beta_r < \kappa$ が $\{a_\alpha(\xi_0) \mid \alpha \in I_0\}$ の上界となり $\xi_0$ の選び方に矛盾する）。
+各 $r \in [\delta]^{<\theta}$ に対し $I_r = \{\alpha \in I_0 \mid r_\alpha = r\}$ とおくと $I_0 = \bigcup_{r \in [\delta]^{<\theta}} I_r$ である。$|[\delta]^{<\theta}| \le \sum_{\mu < \theta} |\delta|^\mu \le \theta \otimes |\delta|^{<\theta} < \kappa$ かつ $\kappa \in \Reg$ であるから、ある $r \in [\delta]^{<\theta}$ が存在して $\{a_\alpha(\xi_0) \mid \alpha \in I_r\}$ は $\kappa$ で非有界である（もしすべての $r \in [\delta]^{<\theta}$ に対しある $\beta_r < \kappa$ で $\{a_\alpha(\xi_0) \mid \alpha \in I_r\} \subseteq \beta_r$ ならば、$\beta = \sup_{r \in [\delta]^{<\theta}} \beta_r < \kappa$ が $\{a_\alpha(\xi_0) \mid \alpha \in I_0\}$ の上界となり $\xi_0$ の選び方に矛盾する）。
 
 この $r$ に対して $I_1 = I_r$ とおくと、すべての $\alpha \in I_1$ で $r_\alpha = r \subseteq \delta$ であり、かつ任意の $\eta < \kappa$ に対し $a_\alpha(\xi_0) \ge \eta$ を満たす $\alpha \in I_1$ が存在する。最後に超限再帰定理（\cref{thm:ch05_transfinite_recursion}）により、$\langle \alpha_\nu \mid \nu < \kappa \rangle$ を $I_1$ 内から次のように選ぶ：$\nu < \kappa$ に対し $\eta_\nu = \sup\bigl(\{\delta\} \cup \bigcup_{\mu < \nu} a_{\alpha_\mu}\bigr) + 1 < \kappa$（$\nu < \kappa$、各 $|a_{\alpha_\mu}| < \theta < \kappa$、$\kappa \in \Reg$ より $\eta_\nu < \kappa$）とおき、$a_{\alpha_\nu}(\xi_0) \ge \eta_\nu$ を満たす $\alpha_\nu \in I_1$ を 1 つ選ぶ。すると任意の $\mu < \nu < \kappa$ について、$a_{\alpha_\nu} \setminus r$ のすべての元は $\eta_\nu$ 以上である一方 $a_{\alpha_\mu}$ のすべての元は $\eta_\nu$ 未満であるから、$a_{\alpha_\mu} \cap a_{\alpha_\nu} = r$ を得る。よって $\mathcal{B} = \{a_{\alpha_\nu} \mid \nu < \kappa\}$ は濃度 $\kappa$ の $\Delta$-システム（根 $r$）である。
 \end{proof}
@@ -146,7 +146,7 @@ $\mathcal{A} = \{a_\alpha \mid \alpha < \kappa\}$ と列挙し、$\bigcup \mathc
 \label{sec:ch07_ramsey_erdos_rado}
 % ==============================================================================
 
-任意の集合 $X$ と自然数 $n \in \omega$ に対し、$X$ のちょうど $n$ 元からなる部分集合全体の集合を $[X]^n = \{s \in \power(X) \mid |s| = n\}$ と記す（また $[X]^{<\kappa} = \{s \in \power(X) \mid |s| < \kappa\}$ と記す）。
+前節で導入した記法 $[X]^n = \{s \in \power(X) \mid |s| = n\}$ を用いて、無限集合上の彩色に関する分割関係を定式化する。
 
 \begin{definition}[分割関係（矢印記法）]\label{def:ch07_partition_arrow}
 基数 $\kappa, \lambda, \mu$ と自然数 $n \ge 1$ に対し、\textbf{分割関係}\index{ぶんかつかんけい@分割関係} $\kappa \to (\lambda)^n_\mu$ とは、任意の彩色写像 $c \colon [\kappa]^n \to \mu$ に対して、濃度 $|H| = \lambda$ の部分集合 $H \subseteq \kappa$（\textbf{単色集合}\index{たんしょくしゅうごう@単色集合}、homogeneous set）および色 $i < \mu$ が存在して、すべての $s \in [H]^n$ について $c(s) = i$ となることをいう。
@@ -240,9 +240,9 @@ $\omega$-木（各レベルが有限な高さ $\omega$ の木）は König の�
 \begin{itemize}
   \item \textbf{$\alpha = 0$}：$T_0 = \{\emptyset\}$。
   \item \textbf{$\alpha = \gamma + 1$}：$T_{\gamma+1} = \{s \cup \{(\gamma, n)\} \mid s \in T_\gamma,\, n \in \omega \setminus \ran(s)\}$。
-  \item \textbf{$\alpha < \omega_1$ が極限順序数}：$\alpha$ に収束する狭義単調増加列 $\langle \alpha_k \mid k < \omega \rangle$ を 1 つ固定する。各組 $(\beta, s, F)$（$\beta < \alpha$, $s \in T_\beta$, $F \in [\omega]^{<\omega}$）に対し、$\alpha_{k_0} > \beta$ となる $k_0$ をとり、$\omega$ 上の再帰で $s_0 = s$ から始めて $s_{k+1} \in T_{\alpha_{k_0+k}}$ を条件 (III) により $s_k \subseteq s_{k+1}$ かつ $(\ran(s_{k+1}) \setminus \ran(s_k)) \cap F = \emptyset$ となるように選ぶ。ただし途中で $\omega \setminus \ran(\bigcup_k s_k)$ が無限に残るよう、最初に選んだ無限集合 $I \subseteq \omega \setminus (\ran(s) \cup F)$ を $F$ に（1 ステップごとに $I$ の元 $m_k$ を $F_k = F \cup \{m_0, \dots, m_k\}$ に）追加しながら避ける。こうして得た $t_{\beta, s, F} = \bigcup_{k < \omega} s_k \colon \alpha \to \omega$ をすべての組 $(\beta, s, F)$ について集めた集合を $T_\alpha$ と定める。
+  \item \textbf{$\alpha < \omega_1$ が極限順序数}：$\alpha$ に収束する狭義単調増加列 $\langle \alpha_k \mid k < \omega \rangle$ を 1 つ固定する。各組 $(\beta, s, F)$（$\beta < \alpha$, $s \in T_\beta$, $F \in [\omega]^{<\omega}$）に対し、$\alpha_{k_0} > \beta$ となる最小の $k_0$ をとり、$\omega$ 上の再帰で $s_0 = s$ から始めて元 $m_k \in \omega$ と関数 $s_{k+1} \in T_{\alpha_{k_0+k}}$ を交互に選ぶ：段階 $k$ で $s_k$ および既予約元 $m_0, \dots, m_{k-1}$ が定まったとき、帰納仮定 (I) より $\omega \setminus \ran(s_k)$ は無限ゆえ最小の $m_k \in \omega \setminus (\ran(s_k) \cup F \cup \{m_0, \dots, m_{k-1}\})$ を予約し、有限集合 $F_k = F \cup \{m_0, \dots, m_k\}$ に対して条件 (III) を適用することで $s_k \subseteq s_{k+1}$ かつ $(\ran(s_{k+1}) \setminus \ran(s_k)) \cap F_k = \emptyset$ を満たす $s_{k+1} \in T_{\alpha_{k_0+k}}$ を選ぶ。こうして得た $t_{\beta, s, F} = \bigcup_{k < \omega} s_k \colon \alpha \to \omega$ をすべての組 $(\beta, s, F)$ について集めた集合を $T_\alpha$ と定める。
 \end{itemize}}
-\recwelldef{各 $\alpha < \omega_1$ について (I)–(III) が保持されることを超限帰納法で確認する：$\alpha = 0$ は直ちに成立。$\alpha = \gamma + 1$ では $|T_\gamma| \le \aleph_0$ ゆえ $|T_{\gamma+1}| \le \aleph_0 \otimes \aleph_0 = \aleph_0$、各 $s \in T_\gamma$ で $\omega \setminus \ran(s)$ が無限なので $n \in \omega \setminus (\ran(s) \cup F)$ を選んで延長でき (I)–(III) が成り立つ。極限段階 $\alpha < \omega_1$ では、組 $(\beta, s, F)$ の総数は高々 $|\alpha| \otimes \aleph_0 \otimes \aleph_0 = \aleph_0$ ゆえ $T_\alpha$ は可算であり、構成法により各 $t_{\beta, s, F}$ は単射かつ無限集合 $I$ を値域に含まない（よって $\omega \setminus \ran(t_{\beta, s, F})$ は無限）であり、任意の $\delta < \alpha$ に対しある $k$ で $\delta < \alpha_{k_0+k}$ ゆえ $t_{\beta, s, F} \restr \delta = s_{k+1} \restr \delta \in T_\delta$ となって (I)–(III) がすべて保持される。}
+\recwelldef{各 $\alpha < \omega_1$ について (I)–(III) が保持されることを超限帰納法で確認する：$\alpha = 0$ は直ちに成立。$\alpha = \gamma + 1$ では $|T_\gamma| \le \aleph_0$ ゆえ $|T_{\gamma+1}| \le \aleph_0 \otimes \aleph_0 = \aleph_0$、各 $s \in T_\gamma$ で $\omega \setminus \ran(s)$ が無限なので $n \in \omega \setminus (\ran(s) \cup F)$ を選んで延長でき (I)–(III) が成り立つ。極限段階 $\alpha < \omega_1$ では、組 $(\beta, s, F)$ の総数は高々 $|\alpha| \otimes \aleph_0 \otimes \aleph_0 = \aleph_0$ ゆえ $T_\alpha$ は可算であり、構成法により各 $t_{\beta, s, F}$ は単射であり、各 $k < \omega$ で $m_k \notin \ran(s_k)$ かつ任意の $j \ge k$ で $m_k \in F_j$ を避け続けるため相異なる無限個の元 $\{m_k \mid k < \omega\}$ がすべて $\omega \setminus \ran(t_{\beta, s, F})$ に属し（ゆえに $\omega \setminus \ran(t_{\beta, s, F})$ は無限）、さらに $(\ran(t_{\beta, s, F}) \setminus \ran(s)) \cap F = \emptyset$ を満たし、任意の $\delta < \alpha$ に対しある $k$ で $\delta < \alpha_{k_0+k}$ ゆえ $t_{\beta, s, F} \restr \delta = s_{k+1} \restr \delta \in T_\delta$ となって (I)–(III) がすべて保持される。}
 \end{transfinitedef}
 
 \begin{theorem}[$\omega_1$-Aronszajn 木の存在]\label{thm:ch07_aronszajn_exists}

@@ -1,7 +1,7 @@
 \chapter{選択公理と基数算術}
 \label{ch:ch06}
 
-第5章の順序数 $\Ord$ は整列集合の「並び方（順序型）」を分類する尺度であった。これに対し、集合の要素の「個数（大きさ）」を測る尺度が\textbf{基数}（cardinal）である。たとえば $\omega$ と $\omega + 1$ は異なる順序数であるが、$0 \mapsto \omega$、$n+1 \mapsto n$ という全単射によって同じ大きさを持つ。
+\cref{ch:ch05}の順序数 $\Ord$ は整列集合の「並び方（順序型）」を分類する尺度であった。これに対し、集合の要素の「個数（大きさ）」を測る尺度が\textbf{基数}（cardinal）である。たとえば $\omega$ と $\omega + 1$ は異なる順序数であるが、$0 \mapsto \omega$、$n+1 \mapsto n$ という全単射によって同じ大きさを持つ。
 
 任意の集合に「大きさ（基数）」を一意に割り当てるためには、その集合を何らかの順序数と全単射で対応づけること、すなわち\textbf{整列可能定理}が必要となり、これがまさに\textbf{選択公理} $\AC$ および\textbf{Zorn の補題}と $\ZF$ 上で完全に同値である。本章では、まず $\ZF$ 内で Cantor--Bernstein の定理と Cantor の定理を証明し、次に $\AC$・Zorn の補題・整列可能定理の同値性を確立した上で、Hartogs の補題、アレフ列 $\aleph_\alpha$・ベート列 $\beth_\alpha$、Hessenberg の定理、共終数 $\cf(\alpha)$、König の定理、および Hausdorff の漸化式を完全に証明する\cite{kunen1980set,kunen2011set,jech2003set,jech_ac,karagila2017ast}。
 
@@ -106,7 +106,7 @@ $m$ が $P$ の極大元であることを示す。もしある $p \in P$ で $m
 に包含関係 $\subseteq$ を与えると、$\emptyset \in \mathcal{P}$ ゆえ $(\mathcal{P}, \subseteq)$ は非空半順序集合である。任意の鎖 $\mathcal{C} \subseteq \mathcal{P}$ に対し、$u = \bigcup \mathcal{C}$ は（任意の 2 元 $p, q \in \mathcal{C}$ が $p \subseteq q$ または $q \subseteq p$ を満たすため）関数であり $\dom(u) \subseteq \mathcal{F}$ かつ $\forall A \in \dom(u)\,(u(A) \in A)$ を満たすので $u \in \mathcal{P}$ かつ $\mathcal{C}$ の上界である。よって (3) より $\mathcal{P}$ は極大元 $f \in \mathcal{P}$ を持つ。もしある $A_0 \in \mathcal{F} \setminus \dom(f)$ が存在するならば、$A_0 \neq \emptyset$ ゆえ $a_0 \in A_0$ を 1 つ選んで $f' = f \cup \{(A_0, a_0)\}$ とおけば $f' \in \mathcal{P}$ かつ $f \subsetneq f'$ となり $f$ の極大性に矛盾する。したがって $\dom(f) = \mathcal{F}$ であり、$f \colon \mathcal{F} \to \bigcup \mathcal{F}$ は選択関数である。
 \end{proof}
 
-なお、Zorn の補題により、第2章で可算言語に対して証明した Lindenbaum の補題（\cref{lem:ch02_lindenbaum}）、Gödel の完全性定理（\cref{thm:ch02_completeness}）、およびコンパクト性定理（\cref{thm:ch02_compactness}）は、任意の非可算言語 $\Lang$ へ直ちに一般化される（無矛盾集合の拡大族の鎖の和集合が再び無矛盾であることから極大無矛盾拡大が Zorn の補題で得られる）。
+なお、Zorn の補題により、\cref{ch:ch02}で可算言語に対して証明した Lindenbaum の補題（\cref{lem:ch02_lindenbaum}）、Gödel の完全性定理（\cref{thm:ch02_completeness}）、およびコンパクト性定理（\cref{thm:ch02_compactness}）は、任意の非可算言語 $\Lang$ へ直ちに一般化される（無矛盾集合の拡大族の鎖の和集合が再び無矛盾であることから極大無矛盾拡大が Zorn の補題で得られる）。
 
 また、選択公理より弱いが解析学や強制法で頻繁に用いられる重要な原理として\textbf{従属選択公理}がある。
 
@@ -240,7 +240,7 @@ $\ZF$ において、すべての無限基数 $\kappa \ge \aleph_0$ に対し、
 
 \cref{thm:ch05_wo_representation}により、整列集合 $(\kappa \times \kappa, \prec)$ に順序同型な唯一の順序数 $\gamma = \otp(\kappa \times \kappa, \prec)$ と順序同型写像 $\Gamma \colon (\kappa \times \kappa, \prec) \to (\gamma, \in)$ をとる。$\kappa \times \{0\} \subseteq \kappa \times \kappa$ ゆえ $\kappa \preccurlyeq \kappa \times \kappa \approx \gamma$ であり、$\kappa \times \kappa \not\approx \kappa$ の仮定より $\kappa < \gamma$ である。したがってある $(\alpha_0, \beta_0) \in \kappa \times \kappa$ が存在して $\Gamma(\alpha_0, \beta_0) = \kappa$ となる。
 
-$\delta = \max(\alpha_0, \beta_0) + 1 < \kappa$ とおくと、$\Gamma$ の順序同型性より
+$\kappa$ は無限基数ゆえ極限順序数であり $\max(\alpha_0, \beta_0) < \kappa$ から $\delta = \max(\alpha_0, \beta_0) + 1 < \kappa$ が成り立つ。これより$\Gamma$ の順序同型性より
 \[
   \kappa \;=\; \Gamma(\alpha_0, \beta_0) \;=\; \{\Gamma(\alpha, \beta) \mid (\alpha, \beta) \prec (\alpha_0, \beta_0)\} \;\approx\; \{(\alpha, \beta) \mid (\alpha, \beta) \prec (\alpha_0, \beta_0)\} \;\subseteq\; \delta \times \delta
 \]
@@ -294,7 +294,7 @@ $\alpha \in \Ord$ を順序数とする。
 たとえば $\aleph_\omega = \sup_{n < \omega} \aleph_n$ は可算列 $\langle \aleph_n \mid n < \omega \rangle$ で頂上へ到達できるため $\cf(\aleph_\omega) = \omega < \aleph_\omega$ であり、最小の特異基数である。
 
 \begin{proposition}[共終数の基本性質]\label{prop:ch06_cf_properties}
-$\ZFC$ において、任意の極限順序数 $\alpha \in \Lim$ に対し以下が成り立つ：
+$\ZF$ において（選択公理を用いずに）、任意の極限順序数 $\alpha \in \Lim$ に対し以下が成り立つ：
 \begin{enumerate}
   \item $\cf(\alpha) \le \alpha$ かつ $\cf(\alpha)$ は無限基数である。
   \item 狭義単調増加な共終写像 $g \colon \cf(\alpha) \to \alpha$ が存在する。
