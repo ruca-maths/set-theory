@@ -3,7 +3,7 @@
 % ==============================================================================
 \chapter{強制法の基本定理と可算推移モデル}\label{ch:ch11}
 
-第9章では、構成可能宇宙 $L$ を構成することで $\Con(\ZF) \implies \Con(\ZFC + \GCH)$ を証明した。
+\cref{ch:ch09}では、構成可能宇宙 $L$ を構成することで $\Con(\ZF) \implies \Con(\ZFC + \GCH)$ を証明した。
 すなわち、$\ZFC$ が無矛盾ならば、$\ZFC$ から連続体仮説 $\CH$ の否定 $\neg\CH$ を証明することはできない。
 では逆に、$\ZFC$ から $\CH$ を証明することはできるだろうか。
 もし $\ZFC + \neg\CH$ のモデルを作ろうとするならば、内部モデルをとる手法（宇宙を「削る」手法）は使えない。なぜなら最小の内部モデル $L$ ではすでに $\CH$ が成り立っており、$L$ から始めて新しい実数（$\omega$ の部分集合）を少なくとも $\aleph_2$ 個\emph{外側から付け加える}必要があるからである。
@@ -344,7 +344,7 @@ $\ZFC$ において、強制半順序 $\Pbb$、論理式 $\varphi(v_0, \vec{v})$
 
 \begin{proof}
 集合 $D = \{q \le p \mid \exists \sigma_q \in V^{\Pbb}\,(q \forces \varphi(\sigma_q, \vec{\tau}))\}$ は $p \forces \exists x\,\varphi(x, \vec{\tau})$ より $p$ の下で稠密である。
-Zorn の補題（\cref{thm:ch06_ac_equivalents}）により、$D$ の元からなる極大な対非両立族（極大反鎖）$A \subseteq D$ をとる。
+Zorn の補題（\cref{thm:ch06_ac_equivalents}）により、$D$ の元からなる極大な対非両立族 $A \subseteq D$（$D$ における極大反鎖であり、$D$ が $p$ の下で稠密ゆえ $A$ は $p$ の下で前稠密）をとる。
 各 $q \in A$ に対し、$q \forces \varphi(\sigma_q, \vec{\tau})$ を満たす名前 $\sigma_q \in V^{\Pbb}$ を 1 つずつ選ぶ（選択公理）。
 ここで混合名前（mixing name）$\sigma$ を
 \[

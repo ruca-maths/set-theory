@@ -277,7 +277,7 @@ $M[G]$ における選択公理より $|\power(\kappa)^{M[G]}|^{M[G]} \le |\math
 を\textbf{$\kappa$ 上に $\lambda$ 個の Cohen 部分集合を追加する強制半順序}と呼ぶ。
 \end{definition}
 
-$\Fn(I, J, \kappa)$ がどのような閉性と鎖条件を満たすかを、第 7 章の $\Delta$-システム補題（\cref{thm:ch07_delta_system}）を用いて正確に決定する。
+$\Fn(I, J, \kappa)$ がどのような閉性と鎖条件を満たすかを、\cref{ch:ch07}の $\Delta$-システム補題（\cref{thm:ch07_delta_system}）を用いて正確に決定する。
 
 \begin{lemma}[$\Fn(I, J, \kappa)$ の閉性と鎖条件]\label{lem:ch12_fn_cc_and_closed}
 $I, J$ を集合、$\kappa$ を無限正則基数とする。
@@ -362,7 +362,7 @@ $\lambda = \kappa, \theta = \aleph_1$ として \cref{prop:ch12_counting_nice_na
 を得る。Cantor--Bernstein の定理（\cref{thm:ch06_cantor_bernstein}）より $(2^{\aleph_0})^{M[G]} = \kappa$ である。
 
 最後に相対無矛盾性を導く。$\Con(\ZFC)$ と仮定する。
-第 9 章の Gödel の定理（\cref{cor:ch09_rel_con_ac_gch}）より $\Con(\ZFC + \GCH)$ が成り立つ。
+\cref{ch:ch09}の Gödel の定理（\cref{cor:ch09_rel_con_ac_gch}）より $\Con(\ZFC + \GCH)$ が成り立つ。
 $\ZFC + \GCH$ の内部では、$\kappa = \aleph_2$ は正則基数かつ $\aleph_2^{\aleph_0} = \aleph_2$ を満たす（Hausdorff の公式 \cref{thm:ch06_hausdorff} と $\GCH$ により $\aleph_2^{\aleph_0} \le (2^{\aleph_1})^{\aleph_0} = 2^{\aleph_1} = \aleph_2$）。
 したがって $\ZFC + \GCH$ において $\Pbb = \Add(\omega, \aleph_2)$ とおけば、上の議論により $\oneP \forces_{\Pbb} (2^{\aleph_0} = \aleph_2)$ が証明できる。
 よって \cref{thm:ch11_rel_con_forcing}（の $\ZFC + \GCH$ 版、全く同一の反射定理と健全性論法による）から $\Con(\ZFC + 2^{\aleph_0} = \aleph_2)$、したがって $\Con(\ZFC + \neg\CH)$ が得られる。
@@ -431,7 +431,7 @@ $g = \bigcup G$ とおくと、$G$ がフィルターかつすべての $E_n$ �
 \end{proof}
 
 $\CH$ の下では \cref{prop:ch12_MA_basics}(2) により $\MA$ が自動的に成り立つため、$\MA$ が真の威力を発揮するのは $\MA + \neg\CH$（特に $\MA(\omega_1)$）の仮定の下である。
-第 9 章では、構成可能性公理 $V = L$ から $\diamondsuit$ が導かれ、$\diamondsuit$ から $\omega_1$-Suslin 木が存在することを証明した（\cref{thm:ch09_L_models_diamond,thm:ch09_diamond_implies_suslin}）。
+\cref{ch:ch09}では、構成可能性公理 $V = L$ から $\diamondsuit$ が導かれ、$\diamondsuit$ から $\omega_1$-Suslin 木が存在することを証明した（\cref{thm:ch09_L_models_diamond,thm:ch09_diamond_implies_suslin}）。
 これと鮮やかな対照をなすのが、$\MA(\omega_1)$ がすべての $\omega_1$-Suslin 木を排除する——すなわち\textbf{Suslin 仮説}（Suslin's Hypothesis, $\mathrm{SH}$）を導く——という次の定理である。
 
 \begin{theorem}[$\MA(\omega_1)$ から Suslin 仮説の導出]\label{thm:ch12_MA_implies_SH}
@@ -448,7 +448,7 @@ $\ZFC + \MA(\omega_1)$ において、$\omega_1$-Suslin 木は存在しない。
 \]
 と定義する。
 
-まず、任意の $t \in T$ について、$T$ の各レベル $\mathrm{Lev}_\alpha(T)$（$\alpha < \omega_1$）は $T$ の反鎖ゆえ高々可算であることに注意する。
+まず、円錐 $T_t$ との混同を避けるため $T$ の第 $\alpha$ レベル $T_\alpha$ を以下 $\mathrm{Lev}_\alpha(T)$ と記すと、各レベル $\mathrm{Lev}_\alpha(T)$（$\alpha < \omega_1$）は $T$ の反鎖ゆえ高々可算である。
 これを用いて次の 2 点を検証する：
 \begin{enumerate}
   \item $T' \neq \emptyset$ である。
