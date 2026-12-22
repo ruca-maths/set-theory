@@ -1,8 +1,9 @@
 # ハンドオフ台帳 (`review_logs/handoff_ledger.md`)
 
 - **作業ブランチ**: `review/set-theory-batch-20261222`
-- **現在フェーズ**: `Phase 2`
+- **現在フェーズ**: `COMPLETED`
 - **開始日時**: 2026-12-22
+- **完了日時**: 2026-12-22
 - **絶対規約**: 強制半順序 $(\mathbb{P}, \le, 1_{\mathbb{P}})$ は Kunen 流（$p \le q$ は $p$ の方が強い条件、最弱元 $1_{\mathbb{P}}$）。前方参照禁止（将来展望は `outlookbox` に隔離）。超限再帰定義は `transfinitedef`（3要素完備）。
 
 ## 1. 参考文献アクセス確認結果と要文献照合メモ
@@ -13,7 +14,7 @@
 | ローカル PC: `C:\Users\nakan\OneDrive\デスクトップ\Logic` | **アクセス可** | `books/`（Kunen 1980/2011, Jech, Kanamori, Devlin, Enderton, Handbook 等）、`Kunen日本語訳/`、`強制法セミナー/` 等を確認済 | **完全読み取り専用**（編集・改名・削除・Drive 移動/コピー厳禁）、`Sotsuron`（および `godel-video`, `games`）完全除外 |
 
 ### 要文献照合メモ
-- （現時点でアクセス不能による未照合項目なし）
+- （未照合項目なし：全 26 章・全 8 バッチおよび Phase 2 横断監査の照合完了）
 
 ## 2. 全バッチ一覧表（全 8 バッチ / 全 26 章）
 
@@ -26,10 +27,22 @@
 | `Batch-05` | 第V部前半 第14–16章 | `ch14`, `ch15`, `ch16` | 942 | `DONE` | 2 | `557c737` |
 | `Batch-06` | 第V部後半＋第VI部前半 第17–19章 | `ch17`, `ch18`, `ch19` | 769 | `DONE` | 2 | `d413778` |
 | `Batch-07` | 第VI部後半 第20–22章 | `ch20`, `ch21`, `ch22` | 454 | `DONE` | 2 | `deaaf1b` |
-| `Batch-08` | 第VII・VIII部 第23–26章 | `ch23`, `ch24`, `ch25`, `ch26` | 907 | `DONE` | 2 | (current) |
+| `Batch-08` | 第VII・VIII部 第23–26章 | `ch23`, `ch24`, `ch25`, `ch26` | 907 | `DONE` | 2 | `5953260` |
 
-## 3. 次回再開ポイント
-- **次の着手対象**: `Phase 2`（全26章・全バッチ横断の収束監査：相互参照、前方参照、強制順序規約、`transfinitedef` 3要素＋レジストリ同期、`\cite`/`references.bib`、ラベル一意性、`biber`/`upmendex`/`latexmk` 最終ビルド、Issue 提案要否の最終確認）。
+## 3. Phase 2（全章横断収束監査）結果
+- **実施ラウンド数**: 1（新規実質指摘 0 件で即時収束）
+- **横断チェック項目**:
+  - `outlookbox` 外のハードコード章番号参照：0 件
+  - `outlookbox` 外の前方章参照：0 件
+  - `transfinitedef` 環境：全 38 件すべて `\recbasis` / `\recclassfn` / `\recwelldef` 完備、`00_meta/recursion_registry.md` と 38/38 完全一致
+  - ラベル重複：0 件 / 未定義参照：0 件（全 514 ラベル整合）
+  - 参考文献キー：引用 54 件すべて `references.bib`（75 件収録）に存在、`biber` 警告 0 件
+  - 索引（`upmendex`）：457 エントリ受理・0 件拒否・0 警告
+  - 強制順序規約（Kunen 流）：第11〜26章全体で矛盾 0 件
+  - `latexmk -lualatex` 全体ビルド：`EXIT_CODE=0`（エラー 0 / 警告 0 / `Overfull \hbox` 0）
 
-## 4. 過去の章への差し戻しメモ
-- （現在なし）
+## 4. 次回再開ポイント
+- **完了（`COMPLETED`）**：残バッチ 0、`RECHECK` 0。必要に応じて作業ブランチ `review/set-theory-batch-20261222` をレビュー・マージ（または `git push` / PR 作成）可能。
+
+## 5. 過去の章への差し戻しメモ
+- （なし）
